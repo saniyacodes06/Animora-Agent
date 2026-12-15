@@ -1,0 +1,26 @@
+{
+  "id": "test_phy_1",
+  "paper": "Synthetic test fixture (not a JEE question)",
+  "question_number": 1,
+  "subject": "physics",
+  "exam": "main",
+  "difficulty": "easy",
+  "difficulty_source": "human",
+  "text": "A block of mass 2 kg rests on a smooth horizontal floor. A horizontal force of 10 N pulls it. What is its acceleration?",
+  "options": [
+    {"label": "A", "text": "2 m/s^2"},
+    {"label": "B", "text": "5 m/s^2"},
+    {"label": "C", "text": "10 m/s^2"},
+    {"label": "D", "text": "20 m/s^2"}
+  ],
+  "answer": {"label": "B", "value": null},
+  "steps": [
+    "The floor is smooth, so the only horizontal force is the pull. Use Newton's second law F = ma.",
+    "Substitute F = 10 N and m = 2 kg: a = 10 / 2.",
+    "So a = 5 m/s^2, which is option B."
+  ],
+  "formulas": ["F = ma"],
+  "figure": {"present": false, "path": null, "description": null},
+  "text_source": "rewritten",
+  "notes": "Synthetic fixture for tests."
+}

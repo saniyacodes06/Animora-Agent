@@ -1,0 +1,25 @@
+{
+  "id": "test_chem_1",
+  "paper": "Synthetic test fixture (not a JEE question)",
+  "question_number": 3,
+  "subject": "chemistry",
+  "exam": "advanced",
+  "difficulty": "hard",
+  "difficulty_source": "human",
+  "text": "How many moles are in 36 g of water (molar mass 18 g/mol)?",
+  "options": [
+    {"label": "A", "text": "1"},
+    {"label": "B", "text": "2"},
+    {"label": "C", "text": "3"},
+    {"label": "D", "text": "4"}
+  ],
+  "answer": {"label": "B", "value": null},
+  "steps": [
+    "Moles n = m / M.",
+    "n = 36 / 18 = 2, so the answer is option B."
+  ],
+  "formulas": ["n = m / M"],
+  "figure": {"present": false, "path": null, "description": null},
+  "text_source": "rewritten",
+  "notes": "Synthetic fixture for tests."
+}
