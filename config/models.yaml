@@ -1,0 +1,16 @@
+# Model IDs must be checked against the live OpenRouter model list before the first real run.
+# Until checked, set verified: false. The run summary then shows UNVERIFIED.
+verified: false
+# Difficulty -> config (master doc 5.2: the mapping lives here, not in code).
+routing:
+  easy: A
+  medium: A
+  hard: B
+configs:
+  A:
+    script: "deepseek/deepseek-v4-flash"
+    price_per_million: {input: 0.046, output: 0.27}
+  B:
+    script: "anthropic/claude-sonnet-5.5"
+    price_per_million: {input: 2.0, output: 10.0}
+rate_inr_per_usd: 95        # working assumption; re-check and update

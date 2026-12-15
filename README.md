@@ -1,0 +1,91 @@
+# JEE explainer pipeline: Phase 1
+
+Phase 1 of the pipeline in `01_MASTER_ARCHITECTURE.md`. It loads a question record, routes it to a model config, writes a narration script with one LLM call, checks the script with gate G1, and runs at most one repair round. There is no video, TTS or Manim in this phase.
+
+```
+config/            models.yaml (model IDs, prices, difficulty -> config), pipeline.yaml (target seconds, word rate)
+data/questions/    final.json (list of records), or one JSON file per record
+data/figs/         figure images referenced by records
+backend/           Python package jee_explainer: CLI, FastAPI app, tests
+frontend/          React + TypeScript run viewer (Vite)
+runs/              run folders and LLM cache (git-ignored, created at runtime)
+```
+
+## Setup
+
+Backend (Python 3.11+):
+
+```sh
+cd backend
+python3.11 -m venv .venv
+.venv/bin/pip install -e ".[dev]"
+.venv/bin/ruff check . && .venv/bin/pytest      # offline; tests block all network access
+```
+
+Frontend (Node 20+):
+
+```sh
+cd frontend
+npm install
+npm run build                                   # type-checks, then builds
+```
+
+## Environment
+
+Only one variable is used: `OPENROUTER_API_KEY`. Set it in your shell. Do not put it in a committed file. `.env.example` shows the name only.
+
+```sh
+export OPENROUTER_API_KEY=...                   # needed for real runs only; --fake needs no key
+```
+
+Before the first real run, check the model IDs in `config/models.yaml` against the live OpenRouter model list. Only then set `verified: true`. While it is `false`, every run summary is marked `models_verified: false`, and the UI and `phase1_summary.md` show UNVERIFIED.
+
+## Question data
+
+Put the 15 records in `data/questions/final.json`, as a list or as `{"questions": [...]}`. If there is no `final.json`, every `*.json` file in the folder is loaded instead. The record schema is master document Section 3.2. Figure paths are relative to the repository root.
+
+## CLI (run from `backend/`)
+
+```sh
+.venv/bin/python -m jee_explainer.cli validate              # validate all records, print a table
+.venv/bin/python -m jee_explainer.cli route <id>            # print config and models
+.venv/bin/python -m jee_explainer.cli script <id> [--fake]  # load, route, script, G1 (+ one repair) for one record
+.venv/bin/python -m jee_explainer.cli script --all [--fake] # all records; also writes runs/phase1_summary.md
+```
+
+The exit code is 0 only when every requested run is `ok`. `--fake` uses a built-in fake LLM with no network or cost. It checks the plumbing, not script quality.
+
+## UI
+
+```sh
+cd backend  && .venv/bin/uvicorn jee_explainer.api:app --reload --port 8000
+cd frontend && npm run dev                      # http://localhost:5173 (proxies /api to :8000)
+```
+
+- **Questions**: every record, with its config, last run status and a Run button. Tick "Fake LLM" to run without a key.
+- **Runs**: all runs, newest first. The list refreshes every 3 seconds while a run is `running`. Click a row to open it.
+- **Run detail**: status, final answer, cost, remaining issues, G1 before and after repair, and the script beats.
+
+## Run folder
+
+```
+runs/<question_id>/<run_id>/          run_id = YYYYMMDDTHHMMSS_<config>
+  input.json                          record, route decision and settings used
+  script.json                         first script from the model
+  script_repair.json                  script after the repair round (only if repair ran); this is the final script
+  logs/llm/<seq>_<stage>.json         model, prompt name/version/hash, request, response, usage, cache_hit
+  gates.json                          {"G1": {"before": [issues], "after": [issues] | null}}
+  run_summary.json                    status, models_verified, prompts, per-stage calls/tokens/cost/seconds, issues
+```
+
+LLM responses are cached in `runs/_cache/llm/`, keyed by SHA-256 of the model, prompt and schema version. A repeat run with the same input costs nothing and is logged with `cache_hit: true`. To force a fresh call, delete that cache folder.
+
+## Reading `needs_review`
+
+`needs_review` means gate G1 still found problems after the one allowed repair round. The pipeline never makes a second repair. For each issue in `run_summary.json` (and in the Run detail panel):
+
+- `target` is the beat id (`b03`), `final_answer`, or `script`.
+- `problem` names the failing check: answer, step coverage, formula coverage, word count, kind/visual enums, forbidden content, unsupported number, or beat ids.
+- `fix_hint` says what would make it pass.
+
+Check the record first. Hand-written `steps` are only partly verified. A wrong or ambiguous step, answer or formula in the record often causes the failure, and the script is not at fault. Fix the record by hand if needed, then run again. A `failed` status is different: it means a hard error (network, bad JSON from the model, bad config), and the summary issues carry the error text.

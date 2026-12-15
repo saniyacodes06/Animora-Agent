@@ -1,0 +1,17 @@
+runs/
+backend/.venv/
+frontend/node_modules/
+frontend/dist/
+.env
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+# env files with secrets (any name), keep only the example
+.env.*
+!.env.example
+env.local
+*.local
+# build and OS leftovers
+*.tsbuildinfo
+.DS_Store
