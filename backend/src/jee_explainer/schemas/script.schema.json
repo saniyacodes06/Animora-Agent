@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "script.schema.json",
+  "version": "1",
+  "title": "script.json (master document section 8.1)",
+  "type": "object",
+  "required": ["final_answer", "beats"],
+  "properties": {
+    "question_id": {"type": "string"},
+    "config": {"type": "string"},
+    "target_seconds": {"type": "number"},
+    "final_answer": {
+      "type": "object",
+      "properties": {
+        "label": {"type": ["string", "null"]},
+        "value": {"type": ["number", "null"]}
+      }
+    },
+    "beats": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/beat"}}
+  },
+  "$defs": {
+    "beat": {
+      "type": "object",
+      "required": ["id", "kind", "narration", "on_screen", "visual", "step_ref", "formula_refs"],
+      "properties": {
+        "id": {"type": "string"},
+        "kind": {"enum": ["hook", "setup", "step", "formula", "check", "answer", "recap"]},
+        "narration": {"type": "string", "minLength": 1},
+        "on_screen": {"type": "string"},
+        "visual": {
+          "enum": [
+            "text_card",
+            "equation_build",
+            "diagram_free_body",
+            "graph_line",
+            "number_line",
+            "grid_table",
+            "answer_reveal"
+          ]
+        },
+        "step_ref": {"type": ["integer", "null"], "minimum": 1},
+        "formula_refs": {"type": "array", "items": {"type": "string"}},
+        "word_count": {"type": "integer"}
+      }
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "question.schema.json",
+  "version": "1",
+  "title": "JEE question record v1 (master document section 3.2)",
+  "type": "object",
+  "required": ["id", "subject", "exam", "difficulty", "text", "answer", "steps"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^[A-Za-z0-9_-]+$"},
+    "paper": {"type": "string"},
+    "question_number": {"type": "integer"},
+    "subject": {"enum": ["maths", "physics", "chemistry"]},
+    "exam": {"enum": ["main", "advanced"]},
+    "difficulty": {"enum": ["easy", "medium", "hard"]},
+    "difficulty_source": {"enum": ["human", "tagger"]},
+    "text": {"type": "string", "minLength": 1},
+    "options": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["label", "text"],
+        "properties": {"label": {"type": "string", "minLength": 1}, "text": {"type": "string"}}
+      }
+    },
+    "answer": {
+      "type": "object",
+      "properties": {
+        "label": {"type": ["string", "null"]},
+        "value": {"type": ["number", "null"]},
+        "tolerance": {"type": "number", "minimum": 0}
+      }
+    },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "pattern": "\\S"}
+    },
+    "formulas": {"type": "array", "items": {"type": "string"}},
+    "figure": {
+      "type": "object",
+      "required": ["present"],
+      "properties": {
+        "present": {"type": "boolean"},
+        "path": {"type": ["string", "null"]},
+        "description": {"type": ["string", "null"]}
+      }
+    },
+    "text_source": {"enum": ["source_pdf", "rewritten"]},
+    "notes": {"type": "string"}
+  }
+}
