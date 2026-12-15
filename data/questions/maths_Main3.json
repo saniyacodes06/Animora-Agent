@@ -1,0 +1,46 @@
+{
+  "id": "maths_Main3",
+  "paper": "JEE Main 2nd Apr 2026 Shift 1",
+  "question_number": 14,
+  "subject": "maths",
+  "exam": "main",
+  "difficulty": "medium",
+  "difficulty_source": "human",
+  "text": "If a and b are vectors with |a| = 2 and |b| = 3, then the maximum value of 3|3a + 2b| + 4|3a − 2b| is:",
+  "text_source": "source_pdf",
+  "formulas": [],
+  "options": [
+    {
+      "label": "A",
+      "text": "30"
+    },
+    {
+      "label": "B",
+      "text": "36"
+    },
+    {
+      "label": "C",
+      "text": "60"
+    },
+    {
+      "label": "D",
+      "text": "72"
+    }
+  ],
+  "answer": {
+    "label": "C",
+    "value": null
+  },
+  "steps": [
+    "|3a ± 2b|2 = 9|a|2 + 4|b|2 ± 12 a·b = 72 ± 72 cos θ.",
+    "Using 1 + cos θ = 2cos2(θ/2) and 1 − cos θ = 2sin2(θ/2): |3a + 2b| = 12|cos(θ/2)|, |3a − 2b| = 12|sin(θ/2)|.",
+    "Expression = 36|cos(θ/2)| + 48|sin(θ/2)|.",
+    "Maximum = √(362 + 482) = 60. Answer: C."
+  ],
+  "figure": {
+    "present": false,
+    "path": null,
+    "description": null
+  },
+  "notes": ""
+}

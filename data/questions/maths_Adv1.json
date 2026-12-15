@@ -1,0 +1,45 @@
+{
+  "id": "maths_Adv1",
+  "paper": "JEE Advanced 2026 Paper 1",
+  "question_number": 2,
+  "subject": "maths",
+  "exam": "advanced",
+  "difficulty": "hard",
+  "difficulty_source": "human",
+  "text": "Let P be the point on the parabola y = x² such that the slope of the tangent to the parabola at the point P is 4. Let Q be the point in the first quadrant lying on the circle x² + y² = 2 such that the slope of the tangent to the circle at the point Q is −1. Let R be the point in the first quadrant lying on the ellipse x² + 4y² = 8 such that the slope of the tangent to the ellipse at the point R is −1/2. Then the radius of the circle passing through the points P, Q and R is",
+  "text_source": "source_pdf",
+  "formulas": [],
+  "options": [
+    {
+      "label": "A",
+      "text": "√10"
+    },
+    {
+      "label": "B",
+      "text": "√5"
+    },
+    {
+      "label": "C",
+      "text": "√(5/2)"
+    },
+    {
+      "label": "D",
+      "text": "2√5"
+    }
+  ],
+  "answer": {
+    "label": "C",
+    "value": null
+  },
+  "steps": [
+    "P = (2, 4) from 2x = 4; Q = (1, 1) from −x/y = −1 on the circle; R = (2, 1) from x = 2y on the ellipse.",
+    "Circle through P, Q, R has centre (1.5, 2.5), so radius² = 0.5² + 1.5² = 5/2.",
+    "Radius = √(5/2). Answer: C."
+  ],
+  "figure": {
+    "present": false,
+    "path": null,
+    "description": null
+  },
+  "notes": ""
+}

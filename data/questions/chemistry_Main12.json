@@ -1,0 +1,45 @@
+{
+  "id": "chemistry_Main12",
+  "paper": "JEE Main 2nd Apr 2026 Shift 1",
+  "question_number": 55,
+  "subject": "chemistry",
+  "exam": "main",
+  "difficulty": "medium",
+  "difficulty_source": "human",
+  "text": "19.5 g of fluoroacetic acid (molar mass 78 g/mol) is dissolved in 500 g of water at 298 K. The freezing point of water is depressed by 1 °C. Find Ka of fluoroacetic acid. (Kf of water = 1.86 K kg/mol; assume molarity and molality are equal.)",
+  "text_source": "source_pdf",
+  "formulas": [],
+  "options": [
+    {
+      "label": "A",
+      "text": "10-6"
+    },
+    {
+      "label": "B",
+      "text": "4 × 10-4"
+    },
+    {
+      "label": "C",
+      "text": "3 × 10-5"
+    },
+    {
+      "label": "D",
+      "text": "3 × 10-3"
+    }
+  ],
+  "answer": {
+    "label": "D",
+    "value": null
+  },
+  "steps": [
+    "Moles of acid: 19.5/78 = 0.25 mol. Molality: m = 0.25/0.5 = 0.5 mol/kg.",
+    "ΔTf = i Kf m, so 1 = (1 + α)(1.86)(0.5). Then 1 + α = 1.075 and α = 0.075.",
+    "Ka = Cα2/(1 − α) = 0.5 × (0.075)2/0.925 ≈ 3 × 10-3. Answer: D."
+  ],
+  "figure": {
+    "present": false,
+    "path": null,
+    "description": null
+  },
+  "notes": ""
+}

@@ -1,0 +1,46 @@
+{
+  "id": "maths_Main2",
+  "paper": "JEE Main 2nd Apr 2026 Shift 1",
+  "question_number": 10,
+  "subject": "maths",
+  "exam": "main",
+  "difficulty": "medium",
+  "difficulty_source": "human",
+  "text": "Let the ellipse x2/a2 + y2/b2 = 1, a < b, pass through (4, 3) and have eccentricity √5/3. Then the length of its latus rectum is:",
+  "text_source": "source_pdf",
+  "formulas": [],
+  "options": [
+    {
+      "label": "A",
+      "text": "4√5/3"
+    },
+    {
+      "label": "B",
+      "text": "2√5"
+    },
+    {
+      "label": "C",
+      "text": "7√5/3"
+    },
+    {
+      "label": "D",
+      "text": "8√5/3"
+    }
+  ],
+  "answer": {
+    "label": "D",
+    "value": null
+  },
+  "steps": [
+    "Point on ellipse: 16/a2 + 9/b2 = 1 (equation 1).",
+    "Eccentricity: e2 = 1 − a2/b2 = 5/9, so a2/b2 = 4/9 (equation 2).",
+    "Solve (1) and (2): a2 = 20 and b2 = 45.",
+    "Since a < b, the major axis is along y, so latus rectum L = 2a2/b = 40/√45 = 8√5/3. Answer: D."
+  ],
+  "figure": {
+    "present": false,
+    "path": null,
+    "description": null
+  },
+  "notes": ""
+}

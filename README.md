@@ -42,7 +42,15 @@ Before the first real run, check the model IDs in `config/models.yaml` against t
 
 ## Question data
 
-Put the 15 records in `data/questions/final.json`, as a list or as `{"questions": [...]}`. If there is no `final.json`, every `*.json` file in the folder is loaded instead. The record schema is master document Section 3.2. Figure paths are relative to the repository root.
+The working set is **12 questions** in `data/questions/final.json`: 4 JEE Advanced + 8 JEE Main, 6 per config (A: easy/medium, B: hard), 4 per subject.
+
+- `final.json` is what the pipeline loads: `{"set": {...}, "questions": [...]}`. The `set` block records the name, counts, the Config A/B lists and the 3 questions dropped from the original 15.
+- `data/questions/<id>.json` holds one record per file (same content as in `final.json`).
+- `data/questions_archive/final_15.json` is the original 15-question set, kept unchanged.
+
+`cli validate` checks every record, that `set.configs` matches the routing in `config/models.yaml`, and that each per-record file equals its record in `final.json`. To change the set, edit `final.json` (and the matching `<id>.json`), then run `validate`.
+
+If there is no `final.json`, every `*.json` file in the folder is loaded instead (a plain list in `final.json` also works). The record schema is master document Section 3.2. Figure paths are relative to the repository root.
 
 ## CLI (run from `backend/`)
 

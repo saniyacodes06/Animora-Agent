@@ -15,7 +15,7 @@ from pathlib import Path
 
 from . import ROOT
 from .llm.base import LLMError
-from .load import QuestionValidationError
+from .load import QuestionValidationError, check_set
 from .runs import Project, run_question, summary_table
 
 
@@ -52,7 +52,12 @@ def main(argv: list[str] | None = None) -> int:
         rows += [[q["id"], q["subject"], q["exam"], q["difficulty"], project.route(q).config_name,
                   "yes" if (q.get("figure") or {}).get("present") else "no"] for q in questions]
         print(_table(rows))
-        print(f"\n{len(questions)} records valid")
+        set_errors = check_set(project.data_dir, questions, {r[0]: r[4] for r in rows[1:]})
+        if set_errors:
+            print("\nset is inconsistent:\n" + "\n".join(f"- {e}" for e in set_errors), file=sys.stderr)
+            return 1
+        counts = {c: sum(r[4] == c for r in rows[1:]) for c in sorted({r[4] for r in rows[1:]})}
+        print(f"\n{len(questions)} records valid; per config: {counts}")
         return 0
 
     ids = list(by_id) if getattr(args, "all", False) else [args.id]

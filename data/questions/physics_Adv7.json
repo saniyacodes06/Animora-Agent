@@ -1,0 +1,48 @@
+{
+  "id": "physics_Adv7",
+  "paper": "JEE Advanced 2026 Paper 1",
+  "question_number": 3,
+  "subject": "physics",
+  "exam": "advanced",
+  "difficulty": "hard",
+  "difficulty_source": "human",
+  "text": "A solid cylinder of radius R rolls without slipping with centre-of-mass speed v0 = √(gR/3) on a horizontal surface with a vertical edge (see figure). The speed of its centre of mass at the moment it loses contact with the surface due to rotation about the corner is:",
+  "text_source": "source_pdf",
+  "formulas": [],
+  "options": [
+    {
+      "label": "A",
+      "text": "0"
+    },
+    {
+      "label": "B",
+      "text": "√(5gR/7)"
+    },
+    {
+      "label": "C",
+      "text": "√(gR/15)"
+    },
+    {
+      "label": "D",
+      "text": "√(3gR/7)"
+    }
+  ],
+  "answer": {
+    "label": "B",
+    "value": null
+  },
+  "steps": [
+    "Energy: the cylinder starts with KE = (3/4)mv0² (translation plus rotation, I = mR²/2, ω = v/R) and the centre is at height R above the corner at the start.",
+    "Let θ be the angle of the centre from the vertical through the corner. The centre moves on a circle of radius R about the corner, so its height is R cos θ.",
+    "Energy: (3/4)v² + gR cos θ = (3/4)v0² + gR, with v0² = gR/3.",
+    "Contact is lost when the normal force is zero: mv²/R = mg cos θ, so v² = gR cos θ.",
+    "Substitute: (3/4)gR cos θ = gR/4 + gR(1 − cos θ), so cos θ = 5/7.",
+    "Speed: v = √(5gR/7). Answer: B."
+  ],
+  "figure": {
+    "present": true,
+    "path": "data/figs/adv_p3.png",
+    "description": "Figure from the source paper."
+  },
+  "notes": "Figure shows a cylinder at a corner; step 2 geometry is hand-derived, verify."
+}

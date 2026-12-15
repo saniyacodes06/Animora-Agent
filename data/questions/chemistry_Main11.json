@@ -1,0 +1,46 @@
+{
+  "id": "chemistry_Main11",
+  "paper": "JEE Main 2nd Apr 2026 Shift 1",
+  "question_number": 54,
+  "subject": "chemistry",
+  "exam": "main",
+  "difficulty": "medium",
+  "difficulty_source": "human",
+  "text": "Consider the following data:\n(i) 2Al(s) + 6HCl(aq) → Al2Cl6(aq) + 3H2(g) + 1200 kJ/mol\n(ii) H2(g) + Cl2(g) → 2HCl(g) + 164 kJ/mol\n(iii) HCl(g) + aq → HCl(aq) + 83 kJ/mol\n(iv) Al2Cl6(s) + aq → Al2Cl6(aq) + 663 kJ/mol\nThe enthalpy of formation of anhydrous solid Al2Cl6 is:",
+  "text_source": "source_pdf",
+  "formulas": [],
+  "options": [
+    {
+      "label": "A",
+      "text": "−648 kJ/mol"
+    },
+    {
+      "label": "B",
+      "text": "−1350 kJ/mol"
+    },
+    {
+      "label": "C",
+      "text": "−2002 kJ/mol"
+    },
+    {
+      "label": "D",
+      "text": "−1527 kJ/mol"
+    }
+  ],
+  "answer": {
+    "label": "D",
+    "value": null
+  },
+  "steps": [
+    "Target reaction: 2Al(s) + 3Cl2(g) → Al2Cl6(s).",
+    "Combine: (i) + 3 × (ii) + 6 × (iii) − (iv). Heat released is negative.",
+    "ΔHf = −1200 + 3(−164) + 6(−83) − (−663) = −1200 − 492 − 498 + 663.",
+    "= −1527 kJ/mol. Answer: D."
+  ],
+  "figure": {
+    "present": false,
+    "path": null,
+    "description": null
+  },
+  "notes": ""
+}

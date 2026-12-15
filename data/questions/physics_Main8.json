@@ -1,0 +1,46 @@
+{
+  "id": "physics_Main8",
+  "paper": "JEE Main 2nd Apr 2026 Shift 1",
+  "question_number": 36,
+  "subject": "physics",
+  "exam": "main",
+  "difficulty": "hard",
+  "difficulty_source": "human",
+  "text": "Two short electric dipoles A and B, with dipole moments p1 and p2, are placed with their axes mutually perpendicular, as shown in the figure. The resultant electric field at the point x makes an angle of 60° with the line joining O and x. Find p2/p1.",
+  "text_source": "source_pdf",
+  "formulas": [],
+  "options": [
+    {
+      "label": "A",
+      "text": "√3/2"
+    },
+    {
+      "label": "B",
+      "text": "2√3"
+    },
+    {
+      "label": "C",
+      "text": "1/√3"
+    },
+    {
+      "label": "D",
+      "text": "√3"
+    }
+  ],
+  "answer": {
+    "label": "B",
+    "value": null
+  },
+  "steps": [
+    "Dipole A lies along the line O–x, so x is on its axis. Field at x: EA = 2kp1/r3, along the axis.",
+    "Dipole B is perpendicular to the line at O, so x is broadside to it. Field at x: EB = kp2/r3, perpendicular to the axis.",
+    "Resultant angle with the axis: tan 60° = EB/EA = p2/(2p1).",
+    "So p2/p1 = 2 tan 60° = 2√3. Answer: B."
+  ],
+  "figure": {
+    "present": true,
+    "path": "data/figs/q36.png",
+    "description": "Figure from the source paper."
+  },
+  "notes": ""
+}

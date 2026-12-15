@@ -100,3 +100,41 @@ def load_set(folder: Path | str, root: Path = ROOT) -> list[Question]:
     if errors:
         raise QuestionValidationError(errors)
     return [r for _, r in sources]
+
+
+def check_set(folder: Path | str, questions: list[Question], config_of: dict[str, str]) -> list[str]:
+    """Consistency of a set stored as final.json plus per-record files. Empty list means consistent.
+
+    - `set.configs` in final.json (if present) must equal the routing (`config_of`: id -> config).
+    - Each per-record `<id>.json` next to final.json must equal its record in final.json.
+    """
+    folder = Path(folder)
+    final = folder / "final.json"
+    if not final.is_file():
+        return []
+    errors = []
+    data = _read_json(final)
+    stored = (data.get("set") or {}).get("configs") if isinstance(data, dict) else None
+    if stored is not None:
+        routed: dict[str, list[str]] = {}
+        for qid, conf in config_of.items():
+            routed.setdefault(conf, []).append(qid)
+        want = {c: sorted(ids) for c, ids in stored.items()}
+        got = {c: sorted(ids) for c, ids in routed.items()}
+        if want != got:
+            errors.append(f"final.json set.configs {want} does not match the routing {got}")
+    by_id = {q["id"]: q for q in questions}
+    for f in sorted(folder.glob("*.json")):
+        if f.name == "final.json":
+            continue
+        try:
+            record = _read_json(f)
+        except QuestionValidationError as e:
+            errors += e.errors
+            continue
+        rid = record.get("id") if isinstance(record, dict) else None
+        if rid not in by_id:
+            errors.append(f"{f.name}: id {rid!r} is not in final.json")
+        elif record != by_id[rid]:
+            errors.append(f"{f.name}: differs from its record in final.json (final.json is the one loaded)")
+    return errors

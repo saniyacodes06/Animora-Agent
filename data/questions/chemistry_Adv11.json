@@ -1,0 +1,44 @@
+{
+  "id": "chemistry_Adv11",
+  "paper": "JEE Advanced 2026 Paper 1",
+  "question_number": 2,
+  "subject": "chemistry",
+  "exam": "advanced",
+  "difficulty": "hard",
+  "difficulty_source": "human",
+  "text": "For a reversible reaction R ⇌ P, both steps are first-order elementary reactions with kf and kb. At t = 0, [R] = [R]0 and [P] = 0. If kb = 4kf, which graph correctly shows [R]/[R]0 and [P]/[R]0 against time?",
+  "text_source": "source_pdf",
+  "formulas": [],
+  "options": [
+    {
+      "label": "A",
+      "text": "Graph A (see figure)"
+    },
+    {
+      "label": "B",
+      "text": "Graph B (see figure)"
+    },
+    {
+      "label": "C",
+      "text": "Graph C (see figure)"
+    },
+    {
+      "label": "D",
+      "text": "Graph D (see figure)"
+    }
+  ],
+  "answer": {
+    "label": "C",
+    "value": null
+  },
+  "steps": [
+    "At equilibrium kf[R] = kb[P], so [P] = [R]/4. With [R] + [P] = [R]0, the equilibrium ratios are [R]/[R]0 = 0.8 and [P]/[R]0 = 0.2.",
+    "Both curves relax with rate constant kf + kb = 5kf, which matches graph (C). Answer: C."
+  ],
+  "figure": {
+    "present": true,
+    "path": "data/figs/advc2.png",
+    "description": "Figure from the source paper."
+  },
+  "notes": "Options are graphs in the figure, not text; labels only. Check the figure against the answer C."
+}

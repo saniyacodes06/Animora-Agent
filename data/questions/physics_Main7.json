@@ -1,0 +1,45 @@
+{
+  "id": "physics_Main7",
+  "paper": "JEE Main 2nd Apr 2026 Shift 1",
+  "question_number": 32,
+  "subject": "physics",
+  "exam": "main",
+  "difficulty": "easy",
+  "difficulty_source": "human",
+  "text": "A parallel-plate air capacitor has capacitance C. It is half-filled with a dielectric of constant K = 5, as shown in the figure. The percentage increase in capacitance is ____.",
+  "text_source": "source_pdf",
+  "formulas": [],
+  "options": [
+    {
+      "label": "A",
+      "text": "33.34"
+    },
+    {
+      "label": "B",
+      "text": "66.67"
+    },
+    {
+      "label": "C",
+      "text": "200"
+    },
+    {
+      "label": "D",
+      "text": "400"
+    }
+  ],
+  "answer": {
+    "label": "B",
+    "value": null
+  },
+  "steps": [
+    "The gap d is split into two layers in series: air (thickness d/2, K = 1) and dielectric (thickness d/2, K = 5).",
+    "Cnew = ε0A / [(d/2)/1 + (d/2)/5] = ε0A / (3d/5) = (5/3) × ε0A/d = (5/3)C.",
+    "Increase = [(5/3)C − C]/C × 100 = 66.67%. Answer: B."
+  ],
+  "figure": {
+    "present": true,
+    "path": "data/figs/q32.png",
+    "description": "Figure from the source paper."
+  },
+  "notes": ""
+}

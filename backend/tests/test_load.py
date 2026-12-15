@@ -68,3 +68,14 @@ def test_final_json_preferred(tmp_path, phy):
 def test_empty_folder(tmp_path):
     with pytest.raises(QuestionValidationError, match="no question files"):
         load_set(tmp_path)
+
+
+def test_check_set_catches_config_and_record_drift(tmp_path, phy):
+    from jee_explainer.load import check_set
+
+    (tmp_path / "final.json").write_text(json.dumps({"set": {"configs": {"A": [phy["id"]]}}, "questions": [phy]}))
+    (tmp_path / f"{phy['id']}.json").write_text(json.dumps(phy))
+    assert check_set(tmp_path, [phy], {phy["id"]: "A"}) == []
+    assert "does not match the routing" in check_set(tmp_path, [phy], {phy["id"]: "B"})[0]
+    (tmp_path / f"{phy['id']}.json").write_text(json.dumps({**phy, "text": "edited only here"}))
+    assert "differs from its record" in check_set(tmp_path, [phy], {phy["id"]: "A"})[0]

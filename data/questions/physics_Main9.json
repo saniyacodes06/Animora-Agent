@@ -1,0 +1,46 @@
+{
+  "id": "physics_Main9",
+  "paper": "JEE Main 2nd Apr 2026 Shift 1",
+  "question_number": 39,
+  "subject": "physics",
+  "exam": "main",
+  "difficulty": "medium",
+  "difficulty_source": "human",
+  "text": "Two identical long current-carrying wires are bent into the shapes shown in figures (I) and (II). Each has a semicircular arc of radius r. The magnitudes of the magnetic fields at the centres P and Q of the semicircular arcs are B1 and B2. Find B1/B2.",
+  "text_source": "source_pdf",
+  "formulas": [],
+  "options": [
+    {
+      "label": "A",
+      "text": "(2+π)/(1+π)"
+    },
+    {
+      "label": "B",
+      "text": "(1+π)/(1−π)"
+    },
+    {
+      "label": "C",
+      "text": "(2+π)/(1−π)"
+    },
+    {
+      "label": "D",
+      "text": "(1+π)/(2−π)"
+    }
+  ],
+  "answer": {
+    "label": "A",
+    "value": null
+  },
+  "steps": [
+    "Field at the centre of a semicircular arc of radius r: μ0I/(4r).",
+    "Figure (I): two long straight parts, each giving μ0I/(4πr) at P. So B1 = μ0I/(2πr) + μ0I/(4r).",
+    "Figure (II): one long straight part giving μ0I/(4πr) at Q. So B2 = μ0I/(4πr) + μ0I/(4r).",
+    "Ratio: B1/B2 = (1/(2π) + 1/4)/(1/(4π) + 1/4) = (2+π)/(1+π). Answer: A."
+  ],
+  "figure": {
+    "present": true,
+    "path": "data/figs/q39.png",
+    "description": "Figure from the source paper."
+  },
+  "notes": ""
+}

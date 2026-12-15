@@ -1,0 +1,29 @@
+{
+  "id": "chemistry_Adv14",
+  "paper": "JEE Advanced 2026 Paper 1",
+  "question_number": 9,
+  "subject": "chemistry",
+  "exam": "advanced",
+  "difficulty": "hard",
+  "difficulty_source": "human",
+  "text": "Two cylinders, both fitted with frictionless pistons, are filled with mixtures of He and Ar gases. In the first cylinder, the masses of He and Ar are m1 and m2, respectively. In the second cylinder, the masses of He and Ar are m2 and m1, respectively. The molar mass of Ar is 10 times the molar mass of He. The external pressure applied by the piston on the first cylinder needs to be 5 times that on the second cylinder so that the volume of the gas mixtures in both the cylinders are equal at the same temperature. Assuming He and Ar behave like ideal gases, the value of (m1/m2) is ____.",
+  "text_source": "source_pdf",
+  "formulas": [],
+  "options": [],
+  "answer": {
+    "label": null,
+    "value": 9.8,
+    "tolerance": 0.01
+  },
+  "steps": [
+    "Moles in cylinder 1: m1/4 + m2/40. Moles in cylinder 2: m2/4 + m1/40.",
+    "Equal V and T give P1/P2 = n1/n2 = 5, so m1/4 + m2/40 = 5(m2/4 + m1/40).",
+    "Solving: m1/8 = 49m2/40, so m1/m2 = 9.8. Answer: 9.80."
+  ],
+  "figure": {
+    "present": false,
+    "path": null,
+    "description": null
+  },
+  "notes": ""
+}

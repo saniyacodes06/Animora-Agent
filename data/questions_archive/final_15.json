@@ -1,0 +1,657 @@
+{
+  "questions": [
+    {
+      "id": "chemistry_Adv11",
+      "paper": "JEE Advanced 2026 Paper 1",
+      "question_number": 2,
+      "subject": "chemistry",
+      "exam": "advanced",
+      "difficulty": "hard",
+      "difficulty_source": "human",
+      "text": "For a reversible reaction R ⇌ P, both steps are first-order elementary reactions with kf and kb. At t = 0, [R] = [R]0 and [P] = 0. If kb = 4kf, which graph correctly shows [R]/[R]0 and [P]/[R]0 against time?",
+      "text_source": "source_pdf",
+      "formulas": [],
+      "options": [
+        {
+          "label": "A",
+          "text": "Graph A (see figure)"
+        },
+        {
+          "label": "B",
+          "text": "Graph B (see figure)"
+        },
+        {
+          "label": "C",
+          "text": "Graph C (see figure)"
+        },
+        {
+          "label": "D",
+          "text": "Graph D (see figure)"
+        }
+      ],
+      "answer": {
+        "label": "C",
+        "value": null
+      },
+      "steps": [
+        "At equilibrium kf[R] = kb[P], so [P] = [R]/4. With [R] + [P] = [R]0, the equilibrium ratios are [R]/[R]0 = 0.8 and [P]/[R]0 = 0.2.",
+        "Both curves relax with rate constant kf + kb = 5kf, which matches graph (C). Answer: C."
+      ],
+      "figure": {
+        "present": true,
+        "path": "data/figs/advc2.png",
+        "description": "Figure from the source paper."
+      },
+      "notes": "Options are graphs in the figure, not text; labels only. Check the figure against the answer C."
+    },
+    {
+      "id": "chemistry_Adv14",
+      "paper": "JEE Advanced 2026 Paper 1",
+      "question_number": 9,
+      "subject": "chemistry",
+      "exam": "advanced",
+      "difficulty": "hard",
+      "difficulty_source": "human",
+      "text": "Two cylinders, both fitted with frictionless pistons, are filled with mixtures of He and Ar gases. In the first cylinder, the masses of He and Ar are m1 and m2, respectively. In the second cylinder, the masses of He and Ar are m2 and m1, respectively. The molar mass of Ar is 10 times the molar mass of He. The external pressure applied by the piston on the first cylinder needs to be 5 times that on the second cylinder so that the volume of the gas mixtures in both the cylinders are equal at the same temperature. Assuming He and Ar behave like ideal gases, the value of (m1/m2) is ____.",
+      "text_source": "source_pdf",
+      "formulas": [],
+      "options": [],
+      "answer": {
+        "label": null,
+        "value": 9.8,
+        "tolerance": 0.01
+      },
+      "steps": [
+        "Moles in cylinder 1: m1/4 + m2/40. Moles in cylinder 2: m2/4 + m1/40.",
+        "Equal V and T give P1/P2 = n1/n2 = 5, so m1/4 + m2/40 = 5(m2/4 + m1/40).",
+        "Solving: m1/8 = 49m2/40, so m1/m2 = 9.8. Answer: 9.80."
+      ],
+      "figure": {
+        "present": false,
+        "path": null,
+        "description": null
+      },
+      "notes": ""
+    },
+    {
+      "id": "chemistry_Main11",
+      "paper": "JEE Main 2nd Apr 2026 Shift 1",
+      "question_number": 54,
+      "subject": "chemistry",
+      "exam": "main",
+      "difficulty": "medium",
+      "difficulty_source": "human",
+      "text": "Consider the following data:\n(i) 2Al(s) + 6HCl(aq) → Al2Cl6(aq) + 3H2(g) + 1200 kJ/mol\n(ii) H2(g) + Cl2(g) → 2HCl(g) + 164 kJ/mol\n(iii) HCl(g) + aq → HCl(aq) + 83 kJ/mol\n(iv) Al2Cl6(s) + aq → Al2Cl6(aq) + 663 kJ/mol\nThe enthalpy of formation of anhydrous solid Al2Cl6 is:",
+      "text_source": "source_pdf",
+      "formulas": [],
+      "options": [
+        {
+          "label": "A",
+          "text": "−648 kJ/mol"
+        },
+        {
+          "label": "B",
+          "text": "−1350 kJ/mol"
+        },
+        {
+          "label": "C",
+          "text": "−2002 kJ/mol"
+        },
+        {
+          "label": "D",
+          "text": "−1527 kJ/mol"
+        }
+      ],
+      "answer": {
+        "label": "D",
+        "value": null
+      },
+      "steps": [
+        "Target reaction: 2Al(s) + 3Cl2(g) → Al2Cl6(s).",
+        "Combine: (i) + 3 × (ii) + 6 × (iii) − (iv). Heat released is negative.",
+        "ΔHf = −1200 + 3(−164) + 6(−83) − (−663) = −1200 − 492 − 498 + 663.",
+        "= −1527 kJ/mol. Answer: D."
+      ],
+      "figure": {
+        "present": false,
+        "path": null,
+        "description": null
+      },
+      "notes": ""
+    },
+    {
+      "id": "chemistry_Main12",
+      "paper": "JEE Main 2nd Apr 2026 Shift 1",
+      "question_number": 55,
+      "subject": "chemistry",
+      "exam": "main",
+      "difficulty": "medium",
+      "difficulty_source": "human",
+      "text": "19.5 g of fluoroacetic acid (molar mass 78 g/mol) is dissolved in 500 g of water at 298 K. The freezing point of water is depressed by 1 °C. Find Ka of fluoroacetic acid. (Kf of water = 1.86 K kg/mol; assume molarity and molality are equal.)",
+      "text_source": "source_pdf",
+      "formulas": [],
+      "options": [
+        {
+          "label": "A",
+          "text": "10-6"
+        },
+        {
+          "label": "B",
+          "text": "4 × 10-4"
+        },
+        {
+          "label": "C",
+          "text": "3 × 10-5"
+        },
+        {
+          "label": "D",
+          "text": "3 × 10-3"
+        }
+      ],
+      "answer": {
+        "label": "D",
+        "value": null
+      },
+      "steps": [
+        "Moles of acid: 19.5/78 = 0.25 mol. Molality: m = 0.25/0.5 = 0.5 mol/kg.",
+        "ΔTf = i Kf m, so 1 = (1 + α)(1.86)(0.5). Then 1 + α = 1.075 and α = 0.075.",
+        "Ka = Cα2/(1 − α) = 0.5 × (0.075)2/0.925 ≈ 3 × 10-3. Answer: D."
+      ],
+      "figure": {
+        "present": false,
+        "path": null,
+        "description": null
+      },
+      "notes": ""
+    },
+    {
+      "id": "chemistry_Main14",
+      "paper": "JEE Main 2nd Apr 2026 Shift 1",
+      "question_number": 74,
+      "subject": "chemistry",
+      "exam": "main",
+      "difficulty": "hard",
+      "difficulty_source": "human",
+      "text": "For the reaction A → P, the rate constant is 1.5 × 10-3 s-1 at 27 °C. If the activation energy is 60 kJ/mol, find the temperature (in °C) at which the rate constant becomes 4.5 × 10-3 s-1 (nearest integer). Given: log 2 = 0.30, log 3 = 0.48, R = 8.3 J K-1 mol-1, ln 10 = 2.3.",
+      "text_source": "source_pdf",
+      "formulas": [],
+      "options": [],
+      "answer": {
+        "label": null,
+        "value": 41.0,
+        "tolerance": 0.01
+      },
+      "steps": [
+        "Two-point Arrhenius form: log(k2/k1) = (Ea/(2.303R)) (1/T1 − 1/T2).",
+        "k2/k1 = 3, so log 3 = 0.48. With T1 = 300 K: 0.48 = (60 000/(2.303 × 8.3)) (1/300 − 1/T2).",
+        "Solving gives T2 ≈ 314.4 K, which is 41.4 °C. Answer: 41."
+      ],
+      "figure": {
+        "present": false,
+        "path": null,
+        "description": null
+      },
+      "notes": ""
+    },
+    {
+      "id": "maths_Adv1",
+      "paper": "JEE Advanced 2026 Paper 1",
+      "question_number": 2,
+      "subject": "maths",
+      "exam": "advanced",
+      "difficulty": "hard",
+      "difficulty_source": "human",
+      "text": "Let P be the point on the parabola y = x² such that the slope of the tangent to the parabola at the point P is 4. Let Q be the point in the first quadrant lying on the circle x² + y² = 2 such that the slope of the tangent to the circle at the point Q is −1. Let R be the point in the first quadrant lying on the ellipse x² + 4y² = 8 such that the slope of the tangent to the ellipse at the point R is −1/2. Then the radius of the circle passing through the points P, Q and R is",
+      "text_source": "source_pdf",
+      "formulas": [],
+      "options": [
+        {
+          "label": "A",
+          "text": "√10"
+        },
+        {
+          "label": "B",
+          "text": "√5"
+        },
+        {
+          "label": "C",
+          "text": "√(5/2)"
+        },
+        {
+          "label": "D",
+          "text": "2√5"
+        }
+      ],
+      "answer": {
+        "label": "C",
+        "value": null
+      },
+      "steps": [
+        "P = (2, 4) from 2x = 4; Q = (1, 1) from −x/y = −1 on the circle; R = (2, 1) from x = 2y on the ellipse.",
+        "Circle through P, Q, R has centre (1.5, 2.5), so radius² = 0.5² + 1.5² = 5/2.",
+        "Radius = √(5/2). Answer: C."
+      ],
+      "figure": {
+        "present": false,
+        "path": null,
+        "description": null
+      },
+      "notes": ""
+    },
+    {
+      "id": "maths_Main1",
+      "paper": "JEE Main 2nd Apr 2026 Shift 1",
+      "question_number": 3,
+      "subject": "maths",
+      "exam": "main",
+      "difficulty": "hard",
+      "difficulty_source": "human",
+      "text": "Let α, β ∈ ℝ be such that the system of linear equations\nx + 2y + z = 5,    2x + y + αz = 5,    8x + 4y + βz = 18\nhas no solution. Then β/α is equal to:",
+      "text_source": "source_pdf",
+      "formulas": [],
+      "options": [
+        {
+          "label": "A",
+          "text": "−4"
+        },
+        {
+          "label": "B",
+          "text": "4"
+        },
+        {
+          "label": "C",
+          "text": "8"
+        },
+        {
+          "label": "D",
+          "text": "−8"
+        }
+      ],
+      "answer": {
+        "label": "B",
+        "value": null
+      },
+      "steps": [
+        "Write the coefficient determinant: Δ = |1 2 1; 2 1 α; 8 4 β|.",
+        "Expand: Δ = 1(β − 4α) − 2(2β − 8α) + 1(8 − 8) = 12α − 3β.",
+        "Set Δ = 0, the paper's condition for this system: 12α − 3β = 0.",
+        "So β/α = 4. Answer: B."
+      ],
+      "figure": {
+        "present": false,
+        "path": null,
+        "description": null
+      },
+      "notes": ""
+    },
+    {
+      "id": "maths_Main2",
+      "paper": "JEE Main 2nd Apr 2026 Shift 1",
+      "question_number": 10,
+      "subject": "maths",
+      "exam": "main",
+      "difficulty": "medium",
+      "difficulty_source": "human",
+      "text": "Let the ellipse x2/a2 + y2/b2 = 1, a < b, pass through (4, 3) and have eccentricity √5/3. Then the length of its latus rectum is:",
+      "text_source": "source_pdf",
+      "formulas": [],
+      "options": [
+        {
+          "label": "A",
+          "text": "4√5/3"
+        },
+        {
+          "label": "B",
+          "text": "2√5"
+        },
+        {
+          "label": "C",
+          "text": "7√5/3"
+        },
+        {
+          "label": "D",
+          "text": "8√5/3"
+        }
+      ],
+      "answer": {
+        "label": "D",
+        "value": null
+      },
+      "steps": [
+        "Point on ellipse: 16/a2 + 9/b2 = 1 (equation 1).",
+        "Eccentricity: e2 = 1 − a2/b2 = 5/9, so a2/b2 = 4/9 (equation 2).",
+        "Solve (1) and (2): a2 = 20 and b2 = 45.",
+        "Since a < b, the major axis is along y, so latus rectum L = 2a2/b = 40/√45 = 8√5/3. Answer: D."
+      ],
+      "figure": {
+        "present": false,
+        "path": null,
+        "description": null
+      },
+      "notes": ""
+    },
+    {
+      "id": "maths_Main3",
+      "paper": "JEE Main 2nd Apr 2026 Shift 1",
+      "question_number": 14,
+      "subject": "maths",
+      "exam": "main",
+      "difficulty": "medium",
+      "difficulty_source": "human",
+      "text": "If a and b are vectors with |a| = 2 and |b| = 3, then the maximum value of 3|3a + 2b| + 4|3a − 2b| is:",
+      "text_source": "source_pdf",
+      "formulas": [],
+      "options": [
+        {
+          "label": "A",
+          "text": "30"
+        },
+        {
+          "label": "B",
+          "text": "36"
+        },
+        {
+          "label": "C",
+          "text": "60"
+        },
+        {
+          "label": "D",
+          "text": "72"
+        }
+      ],
+      "answer": {
+        "label": "C",
+        "value": null
+      },
+      "steps": [
+        "|3a ± 2b|2 = 9|a|2 + 4|b|2 ± 12 a·b = 72 ± 72 cos θ.",
+        "Using 1 + cos θ = 2cos2(θ/2) and 1 − cos θ = 2sin2(θ/2): |3a + 2b| = 12|cos(θ/2)|, |3a − 2b| = 12|sin(θ/2)|.",
+        "Expression = 36|cos(θ/2)| + 48|sin(θ/2)|.",
+        "Maximum = √(362 + 482) = 60. Answer: C."
+      ],
+      "figure": {
+        "present": false,
+        "path": null,
+        "description": null
+      },
+      "notes": ""
+    },
+    {
+      "id": "maths_Main4",
+      "paper": "JEE Main 2nd Apr 2026 Shift 1",
+      "question_number": 17,
+      "subject": "maths",
+      "exam": "main",
+      "difficulty": "hard",
+      "difficulty_source": "human",
+      "text": "The curve y = f(x) passes through the point (1, e) and satisfies the differential equation dy/y = (2 + ln x) dx, x > 0. Then f(e) is equal to:",
+      "text_source": "source_pdf",
+      "formulas": [],
+      "options": [
+        {
+          "label": "A",
+          "text": "ee"
+        },
+        {
+          "label": "B",
+          "text": "ee2"
+        },
+        {
+          "label": "C",
+          "text": "e2e"
+        },
+        {
+          "label": "D",
+          "text": "e2e"
+        }
+      ],
+      "answer": {
+        "label": "C",
+        "value": null
+      },
+      "steps": [
+        "Separate variables: ∫ dy/y = ∫ (2 + ln x) dx.",
+        "Integrate: ln|y| = 2x + (x ln x − x) + c.",
+        "Use (1, e): 1 = 2 + (0 − 1) + c, so c = 0.",
+        "Put x = e: ln|y| = 2e + (e − e) = 2e, so f(e) = e2e. Answer: C."
+      ],
+      "figure": {
+        "present": false,
+        "path": null,
+        "description": null
+      },
+      "notes": "Options (C) and (D) both read e^(2e) in the extracted text; check the source paper."
+    },
+    {
+      "id": "physics_Adv7",
+      "paper": "JEE Advanced 2026 Paper 1",
+      "question_number": 3,
+      "subject": "physics",
+      "exam": "advanced",
+      "difficulty": "hard",
+      "difficulty_source": "human",
+      "text": "A solid cylinder of radius R rolls without slipping with centre-of-mass speed v0 = √(gR/3) on a horizontal surface with a vertical edge (see figure). The speed of its centre of mass at the moment it loses contact with the surface due to rotation about the corner is:",
+      "text_source": "source_pdf",
+      "formulas": [],
+      "options": [
+        {
+          "label": "A",
+          "text": "0"
+        },
+        {
+          "label": "B",
+          "text": "√(5gR/7)"
+        },
+        {
+          "label": "C",
+          "text": "√(gR/15)"
+        },
+        {
+          "label": "D",
+          "text": "√(3gR/7)"
+        }
+      ],
+      "answer": {
+        "label": "B",
+        "value": null
+      },
+      "steps": [
+        "Energy: the cylinder starts with KE = (3/4)mv0² (translation plus rotation, I = mR²/2, ω = v/R) and the centre is at height R above the corner at the start.",
+        "Let θ be the angle of the centre from the vertical through the corner. The centre moves on a circle of radius R about the corner, so its height is R cos θ.",
+        "Energy: (3/4)v² + gR cos θ = (3/4)v0² + gR, with v0² = gR/3.",
+        "Contact is lost when the normal force is zero: mv²/R = mg cos θ, so v² = gR cos θ.",
+        "Substitute: (3/4)gR cos θ = gR/4 + gR(1 − cos θ), so cos θ = 5/7.",
+        "Speed: v = √(5gR/7). Answer: B."
+      ],
+      "figure": {
+        "present": true,
+        "path": "data/figs/adv_p3.png",
+        "description": "Figure from the source paper."
+      },
+      "notes": "Figure shows a cylinder at a corner; step 2 geometry is hand-derived, verify."
+    },
+    {
+      "id": "physics_Main7",
+      "paper": "JEE Main 2nd Apr 2026 Shift 1",
+      "question_number": 32,
+      "subject": "physics",
+      "exam": "main",
+      "difficulty": "easy",
+      "difficulty_source": "human",
+      "text": "A parallel-plate air capacitor has capacitance C. It is half-filled with a dielectric of constant K = 5, as shown in the figure. The percentage increase in capacitance is ____.",
+      "text_source": "source_pdf",
+      "formulas": [],
+      "options": [
+        {
+          "label": "A",
+          "text": "33.34"
+        },
+        {
+          "label": "B",
+          "text": "66.67"
+        },
+        {
+          "label": "C",
+          "text": "200"
+        },
+        {
+          "label": "D",
+          "text": "400"
+        }
+      ],
+      "answer": {
+        "label": "B",
+        "value": null
+      },
+      "steps": [
+        "The gap d is split into two layers in series: air (thickness d/2, K = 1) and dielectric (thickness d/2, K = 5).",
+        "Cnew = ε0A / [(d/2)/1 + (d/2)/5] = ε0A / (3d/5) = (5/3) × ε0A/d = (5/3)C.",
+        "Increase = [(5/3)C − C]/C × 100 = 66.67%. Answer: B."
+      ],
+      "figure": {
+        "present": true,
+        "path": "data/figs/q32.png",
+        "description": "Figure from the source paper."
+      },
+      "notes": ""
+    },
+    {
+      "id": "physics_Main8",
+      "paper": "JEE Main 2nd Apr 2026 Shift 1",
+      "question_number": 36,
+      "subject": "physics",
+      "exam": "main",
+      "difficulty": "hard",
+      "difficulty_source": "human",
+      "text": "Two short electric dipoles A and B, with dipole moments p1 and p2, are placed with their axes mutually perpendicular, as shown in the figure. The resultant electric field at the point x makes an angle of 60° with the line joining O and x. Find p2/p1.",
+      "text_source": "source_pdf",
+      "formulas": [],
+      "options": [
+        {
+          "label": "A",
+          "text": "√3/2"
+        },
+        {
+          "label": "B",
+          "text": "2√3"
+        },
+        {
+          "label": "C",
+          "text": "1/√3"
+        },
+        {
+          "label": "D",
+          "text": "√3"
+        }
+      ],
+      "answer": {
+        "label": "B",
+        "value": null
+      },
+      "steps": [
+        "Dipole A lies along the line O–x, so x is on its axis. Field at x: EA = 2kp1/r3, along the axis.",
+        "Dipole B is perpendicular to the line at O, so x is broadside to it. Field at x: EB = kp2/r3, perpendicular to the axis.",
+        "Resultant angle with the axis: tan 60° = EB/EA = p2/(2p1).",
+        "So p2/p1 = 2 tan 60° = 2√3. Answer: B."
+      ],
+      "figure": {
+        "present": true,
+        "path": "data/figs/q36.png",
+        "description": "Figure from the source paper."
+      },
+      "notes": ""
+    },
+    {
+      "id": "physics_Main9",
+      "paper": "JEE Main 2nd Apr 2026 Shift 1",
+      "question_number": 39,
+      "subject": "physics",
+      "exam": "main",
+      "difficulty": "medium",
+      "difficulty_source": "human",
+      "text": "Two identical long current-carrying wires are bent into the shapes shown in figures (I) and (II). Each has a semicircular arc of radius r. The magnitudes of the magnetic fields at the centres P and Q of the semicircular arcs are B1 and B2. Find B1/B2.",
+      "text_source": "source_pdf",
+      "formulas": [],
+      "options": [
+        {
+          "label": "A",
+          "text": "(2+π)/(1+π)"
+        },
+        {
+          "label": "B",
+          "text": "(1+π)/(1−π)"
+        },
+        {
+          "label": "C",
+          "text": "(2+π)/(1−π)"
+        },
+        {
+          "label": "D",
+          "text": "(1+π)/(2−π)"
+        }
+      ],
+      "answer": {
+        "label": "A",
+        "value": null
+      },
+      "steps": [
+        "Field at the centre of a semicircular arc of radius r: μ0I/(4r).",
+        "Figure (I): two long straight parts, each giving μ0I/(4πr) at P. So B1 = μ0I/(2πr) + μ0I/(4r).",
+        "Figure (II): one long straight part giving μ0I/(4πr) at Q. So B2 = μ0I/(4πr) + μ0I/(4r).",
+        "Ratio: B1/B2 = (1/(2π) + 1/4)/(1/(4π) + 1/4) = (2+π)/(1+π). Answer: A."
+      ],
+      "figure": {
+        "present": true,
+        "path": "data/figs/q39.png",
+        "description": "Figure from the source paper."
+      },
+      "notes": ""
+    },
+    {
+      "id": "physics_Main10",
+      "paper": "JEE Main 2nd Apr 2026 Shift 1",
+      "question_number": 41,
+      "subject": "physics",
+      "exam": "main",
+      "difficulty": "hard",
+      "difficulty_source": "human",
+      "text": "Refer to the figure. μ1 and μ2 are the refractive indices of air and the lens material. The height of the image will be ____ cm.",
+      "text_source": "source_pdf",
+      "formulas": [],
+      "options": [
+        {
+          "label": "A",
+          "text": "1"
+        },
+        {
+          "label": "B",
+          "text": "0.5"
+        },
+        {
+          "label": "C",
+          "text": "1.2"
+        },
+        {
+          "label": "D",
+          "text": "0.25"
+        }
+      ],
+      "answer": {
+        "label": "A",
+        "value": null
+      },
+      "steps": [
+        "Refraction at a single spherical surface: μ2/v − μ1/u = (μ2 − μ1)/R, with u = −40 cm and R = −20 cm (the sign convention used in the paper).",
+        "1.54/v + 1/40 = −0.027, so 1.54/v = −0.052 and v ≈ −29.6 cm.",
+        "Magnification: m = (μ1v)/(μ2u) = (−29.6)/(1.54 × −40) ≈ 0.48.",
+        "Image height = m × 2 cm ≈ 0.96 cm ≈ 1 cm. Answer: A."
+      ],
+      "figure": {
+        "present": true,
+        "path": "data/figs/q41.png",
+        "description": "Figure from the source paper."
+      },
+      "notes": ""
+    }
+  ]
+}

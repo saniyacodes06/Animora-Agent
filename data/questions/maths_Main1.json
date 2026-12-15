@@ -1,0 +1,46 @@
+{
+  "id": "maths_Main1",
+  "paper": "JEE Main 2nd Apr 2026 Shift 1",
+  "question_number": 3,
+  "subject": "maths",
+  "exam": "main",
+  "difficulty": "hard",
+  "difficulty_source": "human",
+  "text": "Let α, β ∈ ℝ be such that the system of linear equations\nx + 2y + z = 5,    2x + y + αz = 5,    8x + 4y + βz = 18\nhas no solution. Then β/α is equal to:",
+  "text_source": "source_pdf",
+  "formulas": [],
+  "options": [
+    {
+      "label": "A",
+      "text": "−4"
+    },
+    {
+      "label": "B",
+      "text": "4"
+    },
+    {
+      "label": "C",
+      "text": "8"
+    },
+    {
+      "label": "D",
+      "text": "−8"
+    }
+  ],
+  "answer": {
+    "label": "B",
+    "value": null
+  },
+  "steps": [
+    "Write the coefficient determinant: Δ = |1 2 1; 2 1 α; 8 4 β|.",
+    "Expand: Δ = 1(β − 4α) − 2(2β − 8α) + 1(8 − 8) = 12α − 3β.",
+    "Set Δ = 0, the paper's condition for this system: 12α − 3β = 0.",
+    "So β/α = 4. Answer: B."
+  ],
+  "figure": {
+    "present": false,
+    "path": null,
+    "description": null
+  },
+  "notes": ""
+}
