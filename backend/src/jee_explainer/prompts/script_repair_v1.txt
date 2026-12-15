@@ -1,0 +1,30 @@
+TASK: REPAIR_SCRIPT (prompt script_repair_v1)
+
+An automatic checker found problems in a narration script for a JEE explainer video.
+Fix only the problems listed. Keep everything else as it is.
+
+QUESTION RECORD (correct; do not change the method)
+{{record}}
+
+NUMBERED STEPS
+{{steps}}
+
+CURRENT SCRIPT
+{{script}}
+
+PROBLEMS FOUND (target is a beat id, "final_answer", or "script" for the whole script)
+{{issues}}
+
+HOW TO ANSWER
+- Return JSON only: {"final_answer": {...}, "beats": [ ...changed beats only... ]}.
+- Return only beats you changed, each in full, with its existing id. Do not add, remove or renumber beats.
+- For a problem on a beat id, change that beat. For a "script" problem, change the fewest existing beats
+  needed to fix it.
+- Include "final_answer" only if it is listed as a problem. It must equal: {{answer}}.
+- Total narration must stay between {{min_words}} and {{max_words}} words.
+- All the original rules still hold: steps in order, no new steps, formulas written exactly as in the
+  record, no numbers that are not in the question, options or steps (1 to 10 allowed), allowed kinds
+  {{kinds}}, allowed visuals {{visuals}}, plain English, no links, emails or phone numbers.
+
+BEAT SCHEMA
+{{schema}}

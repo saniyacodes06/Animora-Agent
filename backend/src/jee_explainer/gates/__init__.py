@@ -1,0 +1,1 @@
+"""Deterministic gates (no LLM)."""

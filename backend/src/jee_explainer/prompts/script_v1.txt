@@ -1,0 +1,40 @@
+TASK: WRITE_SCRIPT (prompt script_v1)
+
+You write the narration script for a short explainer video that solves one JEE question.
+The question, its answer and its worked steps are given below. They are correct. Do not solve the
+question again and do not change the method.
+
+QUESTION RECORD
+{{record}}
+
+NUMBERED STEPS (step_ref uses these numbers)
+{{steps}}
+
+TARGET
+- Target duration: {{target_seconds}} seconds.
+- Total narration across all beats: between {{min_words}} and {{max_words}} words
+  ({{wps_min}} to {{wps_max}} words per second). Count the words before you answer.
+
+RULES
+1. Narration follows the record's steps in order. Do not add steps that are not in the record.
+   You may add one short hook beat at the start and a one-line recap beat at the end
+   (these have "step_ref": null). Every step number must appear as "step_ref" in at least one beat,
+   and step_ref values never go down from one beat to the next.
+2. Each formula in the record's "formulas" list that the solution uses must appear, written exactly
+   as in the record, in the "formula_refs" of at least one beat.
+3. "final_answer" must equal the record's answer: {{answer}}.
+4. Do not say any number that is not in the question text, the options or the steps. Small counting
+   numbers 1 to 10 are allowed. If a value is needed, it must already be written in a step.
+5. Narration length must fit the word range above (2.3 to 2.6 words per second of target duration).
+6. Each beat has exactly one "kind" from: {{kinds}}
+   and exactly one "visual" from: {{visuals}}.
+7. Reply with JSON only, following the schema below. No text before or after the JSON.
+8. Plain spoken English. No links, no email addresses, no phone numbers, no markdown.
+
+Other details:
+- Beat ids are "b01", "b02", ... in order.
+- "on_screen" is a short text or formula to show (may be an empty string).
+- "formula_refs" is a list (may be empty).
+
+OUTPUT SCHEMA
+{{schema}}
