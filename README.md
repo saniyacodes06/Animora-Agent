@@ -89,3 +89,17 @@ LLM responses are cached in `runs/_cache/llm/`, keyed by SHA-256 of the model, p
 - `fix_hint` says what would make it pass.
 
 Check the record first. Hand-written `steps` are only partly verified. A wrong or ambiguous step, answer or formula in the record often causes the failure, and the script is not at fault. Fix the record by hand if needed, then run again. A `failed` status is different: it means a hard error (network, bad JSON from the model, bad config), and the summary issues carry the error text.
+
+## Rendering setup (Phase 2)
+
+Manim needs FFmpeg, cairo and pango (`brew install ffmpeg cairo pango`) and LaTeX for formulas:
+
+```bash
+brew install --cask basictex
+eval "$(/usr/libexec/path_helper)"
+sudo tlmgr update --self
+sudo tlmgr install standalone preview doublestroke relsize fundus-calligra wasysym physics dvisvgm rsfs wasy cm-super babel-english
+cd backend && .venv/bin/pip install -e ".[dev,render]"   # Manim, pinned
+```
+
+Check: `manim -qh` must render a scene that uses `MathTex`.
