@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "version": "v1",
+  "title": "scene_plan.json (master document 8.2)",
+  "type": "object",
+  "required": ["scenes"],
+  "properties": {
+    "question_id": {"type": "string"},
+    "scenes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/scene"}
+    }
+  },
+  "$defs": {
+    "scene": {
+      "type": "object",
+      "required": ["id", "beat_ids", "template", "params"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^s[0-9]{2}$"},
+        "beat_ids": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "template": {"type": "string"},
+        "params": {"type": "object"},
+        "duration_hint_seconds": {"type": "number"}
+      }
+    }
+  }
+}

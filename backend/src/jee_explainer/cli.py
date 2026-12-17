@@ -1,9 +1,13 @@
-"""Command line: validate, route, script.
+"""Command line: validate, route, script, plan, render.
 
     python -m jee_explainer.cli validate
     python -m jee_explainer.cli route <id>
     python -m jee_explainer.cli script <id> [--fake]
     python -m jee_explainer.cli script --all [--fake]
+    python -m jee_explainer.cli plan <id>|--all [--run RUN_ID] [--fake]     (Phase 2: scene plan + G2)
+    python -m jee_explainer.cli render <id>|--all [--run RUN_ID] [--fake]   (Phase 2: Manim, silent scenes)
+
+plan and render work on the newest run of the question whose script passed G1 (or --run).
 """
 
 from __future__ import annotations
@@ -16,7 +20,7 @@ from pathlib import Path
 from . import ROOT
 from .llm.base import LLMError
 from .load import QuestionValidationError, check_set
-from .runs import Project, run_question, summary_table
+from .runs import Project, plan_question, render_question, run_question, summary_table
 
 
 def _table(rows: list[list[str]]) -> str:
@@ -36,6 +40,13 @@ def main(argv: list[str] | None = None) -> int:
     p_script.add_argument("id", nargs="?")
     p_script.add_argument("--all", action="store_true")
     p_script.add_argument("--fake", action="store_true", help="use the fake LLM (no network, no cost)")
+    for name, help_text in (("plan", "scene plan agent and G2 on a run whose script passed G1"),
+                            ("render", "render each scene of a run whose plan passed G2 (silent)")):
+        p = sub.add_parser(name, help=help_text)
+        p.add_argument("id", nargs="?")
+        p.add_argument("--all", action="store_true")
+        p.add_argument("--run", help="run id (default: newest run whose script passed G1)")
+        p.add_argument("--fake", action="store_true", help="use the fake LLM (no network, no cost)")
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
 
@@ -71,6 +82,26 @@ def main(argv: list[str] | None = None) -> int:
         print(f"{args.id}: config {d.config_name}, models {d.models}, "
               f"{'verified' if d.verified else 'UNVERIFIED'}")
         return 0
+
+    if args.cmd in ("plan", "render"):
+        if args.all and args.run:
+            print("--run needs one question id, not --all", file=sys.stderr)
+            return 1
+        stage = plan_question if args.cmd == "plan" else render_question
+        summaries = []
+        for qid in ids:
+            try:
+                s = stage(project, by_id[qid], run_id=args.run, fake=args.fake)
+            except (LLMError, FileNotFoundError, ValueError) as e:
+                print(f"{qid}: error: {e}", file=sys.stderr)
+                continue
+            summaries.append(s)
+            print(f"{qid}: {s['status']} ({s['run_id']}), {len(s['issues'])} issue(s)")
+            for issue in s["issues"]:
+                print(f"  - [{issue['target']}] {issue['problem'].splitlines()[0][:200]}")
+        if summaries:
+            print("\n" + summary_table(summaries))
+        return 0 if len(summaries) == len(ids) and all(s["status"] == "ok" for s in summaries) else 1
 
     summaries = []
     for qid in ids:

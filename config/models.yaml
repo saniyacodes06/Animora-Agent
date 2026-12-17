@@ -1,6 +1,6 @@
 # Model IDs must be checked against the live OpenRouter model list before the first real run.
 # Until checked, set verified: false. The run summary then shows UNVERIFIED.
-verified: false
+verified: true            # both IDs checked against the live OpenRouter list on 2026-12-16
 # Difficulty -> config (master doc 5.2: the mapping lives here, not in code).
 routing:
   easy: A
@@ -8,9 +8,19 @@ routing:
   hard: B
 configs:
   A:
-    script: "deepseek/deepseek-v4-flash"
-    price_per_million: {input: 0.046, output: 0.27}
+    # Was deepseek/deepseek-v4-flash until 2026-12-16: with reasoning off its scripts were far too short
+    # (107 to 268 words, G1 needs 406 to 476), so all 6 Config A records ended needs_review.
+    # Optional per config: `reasoning: {...}` is sent to OpenRouter as-is (e.g. {enabled: false}).
+    script: "anthropic/claude-haiku-5.5"
+    scene_plan: "anthropic/claude-haiku-5.5"   # also used for the render repair (6R)
+    price_per_million: {input: 0.10, output: 0.50}   # live OpenRouter price, 2026-12-16
+    # Haiku 5.5 reasons by default on OpenRouter and spent all 6000 output tokens thinking (6 of 6 failed,
+    # 2026-12-16). Probe on physics_Main9: {max_tokens: 2000} is ignored (still cut off); {enabled: false}
+    # writes 305 words (too short); {effort: low} writes 461 words but uses ~5900 tokens, so
+    # pipeline.yaml max_tokens is 12000.
+    reasoning: {effort: low}
   B:
     script: "anthropic/claude-sonnet-5.5"
+    scene_plan: "anthropic/claude-sonnet-5.5"
     price_per_million: {input: 2.0, output: 10.0}
 rate_inr_per_usd: 95        # working assumption; re-check and update

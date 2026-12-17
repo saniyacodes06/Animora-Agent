@@ -1,0 +1,24 @@
+TASK: REPAIR_RENDER (prompt render_repair_v1)
+
+One scene of a JEE explainer video failed to render in Manim. The scene is drawn by a fixed template
+from the parameters below. Return corrected parameters only. You never write code.
+
+TEMPLATE: {{template}}
+PARAMETER SCHEMA (follow exactly, no extra keys)
+{{params_schema}}
+
+TEXT LIMITS ([characters per line, max lines])
+{{text_limits}}
+
+PARAMETERS THAT FAILED
+{{params}}
+
+ERROR (end of the Manim output)
+{{error}}
+
+RULES
+- Change as little as possible. Keep the meaning and the values.
+- The most common cause is LaTeX: equation_build lines are LaTeX math without $ signs, braces balanced,
+  only standard commands (\frac, \sqrt, \cdot, \times, \pi, \theta, ^, _, \left( \right)). Unicode symbols
+  such as √ or π must be written as LaTeX commands inside equation_build lines.
+- Reply with JSON only: {"params": { ... }}

@@ -5,21 +5,25 @@ from __future__ import annotations
 import json
 import logging
 import re
+import subprocess
 import time
 from dataclasses import asdict, dataclass
 from datetime import datetime
 from pathlib import Path
 from typing import Any
 
+from .gates.scene_gate import check_plan, check_scene
 from .gates.script_gate import Issue, check_script
-from .llm.base import LLMClient
+from .llm.base import LLMClient, LLMError
 from .llm.cache import CachedClient, LLMCache, atomic_write_text
 from .llm.cost import usd_to_inr
-from .llm.fake import FakeClient, fake_script_for
+from .llm.fake import FakeClient, fake_plan_for, fake_script_for
 from .llm.openrouter import OpenRouterClient
 from .load import Question, load_set
 from .route import RouteDecision, price_table, route
-from .stages.script import Settings, StageCall, repair_script, write_script
+from .stages.render import RenderResult, render_scene, repair_render
+from .stages.scene_plan import finalize_scene, max_beat_words, repair_plan, split_beats, write_plan
+from .stages.script import Settings, StageCall, StageFailed, repair_script, write_script
 
 log = logging.getLogger(__name__)
 SAFE_ID = re.compile(r"^[A-Za-z0-9_-]+$")
@@ -54,10 +58,21 @@ class Project:
         return route(question, self.models_file)
 
 
-def make_client(project: Project, question: Question, settings: Settings, fake: bool) -> LLMClient:
+def make_client(project: Project, question: Question, settings: Settings, fake: bool,
+                run_dir: Path | None = None) -> LLMClient:
     if fake:  # not cached: fake output must never be served to a real run
-        target = round(settings.target_seconds * sum(settings.wps) / 2)
-        return FakeClient(lambda _prompt: fake_script_for(question, target))
+        target = round(settings.target_seconds * settings.mid_wps)
+
+        def respond(prompt: str) -> dict[str, Any]:
+            if prompt.startswith("TASK: PLAN_SCENES") and run_dir is not None:
+                return fake_plan_for(_read(run_dir / "beats.json")["beats"])
+            if prompt.startswith("TASK: REPAIR_SCENE_PLAN"):
+                return {"scenes": []}
+            if prompt.startswith("TASK: REPAIR_RENDER"):
+                return {"params": {}}  # fails G2 on purpose: a fake model cannot fix a real Manim error
+            return fake_script_for(question, target)
+
+        return FakeClient(respond)
     real = OpenRouterClient(price_table(project.models_file), timeout=settings.timeout_seconds,
                             retries=settings.retries)
     return CachedClient(real, LLMCache(project.runs_dir / "_cache" / "llm"))
@@ -90,6 +105,42 @@ def create_run(project: Project, question: Question, decision: RouteDecision, se
     return run_dir
 
 
+def log_call(run_dir: Path, call: StageCall, settings: Settings, usable: bool = True) -> None:
+    """One file per LLM call in logs/llm/, numbered across all stages of the run."""
+    r = call.result
+    folder = run_dir / "logs" / "llm"
+    n = len(list(folder.glob("*.json"))) + 1 if folder.is_dir() else 1
+    write_json(folder / f"{n:02d}_{call.stage}{'' if usable else '_failed'}.json", {
+        "stage": call.stage, "model": call.model, "prompt_name": call.prompt.name,
+        "prompt_version": call.prompt.version, "prompt_hash": r.prompt_hash, "cache_hit": r.cache_hit,
+        "request": {"prompt": call.prompt_text, "temperature": settings.temperature,
+                    "max_tokens": settings.max_tokens},
+        "response": {"raw": r.raw, "parsed": r.parsed},
+        "usage": {"tokens_in": r.tokens_in, "tokens_out": r.tokens_out, "cost_usd": r.cost_usd},
+        "seconds": round(call.seconds, 3),
+    })
+    log.info("llm %s %s model=%s in=%d out=%d cost_usd=%.6f cache_hit=%s", run_dir.parent.name, call.stage,
+             call.model, r.tokens_in, r.tokens_out, r.cost_usd, r.cache_hit)
+
+
+def stage_rows(calls: list[StageCall], decision: RouteDecision) -> list[dict[str, Any]]:
+    """One run_summary row per stage name; a stage with several calls (render repairs) is summed."""
+    rows: dict[str, dict[str, Any]] = {}
+    for c in calls:
+        r = c.result
+        row = rows.setdefault(c.stage, {"name": c.stage, "model": c.model, "calls": 0, "tokens_in": 0,
+                                        "tokens_out": 0, "cost_usd": 0.0, "seconds": 0.0, "cache_hits": 0})
+        row["calls"] += 1
+        row["tokens_in"] += r.tokens_in
+        row["tokens_out"] += r.tokens_out
+        row["cost_usd"] += r.cost_usd
+        row["seconds"] = round(row["seconds"] + c.seconds, 3)
+        row["cache_hits"] += int(r.cache_hit)
+    for row in rows.values():
+        row["cost_inr"] = usd_to_inr(row["cost_usd"], decision.rate_inr_per_usd)
+    return list(rows.values())
+
+
 def execute_run(run_dir: Path, question: Question, decision: RouteDecision, client: LLMClient,
                 settings: Settings, fake: bool = False) -> dict[str, Any]:
     t0 = time.monotonic()
@@ -97,22 +148,12 @@ def execute_run(run_dir: Path, question: Question, decision: RouteDecision, clie
     gates: dict[str, Any] = {"G1": {"before": None, "after": None}}
     final_answer: Any = None
 
-    def record(call: StageCall, issues: list[Issue]) -> None:
+    def record(call: StageCall, issues: list[Issue] | None) -> None:
         calls.append(call)
-        r = call.result
-        write_json(run_dir / "logs" / "llm" / f"{len(calls):02d}_{call.stage}.json", {
-            "stage": call.stage, "model": call.model, "prompt_name": call.prompt.name,
-            "prompt_version": call.prompt.version, "prompt_hash": r.prompt_hash, "cache_hit": r.cache_hit,
-            "request": {"prompt": call.prompt_text, "temperature": settings.temperature,
-                        "max_tokens": settings.max_tokens},
-            "response": {"raw": r.raw, "parsed": r.parsed},
-            "usage": {"tokens_in": r.tokens_in, "tokens_out": r.tokens_out, "cost_usd": r.cost_usd},
-            "seconds": round(call.seconds, 3),
-        })
-        log.info("llm %s %s model=%s in=%d out=%d cost_usd=%.6f cache_hit=%s", question["id"], call.stage,
-                 call.model, r.tokens_in, r.tokens_out, r.cost_usd, r.cache_hit)
-        log.info("gate G1 %s after %s: %s", question["id"], call.stage,
-                 "pass" if not issues else f"fail ({len(issues)} issues)")
+        log_call(run_dir, call, settings, usable=issues is not None)
+        if issues is not None:
+            log.info("gate G1 %s after %s: %s", question["id"], call.stage,
+                     "pass" if not issues else f"fail ({len(issues)} issues)")
 
     try:
         script, call = write_script(question, decision, client, settings)
@@ -130,19 +171,15 @@ def execute_run(run_dir: Path, question: Question, decision: RouteDecision, clie
         status = "ok" if not issues else "needs_review"
         final_issues = [asdict(i) for i in issues]
     except Exception as e:  # hard error: the run is 'failed', earlier outputs stay on disk
+        if isinstance(e, StageFailed):  # billed but unusable: keep its raw output and cost in the record
+            record(e.call, None)
         log.exception("run %s failed", run_dir.name)
         status = "failed"
         final_issues = [{"target": "run", "problem": f"{type(e).__name__}: {e}",
                          "fix_hint": "See the logs; fix the cause and start a new run"}]
     write_json(run_dir / "gates.json", gates)
 
-    stages = []
-    for c in calls:
-        r = c.result
-        stages.append({"name": c.stage, "model": c.model, "calls": 1, "tokens_in": r.tokens_in,
-                       "tokens_out": r.tokens_out, "cost_usd": r.cost_usd,
-                       "cost_inr": usd_to_inr(r.cost_usd, decision.rate_inr_per_usd),
-                       "seconds": round(c.seconds, 3), "cache_hits": int(r.cache_hit)})
+    stages = stage_rows(calls, decision)
     total_usd = sum(s["cost_usd"] for s in stages)
     summary = {
         "run_id": run_dir.name,
@@ -173,6 +210,174 @@ def run_question(project: Project, question: Question, *, fake: bool = False) ->
     return execute_run(run_dir, question, decision, client, settings, fake)
 
 
+# ---- Phase 2: scene plan (Stage 3 + G2) and render (Stage 6), added to a run whose script passed G1 ----
+
+PLAN_STAGES = {"scene_plan", "scene_plan_repair"}
+RENDER_STAGES = {"render", "render_repair"}
+
+
+def last_gate(gates: dict[str, Any] | None, name: str) -> list[dict[str, Any]] | None:
+    """Issues left by a gate (after repair if one ran); None if the gate never ran."""
+    g = (gates or {}).get(name) or {}
+    return g["after"] if g.get("after") is not None else g.get("before")
+
+
+def final_script(run_dir: Path) -> dict[str, Any] | None:
+    return _read(run_dir / "script_repair.json") or _read(run_dir / "script.json")
+
+
+def final_plan(run_dir: Path) -> dict[str, Any] | None:
+    return _read(run_dir / "scene_plan_repair.json") or _read(run_dir / "scene_plan.json")
+
+
+def find_run(project: Project, question_id: str, run_id: str | None = None, fake: bool = False) -> Path:
+    """The given run, or the newest run of the question (real or fake, as asked) whose script passed G1."""
+    if not SAFE_ID.match(question_id) or (run_id is not None and not SAFE_ID.match(run_id)):
+        raise ValueError("bad question or run id")
+    base = project.runs_dir / question_id
+    if run_id is not None:
+        if not (base / run_id / "run_summary.json").is_file():
+            raise FileNotFoundError(f"no run {question_id}/{run_id}")
+        return base / run_id
+    for run_dir in sorted(base.glob("*/"), reverse=True):
+        summary = _read(run_dir / "run_summary.json") or {}
+        if bool(summary.get("fake")) == fake and last_gate(_read(run_dir / "gates.json"), "G1") == []:
+            return run_dir
+    raise FileNotFoundError(f"no {'fake ' if fake else ''}run of {question_id} whose script passed G1; "
+                            f"run `script {question_id}` first")
+
+
+def _update_summary(run_dir: Path, rows: list[dict[str, Any]], calls: list[StageCall], drop: set[str],
+                    decision: RouteDecision, **fields: Any) -> dict[str, Any]:
+    """Replace this stage's rows (a re-run never double counts), recompute totals, set status and issues."""
+    s = _read(run_dir / "run_summary.json")
+    s["stages"] = [r for r in s.get("stages", []) if r["name"] not in drop] + rows
+    s["prompts"] = [p for p in s.get("prompts", []) if p["name"] not in drop] + [
+        {"name": c.prompt.name, "version": c.prompt.version} for c in calls]
+    s["total_calls"] = sum(r["calls"] for r in s["stages"])
+    s["total_cost_usd"] = sum(r["cost_usd"] for r in s["stages"])
+    s["total_cost_inr"] = usd_to_inr(s["total_cost_usd"], decision.rate_inr_per_usd)
+    s["total_seconds"] = round(sum(r["seconds"] for r in s["stages"]), 3)
+    s.update(fields)
+    write_json(run_dir / "run_summary.json", s)
+    return s
+
+
+def _failure(e: Exception) -> list[dict[str, Any]]:
+    return [{"target": "run", "problem": f"{type(e).__name__}: {e}",
+             "fix_hint": "See the logs; fix the cause and run the stage again"}]
+
+
+def execute_scene_plan(run_dir: Path, question: Question, decision: RouteDecision, client: LLMClient,
+                       settings: Settings) -> dict[str, Any]:
+    gates = _read(run_dir / "gates.json") or {}
+    if last_gate(gates, "G1") != []:
+        raise ValueError(f"{run_dir.name}: the script has not passed G1, so it cannot be planned")
+    beats = split_beats(final_script(run_dir)["beats"], max_beat_words(settings))
+    write_json(run_dir / "beats.json", {"question_id": question["id"], "max_words_per_beat": max_beat_words(settings),
+                                        "beats": beats})
+    (run_dir / "scene_plan_repair.json").unlink(missing_ok=True)  # left by an earlier plan of this run
+    gates["G2"] = {"before": None, "after": None}
+    beat_ids = [b["id"] for b in beats]
+    calls: list[StageCall] = []
+
+    def check(plan: dict[str, Any]) -> list[Issue]:
+        return check_plan(plan, beat_ids, target_seconds=settings.target_seconds,
+                          scene_seconds=settings.scene_seconds, sum_tolerance=settings.sum_tolerance)
+
+    def record(call: StageCall, usable: bool = True) -> None:
+        calls.append(call)
+        log_call(run_dir, call, settings, usable)
+
+    try:
+        plan, call = write_plan(question, beats, decision, client, settings)
+        record(call)
+        write_json(run_dir / "scene_plan.json", plan)
+        issues = check(plan)
+        gates["G2"]["before"] = [asdict(i) for i in issues]
+        if issues:  # one repair round only
+            plan, call = repair_plan(plan, issues, question, beats, decision, client, settings)
+            record(call)
+            write_json(run_dir / "scene_plan_repair.json", plan)
+            issues = check(plan)
+            gates["G2"]["after"] = [asdict(i) for i in issues]
+        log.info("gate G2 %s: %s", question["id"], "pass" if not issues else f"fail ({len(issues)} issues)")
+        status, final_issues = ("ok" if not issues else "needs_review"), [asdict(i) for i in issues]
+    except Exception as e:
+        if isinstance(e, StageFailed):
+            record(e.call, usable=False)
+        log.exception("scene plan %s failed", run_dir.name)
+        status, final_issues = "failed", _failure(e)
+    write_json(run_dir / "gates.json", gates)
+    return _update_summary(run_dir, stage_rows(calls, decision), calls, PLAN_STAGES | RENDER_STAGES, decision,
+                           status=status, issues=final_issues, last_stage="scene_plan", output=None)
+
+
+def execute_render(run_dir: Path, question: Question, decision: RouteDecision, client: LLMClient,
+                   settings: Settings, cache_dir: Path, run: Any = subprocess.run) -> dict[str, Any]:
+    if last_gate(_read(run_dir / "gates.json"), "G2") != []:
+        raise ValueError(f"{run_dir.name}: the scene plan has not passed G2, so it cannot be rendered")
+    plan = final_plan(run_dir)
+    words = {b["id"]: b["word_count"] for b in _read(run_dir / "beats.json")["beats"]}
+    calls: list[StageCall] = []
+    results: list[RenderResult] = []
+    fixes: dict[str, Any] = {}
+    try:
+        for scene in plan["scenes"]:
+            result = render_scene(scene, run_dir, cache_dir, settings, run)
+            if not result.ok:  # 6R: one repair call, parameters only, checked by G2 before rendering again
+                try:
+                    fixed, call = repair_render(scene, result.error, decision, client, settings)
+                    calls.append(call)
+                    log_call(run_dir, call, settings)
+                    fixed = finalize_scene(fixed, question, words, settings)
+                    problems = check_scene(fixed)
+                    if problems:
+                        result.error = f"repair output failed G2: {problems[0].problem}\n\n{result.error}"
+                    else:
+                        fixes[scene["id"]] = fixed["params"]
+                        result = render_scene(fixed, run_dir, cache_dir, settings, run)
+                        result.repaired = True
+                except StageFailed as e:
+                    calls.append(e.call)
+                    log_call(run_dir, e.call, settings, usable=False)
+                    result.error = f"render repair unusable: {e}\n\n{result.error}"
+                except LLMError as e:
+                    result.error = f"render repair call failed: {e}\n\n{result.error}"
+            log.info("render %s %s: %s", question["id"], scene["id"], "ok" if result.ok else "failed")
+            results.append(result)
+        failed = [r for r in results if not r.ok]
+        status = "ok" if not failed else "needs_review"
+        final_issues = [{"target": r.scene_id, "problem": "render failed: " + (r.error or "").strip()[-300:],
+                         "fix_hint": f"See logs/render/{r.scene_id}.log"} for r in failed]
+    except Exception as e:
+        log.exception("render %s failed", run_dir.name)
+        status, final_issues = "failed", _failure(e)
+    write_json(run_dir / "renders.json", {"scenes": [asdict(r) for r in results], "render_fixes": fixes})
+    render_row = {"name": "render", "model": None, "calls": 0, "tokens_in": 0, "tokens_out": 0, "cost_usd": 0.0,
+                  "seconds": round(sum(r.seconds for r in results), 3),
+                  "cache_hits": sum(r.cache_hit for r in results), "cost_inr": 0.0}
+    return _update_summary(run_dir, [render_row, *stage_rows(calls, decision)], calls, RENDER_STAGES, decision,
+                           status=status, issues=final_issues, last_stage="render",
+                           output=[r.path for r in results if r.ok])
+
+
+def plan_question(project: Project, question: Question, *, run_id: str | None = None,
+                  fake: bool = False) -> dict[str, Any]:
+    settings, decision = project.settings(), project.route(question)
+    run_dir = find_run(project, question["id"], run_id, fake)
+    client = make_client(project, question, settings, fake, run_dir)
+    return execute_scene_plan(run_dir, question, decision, client, settings)
+
+
+def render_question(project: Project, question: Question, *, run_id: str | None = None,
+                    fake: bool = False) -> dict[str, Any]:
+    settings, decision = project.settings(), project.route(question)
+    run_dir = find_run(project, question["id"], run_id, fake)
+    client = make_client(project, question, settings, fake, run_dir)
+    return execute_render(run_dir, question, decision, client, settings, project.runs_dir / "_cache" / "render")
+
+
 def _read(path: Path) -> Any:
     return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else None
 
@@ -198,8 +403,11 @@ def read_run(runs_dir: Path, question_id: str, run_id: str) -> dict[str, Any] | 
     if summary is None:
         return None
     original, repaired = _read(run_dir / "script.json"), _read(run_dir / "script_repair.json")
+    plan, plan_repaired = _read(run_dir / "scene_plan.json"), _read(run_dir / "scene_plan_repair.json")
     return {"summary": summary, "script": repaired or original,
-            "original_script": original if repaired else None, "gates": _read(run_dir / "gates.json")}
+            "original_script": original if repaired else None, "gates": _read(run_dir / "gates.json"),
+            "scene_plan": plan_repaired or plan, "original_scene_plan": plan if plan_repaired else None,
+            "renders": _read(run_dir / "renders.json")}
 
 
 def summary_table(summaries: list[dict[str, Any]]) -> str:

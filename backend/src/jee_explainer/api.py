@@ -9,12 +9,25 @@ from typing import Any
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
 from pydantic import BaseModel
 
 from . import ROOT
 from .llm.base import LLMError
 from .load import Question, QuestionValidationError
-from .runs import Project, create_run, execute_run, list_runs, make_client, read_run
+from .runs import (
+    SAFE_ID,
+    Project,
+    create_run,
+    execute_render,
+    execute_run,
+    execute_scene_plan,
+    find_run,
+    list_runs,
+    make_client,
+    read_run,
+    write_json,
+)
 
 log = logging.getLogger(__name__)
 
@@ -91,6 +104,58 @@ def create_app(root: Path = ROOT, data_dir: Path | None = None) -> FastAPI:
 
         threading.Thread(target=work, name=f"run-{run_dir.name}", daemon=True).start()
         return {"run_id": run_dir.name, "question_id": q["id"], "status": "running"}
+
+    @app.post("/api/runs/{question_id}/{run_id}/{stage}")
+    def start_stage(question_id: str, run_id: str, stage: str, fake: bool = False) -> dict[str, str]:
+        """Phase 2: run the scene plan (+G2) or the render on an existing run, in the background."""
+        if stage not in ("plan", "render"):
+            raise HTTPException(404, f"unknown stage {stage!r}")
+        q = questions().get(question_id)
+        if q is None:
+            raise HTTPException(404, f"unknown question {question_id!r}")
+        try:
+            run_dir = find_run(project, question_id, run_id)
+        except (FileNotFoundError, ValueError) as e:
+            raise HTTPException(404, str(e)) from e
+        detail = read_run(project.runs_dir, question_id, run_id) or {}
+        gate = "G1" if stage == "plan" else "G2"
+        g = (detail.get("gates") or {}).get(gate) or {}
+        if (g["after"] if g.get("after") is not None else g.get("before")) != []:
+            raise HTTPException(409, f"{gate} has not passed on this run")
+        settings, decision = project.settings(), project.route(q)
+        try:
+            client = make_client(project, q, settings, fake or bool(detail["summary"].get("fake")), run_dir)
+        except LLMError as e:
+            raise HTTPException(400, str(e)) from e
+        with lock:
+            if q["id"] in active:
+                raise HTTPException(409, f"a run for {q['id']} is already running ({active[q['id']]})")
+            active[q["id"]] = run_dir.name
+            write_json(run_dir / "run_summary.json", {**detail["summary"], "status": "running", "last_stage": stage})
+
+        def work() -> None:
+            try:
+                if stage == "plan":
+                    execute_scene_plan(run_dir, q, decision, client, settings)
+                else:
+                    execute_render(run_dir, q, decision, client, settings, project.runs_dir / "_cache" / "render")
+            except Exception as e:  # never leave the run stuck at 'running'
+                log.exception("%s %s failed", stage, run_dir.name)
+                write_json(run_dir / "run_summary.json", {**detail["summary"], "status": "failed", "issues": [
+                    {"target": "run", "problem": f"{type(e).__name__}: {e}", "fix_hint": "See the server log"}]})
+            finally:
+                with lock:
+                    active.pop(q["id"], None)
+
+        threading.Thread(target=work, name=f"{stage}-{run_dir.name}", daemon=True).start()
+        return {"run_id": run_dir.name, "question_id": q["id"], "status": "running"}
+
+    @app.get("/api/runs/{question_id}/{run_id}/renders/{scene_id}.mp4")
+    def get_render(question_id: str, run_id: str, scene_id: str) -> FileResponse:
+        path = project.runs_dir / question_id / run_id / "renders" / f"{scene_id}.mp4"
+        if not all(SAFE_ID.match(x) for x in (question_id, run_id, scene_id)) or not path.is_file():
+            raise HTTPException(404, "no such render")
+        return FileResponse(path, media_type="video/mp4")
 
     @app.get("/api/runs")
     def get_runs() -> list[dict[str, Any]]:

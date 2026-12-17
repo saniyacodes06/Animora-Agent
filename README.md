@@ -111,3 +111,52 @@ cd backend && .venv/bin/pip install -e ".[dev,render]"   # Manim, pinned
 ```
 
 Check: `manim -qh` must render a scene that uses `MathTex`.
+
+## Phase 2: scene plan, gate G2, Manim render
+
+Phase 2 continues an existing run whose script passed G1. Nothing new is created; files are added to that run folder.
+
+```sh
+.venv/bin/python -m jee_explainer.cli plan <id> [--run RUN_ID] [--fake]     # scene plan agent + G2 (+ one repair)
+.venv/bin/python -m jee_explainer.cli render <id> [--run RUN_ID] [--fake]   # Manim, one silent mp4 per scene
+.venv/bin/python -m jee_explainer.cli plan --all                             # every question (newest passing run)
+```
+
+Without `--run`, the newest run of the question whose script passed G1 is used (a fake one with `--fake`).
+In the UI, a run whose script passed shows **Plan scenes** and, once G2 passes, **Render scenes**, with the videos inline.
+
+How it works:
+
+1. **Beat split (code, no LLM).** A beat longer than 25 s of speech (61 words at 2.45 words/s) is cut at sentence
+   ends into `b03a`, `b03b`, ... The words are kept exactly. Result: `beats.json`.
+2. **Scene plan agent (1 call).** The model picks a template from the catalogue
+   (`backend/src/jee_explainer/schemas/scene_catalogue.json`) and fills its parameters. It never writes code.
+   Our code then sets each scene's duration (from word count) and fills `answer_reveal` from the record's answer.
+3. **Gate G2.** Template exists; parameters match its schema; text fits the frame; LaTeX braces balance; graph and
+   number-line points sit inside their ranges; every beat in exactly one scene, in order; each scene 2 to 25 s;
+   scenes sum to the target within 8 percent. One repair round (only flagged scenes, or the whole plan for
+   plan-level issues), then `needs_review`.
+4. **Render (Stage 6).** For each scene our code writes `scenes/<sid>.py` (a subclass of the template with the
+   parameters as JSON data) and runs `manim render -qh`. The video goes to `renders/<sid>.mp4`. Same code, template
+   source, Manim version and quality means the cached video in `runs/_cache/render/` is reused. On a failure, one
+   repair call (6R) gets the error and returns corrected parameters only; they are checked by G2 before the second
+   render. A scene that still fails makes the run `needs_review`.
+
+Settings are in `config/pipeline.yaml` (`scenes:`, `render:`). The scene plan model per config is
+`scene_plan` in `config/models.yaml`.
+
+Run folder additions:
+
+```
+  beats.json                 script beats after the split, with word counts
+  scene_plan.json            first plan from the model (durations and answer filled by code)
+  scene_plan_repair.json     plan after the repair round (only if it ran); this is the final plan
+  scenes/<sid>.py            generated Manim code per scene
+  renders/<sid>.mp4          silent scene video
+  renders.json               per scene: ok, cache_hit, seconds, error, repaired; plus render_fixes
+  logs/render/<sid>.log      Manim command and output
+  gates.json                 now also {"G2": {"before": [...], "after": [...] | null}}
+```
+
+Known limits in Phase 2: scene durations are estimated from word count (2.45 words/s) until Phase 3 measures real
+audio; the G2 sum check uses 8 percent instead of the master document's 5 percent until then.

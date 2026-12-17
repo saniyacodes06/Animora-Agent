@@ -1,0 +1,31 @@
+TASK: REPAIR_SCENE_PLAN (prompt scene_plan_repair_v1)
+
+An automatic checker found problems in a scene plan for a JEE explainer video.
+Fix only the problems listed. Keep everything else as it is.
+
+QUESTION
+{{question}}
+
+BEATS (in order; "seconds" is the spoken length)
+{{beats}}
+
+TEMPLATE CATALOGUE (the only templates; params must follow params_schema exactly, no extra keys)
+{{catalogue}}
+
+CURRENT PLAN
+{{plan}}
+
+PROBLEMS FOUND (target is a scene id, or "plan" for the whole plan)
+{{issues}}
+
+HOW TO REPLY
+- If any problem has target "plan": return the whole corrected plan, {"scenes": [ ...all scenes... ]}.
+- Otherwise return only the scenes you changed, each in full with its existing id: {"scenes": [ ... ]}.
+- All the original rules still hold: every beat in exactly one scene, in order; scenes {{min_seconds}} to
+  {{max_seconds}} seconds; ids s01, s02, ...; text within text_limits; equation_build lines are LaTeX
+  without $ signs; answer_reveal gets "options": [] and "correct": "-" (our code fills them); no
+  "duration_hint_seconds".
+- Reply with JSON only, following the schema below.
+
+OUTPUT SCHEMA
+{{schema}}

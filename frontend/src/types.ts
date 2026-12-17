@@ -53,6 +53,7 @@ export interface StageSummary {
 }
 
 export interface RunSummary extends RunRow {
+  last_stage?: "scene_plan" | "render";
   models_verified: boolean;
   models: Record<string, string>;
   prompts: { name: string; version: string }[];
@@ -80,8 +81,37 @@ export interface Script {
   beats: Beat[];
 }
 
+export interface GateResult {
+  before: Issue[] | null;
+  after: Issue[] | null;
+}
+
 export interface Gates {
-  G1: { before: Issue[] | null; after: Issue[] | null };
+  G1: GateResult;
+  G2?: GateResult;
+}
+
+export interface Scene {
+  id: string;
+  beat_ids: string[];
+  template: string;
+  params: Record<string, unknown>;
+  duration_hint_seconds?: number;
+}
+
+export interface ScenePlan {
+  question_id: string;
+  scenes: Scene[];
+}
+
+export interface RenderResult {
+  scene_id: string;
+  ok: boolean;
+  path: string | null;
+  cache_hit: boolean;
+  seconds: number;
+  error: string | null;
+  repaired: boolean;
 }
 
 export interface RunDetail {
@@ -89,4 +119,7 @@ export interface RunDetail {
   script: Script | null;
   original_script: Script | null;
   gates: Gates | null;
+  scene_plan: ScenePlan | null;
+  original_scene_plan: ScenePlan | null;
+  renders: { scenes: RenderResult[]; render_fixes: Record<string, unknown> } | null;
 }

@@ -1,0 +1,156 @@
+{
+  "version": "v1",
+  "note": "Master document 8.3. Each template: the Manim class that draws it, a parameter schema (G2 rejects anything outside it), and text limits [chars_per_line, max_lines] per text field. Paths use [] for every array item.",
+  "templates": {
+    "text_card": {
+      "class": "TextCard",
+      "use_for": "A title and a few lines of plain text: hooks, setup facts, checks, recaps.",
+      "params": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["title", "body"],
+        "properties": {
+          "title": {"type": "string", "minLength": 1},
+          "body": {"type": "string"}
+        }
+      },
+      "text_limits": {"title": [36, 1], "body": [42, 6]}
+    },
+    "equation_build": {
+      "class": "EquationBuild",
+      "use_for": "One to five LaTeX lines written one after another (a derivation). Lines are LaTeX math without $ signs.",
+      "params": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["lines"],
+        "properties": {
+          "title": {"type": "string"},
+          "lines": {"type": "array", "minItems": 1, "maxItems": 5, "items": {"type": "string", "minLength": 1}}
+        }
+      },
+      "text_limits": {"title": [36, 1], "lines[]": [60, 1]}
+    },
+    "diagram_free_body": {
+      "class": "FreeBody",
+      "use_for": "A labelled box with up to six labelled force arrows. angle_deg: 0 = right, 90 = up, 180 = left, 270 = down.",
+      "params": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["body_label", "forces"],
+        "properties": {
+          "title": {"type": "string"},
+          "body_label": {"type": "string", "minLength": 1},
+          "forces": {
+            "type": "array", "minItems": 1, "maxItems": 6,
+            "items": {
+              "type": "object", "additionalProperties": false, "required": ["label", "angle_deg"],
+              "properties": {"label": {"type": "string", "minLength": 1}, "angle_deg": {"type": "number", "minimum": 0, "maximum": 360}}
+            }
+          }
+        }
+      },
+      "text_limits": {"title": [36, 1], "body_label": [10, 1], "forces[].label": [14, 1]}
+    },
+    "graph_line": {
+      "class": "GraphLine",
+      "use_for": "Axes with one or two curves given as (x, y) points (no formulas). All points must lie inside the ranges.",
+      "params": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["x_label", "y_label", "x_range", "y_range", "curves"],
+        "properties": {
+          "title": {"type": "string"},
+          "x_label": {"type": "string"},
+          "y_label": {"type": "string"},
+          "x_range": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2},
+          "y_range": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2},
+          "curves": {
+            "type": "array", "minItems": 1, "maxItems": 2,
+            "items": {
+              "type": "object", "additionalProperties": false, "required": ["label", "points"],
+              "properties": {
+                "label": {"type": "string"},
+                "points": {
+                  "type": "array", "minItems": 2, "maxItems": 60,
+                  "items": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2}
+                }
+              }
+            }
+          }
+        }
+      },
+      "text_limits": {"title": [36, 1], "x_label": [16, 1], "y_label": [16, 1], "curves[].label": [16, 1]}
+    },
+    "number_line": {
+      "class": "NumberLineScene",
+      "use_for": "A number line with marked values and up to three intervals (ranges, inequalities).",
+      "params": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["x_range"],
+        "properties": {
+          "title": {"type": "string"},
+          "x_range": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2},
+          "marks": {
+            "type": "array", "maxItems": 6,
+            "items": {
+              "type": "object", "additionalProperties": false, "required": ["value", "label"],
+              "properties": {"value": {"type": "number"}, "label": {"type": "string"}}
+            }
+          },
+          "intervals": {
+            "type": "array", "maxItems": 3,
+            "items": {
+              "type": "object", "additionalProperties": false, "required": ["from", "to"],
+              "properties": {
+                "from": {"type": "number"}, "to": {"type": "number"},
+                "include_from": {"type": "boolean"}, "include_to": {"type": "boolean"},
+                "label": {"type": "string"}
+              }
+            }
+          }
+        }
+      },
+      "text_limits": {"title": [36, 1], "marks[].label": [10, 1], "intervals[].label": [18, 1]}
+    },
+    "grid_table": {
+      "class": "GridTable",
+      "use_for": "A small table (2 to 4 columns, up to 6 rows), e.g. comparing options or listing values.",
+      "params": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["header", "rows"],
+        "properties": {
+          "title": {"type": "string"},
+          "header": {"type": "array", "minItems": 2, "maxItems": 4, "items": {"type": "string"}},
+          "rows": {
+            "type": "array", "minItems": 1, "maxItems": 6,
+            "items": {"type": "array", "minItems": 2, "maxItems": 4, "items": {"type": "string"}}
+          }
+        }
+      },
+      "text_limits": {"title": [36, 1], "header[]": [18, 1], "rows[][]": [22, 1]}
+    },
+    "answer_reveal": {
+      "class": "AnswerReveal",
+      "use_for": "The final answer. Give only an optional title: our code fills the options and the correct answer from the question record.",
+      "params": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["options", "correct"],
+        "properties": {
+          "title": {"type": "string"},
+          "options": {
+            "type": "array", "maxItems": 5,
+            "items": {
+              "type": "object", "additionalProperties": false, "required": ["label", "text"],
+              "properties": {"label": {"type": "string"}, "text": {"type": "string"}}
+            }
+          },
+          "correct": {"type": "string", "minLength": 1}
+        }
+      },
+      "text_limits": {"title": [36, 1], "options[].text": [44, 1]}
+    }
+  }
+}

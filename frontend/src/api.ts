@@ -30,4 +30,11 @@ export const api = {
       method: "POST",
       body: JSON.stringify({ question_id: questionId, fake }),
     }),
+  startStage: (questionId: string, runId: string, stage: "plan" | "render") =>
+    request<StartRunResponse>(
+      `/api/runs/${encodeURIComponent(questionId)}/${encodeURIComponent(runId)}/${stage}`,
+      { method: "POST" },
+    ),
+  renderUrl: (questionId: string, runId: string, sceneId: string) =>
+    `/api/runs/${encodeURIComponent(questionId)}/${encodeURIComponent(runId)}/renders/${encodeURIComponent(sceneId)}.mp4`,
 };

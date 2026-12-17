@@ -1,0 +1,36 @@
+TASK: PLAN_SCENES (prompt scene_plan_v1)
+
+You plan the visuals for a short explainer video that solves one JEE question. The narration is
+already written and split into beats. For each beat, choose a template from the catalogue and fill its
+parameters. Our code draws the scenes from your parameters with Manim. You never write code.
+
+QUESTION
+{{question}}
+
+BEATS (in order; "seconds" is the spoken length; "visual" and "on_screen" are the script writer's hints)
+{{beats}}
+
+TEMPLATE CATALOGUE (the only templates; params must follow params_schema exactly, no extra keys)
+{{catalogue}}
+
+RULES
+1. One scene per beat. Two or more neighbouring beats may share one scene only when they show the same
+   visual, or when a beat is shorter than {{min_seconds}} seconds (then merge it with a neighbour).
+2. Every beat appears in exactly one scene, in the same order as above. List them in "beat_ids".
+3. A scene may not be longer than {{max_seconds}} seconds (sum of its beats' seconds) or shorter than
+   {{min_seconds}} seconds.
+4. Scene ids are "s01", "s02", ... in order.
+5. Use the beat's "visual" hint as the template unless another template clearly shows the idea better.
+6. Text must fit the text_limits: [characters per line, max lines]. Keep text short; the narration
+   carries the explanation, the screen shows the key words and formulas.
+7. equation_build lines are LaTeX math without $ signs, for example "a = \\frac{F}{m}". Use only standard
+   LaTeX math commands. Copy formulas from "on_screen" and "formula_refs"; do not invent new values.
+8. graph_line and number_line: use only values that appear in the beats. All points inside the ranges,
+   points in increasing x order.
+9. answer_reveal: give only a "title" if you like, and set "options": [] and "correct": "-". Our code
+   fills in the real options and answer.
+10. Do not set "duration_hint_seconds"; our code sets it.
+11. Reply with JSON only, following the schema below. No text before or after the JSON.
+
+OUTPUT SCHEMA
+{{schema}}

@@ -20,7 +20,8 @@ class FakeClient:
         self.calls: list[dict[str, Any]] = []
 
     def complete_json(
-        self, model: str, prompt: str, schema: dict[str, Any], *, temperature: float, max_tokens: int
+        self, model: str, prompt: str, schema: dict[str, Any], *, temperature: float, max_tokens: int,
+        reasoning: dict[str, Any] | None = None,
     ) -> LLMResult:
         self.calls.append({"model": model, "prompt": prompt})
         if callable(self.responses):
@@ -64,3 +65,15 @@ def _beat(kind: str, narration: str, visual: str, step_ref: int | None, refs: li
         "step_ref": step_ref,
         "formula_refs": refs,
     }
+
+
+def fake_plan_for(beats: list[dict[str, Any]]) -> dict[str, Any]:
+    """A deterministic scene plan: one text card per beat, answer_reveal for answer beats. Plumbing only."""
+    scenes = []
+    for n, b in enumerate(beats, start=1):
+        if b.get("visual") == "answer_reveal":
+            template, params = "answer_reveal", {"options": [], "correct": "-"}
+        else:
+            template, params = "text_card", {"title": b["kind"].capitalize(), "body": (b.get("on_screen") or "")[:120]}
+        scenes.append({"id": f"s{n:02d}", "beat_ids": [b["id"]], "template": template, "params": params})
+    return {"scenes": scenes}

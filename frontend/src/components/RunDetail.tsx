@@ -3,6 +3,7 @@ import { api } from "../api";
 import type { RunRef } from "../App";
 import type { FinalAnswer, Issue, RunDetail as Detail, RunStatus } from "../types";
 import { StatusBadge, inr, usd } from "./RunList";
+import ScenePanel from "./ScenePanel";
 
 interface Props {
   runRef: RunRef;
@@ -16,7 +17,7 @@ function answerText(a: FinalAnswer | null | undefined): string {
   return a.value != null ? String(a.value) : "none";
 }
 
-function IssueList({ issues }: { issues: Issue[] }) {
+export function IssueList({ issues }: { issues: Issue[] }) {
   if (issues.length === 0) return <p className="pass">Pass: no issues.</p>;
   return (
     <ul className="issues">
@@ -58,8 +59,11 @@ export default function RunDetail({ runRef, status, onError }: Props) {
       {s.status === "running" && <p className="muted">This run is still in progress. The page refreshes every 3 seconds.</p>}
       {s.status === "needs_review" && (
         <div className="banner review">
-          <strong>Needs human review.</strong> Gate G1 still failed after one repair round. The issues below
-          must be checked by a person before this script is used.
+          <strong>Needs human review.</strong>{" "}
+          {s.last_stage === "render"
+            ? "Some scenes still failed to render after one repair."
+            : `Gate ${s.last_stage === "scene_plan" ? "G2 (scene plan)" : "G1 (script)"} still failed after one repair round.`}{" "}
+          The issues below must be checked by a person before this is used.
         </div>
       )}
       {s.status === "failed" && (
@@ -98,6 +102,8 @@ export default function RunDetail({ runRef, status, onError }: Props) {
           {gates?.G1.after ? <IssueList issues={gates.G1.after} /> : <p className="muted">No repair needed or not run.</p>}
         </>
       )}
+
+      {s.status !== "running" && <ScenePanel detail={detail} onError={onError} />}
 
       {script && (
         <>

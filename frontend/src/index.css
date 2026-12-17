@@ -255,3 +255,14 @@ dd {
   align-items: center;
   gap: 6px;
 }
+
+.params {
+  white-space: pre-wrap;
+  font-size: 0.75rem;
+  max-width: 22rem;
+}
+
+.fail {
+  color: #b42318;
+  font-weight: 600;
+}
