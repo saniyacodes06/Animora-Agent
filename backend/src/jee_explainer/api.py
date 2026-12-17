@@ -138,7 +138,8 @@ def create_app(root: Path = ROOT, data_dir: Path | None = None) -> FastAPI:
                 if stage == "plan":
                     execute_scene_plan(run_dir, q, decision, client, settings)
                 else:
-                    execute_render(run_dir, q, decision, client, settings, project.runs_dir / "_cache" / "render")
+                    execute_render(run_dir, q, decision, client, settings, project.runs_dir / "_cache" / "render",
+                                   tts=project.tts())
             except Exception as e:  # never leave the run stuck at 'running'
                 log.exception("%s %s failed", stage, run_dir.name)
                 write_json(run_dir / "run_summary.json", {**detail["summary"], "status": "failed", "issues": [

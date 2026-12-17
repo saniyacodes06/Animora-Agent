@@ -1,4 +1,4 @@
-target_seconds: 180          # master doc range 180 to 300
+target_seconds: 300          # 5 minutes (fix plan #9): 690 to 780 words at 2.3 to 2.6 words per second
 words_per_second: {min: 2.3, max: 2.6}
 word_tolerance: 0.08         # G1: total words within target +/- 8 percent (target = midpoint wps)
 llm:
@@ -13,5 +13,19 @@ scenes:                    # Phase 2, gate G2 (master doc 6.2)
   # word counts. Master doc says 5 percent; tighten in Phase 3 when real audio lengths exist.
   sum_tolerance: 0.08
 render:
-  quality: h               # manim -q<quality>: l, m, h, k
+  quality: m               # manim -q<quality>: l, m, h, k
   timeout_seconds: 300     # per scene
+tts:                       # Stage 4. Remove this block to render silent scenes.
+  # Local Kokoro-82M on CPU (about 0.5 s per audio second), the only engine (owner, 2026-12-17)
+  voice: af_heart          # lang a (American English), grade A in Kokoro's VOICES.md
+  lang: a                  # a American, b British, h Hindi
+  speed: 0.85              # 1.0 is about 3 words per second; 0.9 was 2.7, above the 2.3 to 2.6 target
+  pause_seconds: 0.6       # silence after a scene whose kind is not in pause_by_kind
+  pause_by_kind:           # pause after a scene, by its beat kind: longer when a result should land
+    hook: 0.8
+    answer: 1.2
+    check: 1.0
+    step: 0.5
+    recap: 0.4
+  speed_by_kind:           # a touch faster for the recap
+    recap: 0.95

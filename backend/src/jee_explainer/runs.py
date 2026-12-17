@@ -23,6 +23,7 @@ from .load import Question, load_set
 from .route import RouteDecision, price_table, route
 from .stages.render import RenderResult, render_scene, repair_render
 from .stages.scene_plan import finalize_scene, max_beat_words, repair_plan, split_beats, write_plan
+from .stages.voice import mux_scene, narrate
 from .stages.script import Settings, StageCall, StageFailed, repair_script, write_script
 
 log = logging.getLogger(__name__)
@@ -54,6 +55,11 @@ class Project:
     def questions(self) -> list[Question]:
         return load_set(self.data_dir, self.root)
 
+    def tts(self) -> dict[str, Any] | None:
+        """pipeline.yaml `tts` block (voice, rate, pause_seconds), or None to render without narration."""
+        import yaml
+        return (yaml.safe_load((self.root / "config" / "pipeline.yaml").read_text()) or {}).get("tts")
+
     def route(self, question: Question) -> RouteDecision:
         return route(question, self.models_file)
 
@@ -62,15 +68,17 @@ def make_client(project: Project, question: Question, settings: Settings, fake: 
                 run_dir: Path | None = None) -> LLMClient:
     if fake:  # not cached: fake output must never be served to a real run
         target = round(settings.target_seconds * settings.mid_wps)
+        # Hand-written stand-ins for the model's output, when present: data/scripts/<id>/{script,scene_plan}.json
+        written = project.root / "data" / "scripts" / question["id"]
 
         def respond(prompt: str) -> dict[str, Any]:
             if prompt.startswith("TASK: PLAN_SCENES") and run_dir is not None:
-                return fake_plan_for(_read(run_dir / "beats.json")["beats"])
+                return _read(written / "scene_plan.json") or fake_plan_for(_read(run_dir / "beats.json")["beats"])
             if prompt.startswith("TASK: REPAIR_SCENE_PLAN"):
                 return {"scenes": []}
             if prompt.startswith("TASK: REPAIR_RENDER"):
                 return {"params": {}}  # fails G2 on purpose: a fake model cannot fix a real Manim error
-            return fake_script_for(question, target)
+            return _read(written / "script.json") or fake_script_for(question, target)
 
         return FakeClient(respond)
     real = OpenRouterClient(price_table(project.models_file), timeout=settings.timeout_seconds,
@@ -283,7 +291,8 @@ def execute_scene_plan(run_dir: Path, question: Question, decision: RouteDecisio
 
     def check(plan: dict[str, Any]) -> list[Issue]:
         return check_plan(plan, beat_ids, target_seconds=settings.target_seconds,
-                          scene_seconds=settings.scene_seconds, sum_tolerance=settings.sum_tolerance)
+                          scene_seconds=settings.scene_seconds, sum_tolerance=settings.sum_tolerance,
+                          narration={b["id"]: b["narration"] for b in beats})
 
     def record(call: StageCall, usable: bool = True) -> None:
         calls.append(call)
@@ -313,16 +322,74 @@ def execute_scene_plan(run_dir: Path, question: Question, decision: RouteDecisio
                            status=status, issues=final_issues, last_stage="scene_plan", output=None)
 
 
+def write_preview(run_dir: Path, results: list[RenderResult], timeline: dict[str, Any] | None = None) -> str | None:
+    """All scene videos joined in order into renders/preview.mp4, with the narration when a timeline exists.
+    Scenes share one encoder setting, so FFmpeg copies the streams without re-encoding."""
+    paths = [run_dir / "renders" / f"{r.scene_id}.mp4" for r in results]
+    if not paths or not all(p.exists() for p in paths):
+        return None
+    if timeline:
+        audio = {s["id"]: [run_dir / a for a in s["audio"]] for s in timeline["scenes"]}
+        voiced = [run_dir / "voiced" / p.name for p in paths]
+        try:
+            for p, v in zip(paths, voiced, strict=True):
+                mux_scene(p, audio[p.stem], v)
+        except (OSError, KeyError, subprocess.SubprocessError) as e:
+            log.warning("voiced preview %s failed: %s", run_dir.name, e)
+            return None
+        paths = voiced
+    listing = run_dir / "renders" / "preview.txt"
+    listing.write_text("".join(f"file '{p.as_posix()}'\n" for p in paths), encoding="utf-8")
+    out = run_dir / "renders" / "preview.mp4"
+    try:
+        proc = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(listing),
+                    "-c", "copy", str(out)], capture_output=True, text=True, timeout=120)
+    except (OSError, subprocess.SubprocessError) as e:
+        log.warning("preview %s failed: %s", run_dir.name, e)
+        return None
+    if proc.returncode != 0 or not out.exists():
+        log.warning("preview %s failed: %s", run_dir.name, (proc.stderr or "")[-500:])
+        return None
+    return str(out)
+
+
+def write_stills(run_dir: Path, results: list[RenderResult]) -> None:
+    """qc/<scene>_final.png: each scene's last frame, its settled final state. Visual QC (Phase 4) judges these,
+    never mid-animation samples, which can catch a formula half drawn."""
+    for r in results:
+        if not r.ok:
+            continue
+        out = run_dir / "qc" / f"{r.scene_id}_final.png"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        try:
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-sseof", "-0.1", "-i",
+                            str(run_dir / "renders" / f"{r.scene_id}.mp4"), "-frames:v", "1", str(out)],
+                           capture_output=True, text=True, timeout=60, check=True)
+        except (OSError, subprocess.SubprocessError) as e:
+            log.warning("final still %s %s failed: %s", run_dir.name, r.scene_id, e)
+
+
 def execute_render(run_dir: Path, question: Question, decision: RouteDecision, client: LLMClient,
-                   settings: Settings, cache_dir: Path, run: Any = subprocess.run) -> dict[str, Any]:
+                   settings: Settings, cache_dir: Path, run: Any = subprocess.run,
+                   tts: dict[str, Any] | None = None) -> dict[str, Any]:
+    """Render every scene. With `tts`, narration audio comes first and sets each scene's length."""
     if last_gate(_read(run_dir / "gates.json"), "G2") != []:
         raise ValueError(f"{run_dir.name}: the scene plan has not passed G2, so it cannot be rendered")
     plan = final_plan(run_dir)
-    words = {b["id"]: b["word_count"] for b in _read(run_dir / "beats.json")["beats"]}
+    beats = _read(run_dir / "beats.json")["beats"]
+    words = {b["id"]: b["word_count"] for b in beats}
     calls: list[StageCall] = []
     results: list[RenderResult] = []
     fixes: dict[str, Any] = {}
+    timeline = None
+    (run_dir / "timeline.json").unlink(missing_ok=True)
     try:
+        if tts:  # Stage 4 + 5: audio per beat, then scene length = audio + pause
+            timeline = narrate(run_dir, beats, plan, tts, cache_dir.parent / "tts")
+            write_json(run_dir / "timeline.json", timeline)
+            fit = {s["id"]: s for s in timeline["scenes"]}
+            plan = {**plan, "scenes": [{**s, "duration_hint_seconds": fit[s["id"]]["seconds"],
+                                        "beat_starts": fit[s["id"]]["beat_starts"]} for s in plan["scenes"]]}
         for scene in plan["scenes"]:
             result = render_scene(scene, run_dir, cache_dir, settings, run)
             if not result.ok:  # 6R: one repair call, parameters only, checked by G2 before rendering again
@@ -331,6 +398,8 @@ def execute_render(run_dir: Path, question: Question, decision: RouteDecision, c
                     calls.append(call)
                     log_call(run_dir, call, settings)
                     fixed = finalize_scene(fixed, question, words, settings)
+                    if isinstance(fixed, dict):  # keep the audio-fitted length, not the word estimate
+                        fixed["duration_hint_seconds"] = scene["duration_hint_seconds"]
                     problems = check_scene(fixed)
                     if problems:
                         result.error = f"repair output failed G2: {problems[0].problem}\n\n{result.error}"
@@ -353,7 +422,13 @@ def execute_render(run_dir: Path, question: Question, decision: RouteDecision, c
     except Exception as e:
         log.exception("render %s failed", run_dir.name)
         status, final_issues = "failed", _failure(e)
-    write_json(run_dir / "renders.json", {"scenes": [asdict(r) for r in results], "render_fixes": fixes})
+    write_stills(run_dir, results)
+    preview = write_preview(run_dir, results, timeline) if status == "ok" else None
+    if status == "ok" and preview is None:  # scenes are fine; only the joined video is missing
+        final_issues.append({"target": "preview", "problem": "could not join the scenes into preview.mp4",
+                             "fix_hint": "Re-run render (scenes and audio come from the cache); see the log warning"})
+    write_json(run_dir / "renders.json", {"scenes": [asdict(r) for r in results], "render_fixes": fixes,
+                                          "preview": preview})
     render_row = {"name": "render", "model": None, "calls": 0, "tokens_in": 0, "tokens_out": 0, "cost_usd": 0.0,
                   "seconds": round(sum(r.seconds for r in results), 3),
                   "cache_hits": sum(r.cache_hit for r in results), "cost_inr": 0.0}
@@ -375,7 +450,8 @@ def render_question(project: Project, question: Question, *, run_id: str | None 
     settings, decision = project.settings(), project.route(question)
     run_dir = find_run(project, question["id"], run_id, fake)
     client = make_client(project, question, settings, fake, run_dir)
-    return execute_render(run_dir, question, decision, client, settings, project.runs_dir / "_cache" / "render")
+    return execute_render(run_dir, question, decision, client, settings, project.runs_dir / "_cache" / "render",
+                          tts=project.tts())
 
 
 def _read(path: Path) -> Any:
