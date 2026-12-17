@@ -133,7 +133,7 @@ def test_render_repair_once_then_needs_review(project, phy, scripted):
 def test_plan_repair_round(project, phy, scripted):
     beats = split_beats(_read(scripted / "script.json")["beats"], 61)
     good = {"scenes": [{"id": f"s{n:02d}", "beat_ids": [b["id"]], "template": "text_card",
-                        "params": {"title": "T", "body": "B"}} for n, b in enumerate(beats, 1)]}
+                        "params": {"title": f"T{n}", "body": "B\nC"}} for n, b in enumerate(beats, 1)]}
     broken = json.loads(json.dumps(good))
     broken["scenes"][0]["template"] = "free_code"
     client = FakeClient({"TASK: REPAIR_SCENE_PLAN": {"scenes": [good["scenes"][0]]},

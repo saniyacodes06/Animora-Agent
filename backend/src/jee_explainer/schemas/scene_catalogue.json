@@ -60,6 +60,7 @@
         "required": ["x_label", "y_label", "x_range", "y_range", "curves"],
         "properties": {
           "title": {"type": "string"},
+          "equal_aspect": {"type": "boolean", "description": "Same scale on both axes, for true shapes (circles, ellipses); points may then go in any drawing order, so a closed curve is allowed"},
           "x_label": {"type": "string"},
           "y_label": {"type": "string"},
           "x_range": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2},
@@ -130,6 +131,23 @@
         }
       },
       "text_limits": {"title": [36, 1], "header[]": [18, 1], "rows[][]": [22, 1]}
+    },
+    "ellipse": {
+      "class": "EllipseScene",
+      "use_for": "An ellipse x²/a² + y²/b² = 1 drawn to scale from a² and b² (give the numbers, not points). Our code draws the curve, labels the axes with √a² and √b², and can mark the foci and the latus rectum.",
+      "params": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["a2", "b2"],
+        "properties": {
+          "title": {"type": "string"},
+          "a2": {"type": "number", "exclusiveMinimum": 0},
+          "b2": {"type": "number", "exclusiveMinimum": 0},
+          "show_foci": {"type": "boolean"},
+          "show_latus_rectum": {"type": "boolean"}
+        }
+      },
+      "text_limits": {"title": [36, 1]}
     },
     "answer_reveal": {
       "class": "AnswerReveal",

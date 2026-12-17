@@ -43,7 +43,7 @@ def load_prompt(filename: str) -> Prompt:
     return Prompt(name, version, path.read_text(encoding="utf-8"))
 
 
-SCRIPT_PROMPT = load_prompt("script_v1.txt")
+SCRIPT_PROMPT = load_prompt("script_v2.txt")
 REPAIR_PROMPT = load_prompt("script_repair_v1.txt")
 
 
@@ -105,7 +105,7 @@ class StageCall:
 _PLACEHOLDER = re.compile(r"\{\{(\w+)\}\}")
 
 
-def fill(template: str, **values: Any) -> str:
+def fill(template: str, /, **values: Any) -> str:
     """Single-pass substitution, so record text containing '{{...}}' is never re-expanded."""
     missing = set(_PLACEHOLDER.findall(template)) - values.keys()
     if missing:

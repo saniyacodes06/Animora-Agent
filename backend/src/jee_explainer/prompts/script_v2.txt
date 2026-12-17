@@ -1,0 +1,62 @@
+TASK: WRITE_SCRIPT (prompt script_v2)
+
+You write the narration script for a short explainer video that solves one JEE question. You are a
+tutor talking to one student, not a textbook. The video must not feel like a lecture: it is a run of
+short wins, with something new on screen every 10 to 15 seconds.
+The question, its answer and its worked steps are given below. They are correct. Do not solve the
+question again and do not change the method.
+
+QUESTION RECORD
+{{record}}
+
+NUMBERED STEPS (step_ref uses these numbers)
+{{steps}}
+
+TARGET
+- Target duration: {{target_seconds}} seconds.
+- Total narration across all beats: between {{min_words}} and {{max_words}} words
+  ({{wps_min}} to {{wps_max}} words per second). Count the words before you answer.
+
+SHAPE OF THE VIDEO (in this order; beats without a step have "step_ref": null)
+a. Hook, first 15 to 20 seconds: why this question catches students, or the trap hiding in it. Never
+   open with a definition, a title or "in this video".
+b. The question, then any easy-to-miss condition in it that the solution depends on.
+c. The options, read once (MCQ), then the answer straight away (a beat of kind "answer"), well inside
+   the first minute. The rest of the video earns that answer.
+d. The common wrong approach, shown failing (kind "check"), when the record's steps make the mistake
+   clear. Skip it if they do not.
+e. The steps, in the record's order. Explain each step, do not just read it: say why it is done and
+   what it gives. Split a step over several beats when it has more than one idea.
+f. Optional: why a tempting wrong option is wrong, using values from the record.
+g. Recap: the key results, stacked (kind "recap").
+h. A one-line challenge for the student to try (kind "recap"), for example the same question with one
+   condition changed. Do not solve it.
+
+RULES
+1. The record's steps are the method: do not add new solution steps or change the method. Every step
+   number must appear as "step_ref" in at least one beat, and step_ref values never go down from one
+   beat to the next. Explaining a step (why, what it means, a sanity check) is not a new step.
+2. Each formula in the record's "formulas" list that the solution uses must appear, written exactly
+   as in the record, in the "formula_refs" of at least one beat.
+3. "final_answer" must equal the record's answer: {{answer}}.
+4. Do not say any number that is not in the question text, the options or the steps. Small counting
+   numbers 1 to 10 are allowed. If a value is needed, it must already be written in a step.
+5. Narration length must fit the word range above (2.3 to 2.6 words per second of target duration).
+   Each beat is one idea, 25 to 40 words (about 10 to 15 seconds). Never more than 55 words.
+9. Talk like a tutor: short sentences, direct address ("Notice what happened here."), real questions
+   to the student, contrast ("Not this. This."). There are no emotion tags: use punctuation for
+   rhythm. A full stop or a question mark before a key result gives a natural pause.
+10. "on_screen" shows what is NOT said: a short label, formula or number, at most 6 words. Never copy
+    a narration sentence onto the screen.
+6. Each beat has exactly one "kind" from: {{kinds}}
+   and exactly one "visual" from: {{visuals}}.
+7. Reply with JSON only, following the schema below. No text before or after the JSON.
+8. Plain spoken English. No links, no email addresses, no phone numbers, no markdown.
+
+Other details:
+- Beat ids are "b01", "b02", ... in order.
+- "on_screen" is a short label, formula or number, at most 6 words (may be an empty string).
+- "formula_refs" is a list (may be empty).
+
+OUTPUT SCHEMA
+{{schema}}

@@ -5,7 +5,7 @@ LIMITS = {"target_seconds": 20, "scene_seconds": (2, 25), "sum_tolerance": 0.08}
 
 def card(sid, beats, seconds, **params):
     return {"id": sid, "beat_ids": beats, "template": "text_card",
-            "params": {"title": "T", "body": "B", **params}, "duration_hint_seconds": seconds}
+            "params": {"title": f"T {sid}", "body": "B\nC", **params}, "duration_hint_seconds": seconds}
 
 
 def test_catalogue_matches_script_visuals():
@@ -63,3 +63,37 @@ def test_semantic_checks():
     ans = {"id": "s01", "template": "answer_reveal",
            "params": {"options": [{"label": "A", "text": "1"}], "correct": "B"}}
     assert any("not one of the option labels" in i.problem for i in check_scene(ans))
+
+
+def test_text_card_echo_of_narration():
+    from jee_explainer.gates.scene_gate import echoes
+    said = "Most students get this question wrong, and not because the maths is hard."
+    assert echoes("Most students get this one wrong.\nNot because the maths is hard.", said)
+    assert not echoes("One detail.\nOne trap.", said)
+    assert not echoes("a < b", "It says a is less than b.")
+
+
+def test_repeated_title_and_long_still_card():
+    plan = {"scenes": [card("s01", ["b01"], 10, title="Same"), card("s02", ["b02"], 10, title="Same")]}
+    assert any("same title" in i.problem and i.target == "s02" for i in check_plan(plan, ["b01", "b02"], **LIMITS))
+    still = {"scenes": [card("s01", ["b01"], 18, body="a < b"), card("s02", ["b02"], 2)]}
+    assert any("one-line text card" in i.problem for i in check_plan(still, ["b01", "b02"], **LIMITS))
+
+
+def test_duplicate_title_fails_and_merged_build_passes():
+    eq = lambda sid, beats, s, lines: {"id": sid, "beat_ids": beats, "template": "equation_build",
+                                       "params": {"title": "Equation (1)", "lines": lines}, "duration_hint_seconds": s}
+    split = {"scenes": [eq("s01", ["b01"], 10, ["x=4"]), eq("s02", ["b02"], 10, ["x^2=16"])]}
+    assert any("same title" in i.problem for i in check_plan(split, ["b01", "b02"], **LIMITS))
+    merged = {"scenes": [eq("s01", ["b01", "b02"], 20, ["x=4", "x^2=16"])]}
+    assert check_plan(merged, ["b01", "b02"], **LIMITS) == []
+
+
+def test_one_options_scene_only():
+    reveal = lambda sid, beats: {"id": sid, "beat_ids": beats, "template": "answer_reveal",
+                                 "params": {"title": f"T{sid}", "options": [{"label": "A", "text": "1"}],
+                                            "correct": "A"}, "duration_hint_seconds": 10}
+    two = {"scenes": [reveal("s01", ["b01"]), reveal("s02", ["b02"])]}
+    assert any("second answer_reveal" in i.problem for i in check_plan(two, ["b01", "b02"], **LIMITS))
+    one = {"scenes": [{**reveal("s01", ["b01", "b02"]), "duration_hint_seconds": 20}]}
+    assert check_plan(one, ["b01", "b02"], **LIMITS) == []

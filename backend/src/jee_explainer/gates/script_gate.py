@@ -26,6 +26,16 @@ FORBIDDEN = [
     (re.compile(r"as an AI model", re.I), "leaked model text (as an AI model)"),
 ]
 _NUMBER = re.compile(r"\d+(?:\.\d+)?")
+_WORD = re.compile(r"[a-z0-9]+")
+ECHO_WORDS = 6  # on-screen text sharing this many words in a row with the narration is reading the script
+ON_SCREEN_MAX_WORDS = 6
+
+
+def echoes(text: str, narration: str, n: int = ECHO_WORDS) -> bool:
+    """True when `text` repeats a run of n words from `narration`: the screen should add, not subtitle."""
+    said = " " + " ".join(_WORD.findall(narration.lower())) + " "
+    words = _WORD.findall(text.lower())
+    return any(f" {' '.join(words[i:i + n])} " in said for i in range(len(words) - n + 1))
 _THOUSANDS = re.compile(r"(?<=\d),(?=\d{3}\b)")
 
 
@@ -128,6 +138,12 @@ def check_script(
         for pattern, what in FORBIDDEN:
             if pattern.search(text):
                 issues.append(Issue(bid, f"contains {what}", "Remove it; plain spoken English only"))
+        # 6b. On-screen text is a short label, not the narration.
+        if count_words(b["on_screen"]) > ON_SCREEN_MAX_WORDS:
+            issues.append(Issue(bid, f"on_screen has {count_words(b['on_screen'])} words; at most "
+                                f"{ON_SCREEN_MAX_WORDS}", "Use a short label, formula or number"))
+        elif echoes(b["on_screen"], b["narration"]):
+            issues.append(Issue(bid, "on_screen repeats the narration", "Show what is not said: a label or formula"))
         # 7. Unsupported numbers.
         extra = sorted(numbers_in(b["narration"]) - allowed_numbers)
         if extra:

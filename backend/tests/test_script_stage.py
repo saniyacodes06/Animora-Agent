@@ -29,7 +29,7 @@ def test_pass_first_time(project, phy, good_script):
     assert script["final_answer"]["label"] == "B" and script["question_id"] == "test_phy_1"
     gates = _read(run_dir / "gates.json")
     assert gates["G1"]["before"] == [] and gates["G1"]["after"] is None
-    assert summary["prompts"] == [{"name": "script", "version": "v1"}]
+    assert summary["prompts"] == [{"name": "script", "version": "v2"}]
     assert len(list((run_dir / "logs" / "llm").glob("*.json"))) == 1
 
 

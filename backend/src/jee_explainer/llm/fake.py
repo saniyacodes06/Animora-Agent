@@ -74,6 +74,15 @@ def fake_plan_for(beats: list[dict[str, Any]]) -> dict[str, Any]:
         if b.get("visual") == "answer_reveal":
             template, params = "answer_reveal", {"options": [], "correct": "-"}
         else:
-            template, params = "text_card", {"title": b["kind"].capitalize(), "body": (b.get("on_screen") or "")[:120]}
+            # numbered title and two lines, so placeholders pass G2's repeated-title and still-frame rules
+            template, params = "text_card", {"title": f"{b['kind'].capitalize()} {n}",
+                                             "body": _fit(b.get("on_screen") or "") + f"\nBeat {b['id']}"}
         scenes.append({"id": f"s{n:02d}", "beat_ids": [b["id"]], "template": template, "params": params})
     return {"scenes": scenes}
+
+
+def _fit(text: str, cpl: int = 42, max_lines: int = 6) -> str:
+    """On-screen text cut to what fits a text_card body (never the narration: G2 rejects echoes)."""
+    import textwrap
+    lines = textwrap.wrap(text, cpl)
+    return " ".join(lines[:max_lines]) if len(lines) <= max_lines else " ".join(lines[:max_lines])[:-3].rstrip() + "..."

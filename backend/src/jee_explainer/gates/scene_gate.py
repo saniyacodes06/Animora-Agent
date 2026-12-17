@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 import textwrap
 from collections import Counter
 from typing import Any
@@ -10,7 +11,9 @@ from typing import Any
 from jsonschema import Draft202012Validator
 
 from .. import PACKAGE_DIR
-from .script_gate import Issue
+from .script_gate import Issue, echoes
+
+STATIC_MAX_SECONDS = 15  # a one-line text card holds a still frame; longer than this and viewers drift
 
 CATALOGUE: dict[str, Any] = json.loads((PACKAGE_DIR / "schemas" / "scene_catalogue.json").read_text())
 TEMPLATES: dict[str, Any] = CATALOGUE["templates"]
@@ -58,7 +61,8 @@ def _semantic(template: str, p: dict[str, Any]) -> list[str]:
         for c in p["curves"]:
             if any(not (_in(x, p["x_range"]) and _in(y, p["y_range"])) for x, y in c["points"]):
                 problems.append(f"curve {c['label']!r} has points outside x_range or y_range")
-            if [x for x, _ in c["points"]] != sorted(x for x, _ in c["points"]):
+            shape = p.get("equal_aspect")  # a true shape (ellipse, circle) is drawn in point order, not as y = f(x)
+            if not shape and [x for x, _ in c["points"]] != sorted(x for x, _ in c["points"]):
                 problems.append(f"curve {c['label']!r}: points must be in increasing x order")
     elif template == "number_line":
         for m in p.get("marks", []):
@@ -100,8 +104,9 @@ def check_scene(scene: dict[str, Any]) -> list[Issue]:
 
 
 def check_plan(plan: Any, beat_ids: list[str], *, target_seconds: float, scene_seconds: tuple[float, float],
-               sum_tolerance: float) -> list[Issue]:
-    """`beat_ids`: the (split) script's beats in order. Durations must already be set by our code."""
+               sum_tolerance: float, narration: dict[str, str] | None = None) -> list[Issue]:
+    """`beat_ids`: the (split) script's beats in order. Durations must already be set by our code.
+    `narration`: beat id -> spoken text, for the on-screen echo check."""
     errors = sorted(_PLAN_VALIDATOR.iter_errors(plan), key=lambda e: list(e.path))
     if errors:
         return [Issue("plan", f"schema: {'/'.join(map(str, e.path)) or '(root)'}: {e.message}",
@@ -120,6 +125,27 @@ def check_plan(plan: Any, beat_ids: list[str], *, target_seconds: float, scene_s
         if not lo <= d <= hi:
             issues.append(Issue(s["id"], f"scene is {d:.1f} s; allowed {lo} to {hi} s",
                                 "Merge a short scene with a neighbour" if d < lo else "Give each beat its own scene"))
+        said = " ".join((narration or {}).get(b, "") for b in s["beat_ids"])
+        body = s["params"].get("body") if s["template"] == "text_card" and isinstance(s["params"], dict) else None
+        if isinstance(body, str) and said and echoes(body, said):
+            issues.append(Issue(s["id"], "text_card body repeats the narration word for word",
+                                "Show a short label, formula or number (under about 6 words), not the spoken sentence"))
+        if isinstance(body, str) and len(wrap_lines(body, TEMPLATES["text_card"]["text_limits"]["body"][0])) <= 1 \
+                and s.get("duration_hint_seconds", 0) > STATIC_MAX_SECONDS:
+            issues.append(Issue(s["id"], f"a one-line text card held for {s['duration_hint_seconds']:.0f} s "
+                                f"(over {STATIC_MAX_SECONDS} s with nothing moving)",
+                                "Split the beat, or use an animated template (equation_build, graph_line, ...)"))
+
+    reveals = [s["id"] for s in scenes if s["template"] == "answer_reveal"]
+    for sid in reveals[1:]:  # the options are shown once; the answer is highlighted on that same card
+        issues.append(Issue(sid, f"a second answer_reveal scene (first is {reveals[0]}): options would show twice",
+                            "Use one answer_reveal scene; put the options beat and the answer beat in it"))
+
+    titles = [s["params"].get("title") if isinstance(s["params"], dict) else None for s in scenes]
+    for prev, s, title in zip(scenes, scenes[1:], titles[1:], strict=False):
+        if title and title == (prev["params"].get("title") if isinstance(prev["params"], dict) else None):
+            issues.append(Issue(s["id"], f"same title as the scene before it ({title!r})",
+                                "Merge the two scenes, or give this one its own title"))
 
     used = [b for s in scenes for b in s["beat_ids"]]
     if used != beat_ids:

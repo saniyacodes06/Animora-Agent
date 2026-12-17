@@ -5,7 +5,7 @@
   "final_answer": {"label": "B", "value": null},
   "beats": [
     {"id": "b01", "kind": "hook", "narration": "A push on a block on a smooth floor. How fast does it speed up?",
-     "on_screen": "How fast does it speed up?", "visual": "text_card", "step_ref": null, "formula_refs": []},
+     "on_screen": "a = ?", "visual": "text_card", "step_ref": null, "formula_refs": []},
     {"id": "b02", "kind": "formula", "narration": "There is no friction, so the only horizontal force is the pull. Newton's second law says F = ma.",
      "on_screen": "F = ma", "visual": "equation_build", "step_ref": 1, "formula_refs": ["F = ma"]},
     {"id": "b03", "kind": "step", "narration": "Put in F equal to 10 newtons and m equal to 2 kilograms, so a equals 10 divided by 2.",

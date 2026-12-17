@@ -17,7 +17,7 @@ from ..load import Question
 from ..route import RouteDecision
 from .script import Settings, StageCall, _call, fill, load_prompt
 
-PLAN_PROMPT = load_prompt("scene_plan_v1.txt")
+PLAN_PROMPT = load_prompt("scene_plan_v2.txt")
 PLAN_REPAIR_PROMPT = load_prompt("scene_plan_repair_v1.txt")
 _SENTENCE_END = re.compile(r"(?<=[.!?])\s+")
 
@@ -80,6 +80,7 @@ def finalize_scene(scene: dict[str, Any], question: Question, words: dict[str, i
         return scene
     ids = scene.get("beat_ids") if isinstance(scene.get("beat_ids"), list) else []
     scene["duration_hint_seconds"] = round(sum(words.get(b, 0) for b in ids) / settings.mid_wps, 2)
+    scene["beat_starts"] = [round(sum(words.get(b, 0) for b in ids[:i]) / settings.mid_wps, 2) for i in range(len(ids))]
     if scene.get("template") == "answer_reveal" and isinstance(scene.get("params"), dict):
         scene["params"].update(answer_params(question))
     return scene

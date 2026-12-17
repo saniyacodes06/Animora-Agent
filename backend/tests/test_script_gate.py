@@ -47,6 +47,9 @@ def _set(path, value):
         (_set(["beats", 0, "on_screen"], "call 9876543210"), "b01", "contains"),
         (_set(["beats", 0, "on_screen"], "about <topic>"), "b01", "contains"),
         (_set(["beats", 0, "on_screen"], "As an AI model I think"), "b01", "contains"),
+        # 6b. on-screen text: short, and not the narration
+        (_set(["beats", 0, "on_screen"], "one two three four five six seven"), "b01", "on_screen has 7 words"),
+        (_set(["beats", 0, "on_screen"], "on a smooth floor. How fast"), "b01", "on_screen repeats the narration"),
         # 7. unsupported numbers
         (_set(["beats", 3, "narration"], "That gives 7 metres per second squared, so 42 is wrong, option B."),
          "b04", "numbers not in the question, options or steps: 42"),

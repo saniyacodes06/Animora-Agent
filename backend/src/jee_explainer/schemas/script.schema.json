@@ -34,6 +34,7 @@
             "diagram_free_body",
             "graph_line",
             "number_line",
+            "ellipse",
             "grid_table",
             "answer_reveal"
           ]
