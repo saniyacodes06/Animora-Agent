@@ -20,12 +20,21 @@ class LLMResult:
 
 
 class LLMError(RuntimeError):
-    """Hard LLM failure: HTTP error after retries, or output that is not a JSON object."""
+    """Hard LLM failure: HTTP error after retries, or output that is not a JSON object.
+
+    `result` is set when the provider answered (and billed) but the output was unusable, so the run
+    can still log the raw text and count the cost. Its `parsed` is empty.
+    """
+
+    def __init__(self, message: str, result: LLMResult | None = None):
+        super().__init__(message)
+        self.result = result
 
 
 class LLMClient(Protocol):
     def complete_json(
-        self, model: str, prompt: str, schema: dict[str, Any], *, temperature: float, max_tokens: int
+        self, model: str, prompt: str, schema: dict[str, Any], *, temperature: float, max_tokens: int,
+        reasoning: dict[str, Any] | None = None,
     ) -> LLMResult: ...
 
 

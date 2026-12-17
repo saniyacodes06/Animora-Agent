@@ -55,13 +55,17 @@ class CachedClient:
         self.inner, self.cache = inner, cache
 
     def complete_json(
-        self, model: str, prompt: str, schema: dict[str, Any], *, temperature: float, max_tokens: int
+        self, model: str, prompt: str, schema: dict[str, Any], *, temperature: float, max_tokens: int,
+        reasoning: dict[str, Any] | None = None,
     ) -> LLMResult:
         key = self.cache.key(model, prompt, str(schema.get("version", "")))
+        if reasoning is not None:  # reasoning changes the output, so it is part of the key
+            key = sha256_text(key, json.dumps(reasoning, sort_keys=True))
         hit = self.cache.get(key)
         if hit is not None:
             log.info("llm cache hit %s", key[:12])
             return LLMResult(**{**hit, "cost_usd": 0.0, "cache_hit": True})
-        result = self.inner.complete_json(model, prompt, schema, temperature=temperature, max_tokens=max_tokens)
+        result = self.inner.complete_json(model, prompt, schema, temperature=temperature, max_tokens=max_tokens,
+                                          reasoning=reasoning)
         self.cache.put(key, {k: v for k, v in asdict(result).items() if k != "cache_hit"})
         return result

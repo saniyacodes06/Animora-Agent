@@ -70,3 +70,30 @@ def test_non_retryable_error_and_bad_json(monkeypatch):
 def test_missing_key(monkeypatch):
     with pytest.raises(LLMError, match="OPENROUTER_API_KEY"):
         OpenRouterClient(PRICES)
+
+
+def test_cut_off_output_is_a_clear_billed_error(monkeypatch):
+    # DeepSeek V4 Flash, 2026-12-15: all output tokens spent on reasoning, empty content.
+    cut = httpx.Response(200, json={
+        "choices": [{"message": {"content": ""}, "finish_reason": "length"}],
+        "usage": {"prompt_tokens": 100, "completion_tokens": 10, "cost": 0.001,
+                  "completion_tokens_details": {"reasoning_tokens": 10}}})
+    client, _ = _client(monkeypatch, [cut])
+    with pytest.raises(LLMError, match="cut off at max_tokens=10 .10 of 10 output tokens were reasoning") as e:
+        _ask(client)
+    assert e.value.result.cost_usd == 0.001 and e.value.result.tokens_out == 10
+
+
+def test_bad_json_keeps_raw_and_cost(monkeypatch):
+    client, _ = _client(monkeypatch, [_ok("not json", {"prompt_tokens": 1, "completion_tokens": 1, "cost": 0.5})])
+    with pytest.raises(LLMError, match="no JSON object") as e:
+        _ask(client)
+    assert e.value.result.raw == "not json" and e.value.result.cost_usd == 0.5
+
+
+def test_reasoning_is_sent_only_when_set(monkeypatch):
+    client, seen = _client(monkeypatch, [_ok("{}", {}), _ok("{}", {})])
+    client.complete_json("m", "p", {}, temperature=0, max_tokens=10, reasoning={"enabled": False})
+    _ask(client)
+    assert json.loads(seen[0].content)["reasoning"] == {"enabled": False}
+    assert "reasoning" not in json.loads(seen[1].content)

@@ -53,3 +53,10 @@ def test_corrupt_entry_is_a_miss(tmp_path):
         f.write_text("{truncated")
     assert not _ask(client, "hello").cache_hit
     assert len(inner.calls) == 2
+
+
+def test_reasoning_setting_is_part_of_the_key(tmp_path):
+    client, inner = _client(tmp_path)
+    _ask(client, "p")
+    client.complete_json("m", "p", SCHEMA, temperature=0, max_tokens=10, reasoning={"enabled": False})
+    assert len(inner.calls) == 2  # a reply made with reasoning on is never served when it is off

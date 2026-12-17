@@ -18,6 +18,7 @@ class RouteDecision:
     price_per_million: dict[str, float]
     verified: bool
     rate_inr_per_usd: float
+    reasoning: dict[str, Any] | None = None  # OpenRouter `reasoning` request field for this config
 
 
 def read_models(models_file: Path | str) -> dict[str, Any]:
@@ -37,6 +38,7 @@ def route(question: Question, models_file: Path | str) -> RouteDecision:
         price_per_million=dict(conf["price_per_million"]),
         verified=bool(cfg.get("verified", False)),
         rate_inr_per_usd=float(cfg["rate_inr_per_usd"]),
+        reasoning=conf.get("reasoning"),
     )
 
 

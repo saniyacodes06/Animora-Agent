@@ -78,3 +78,32 @@ def test_runs_never_overwrite(project, phy, good_script):
     a, _, _ = _run(project, phy, {"TASK: WRITE_SCRIPT": good_script})
     b, _, _ = _run(project, phy, {"TASK: WRITE_SCRIPT": good_script})
     assert a != b and a.exists() and b.exists()
+
+
+def test_billed_unusable_output_is_logged_and_costed(project, phy):
+    from jee_explainer.llm.base import LLMError, LLMResult
+
+    class CutOff(FakeClient):
+        def complete_json(self, *a, **k):
+            raise LLMError("output cut off", LLMResult({}, "", "h", 100, 6000, 0.002))
+
+    decision = project.route(phy)
+    run_dir = create_run(project, phy, decision, SETTINGS, fake=True)
+    summary = execute_run(run_dir, phy, decision, CutOff({}), SETTINGS, fake=True)
+    assert summary["status"] == "failed" and "output cut off" in summary["issues"][0]["problem"]
+    assert summary["total_calls"] == 1 and summary["total_cost_usd"] == 0.002
+    assert [p.name for p in (run_dir / "logs" / "llm").iterdir()] == ["01_script_failed.json"]
+
+
+def test_repair_fills_a_beat_with_no_id_by_position(project, phy, good_script):
+    # Sonnet, physics_Adv7, 2026-12-15: draft ended with a stray {"id": null}; repair sent "b05" for it.
+    broken = copy.deepcopy(good_script)
+    last = broken["beats"].pop()
+    broken["beats"] += [{**last, "id": "b04"}, {"id": None}]
+    broken["beats"][3]["narration"] = "That gives the result."  # keep word count in range with the extra beat
+    fixed = {**last, "id": "b05", "kind": "recap", "visual": "text_card", "step_ref": None,
+             "narration": "Recap: smooth floor, so a equals F over m."}
+    run_dir, summary, _ = _run(project, phy, {"TASK: REPAIR_SCRIPT": {"beats": [fixed]}, "TASK: WRITE_SCRIPT": broken})
+    beats = _read(run_dir / "script_repair.json")["beats"]
+    assert [b["id"] for b in beats] == ["b01", "b02", "b03", "b04", "b05"]
+    assert not any("beats/4" in i["problem"] for i in summary["issues"])

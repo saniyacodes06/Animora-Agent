@@ -34,7 +34,8 @@ class OpenRouterClient:
         self._http = httpx.Client(timeout=timeout, transport=transport, headers={"Authorization": f"Bearer {key}"})
 
     def complete_json(
-        self, model: str, prompt: str, schema: dict[str, Any], *, temperature: float, max_tokens: int
+        self, model: str, prompt: str, schema: dict[str, Any], *, temperature: float, max_tokens: int,
+        reasoning: dict[str, Any] | None = None,
     ) -> LLMResult:
         # The prompt already holds the schema; json_object mode is ignored by models that lack it.
         body = {
@@ -45,6 +46,8 @@ class OpenRouterClient:
             "response_format": {"type": "json_object"},
             "usage": {"include": True},
         }
+        if reasoning is not None:
+            body["reasoning"] = reasoning
         for attempt in range(self.retries + 1):
             try:
                 resp = self._http.post(URL, json=body)
@@ -63,10 +66,20 @@ class OpenRouterClient:
         data = resp.json()
         if not data.get("choices"):
             raise LLMError(f"OpenRouter returned no choices: {str(data.get('error') or data)[:500]}")
-        raw = data["choices"][0]["message"].get("content") or ""
+        choice = data["choices"][0]
+        raw = choice["message"].get("content") or ""
         usage = data.get("usage") or {}
         tokens_in, tokens_out = int(usage.get("prompt_tokens", 0)), int(usage.get("completion_tokens", 0))
         cost = usage.get("cost")
         if cost is None:
             cost = cost_from_tokens(tokens_in, tokens_out, self.prices[model])
-        return LLMResult(parse_json_text(raw), raw, sha256_text(prompt), tokens_in, tokens_out, float(cost))
+        billed = LLMResult({}, raw, sha256_text(prompt), tokens_in, tokens_out, float(cost))
+        if choice.get("finish_reason") == "length":
+            thinking = (usage.get("completion_tokens_details") or {}).get("reasoning_tokens", 0)
+            raise LLMError(f"output cut off at max_tokens={max_tokens} ({thinking} of {tokens_out} output tokens "
+                           f"were reasoning); raise max_tokens or turn reasoning off in models.yaml", billed)
+        try:
+            billed.parsed = parse_json_text(raw)
+        except LLMError as e:
+            raise LLMError(str(e), billed) from e
+        return billed
