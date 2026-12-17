@@ -4,7 +4,7 @@
   "question_number": 36,
   "subject": "physics",
   "exam": "main",
-  "difficulty": "hard",
+  "difficulty": "medium",
   "difficulty_source": "human",
   "text": "Two short electric dipoles A and B, with dipole moments p1 and p2, are placed with their axes mutually perpendicular, as shown in the figure. The resultant electric field at the point x makes an angle of 60° with the line joining O and x. Find p2/p1.",
   "text_source": "source_pdf",
@@ -42,5 +42,5 @@
     "path": "data/figs/q36.png",
     "description": "Figure from the source paper."
   },
-  "notes": ""
+  "notes": "Was hard; set to medium on 2026-12-17 so only 2 questions use Config B."
 }

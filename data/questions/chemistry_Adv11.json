@@ -4,7 +4,7 @@
   "question_number": 2,
   "subject": "chemistry",
   "exam": "advanced",
-  "difficulty": "hard",
+  "difficulty": "medium",
   "difficulty_source": "human",
   "text": "For a reversible reaction R ⇌ P, both steps are first-order elementary reactions with kf and kb. At t = 0, [R] = [R]0 and [P] = 0. If kb = 4kf, which graph correctly shows [R]/[R]0 and [P]/[R]0 against time?",
   "text_source": "source_pdf",
@@ -40,5 +40,5 @@
     "path": "data/figs/advc2.png",
     "description": "Figure from the source paper."
   },
-  "notes": "Options are graphs in the figure, not text; labels only. Check the figure against the answer C."
+  "notes": "Options are graphs in the figure, not text; labels only. Check the figure against the answer C. Was hard; set to medium on 2026-12-17 so only 2 questions use Config B. Checked 2026-12-17 (Claude Code): figure graph C levels at [R]/[R]0 = 0.8 and [P]/[R]0 = 0.2, as the steps derive for kb = 4kf. Answer C. Owner sign-off pending."
 }

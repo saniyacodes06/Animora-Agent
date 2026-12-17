@@ -1,7 +1,7 @@
 {
   "set": {
     "name": "jee_12",
-    "description": "Working set: 4 JEE Advanced + 8 JEE Main questions, 6 per config, 4 per subject.",
+    "description": "Working set: 4 JEE Advanced + 8 JEE Main questions, 10 in Config A and 2 in Config B, 4 per subject.",
     "sources": [
       "JEE Main 2nd Apr 2026 Shift 1",
       "JEE Advanced 2026 Paper 1"
@@ -21,20 +21,20 @@
     },
     "configs": {
       "A": [
+        "chemistry_Adv11",
+        "chemistry_Adv14",
         "chemistry_Main11",
         "chemistry_Main12",
+        "maths_Main1",
         "maths_Main2",
         "maths_Main3",
         "physics_Main7",
+        "physics_Main8",
         "physics_Main9"
       ],
       "B": [
-        "chemistry_Adv11",
-        "chemistry_Adv14",
         "maths_Adv1",
-        "maths_Main1",
-        "physics_Adv7",
-        "physics_Main8"
+        "physics_Adv7"
       ]
     },
     "dropped_from_15": [
@@ -51,7 +51,7 @@
       "question_number": 2,
       "subject": "chemistry",
       "exam": "advanced",
-      "difficulty": "hard",
+      "difficulty": "medium",
       "difficulty_source": "human",
       "text": "For a reversible reaction R ⇌ P, both steps are first-order elementary reactions with kf and kb. At t = 0, [R] = [R]0 and [P] = 0. If kb = 4kf, which graph correctly shows [R]/[R]0 and [P]/[R]0 against time?",
       "text_source": "source_pdf",
@@ -87,7 +87,7 @@
         "path": "data/figs/advc2.png",
         "description": "Figure from the source paper."
       },
-      "notes": "Options are graphs in the figure, not text; labels only. Check the figure against the answer C."
+      "notes": "Options are graphs in the figure, not text; labels only. Check the figure against the answer C. Was hard; set to medium on 2026-12-17 so only 2 questions use Config B. Checked 2026-12-17 (Claude Code): figure graph C levels at [R]/[R]0 = 0.8 and [P]/[R]0 = 0.2, as the steps derive for kb = 4kf. Answer C. Owner sign-off pending."
     },
     {
       "id": "chemistry_Adv14",
@@ -95,7 +95,7 @@
       "question_number": 9,
       "subject": "chemistry",
       "exam": "advanced",
-      "difficulty": "hard",
+      "difficulty": "medium",
       "difficulty_source": "human",
       "text": "Two cylinders, both fitted with frictionless pistons, are filled with mixtures of He and Ar gases. In the first cylinder, the masses of He and Ar are m1 and m2, respectively. In the second cylinder, the masses of He and Ar are m2 and m1, respectively. The molar mass of Ar is 10 times the molar mass of He. The external pressure applied by the piston on the first cylinder needs to be 5 times that on the second cylinder so that the volume of the gas mixtures in both the cylinders are equal at the same temperature. Assuming He and Ar behave like ideal gases, the value of (m1/m2) is ____.",
       "text_source": "source_pdf",
@@ -116,7 +116,7 @@
         "path": null,
         "description": null
       },
-      "notes": ""
+      "notes": "Was hard; set to medium on 2026-12-17 so only 2 questions use Config B."
     },
     {
       "id": "chemistry_Main11",
@@ -260,7 +260,7 @@
       "question_number": 3,
       "subject": "maths",
       "exam": "main",
-      "difficulty": "hard",
+      "difficulty": "medium",
       "difficulty_source": "human",
       "text": "Let α, β ∈ ℝ be such that the system of linear equations\nx + 2y + z = 5,    2x + y + αz = 5,    8x + 4y + βz = 18\nhas no solution. Then β/α is equal to:",
       "text_source": "source_pdf",
@@ -298,7 +298,7 @@
         "path": null,
         "description": null
       },
-      "notes": ""
+      "notes": "Was hard; set to medium on 2026-12-17 so only 2 questions use Config B."
     },
     {
       "id": "maths_Main2",
@@ -438,7 +438,7 @@
         "path": "data/figs/adv_p3.png",
         "description": "Figure from the source paper."
       },
-      "notes": "Figure shows a cylinder at a corner; step 2 geometry is hand-derived, verify."
+      "notes": "Figure shows a cylinder at a corner; step 2 geometry is hand-derived, verify. Checked 2026-12-17 (Claude Code): figure is a cylinder rolling off the edge of a block; re-derived (3/4)v^2 = (3/4)v0^2 + gR(1 - cos t) with v^2 = gR cos t, so cos t = 5/7 and v = sqrt(5gR/7). Contact holds at the start (v0^2 = gR/3 < gR). Answer B. Owner sign-off pending."
     },
     {
       "id": "physics_Main7",
@@ -491,7 +491,7 @@
       "question_number": 36,
       "subject": "physics",
       "exam": "main",
-      "difficulty": "hard",
+      "difficulty": "medium",
       "difficulty_source": "human",
       "text": "Two short electric dipoles A and B, with dipole moments p1 and p2, are placed with their axes mutually perpendicular, as shown in the figure. The resultant electric field at the point x makes an angle of 60° with the line joining O and x. Find p2/p1.",
       "text_source": "source_pdf",
@@ -529,7 +529,7 @@
         "path": "data/figs/q36.png",
         "description": "Figure from the source paper."
       },
-      "notes": ""
+      "notes": "Was hard; set to medium on 2026-12-17 so only 2 questions use Config B."
     },
     {
       "id": "physics_Main9",

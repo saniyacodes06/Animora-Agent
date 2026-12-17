@@ -44,5 +44,5 @@
     "path": "data/figs/adv_p3.png",
     "description": "Figure from the source paper."
   },
-  "notes": "Figure shows a cylinder at a corner; step 2 geometry is hand-derived, verify."
+  "notes": "Figure shows a cylinder at a corner; step 2 geometry is hand-derived, verify. Checked 2026-12-17 (Claude Code): figure is a cylinder rolling off the edge of a block; re-derived (3/4)v^2 = (3/4)v0^2 + gR(1 - cos t) with v^2 = gR cos t, so cos t = 5/7 and v = sqrt(5gR/7). Contact holds at the start (v0^2 = gR/3 < gR). Answer B. Owner sign-off pending."
 }
