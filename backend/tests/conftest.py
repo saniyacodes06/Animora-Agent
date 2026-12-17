@@ -21,7 +21,14 @@ def no_network(monkeypatch):
     def blocked(*_a, **_k):
         raise RuntimeError("network access is blocked in tests")
 
-    monkeypatch.setattr(socket.socket, "connect", blocked)
+    real_connect = socket.socket.connect
+
+    def connect(sock, address):  # Windows asyncio builds its self-pipe with a loopback socketpair
+        if isinstance(address, tuple) and address[0] in ("127.0.0.1", "::1"):
+            return real_connect(sock, address)
+        blocked()
+
+    monkeypatch.setattr(socket.socket, "connect", connect)
     monkeypatch.setattr(socket, "create_connection", blocked)
     monkeypatch.setattr(httpx.HTTPTransport, "handle_request", blocked)
     monkeypatch.setattr(httpx.AsyncHTTPTransport, "handle_async_request", blocked)
