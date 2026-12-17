@@ -1,0 +1,123 @@
+{
+  "voice": "en-IN-PrabhatNeural",
+  "total_seconds": 286.28,
+  "scenes": [
+    {
+      "id": "s01",
+      "start": 0.0,
+      "end": 22.4,
+      "seconds": 22.4,
+      "audio": [
+        "audio/b01.mp3"
+      ]
+    },
+    {
+      "id": "s02",
+      "start": 22.4,
+      "end": 42.21,
+      "seconds": 19.81,
+      "audio": [
+        "audio/b02.mp3"
+      ]
+    },
+    {
+      "id": "s03",
+      "start": 42.21,
+      "end": 68.83,
+      "seconds": 26.62,
+      "audio": [
+        "audio/b03.mp3"
+      ]
+    },
+    {
+      "id": "s04",
+      "start": 68.83,
+      "end": 93.89,
+      "seconds": 25.06,
+      "audio": [
+        "audio/b04.mp3"
+      ]
+    },
+    {
+      "id": "s05",
+      "start": 93.89,
+      "end": 117.3,
+      "seconds": 23.41,
+      "audio": [
+        "audio/b05.mp3"
+      ]
+    },
+    {
+      "id": "s06",
+      "start": 117.3,
+      "end": 140.92,
+      "seconds": 23.62,
+      "audio": [
+        "audio/b06.mp3"
+      ]
+    },
+    {
+      "id": "s07",
+      "start": 140.92,
+      "end": 167.21,
+      "seconds": 26.29,
+      "audio": [
+        "audio/b07.mp3"
+      ]
+    },
+    {
+      "id": "s08",
+      "start": 167.21,
+      "end": 191.15,
+      "seconds": 23.94,
+      "audio": [
+        "audio/b08.mp3"
+      ]
+    },
+    {
+      "id": "s09",
+      "start": 191.15,
+      "end": 213.74,
+      "seconds": 22.59,
+      "audio": [
+        "audio/b09.mp3"
+      ]
+    },
+    {
+      "id": "s10",
+      "start": 213.74,
+      "end": 233.72,
+      "seconds": 19.98,
+      "audio": [
+        "audio/b10.mp3"
+      ]
+    },
+    {
+      "id": "s11",
+      "start": 233.72,
+      "end": 257.51,
+      "seconds": 23.79,
+      "audio": [
+        "audio/b11.mp3"
+      ]
+    },
+    {
+      "id": "s12",
+      "start": 257.51,
+      "end": 264.55,
+      "seconds": 7.04,
+      "audio": [
+        "audio/b12.mp3"
+      ]
+    },
+    {
+      "id": "s13",
+      "start": 264.55,
+      "end": 286.28,
+      "seconds": 21.73,
+      "audio": [
+        "audio/b13.mp3"
+      ]
+    }
+  ]
+}

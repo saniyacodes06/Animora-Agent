@@ -1,0 +1,251 @@
+{
+  "question_id": "maths_Main2",
+  "target_seconds": 300,
+  "final_answer": {
+    "label": "D",
+    "value": null
+  },
+  "beats": [
+    {
+      "id": "b01",
+      "kind": "hook",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "on_screen": "The trap",
+      "narration": "Most students get this question wrong. And it's not because the maths is hard. There's one tiny trap hiding in it. Can you spot it before I do?",
+      "word_count": 28
+    },
+    {
+      "id": "b02",
+      "kind": "hook",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "on_screen": "The question",
+      "narration": "Here's the question. An ellipse, x squared over a squared plus y squared over b squared equals 1, passes through the point 4 comma 3. Its eccentricity is root 5 over 3. Find the length of its latus rectum.",
+      "word_count": 39
+    },
+    {
+      "id": "b03",
+      "kind": "setup",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "on_screen": "Easy to miss",
+      "narration": "Wait. There's one more detail, and it's very easy to miss. a is less than b. Hold on to that. It's the whole trap.",
+      "word_count": 24
+    },
+    {
+      "id": "b04",
+      "kind": "setup",
+      "visual": "answer_reveal",
+      "step_ref": null,
+      "formula_refs": [],
+      "on_screen": "The options",
+      "narration": "Four options. A, 4 root 5 by 3. B, 2 root 5. C, 7 root 5 by 3. And D, 8 root 5 by 3.",
+      "word_count": 25
+    },
+    {
+      "id": "b05",
+      "kind": "answer",
+      "visual": "answer_reveal",
+      "step_ref": null,
+      "formula_refs": [],
+      "on_screen": "D: 8√5/3",
+      "narration": "Let me save you the suspense. The answer is D. 8 root 5 over 3. So the real question is, why? And why do so many people land on something else?",
+      "word_count": 31
+    },
+    {
+      "id": "b06",
+      "kind": "check",
+      "visual": "equation_build",
+      "step_ref": null,
+      "formula_refs": [],
+      "on_screen": "The usual mistake",
+      "narration": "Here's the usual mistake. Most of us remember the formulas for a standard ellipse, where a is the bigger one. There, e squared equals 1 minus b squared over a squared.",
+      "word_count": 31
+    },
+    {
+      "id": "b07",
+      "kind": "check",
+      "visual": "equation_build",
+      "step_ref": null,
+      "formula_refs": [],
+      "on_screen": "Try it here",
+      "narration": "Try that here. b squared over a squared is bigger than 1. So e squared comes out... negative! That's impossible. The formula is telling us something. We picked the wrong axis.",
+      "word_count": 31
+    },
+    {
+      "id": "b08",
+      "kind": "setup",
+      "visual": "ellipse",
+      "step_ref": null,
+      "formula_refs": [],
+      "on_screen": "A tall ellipse",
+      "narration": "So picture it. With a less than b, the bigger number sits under y squared. The ellipse stands tall, stretched along the y axis. Now b is the semi-major axis, not a.",
+      "word_count": 32
+    },
+    {
+      "id": "b09",
+      "kind": "step",
+      "visual": "equation_build",
+      "step_ref": 1,
+      "formula_refs": [],
+      "on_screen": "Step 1: use the point",
+      "narration": "Step 1. The point 4 comma 3 sits on the ellipse. And every point on a curve must satisfy its equation. So we plug it in. 4 squared is 16. 3 squared is 9.",
+      "word_count": 34
+    },
+    {
+      "id": "b10",
+      "kind": "step",
+      "visual": "equation_build",
+      "step_ref": 1,
+      "formula_refs": [],
+      "on_screen": "Equation (1)",
+      "narration": "That gives our first equation. 16 over a squared, plus 9 over b squared, equals 1. One equation, two unknowns. We need one more.",
+      "word_count": 24
+    },
+    {
+      "id": "b11",
+      "kind": "step",
+      "visual": "equation_build",
+      "step_ref": 2,
+      "formula_refs": [],
+      "on_screen": "Step 2: eccentricity",
+      "narration": "Step 2. The eccentricity gives us the second one. Remember, for any ellipse, e is less than 1. For a tall ellipse, the smaller one goes on top. e squared equals 1 minus a squared over b squared.",
+      "word_count": 38
+    },
+    {
+      "id": "b12",
+      "kind": "step",
+      "visual": "equation_build",
+      "step_ref": 2,
+      "formula_refs": [],
+      "on_screen": "Equation (2)",
+      "narration": "Square root 5 over 3 and you get 5 over 9. Now write 1 as 9 over 9. Take away 5 over 9, and 4 over 9 is left. So a squared over b squared is 4 over 9.",
+      "word_count": 39
+    },
+    {
+      "id": "b13",
+      "kind": "step",
+      "visual": "text_card",
+      "step_ref": 2,
+      "formula_refs": [],
+      "on_screen": "Notice",
+      "narration": "Notice what that means. a squared is just four ninths of b squared. Once we know b, we know a.",
+      "word_count": 20
+    },
+    {
+      "id": "b14",
+      "kind": "step",
+      "visual": "equation_build",
+      "step_ref": 3,
+      "formula_refs": [],
+      "on_screen": "Step 3: combine them",
+      "narration": "Step 3. Put that into the first equation. 16 over a squared becomes 16 times 9 over 4 b squared. That's thirty six over b squared.",
+      "word_count": 26
+    },
+    {
+      "id": "b15",
+      "kind": "step",
+      "visual": "equation_build",
+      "step_ref": 3,
+      "formula_refs": [],
+      "on_screen": "Solve for b²",
+      "narration": "Add the 9 over b squared. Thirty six plus nine is forty five, so 45 over b squared equals 1. That means b squared is 45.",
+      "word_count": 26
+    },
+    {
+      "id": "b16",
+      "kind": "step",
+      "visual": "number_line",
+      "step_ref": 3,
+      "formula_refs": [],
+      "on_screen": "a² and b²",
+      "narration": "And a squared is four ninths of 45, which is 20. So a squared is 20, and b squared is 45. b is bigger, just like the question promised.",
+      "word_count": 29
+    },
+    {
+      "id": "b17",
+      "kind": "check",
+      "visual": "equation_build",
+      "step_ref": 3,
+      "formula_refs": [],
+      "on_screen": "Quick check",
+      "narration": "Quick sanity check with the point. 16 over 20 is 4 over 5. 9 over 45 is 1 over 5. Together, exactly 1. It fits. In an exam, this check takes ten seconds, and it can save you a wrong answer.",
+      "word_count": 41
+    },
+    {
+      "id": "b18",
+      "kind": "step",
+      "visual": "ellipse",
+      "step_ref": 4,
+      "formula_refs": [],
+      "on_screen": "The latus rectum",
+      "narration": "Step 4, the latus rectum. It's the chord through the focus, cutting straight across the ellipse. Since this ellipse stands tall, the chord runs sideways.",
+      "word_count": 25
+    },
+    {
+      "id": "b19",
+      "kind": "step",
+      "visual": "equation_build",
+      "step_ref": 4,
+      "formula_refs": [],
+      "on_screen": "Step 4: the formula",
+      "narration": "For a tall ellipse, its length is 2 a squared over b. Not 2 b squared over a. See it? That swap is the trap, again.",
+      "word_count": 26
+    },
+    {
+      "id": "b20",
+      "kind": "step",
+      "visual": "equation_build",
+      "step_ref": 4,
+      "formula_refs": [],
+      "on_screen": "Plug in",
+      "narration": "Plug in. 2 times 20 is 40, over root 45. And root 45 is 3 root 5. So we have 40 over 3 root 5.",
+      "word_count": 25
+    },
+    {
+      "id": "b21",
+      "kind": "step",
+      "visual": "equation_build",
+      "step_ref": 4,
+      "formula_refs": [],
+      "on_screen": "Simplify",
+      "narration": "Multiply the top and the bottom by root 5. That's 40 root 5 over fifteen, which simplifies to 8 root 5 over 3. Option D.",
+      "word_count": 25
+    },
+    {
+      "id": "b22",
+      "kind": "check",
+      "visual": "grid_table",
+      "step_ref": null,
+      "formula_refs": [],
+      "on_screen": "Why A is a trap",
+      "narration": "And here's why option A catches so many people. Examiners put it there on purpose. 4 root 5 by 3 is exactly half of our answer. That's a squared over b. Just half the chord. Forget the 2, and boom, you pick A.",
+      "word_count": 43
+    },
+    {
+      "id": "b23",
+      "kind": "recap",
+      "visual": "equation_build",
+      "step_ref": null,
+      "formula_refs": [],
+      "on_screen": "The whole method",
+      "narration": "Let's stack it all up. The point gives equation 1. The eccentricity, with the small one on top, gives equation 2. Solve them to get 20 and 45. Then 2 a squared over b.",
+      "word_count": 34
+    },
+    {
+      "id": "b24",
+      "kind": "recap",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "on_screen": "Your turn",
+      "narration": "Now your turn. Keep everything the same, but say a is greater than b. Which formulas flip, and what is the latus rectum now? Try it, and I'll see you in the next one.",
+      "word_count": 34
+    }
+  ],
+  "config": "A"
+}

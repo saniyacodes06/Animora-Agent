@@ -1,0 +1,453 @@
+{
+  "question_id": "maths_Main2",
+  "scenes": [
+    {
+      "id": "s01",
+      "beat_ids": [
+        "b01"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "The question",
+        "body": "An ellipse x²/a² + y²/b² = 1, with a < b, passes through (4, 3) and has eccentricity √5/3.\nFind the length of its latus rectum."
+      },
+      "duration_hint_seconds": 22.04
+    },
+    {
+      "id": "s02",
+      "beat_ids": [
+        "b02"
+      ],
+      "template": "grid_table",
+      "params": {
+        "title": "The options",
+        "header": [
+          "Option",
+          "Length"
+        ],
+        "rows": [
+          [
+            "A",
+            "4√5/3"
+          ],
+          [
+            "B",
+            "2√5"
+          ],
+          [
+            "C",
+            "7√5/3"
+          ],
+          [
+            "D",
+            "8√5/3"
+          ]
+        ]
+      },
+      "duration_hint_seconds": 18.78
+    },
+    {
+      "id": "s03",
+      "beat_ids": [
+        "b03"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Which axis is major?",
+        "lines": [
+          "\\frac{x^2}{a^2}+\\frac{y^2}{b^2}=1",
+          "a<b \\Rightarrow b^2>a^2",
+          "\\text{major axis along } y"
+        ]
+      },
+      "duration_hint_seconds": 24.49
+    },
+    {
+      "id": "s04",
+      "beat_ids": [
+        "b04"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Step 1: use the point (4, 3)",
+        "lines": [
+          "\\frac{4^2}{a^2}+\\frac{3^2}{b^2}=1",
+          "\\frac{16}{a^2}+\\frac{9}{b^2}=1 \\qquad (1)"
+        ]
+      },
+      "duration_hint_seconds": 23.27
+    },
+    {
+      "id": "s05",
+      "beat_ids": [
+        "b05"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Step 2: eccentricity",
+        "lines": [
+          "e^2=1-\\frac{a^2}{b^2}",
+          "e=\\frac{\\sqrt{5}}{3} \\Rightarrow e^2=\\frac{5}{9}",
+          "1-\\frac{a^2}{b^2}=\\frac{5}{9}"
+        ]
+      },
+      "duration_hint_seconds": 20.41
+    },
+    {
+      "id": "s06",
+      "beat_ids": [
+        "b06"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Why 4/9?",
+        "lines": [
+          "\\frac{a^2}{b^2}=\\frac{9}{9}-\\frac{5}{9}=\\frac{4}{9}",
+          "a^2=\\frac{4}{9}\\,b^2 \\qquad (2)"
+        ]
+      },
+      "duration_hint_seconds": 20.82
+    },
+    {
+      "id": "s07",
+      "beat_ids": [
+        "b07"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Step 3: solve (1) and (2)",
+        "lines": [
+          "\\frac{16}{a^2}=\\frac{16\\cdot 9}{4b^2}=\\frac{36}{b^2}",
+          "\\frac{36}{b^2}+\\frac{9}{b^2}=\\frac{45}{b^2}=1"
+        ]
+      },
+      "duration_hint_seconds": 24.9
+    },
+    {
+      "id": "s08",
+      "beat_ids": [
+        "b08"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Values, and a quick check",
+        "lines": [
+          "b^2=45, \\quad a^2=\\frac{4}{9}\\cdot 45=20",
+          "\\frac{16}{20}+\\frac{9}{45}=\\frac{4}{5}+\\frac{1}{5}=1"
+        ]
+      },
+      "duration_hint_seconds": 21.63
+    },
+    {
+      "id": "s09",
+      "beat_ids": [
+        "b09"
+      ],
+      "template": "graph_line",
+      "params": {
+        "title": "The ellipse",
+        "x_label": "x",
+        "y_label": "y",
+        "x_range": [
+          -6,
+          6
+        ],
+        "y_range": [
+          -8,
+          8
+        ],
+        "equal_aspect": true,
+        "curves": [
+          {
+            "label": "ellipse",
+            "points": [
+              [
+                3.162,
+                -4.743
+              ],
+              [
+                3.548,
+                -4.084
+              ],
+              [
+                3.873,
+                -3.354
+              ],
+              [
+                4.132,
+                -2.567
+              ],
+              [
+                4.32,
+                -1.736
+              ],
+              [
+                4.434,
+                -0.876
+              ],
+              [
+                4.472,
+                0.0
+              ],
+              [
+                4.434,
+                0.876
+              ],
+              [
+                4.32,
+                1.736
+              ],
+              [
+                4.132,
+                2.567
+              ],
+              [
+                3.873,
+                3.354
+              ],
+              [
+                3.548,
+                4.084
+              ],
+              [
+                3.162,
+                4.743
+              ],
+              [
+                2.722,
+                5.322
+              ],
+              [
+                2.236,
+                5.809
+              ],
+              [
+                1.711,
+                6.198
+              ],
+              [
+                1.157,
+                6.48
+              ],
+              [
+                0.584,
+                6.651
+              ],
+              [
+                0.0,
+                6.708
+              ],
+              [
+                -0.584,
+                6.651
+              ],
+              [
+                -1.157,
+                6.48
+              ],
+              [
+                -1.711,
+                6.198
+              ],
+              [
+                -2.236,
+                5.809
+              ],
+              [
+                -2.722,
+                5.322
+              ],
+              [
+                -3.162,
+                4.743
+              ],
+              [
+                -3.548,
+                4.084
+              ],
+              [
+                -3.873,
+                3.354
+              ],
+              [
+                -4.132,
+                2.567
+              ],
+              [
+                -4.32,
+                1.736
+              ],
+              [
+                -4.434,
+                0.876
+              ],
+              [
+                -4.472,
+                0.0
+              ],
+              [
+                -4.434,
+                -0.876
+              ],
+              [
+                -4.32,
+                -1.736
+              ],
+              [
+                -4.132,
+                -2.567
+              ],
+              [
+                -3.873,
+                -3.354
+              ],
+              [
+                -3.548,
+                -4.084
+              ],
+              [
+                -3.162,
+                -4.743
+              ],
+              [
+                -2.722,
+                -5.322
+              ],
+              [
+                -2.236,
+                -5.809
+              ],
+              [
+                -1.711,
+                -6.198
+              ],
+              [
+                -1.157,
+                -6.48
+              ],
+              [
+                -0.584,
+                -6.651
+              ],
+              [
+                -0.0,
+                -6.708
+              ],
+              [
+                0.584,
+                -6.651
+              ],
+              [
+                1.157,
+                -6.48
+              ],
+              [
+                1.711,
+                -6.198
+              ],
+              [
+                2.236,
+                -5.809
+              ],
+              [
+                2.722,
+                -5.322
+              ],
+              [
+                3.162,
+                -4.743
+              ]
+            ]
+          },
+          {
+            "label": "latus rectum",
+            "points": [
+              [
+                -2.981,
+                5
+              ],
+              [
+                2.981,
+                5
+              ]
+            ]
+          }
+        ]
+      },
+      "duration_hint_seconds": 21.63
+    },
+    {
+      "id": "s10",
+      "beat_ids": [
+        "b10"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Step 4: latus rectum",
+        "lines": [
+          "L=\\frac{2a^2}{b}",
+          "L=\\frac{2\\cdot 20}{\\sqrt{45}}=\\frac{40}{\\sqrt{45}}"
+        ]
+      },
+      "duration_hint_seconds": 21.22
+    },
+    {
+      "id": "s11",
+      "beat_ids": [
+        "b11"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Simplify",
+        "lines": [
+          "\\sqrt{45}=\\sqrt{9\\cdot 5}=3\\sqrt{5}",
+          "\\frac{40}{3\\sqrt{5}}\\cdot\\frac{\\sqrt{5}}{\\sqrt{5}}",
+          "=\\frac{40\\sqrt{5}}{15}=\\frac{8\\sqrt{5}}{3}"
+        ]
+      },
+      "duration_hint_seconds": 22.04
+    },
+    {
+      "id": "s12",
+      "beat_ids": [
+        "b12"
+      ],
+      "template": "answer_reveal",
+      "params": {
+        "title": "Answer",
+        "options": [
+          {
+            "label": "A",
+            "text": "4√5/3"
+          },
+          {
+            "label": "B",
+            "text": "2√5"
+          },
+          {
+            "label": "C",
+            "text": "7√5/3"
+          },
+          {
+            "label": "D",
+            "text": "8√5/3"
+          }
+        ],
+        "correct": "D"
+      },
+      "duration_hint_seconds": 6.94
+    },
+    {
+      "id": "s13",
+      "beat_ids": [
+        "b13"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Recap",
+        "body": "1. The point gives equation (1)\n2. Eccentricity gives equation (2)\n3. Solve: a² = 20, b² = 45\n4. a < b, so L = 2a²/b = 8√5/3"
+      },
+      "duration_hint_seconds": 19.59
+    }
+  ]
+}

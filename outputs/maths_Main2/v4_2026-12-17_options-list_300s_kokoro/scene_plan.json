@@ -1,0 +1,882 @@
+{
+  "question_id": "maths_Main2",
+  "scenes": [
+    {
+      "id": "s01",
+      "beat_ids": [
+        "b01"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "The trap",
+        "body": "One detail.\nOne trap."
+      },
+      "duration_hint_seconds": 11.43,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s02",
+      "beat_ids": [
+        "b02"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "The question",
+        "body": "Ellipse x²/a² + y²/b² = 1 passes through (4, 3).\nEccentricity is √5/3.\nFind the length of the latus rectum."
+      },
+      "duration_hint_seconds": 15.92,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s03",
+      "beat_ids": [
+        "b03"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Easy to miss",
+        "body": "a < b"
+      },
+      "duration_hint_seconds": 9.8,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s04",
+      "beat_ids": [
+        "b04",
+        "b05"
+      ],
+      "template": "answer_reveal",
+      "params": {
+        "title": "The options",
+        "options": [
+          {
+            "label": "A",
+            "text": "4√5/3"
+          },
+          {
+            "label": "B",
+            "text": "2√5"
+          },
+          {
+            "label": "C",
+            "text": "7√5/3"
+          },
+          {
+            "label": "D",
+            "text": "8√5/3"
+          }
+        ],
+        "correct": "D"
+      },
+      "duration_hint_seconds": 22.86,
+      "beat_starts": [
+        0.0,
+        10.2
+      ]
+    },
+    {
+      "id": "s05",
+      "beat_ids": [
+        "b06"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "The usual mistake",
+        "lines": [
+          "e^2=1-\\frac{b^2}{a^2}",
+          "\\text{(only true when } a>b\\text{)}"
+        ]
+      },
+      "duration_hint_seconds": 12.65,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s06",
+      "beat_ids": [
+        "b07"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Try it here",
+        "lines": [
+          "a<b \\Rightarrow \\frac{b^2}{a^2}>1",
+          "e^2=1-\\frac{b^2}{a^2}<0",
+          "\\text{impossible!}"
+        ]
+      },
+      "duration_hint_seconds": 12.65,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s07",
+      "beat_ids": [
+        "b08"
+      ],
+      "template": "graph_line",
+      "params": {
+        "title": "A tall ellipse",
+        "x_label": "x",
+        "y_label": "y",
+        "x_range": [
+          -6,
+          6
+        ],
+        "y_range": [
+          -8,
+          8
+        ],
+        "equal_aspect": true,
+        "curves": [
+          {
+            "label": "ellipse",
+            "points": [
+              [
+                3.162,
+                -4.743
+              ],
+              [
+                3.548,
+                -4.084
+              ],
+              [
+                3.873,
+                -3.354
+              ],
+              [
+                4.132,
+                -2.567
+              ],
+              [
+                4.32,
+                -1.736
+              ],
+              [
+                4.434,
+                -0.876
+              ],
+              [
+                4.472,
+                0.0
+              ],
+              [
+                4.434,
+                0.876
+              ],
+              [
+                4.32,
+                1.736
+              ],
+              [
+                4.132,
+                2.567
+              ],
+              [
+                3.873,
+                3.354
+              ],
+              [
+                3.548,
+                4.084
+              ],
+              [
+                3.162,
+                4.743
+              ],
+              [
+                2.722,
+                5.322
+              ],
+              [
+                2.236,
+                5.809
+              ],
+              [
+                1.711,
+                6.198
+              ],
+              [
+                1.157,
+                6.48
+              ],
+              [
+                0.584,
+                6.651
+              ],
+              [
+                0.0,
+                6.708
+              ],
+              [
+                -0.584,
+                6.651
+              ],
+              [
+                -1.157,
+                6.48
+              ],
+              [
+                -1.711,
+                6.198
+              ],
+              [
+                -2.236,
+                5.809
+              ],
+              [
+                -2.722,
+                5.322
+              ],
+              [
+                -3.162,
+                4.743
+              ],
+              [
+                -3.548,
+                4.084
+              ],
+              [
+                -3.873,
+                3.354
+              ],
+              [
+                -4.132,
+                2.567
+              ],
+              [
+                -4.32,
+                1.736
+              ],
+              [
+                -4.434,
+                0.876
+              ],
+              [
+                -4.472,
+                0.0
+              ],
+              [
+                -4.434,
+                -0.876
+              ],
+              [
+                -4.32,
+                -1.736
+              ],
+              [
+                -4.132,
+                -2.567
+              ],
+              [
+                -3.873,
+                -3.354
+              ],
+              [
+                -3.548,
+                -4.084
+              ],
+              [
+                -3.162,
+                -4.743
+              ],
+              [
+                -2.722,
+                -5.322
+              ],
+              [
+                -2.236,
+                -5.809
+              ],
+              [
+                -1.711,
+                -6.198
+              ],
+              [
+                -1.157,
+                -6.48
+              ],
+              [
+                -0.584,
+                -6.651
+              ],
+              [
+                -0.0,
+                -6.708
+              ],
+              [
+                0.584,
+                -6.651
+              ],
+              [
+                1.157,
+                -6.48
+              ],
+              [
+                1.711,
+                -6.198
+              ],
+              [
+                2.236,
+                -5.809
+              ],
+              [
+                2.722,
+                -5.322
+              ],
+              [
+                3.162,
+                -4.743
+              ]
+            ]
+          }
+        ]
+      },
+      "duration_hint_seconds": 13.06,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s08",
+      "beat_ids": [
+        "b09"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Step 1: use the point",
+        "lines": [
+          "x=4,\\ y=3",
+          "\\frac{4^2}{a^2}+\\frac{3^2}{b^2}=1"
+        ]
+      },
+      "duration_hint_seconds": 13.88,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s09",
+      "beat_ids": [
+        "b10"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Equation (1)",
+        "lines": [
+          "\\frac{16}{a^2}+\\frac{9}{b^2}=1 \\qquad (1)"
+        ]
+      },
+      "duration_hint_seconds": 9.8,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s10",
+      "beat_ids": [
+        "b11"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Step 2: eccentricity",
+        "lines": [
+          "\\text{tall ellipse: } e^2=1-\\frac{a^2}{b^2}"
+        ]
+      },
+      "duration_hint_seconds": 15.51,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s11",
+      "beat_ids": [
+        "b12"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Equation (2)",
+        "lines": [
+          "e^2=\\frac{5}{9}",
+          "\\frac{a^2}{b^2}=\\frac{9}{9}-\\frac{5}{9}",
+          "\\frac{a^2}{b^2}=\\frac{4}{9} \\qquad (2)"
+        ]
+      },
+      "duration_hint_seconds": 15.92,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s12",
+      "beat_ids": [
+        "b13"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Notice",
+        "body": "a² = (4/9) b²"
+      },
+      "duration_hint_seconds": 8.16,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s13",
+      "beat_ids": [
+        "b14"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Step 3: combine them",
+        "lines": [
+          "\\frac{16}{a^2}=\\frac{16\\cdot 9}{4b^2}=\\frac{36}{b^2}"
+        ]
+      },
+      "duration_hint_seconds": 10.61,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s14",
+      "beat_ids": [
+        "b15"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Solve for b²",
+        "lines": [
+          "\\frac{36}{b^2}+\\frac{9}{b^2}=\\frac{45}{b^2}=1",
+          "b^2=45"
+        ]
+      },
+      "duration_hint_seconds": 10.61,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s15",
+      "beat_ids": [
+        "b16"
+      ],
+      "template": "number_line",
+      "params": {
+        "title": "a² and b²",
+        "x_range": [
+          0,
+          50
+        ],
+        "marks": [
+          {
+            "value": 20,
+            "label": "a² = 20"
+          },
+          {
+            "value": 45,
+            "label": "b² = 45"
+          }
+        ]
+      },
+      "duration_hint_seconds": 11.84,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s16",
+      "beat_ids": [
+        "b17"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Quick check",
+        "lines": [
+          "\\frac{16}{20}+\\frac{9}{45}=\\frac{4}{5}+\\frac{1}{5}=1"
+        ]
+      },
+      "duration_hint_seconds": 16.73,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s17",
+      "beat_ids": [
+        "b18"
+      ],
+      "template": "graph_line",
+      "params": {
+        "title": "The latus rectum",
+        "x_label": "x",
+        "y_label": "y",
+        "x_range": [
+          -6,
+          6
+        ],
+        "y_range": [
+          -8,
+          8
+        ],
+        "equal_aspect": true,
+        "curves": [
+          {
+            "label": "ellipse",
+            "points": [
+              [
+                3.162,
+                -4.743
+              ],
+              [
+                3.548,
+                -4.084
+              ],
+              [
+                3.873,
+                -3.354
+              ],
+              [
+                4.132,
+                -2.567
+              ],
+              [
+                4.32,
+                -1.736
+              ],
+              [
+                4.434,
+                -0.876
+              ],
+              [
+                4.472,
+                0.0
+              ],
+              [
+                4.434,
+                0.876
+              ],
+              [
+                4.32,
+                1.736
+              ],
+              [
+                4.132,
+                2.567
+              ],
+              [
+                3.873,
+                3.354
+              ],
+              [
+                3.548,
+                4.084
+              ],
+              [
+                3.162,
+                4.743
+              ],
+              [
+                2.722,
+                5.322
+              ],
+              [
+                2.236,
+                5.809
+              ],
+              [
+                1.711,
+                6.198
+              ],
+              [
+                1.157,
+                6.48
+              ],
+              [
+                0.584,
+                6.651
+              ],
+              [
+                0.0,
+                6.708
+              ],
+              [
+                -0.584,
+                6.651
+              ],
+              [
+                -1.157,
+                6.48
+              ],
+              [
+                -1.711,
+                6.198
+              ],
+              [
+                -2.236,
+                5.809
+              ],
+              [
+                -2.722,
+                5.322
+              ],
+              [
+                -3.162,
+                4.743
+              ],
+              [
+                -3.548,
+                4.084
+              ],
+              [
+                -3.873,
+                3.354
+              ],
+              [
+                -4.132,
+                2.567
+              ],
+              [
+                -4.32,
+                1.736
+              ],
+              [
+                -4.434,
+                0.876
+              ],
+              [
+                -4.472,
+                0.0
+              ],
+              [
+                -4.434,
+                -0.876
+              ],
+              [
+                -4.32,
+                -1.736
+              ],
+              [
+                -4.132,
+                -2.567
+              ],
+              [
+                -3.873,
+                -3.354
+              ],
+              [
+                -3.548,
+                -4.084
+              ],
+              [
+                -3.162,
+                -4.743
+              ],
+              [
+                -2.722,
+                -5.322
+              ],
+              [
+                -2.236,
+                -5.809
+              ],
+              [
+                -1.711,
+                -6.198
+              ],
+              [
+                -1.157,
+                -6.48
+              ],
+              [
+                -0.584,
+                -6.651
+              ],
+              [
+                -0.0,
+                -6.708
+              ],
+              [
+                0.584,
+                -6.651
+              ],
+              [
+                1.157,
+                -6.48
+              ],
+              [
+                1.711,
+                -6.198
+              ],
+              [
+                2.236,
+                -5.809
+              ],
+              [
+                2.722,
+                -5.322
+              ],
+              [
+                3.162,
+                -4.743
+              ]
+            ]
+          },
+          {
+            "label": "latus rectum",
+            "points": [
+              [
+                -2.981,
+                5
+              ],
+              [
+                2.981,
+                5
+              ]
+            ]
+          }
+        ]
+      },
+      "duration_hint_seconds": 10.2,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s18",
+      "beat_ids": [
+        "b19"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Step 4: the formula",
+        "lines": [
+          "\\text{tall ellipse: } L=\\frac{2a^2}{b}",
+          "\\text{not } \\frac{2b^2}{a}"
+        ]
+      },
+      "duration_hint_seconds": 10.61,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s19",
+      "beat_ids": [
+        "b20"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Plug in",
+        "lines": [
+          "L=\\frac{2\\cdot 20}{\\sqrt{45}}=\\frac{40}{3\\sqrt{5}}"
+        ]
+      },
+      "duration_hint_seconds": 10.2,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s20",
+      "beat_ids": [
+        "b21"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Simplify",
+        "lines": [
+          "\\frac{40}{3\\sqrt{5}}\\cdot\\frac{\\sqrt{5}}{\\sqrt{5}}",
+          "=\\frac{40\\sqrt{5}}{15}",
+          "L=\\frac{8\\sqrt{5}}{3}"
+        ]
+      },
+      "duration_hint_seconds": 10.2,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s21",
+      "beat_ids": [
+        "b22"
+      ],
+      "template": "grid_table",
+      "params": {
+        "title": "Why A is a trap",
+        "header": [
+          "Formula",
+          "Value",
+          "Option"
+        ],
+        "rows": [
+          [
+            "a²/b (half chord)",
+            "4√5/3",
+            "A"
+          ],
+          [
+            "2a²/b (full chord)",
+            "8√5/3",
+            "D, correct"
+          ],
+          [
+            "2b²/a (wrong axis)",
+            "9√5",
+            "none"
+          ]
+        ]
+      },
+      "duration_hint_seconds": 17.55,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s22",
+      "beat_ids": [
+        "b23"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "The whole method",
+        "lines": [
+          "\\frac{16}{a^2}+\\frac{9}{b^2}=1",
+          "\\frac{a^2}{b^2}=\\frac{4}{9}",
+          "a^2=20,\\ b^2=45",
+          "L=\\frac{2a^2}{b}=\\frac{8\\sqrt{5}}{3}"
+        ]
+      },
+      "duration_hint_seconds": 13.88,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s23",
+      "beat_ids": [
+        "b24"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Your turn",
+        "body": "What if a > b?\nL = ?"
+      },
+      "duration_hint_seconds": 13.88,
+      "beat_starts": [
+        0.0
+      ]
+    }
+  ]
+}
