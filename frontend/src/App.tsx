@@ -14,7 +14,7 @@ export default function App() {
   const [questions, setQuestions] = useState<QuestionRow[]>([]);
   const [runs, setRuns] = useState<RunRow[]>([]);
   const [selected, setSelected] = useState<RunRef | null>(null);
-  const [fake, setFake] = useState(false);
+  const [fake, setFake] = useState(true); // no LLM calls until real testing starts
   const [error, setError] = useState<string | null>(null);
 
   const refresh = useCallback(async () => {

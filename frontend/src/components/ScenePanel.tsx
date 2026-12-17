@@ -40,8 +40,15 @@ export default function ScenePanel({ detail, onError }: Props) {
           title={canRender ? "" : "The scene plan must pass G2 first"}>
           {renders ? "Re-render" : "Render scenes"}
         </button>
-        {s.fake && <span className="muted"> Fake LLM: the plan uses text cards only.</span>}
+        {s.fake && <span className="muted"> Fake LLM: uses the hand-written script and plan in data/scripts/ when present, else placeholder cards.</span>}
       </p>
+
+      {renders?.preview && (
+        <>
+          <h4>Preview (all scenes joined, no audio yet)</h4>
+          <video controls width={720} src={api.renderUrl(s.question_id, s.run_id, "preview")} />
+        </>
+      )}
 
       {gates?.G2 && (
         <>

@@ -121,5 +121,5 @@ export interface RunDetail {
   gates: Gates | null;
   scene_plan: ScenePlan | null;
   original_scene_plan: ScenePlan | null;
-  renders: { scenes: RenderResult[]; render_fixes: Record<string, unknown> } | null;
+  renders: { scenes: RenderResult[]; render_fixes: Record<string, unknown>; preview?: string | null } | null;
 }
