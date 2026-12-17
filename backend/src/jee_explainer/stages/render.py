@@ -57,7 +57,8 @@ def scene_code(scene: dict[str, Any]) -> str:
         f"from jee_explainer.templates.scenes import {cls}\n\n\n"
         f"class Scene_{scene['id']}({cls}):\n"
         f"    params = json.loads({params!r})\n"
-        f"    duration = {float(scene['duration_hint_seconds'])!r}\n"
+        f"    seconds = {float(scene['duration_hint_seconds'])!r}\n"
+        f"    beat_starts = {[float(x) for x in scene.get('beat_starts') or [0.0]]!r}\n"
     )
 
 
