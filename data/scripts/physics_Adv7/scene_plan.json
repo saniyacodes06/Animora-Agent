@@ -1,0 +1,637 @@
+{
+  "scenes": [
+    {
+      "id": "s01",
+      "beat_ids": [
+        "b01"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "The trap",
+        "body": "Leaves at the corner?\nOr pivots first?"
+      },
+      "duration_hint_seconds": 15.92,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s02",
+      "beat_ids": [
+        "b02",
+        "b03"
+      ],
+      "template": "geometry",
+      "params": {
+        "title": "Pivot about the corner",
+        "items": [
+          {
+            "kind": "surface",
+            "points": [
+              [
+                -3,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                -0.9
+              ]
+            ]
+          },
+          {
+            "kind": "dot",
+            "id": "corner",
+            "at": [
+              0,
+              0
+            ],
+            "label": "corner",
+            "label_at": [
+              -0.75,
+              -0.45
+            ]
+          },
+          {
+            "kind": "circle",
+            "id": "cyl",
+            "center": [
+              -2,
+              1
+            ],
+            "radius": 1,
+            "spoke": true
+          },
+          {
+            "kind": "arrow",
+            "id": "v",
+            "from": [
+              -2,
+              1
+            ],
+            "to": [
+              -0.9,
+              1
+            ],
+            "role": "given",
+            "label": "v₀ = √(gR/3)"
+          },
+          {
+            "kind": "move",
+            "targets": [
+              "cyl",
+              "v"
+            ],
+            "by": [
+              2,
+              0
+            ]
+          },
+          {
+            "kind": "arc",
+            "id": "path",
+            "center": [
+              0,
+              0
+            ],
+            "radius": 1,
+            "start_deg": 90,
+            "end_deg": 30,
+            "dashed": true,
+            "role": "unknown",
+            "label": "centre's path",
+            "label_at": [
+              -1.1,
+              1.5
+            ],
+            "at_beat": 1
+          },
+          {
+            "kind": "rotate",
+            "targets": [
+              "cyl",
+              "v"
+            ],
+            "about": [
+              0,
+              0
+            ],
+            "degrees": -40
+          }
+        ]
+      },
+      "duration_hint_seconds": 31.02,
+      "beat_starts": [
+        0.0,
+        15.92
+      ]
+    },
+    {
+      "id": "s03",
+      "beat_ids": [
+        "b04",
+        "b05"
+      ],
+      "template": "answer_reveal",
+      "params": {
+        "title": "Options and answer",
+        "options": [
+          {
+            "label": "A",
+            "text": "0"
+          },
+          {
+            "label": "B",
+            "text": "√(5gR/7)"
+          },
+          {
+            "label": "C",
+            "text": "√(gR/15)"
+          },
+          {
+            "label": "D",
+            "text": "√(3gR/7)"
+          }
+        ],
+        "correct": "B"
+      },
+      "duration_hint_seconds": 25.31,
+      "beat_starts": [
+        0.0,
+        12.65
+      ]
+    },
+    {
+      "id": "s04",
+      "beat_ids": [
+        "b06"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Energy problem",
+        "body": "Speed does not stay v0\nCentre drops, gravity acts"
+      },
+      "duration_hint_seconds": 13.06,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s05",
+      "beat_ids": [
+        "b07"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Step 1: kinetic energy",
+        "lines": [
+          "I = \\frac{mR^2}{2}, \\; \\omega = \\frac{v}{R}",
+          "KE = \\frac{3}{4} m v_0^2"
+        ]
+      },
+      "duration_hint_seconds": 15.51,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s06",
+      "beat_ids": [
+        "b08",
+        "b09"
+      ],
+      "template": "geometry",
+      "params": {
+        "title": "Start height and angle",
+        "items": [
+          {
+            "kind": "surface",
+            "points": [
+              [
+                -3,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                -0.9
+              ]
+            ]
+          },
+          {
+            "kind": "dot",
+            "id": "corner",
+            "at": [
+              0,
+              0
+            ]
+          },
+          {
+            "kind": "circle",
+            "id": "cyl",
+            "center": [
+              0,
+              1
+            ],
+            "radius": 1
+          },
+          {
+            "kind": "line",
+            "id": "rad",
+            "from": [
+              0,
+              0
+            ],
+            "to": [
+              0,
+              1
+            ],
+            "role": "given",
+            "label": "R",
+            "label_at": [
+              0,
+              1.3
+            ]
+          },
+          {
+            "kind": "line",
+            "id": "vert",
+            "from": [
+              0,
+              0
+            ],
+            "to": [
+              0,
+              1.5
+            ],
+            "dashed": true,
+            "at_beat": 1
+          },
+          {
+            "kind": "rotate",
+            "targets": [
+              "cyl",
+              "rad"
+            ],
+            "about": [
+              0,
+              0
+            ],
+            "degrees": -35
+          },
+          {
+            "kind": "angle",
+            "vertex": [
+              0,
+              0
+            ],
+            "from": [
+              0,
+              1
+            ],
+            "to": [
+              0.574,
+              0.819
+            ],
+            "role": "unknown",
+            "label": "θ"
+          },
+          {
+            "kind": "line",
+            "from": [
+              0.574,
+              0.819
+            ],
+            "to": [
+              0.574,
+              0
+            ],
+            "dashed": true,
+            "role": "unknown",
+            "label": "R cos θ"
+          }
+        ]
+      },
+      "duration_hint_seconds": 28.57,
+      "beat_starts": [
+        0.0,
+        14.29
+      ]
+    },
+    {
+      "id": "s07",
+      "beat_ids": [
+        "b10"
+      ],
+      "template": "graph_line",
+      "params": {
+        "title": "Height check",
+        "x_label": "θ",
+        "y_label": "Height / R",
+        "x_range": [
+          0,
+          1
+        ],
+        "y_range": [
+          0,
+          1
+        ],
+        "curves": [
+          {
+            "label": "R cos θ",
+            "points": [
+              [
+                0,
+                1
+              ],
+              [
+                0.2,
+                0.98
+              ],
+              [
+                0.4,
+                0.92
+              ],
+              [
+                0.6,
+                0.83
+              ],
+              [
+                0.8,
+                0.7
+              ],
+              [
+                1,
+                0.54
+              ]
+            ]
+          }
+        ]
+      },
+      "duration_hint_seconds": 12.65,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s08",
+      "beat_ids": [
+        "b11"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Step 3: energy conservation",
+        "lines": [
+          "\\frac{3}{4}v^2 + gR\\cos\\theta = \\frac{3}{4}v_0^2 + gR"
+        ]
+      },
+      "duration_hint_seconds": 15.92,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s09",
+      "beat_ids": [
+        "b12"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Using v0²",
+        "lines": [
+          "v_0^2 = \\frac{gR}{3}",
+          "\\frac{3}{4}v_0^2 = \\frac{gR}{4}",
+          "\\text{RHS} = \\frac{gR}{4} + gR"
+        ]
+      },
+      "duration_hint_seconds": 15.92,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s10",
+      "beat_ids": [
+        "b13"
+      ],
+      "template": "geometry",
+      "params": {
+        "title": "Step 4: contact lost",
+        "items": [
+          {
+            "kind": "surface",
+            "points": [
+              [
+                -3,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                -0.9
+              ]
+            ]
+          },
+          {
+            "kind": "circle",
+            "id": "cyl",
+            "center": [
+              0.7,
+              0.714
+            ],
+            "radius": 1
+          },
+          {
+            "kind": "line",
+            "from": [
+              0,
+              0
+            ],
+            "to": [
+              0.7,
+              0.714
+            ],
+            "dashed": true
+          },
+          {
+            "kind": "angle",
+            "vertex": [
+              0,
+              0
+            ],
+            "from": [
+              0,
+              1
+            ],
+            "to": [
+              0.7,
+              0.714
+            ],
+            "label": "θ"
+          },
+          {
+            "kind": "dot",
+            "at": [
+              0,
+              0
+            ],
+            "role": "result",
+            "label": "N = 0",
+            "label_at": [
+              -1.2,
+              -0.45
+            ]
+          },
+          {
+            "kind": "arrow",
+            "from": [
+              0.7,
+              0.714
+            ],
+            "to": [
+              0.7,
+              -0.75
+            ],
+            "role": "given",
+            "label": "mg"
+          },
+          {
+            "kind": "arrow",
+            "from": [
+              0.7,
+              0.714
+            ],
+            "to": [
+              0.07,
+              0.071
+            ],
+            "role": "unknown",
+            "label": "mg cos θ",
+            "label_at": [
+              -1.0,
+              0.45
+            ]
+          }
+        ]
+      },
+      "duration_hint_seconds": 15.92,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s11",
+      "beat_ids": [
+        "b14"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Circular motion condition",
+        "lines": [
+          "\\frac{m v^2}{R} = m g\\cos\\theta",
+          "v^2 = gR\\cos\\theta"
+        ]
+      },
+      "duration_hint_seconds": 14.69,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s12",
+      "beat_ids": [
+        "b15",
+        "b16"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Solving for cos θ",
+        "lines": [
+          "\\frac{3}{4}\\cos\\theta = \\frac{1}{4} + 1 - \\cos\\theta",
+          "\\frac{7}{4}\\cos\\theta = \\frac{5}{4}",
+          "\\cos\\theta = \\frac{5}{7}"
+        ]
+      },
+      "duration_hint_seconds": 29.39,
+      "beat_starts": [
+        0.0,
+        13.47
+      ]
+    },
+    {
+      "id": "s13",
+      "beat_ids": [
+        "b17"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Step 6: the speed",
+        "lines": [
+          "v^2 = gR\\cdot\\frac{5}{7}",
+          "v = \\sqrt{\\frac{5gR}{7}}"
+        ]
+      },
+      "duration_hint_seconds": 15.51,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s14",
+      "beat_ids": [
+        "b18"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Result: option B",
+        "body": "v = √(5gR/7)\nNot zero"
+      },
+      "duration_hint_seconds": 13.88,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s15",
+      "beat_ids": [
+        "b19"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Why not D or A",
+        "body": "D needs cos θ = 3/7\nWe found 5/7\nA means it stops: wrong"
+      },
+      "duration_hint_seconds": 15.92,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s16",
+      "beat_ids": [
+        "b20",
+        "b21"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Recap and challenge",
+        "body": "Energy + N = 0\ncos θ = 5/7\nTry a hoop: earlier or later?"
+      },
+      "duration_hint_seconds": 29.39,
+      "beat_starts": [
+        0.0,
+        16.33
+      ]
+    }
+  ],
+  "question_id": "physics_Adv7"
+}
