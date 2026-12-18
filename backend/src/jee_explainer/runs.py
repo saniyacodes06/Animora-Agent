@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import logging
 import re
+import shutil
 import subprocess
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -26,7 +27,7 @@ from .load import Question, load_set
 from .route import RouteDecision, price_table, route
 from .stages.render import RenderResult, render_scene, repair_render, with_context
 from .stages.scene_plan import finalize_scene, max_beat_words, repair_plan, split_beats, write_plan
-from .stages.voice import mux_scene, narrate
+from .stages.voice import mux_scene, narrate, probe_seconds
 from .stages.script import Settings, StageCall, StageFailed, repair_script, write_script
 
 log = logging.getLogger(__name__)
@@ -65,10 +66,14 @@ class Project:
     def questions(self) -> list[Question]:
         return load_set(self.data_dir, self.root)
 
-    def tts(self) -> dict[str, Any] | None:
-        """pipeline.yaml `tts` block (voice, rate, pause_seconds), or None to render without narration."""
+    def tts(self, language: str | None = None) -> dict[str, Any] | None:
+        """pipeline.yaml `tts` block (voice, rate, pause_seconds), or None to render without narration. A
+        narration language listed under tts.by_language (hi) uses its own engine and voice, whatever --voice says:
+        an English voice cannot read Hindi."""
         import yaml
-        tts = (yaml.safe_load((self.root / "config" / "pipeline.yaml").read_text()) or {}).get("tts")
+        tts = (yaml.safe_load((self.root / "config" / "pipeline.yaml").read_text(encoding="utf-8")) or {}).get("tts")
+        if tts and language in (tts.get("by_language") or {}):
+            return {**tts, **tts["by_language"][language]}
         return {**tts, "engine": self.tts_engine} if tts and self.tts_engine else tts
 
     def route(self, question: Question) -> RouteDecision:
@@ -191,13 +196,14 @@ def execute_run(run_dir: Path, question: Question, decision: RouteDecision, clie
     try:
         script, call = write_script(question, decision, client, settings)
         write_json(run_dir / "script.json", script)
-        issues = check_script(script, question, wps=settings.wps, tolerance=settings.tolerance)
+        lang = settings.for_language(script.get("language") if isinstance(script, dict) else None)
+        issues = check_script(script, question, wps=lang.wps, tolerance=settings.tolerance)
         gates["G1"]["before"] = [asdict(i) for i in issues]
         record(call, issues)
         if issues:  # one repair round only
             script, call = repair_script(script, issues, question, decision, client, settings)
             write_json(run_dir / "script_repair.json", script)
-            issues = check_script(script, question, wps=settings.wps, tolerance=settings.tolerance)
+            issues = check_script(script, question, wps=lang.wps, tolerance=settings.tolerance)
             gates["G1"]["after"] = [asdict(i) for i in issues]
             record(call, issues)
         final_answer = script.get("final_answer")
@@ -307,7 +313,9 @@ def execute_scene_plan(run_dir: Path, question: Question, decision: RouteDecisio
     gates = _read(run_dir / "gates.json") or {}
     if last_gate(gates, "G1") != []:
         raise ValueError(f"{run_dir.name}: the script has not passed G1, so it cannot be planned")
-    beats = split_beats(final_script(run_dir)["beats"], max_beat_words(settings))
+    script = final_script(run_dir)
+    settings = settings.for_language(script.get("language"))  # Hindi narration: Hindi words per second
+    beats = split_beats(script["beats"], max_beat_words(settings))
     write_json(run_dir / "beats.json", {"question_id": question["id"], "max_words_per_beat": max_beat_words(settings),
                                         "beats": beats})
     (run_dir / "scene_plan_repair.json").unlink(missing_ok=True)  # left by an earlier plan of this run
@@ -355,6 +363,18 @@ def subtitles(timeline: dict[str, Any], beats: list[dict[str, Any]], pause: floa
     stamp = lambda t: f"{int(t // 3600):02d}:{int(t % 3600 // 60):02d}:{int(t % 60):02d},{int(t * 1000 % 1000):03d}"  # noqa: E731
     cues = []
     for s in timeline["scenes"]:
+        if s.get("words"):  # the voice gave word timings: a cue per sentence (long ones split at a comma),
+            sentence: list[list[Any]] = []  # from its first word to its last
+            for w in s["words"]:
+                sentence.append(w)
+                end = str(w[0])[-1:]  # Kokoro may give "R." as one token
+                if (end and end in ".?!") or (end == "," and len(sentence) >= 8) or w is s["words"][-1]:
+                    text = "".join(f"{x[0]}{x[3]}" for x in sentence).strip()
+                    if text:
+                        a, b = s["start"] + float(sentence[0][1]), s["start"] + float(sentence[-1][2])
+                        cues.append(f"{len(cues) + 1}\n{stamp(a)} --> {stamp(b)}\n{text}\n")
+                    sentence = []
+            continue
         ids = [Path(a).stem for a in s["audio"]]
         edges = [s["start"] + b for b in s["beat_starts"]] + [s["end"]]
         for i, bid in enumerate(ids):
@@ -386,9 +406,10 @@ def write_preview(run_dir: Path, results: list[RenderResult], timeline: dict[str
         paths = voiced
         try:
             (run_dir / "renders" / "preview.srt").write_text(
-                subtitles(timeline, _read(run_dir / "beats.json")["beats"]), encoding="utf-8")
+                subtitles(_actual_times(timeline, paths), _read(run_dir / "beats.json")["beats"]), encoding="utf-8")
         except (OSError, KeyError, TypeError) as e:
             log.warning("subtitles %s failed: %s", run_dir.name, e)
+            (run_dir / "renders" / "preview.srt").unlink(missing_ok=True)  # never ship an older run's subtitles
     listing = run_dir / "renders" / "preview.txt"
     listing.write_text("".join(f"file '{p.as_posix()}'\n" for p in paths), encoding="utf-8")
     out = run_dir / "renders" / "preview.mp4"
@@ -401,7 +422,45 @@ def write_preview(run_dir: Path, results: list[RenderResult], timeline: dict[str
     if proc.returncode != 0 or not out.exists():
         log.warning("preview %s failed: %s", run_dir.name, (proc.stderr or "")[-500:])
         return None
+    if timeline:
+        try:
+            finish(out, run_dir / "renders" / "preview.srt")
+        except (OSError, ValueError, KeyError, subprocess.SubprocessError) as e:
+            log.warning("loudnorm/subtitle track %s failed, preview kept as is: %s", run_dir.name, e)
     return str(out)
+
+
+def _actual_times(timeline: dict[str, Any], videos: list[Path]) -> dict[str, Any]:
+    """Scene starts from the rendered videos' real lengths: a scene a few frames longer than its narration
+    would otherwise shift every later subtitle. Keeps the planned times if a video cannot be measured."""
+    try:
+        real = {p.stem: probe_seconds(p) for p in videos}
+        t, scenes = 0.0, []
+        for s in timeline["scenes"]:
+            scenes.append({**s, "start": round(t, 3), "end": round(t + real[s["id"]], 3)})
+            t += real[s["id"]]
+    except (OSError, KeyError, ValueError, subprocess.SubprocessError):
+        return timeline
+    return {**timeline, "scenes": scenes}
+
+
+LOUD = "loudnorm=I=-14:TP=-1.5:LRA=11"  # YouTube -14 LUFS; -1.5 so AAC overshoot stays under -1 dBTP
+
+
+def finish(video: Path, srt: Path) -> None:
+    """Two-pass loudnorm to -14 LUFS, plus the .srt as a soft subtitle track. Video stream copied."""
+    probe = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(video), "-af", LOUD + ":print_format=json",
+                            "-vn", "-f", "null", "-"], capture_output=True, text=True, timeout=300, check=True)
+    m = json.loads(probe.stderr[probe.stderr.rindex("{"):probe.stderr.rindex("}") + 1])
+    second = (f"{LOUD}:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}"
+              f":measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true")
+    subs = ["-i", str(srt), "-map", "1:s", "-c:s", "mov_text", "-metadata:s:s:0", "language=eng"] \
+        if srt.exists() else []
+    tmp = video.with_suffix(".tmp.mp4")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(video), *subs[:2], "-map", "0:v", "-map", "0:a",
+                    *subs[2:], "-c:v", "copy", "-af", second, "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
+                    "-movflags", "+faststart", str(tmp)], capture_output=True, text=True, timeout=600, check=True)
+    tmp.replace(video)
 
 
 def write_stills(run_dir: Path, results: list[RenderResult]) -> None:
@@ -430,6 +489,13 @@ def _latex_fallback(scene: dict[str, Any], result: RenderResult, run_dir: Path, 
     note = {"target": scene["id"], "problem": f"LaTeX line(s) {bad} did not compile; shown as plain text",
             "fix_hint": "Correct the LaTeX in scene_plan.json and render again"}
     return render_scene(patched, run_dir, cache_dir, settings, run), note
+
+
+def layout_issues(results: list[RenderResult]) -> list[dict[str, str]]:
+    """Overlaps found in each scene's settled frame. Reported, not blocking: the video still joins."""
+    return [{"target": r.scene_id, "problem": "layout: " + "; ".join(r.layout),
+             "fix_hint": f"See qc/{r.scene_id}_final.png; shorten text or move a label (label_at)"}
+            for r in results if r.ok and r.layout]
 
 
 def execute_stills(run_dir: Path, settings: Settings, cache_dir: Path, run: Any = subprocess.run) -> list[RenderResult]:
@@ -471,7 +537,8 @@ def execute_render(run_dir: Path, question: Question, decision: RouteDecision, c
             write_json(run_dir / "timeline.json", timeline)
             fit = {s["id"]: s for s in timeline["scenes"]}
             plan = {**plan, "scenes": [{**s, "duration_hint_seconds": fit[s["id"]]["seconds"],
-                                        "beat_starts": fit[s["id"]]["beat_starts"]} for s in plan["scenes"]]}
+                                        "beat_starts": fit[s["id"]]["beat_starts"],
+                                        "words": fit[s["id"]].get("words")} for s in plan["scenes"]]}
         plan = {**plan, "scenes": with_context(plan["scenes"], beats)}
         # Scenes are independent manim processes: render them at once, then repair failures one by one
         with ThreadPoolExecutor(max_workers=max(1, settings.render_workers)) as pool:
@@ -507,7 +574,8 @@ def execute_render(run_dir: Path, question: Question, decision: RouteDecision, c
         failed = [r for r in results if not r.ok]
         status = "ok" if not failed else "needs_review"
         final_issues = [{"target": r.scene_id, "problem": "render failed: " + (r.error or "").strip()[-300:],
-                         "fix_hint": f"See logs/render/{r.scene_id}.log"} for r in failed] + latex_notes
+                         "fix_hint": f"See logs/render/{r.scene_id}.log"} for r in failed] + latex_notes \
+            + layout_issues(results)
     except Exception as e:
         log.exception("render %s failed", run_dir.name)
         status, final_issues = "failed", _failure(e)
@@ -543,12 +611,13 @@ def render_question(project: Project, question: Question, *, run_id: str | None 
         failed = [r for r in results if not r.ok]
         return {**(_read(run_dir / "run_summary.json") or {}), "status": "ok" if not failed else "needs_review",
                 "issues": [{"target": r.scene_id, "problem": "still failed: " + (r.error or "")[-300:],
-                            "fix_hint": f"See logs/render/{r.scene_id}.log"} for r in failed],
+                            "fix_hint": f"See logs/render/{r.scene_id}.log"} for r in failed] + layout_issues(results),
                 "stills": [str(run_dir / "qc" / f"{r.scene_id}_final.png") for r in results if r.ok]}
     client = make_client(project, question, settings, fake, run_dir)
     load_env(project.root)  # backend/.env: Gemini keys and Google credentials for the voice
-    return execute_render(run_dir, question, decision, client, settings, project.runs_dir / "_cache" / "render",
-                          tts=project.tts())
+    language = (final_script(run_dir) or {}).get("language")
+    return execute_render(run_dir, question, decision, client, settings.for_language(language),
+                          project.runs_dir / "_cache" / "render", tts=project.tts(language))
 
 
 def _read(path: Path) -> Any:
@@ -595,3 +664,72 @@ def summary_table(summaries: list[dict[str, Any]]) -> str:
     lines.append(f"| **total** | | | {sum(s['total_calls'] for s in summaries)} | {usd:.6f} | {inr:.4f} | "
                  f"{sum(s['total_seconds'] for s in summaries):.1f} | |")
     return "\n".join(lines) + "\n"
+
+
+# ---- make: one command from question record to archived video ----
+
+def prepare_question(project: Project, question: Question, attempts: int = 3) -> tuple[Path | None, str]:
+    """A run whose script passed G1 and whose scene plan passed G2: the newest such run if there is one,
+    else a new one. The script comes from data/scripts/<id>/ when saved there (hand-written, or an LLM output
+    kept for reuse), else from the model. A gate that still fails after its one repair round gets a fresh
+    model call (not the cached answer), up to `attempts` in all."""
+    qid = question["id"]
+    base = project.runs_dir / qid
+    for run_dir in sorted(base.glob("*/"), reverse=True) if base.is_dir() else []:
+        gates = _read(run_dir / "gates.json")
+        if last_gate(gates, "G1") == [] and last_gate(gates, "G2") == []:
+            return run_dir, "reused"
+    fake = (project.root / "data" / "scripts" / qid / "script.json").is_file()
+    if not fake and project.settings().locked:
+        return None, "LLM calls are locked and data/scripts has no saved script for this question"
+    tries = 1 if fake else attempts  # saved files give the same answer every time
+    summary: dict[str, Any] = {}
+    for i in range(tries):
+        summary = run_question(project if i == 0 else replace(project, llm_cache=False), question, fake=fake)
+        if summary["status"] == "ok":
+            break
+    else:
+        return None, f"script failed G1 after {tries} tries: {_first_issue(summary)}"
+    run_id = summary["run_id"]
+    for i in range(tries):
+        summary = plan_question(project if i == 0 else replace(project, llm_cache=False), question,
+                                run_id=run_id, fake=fake)
+        if summary["status"] == "ok":
+            return base / run_id, "written" if fake else "model"
+    return None, f"scene plan failed G2 after {tries} tries: {_first_issue(summary)}"
+
+
+def _first_issue(summary: dict[str, Any]) -> str:
+    issues = summary.get("issues") or [{}]
+    return str(issues[0].get("problem", "unknown")).splitlines()[0][:200]
+
+
+def archive(project: Project, run_dir: Path, summary: dict[str, Any]) -> Path:
+    """Copy a finished video to outputs/<id>/<date>_<run id>/ with its subtitles, timeline, stills and notes, and
+    add a line to outputs/MADE.md (the list `make` keeps; VIDEOS.md is the hand-written history)."""
+    qid = run_dir.parent.name
+    out = project.root / "outputs" / qid / f"{datetime.now():%Y-%m-%d}_{run_dir.name}"
+    (out / "stills").mkdir(parents=True, exist_ok=True)
+    for src, dst in [("renders/preview.mp4", "video.mp4"), ("renders/preview.srt", "video.srt"),
+                     ("timeline.json", "timeline.json"), ("script.json", "script.json"),
+                     ("scene_plan.json", "scene_plan.json")]:
+        if (run_dir / src).is_file():
+            shutil.copyfile(run_dir / src, out / dst)
+    for png in (run_dir / "qc").glob("*_final.png"):
+        shutil.copyfile(png, out / "stills" / png.name)
+    script = final_script(run_dir) or {}
+    seconds = (_read(run_dir / "timeline.json") or {}).get("total_seconds")
+    notes = [f"# {qid} ({run_dir.name}), made {datetime.now():%Y-%m-%d %H:%M}", "",
+             f"- Status: {summary['status']}; config {summary.get('config')}; narration {script.get('language', 'en')}",
+             f"- Length: {seconds} s; LLM cost: Rs {summary.get('total_cost_inr', 0):.2f}",
+             f"- Render: {summary.get('wall_seconds')} s"] + \
+            [f"- Issue [{i['target']}]: {i['problem'].splitlines()[0][:200]}" for i in summary.get("issues") or []]
+    (out / "NOTES.md").write_text("\n".join(notes) + "\n", encoding="utf-8")
+    made = project.root / "outputs" / "MADE.md"
+    if not made.is_file():
+        made.write_text("# Videos made by `make`\n\n| made | question | run | status | length s | issues | folder |\n"
+                        "|---|---|---|---|---|---|---|\n", encoding="utf-8")
+    with made.open("a", encoding="utf-8") as f:
+        f.write(f"| {datetime.now():%Y-%m-%d %H:%M} | {qid} | {run_dir.name} | {summary['status']} | {seconds} | "
+                f"{len(summary.get('issues') or [])} | {out.relative_to(project.root / 'outputs').as_posix()} |\n")
+    return out

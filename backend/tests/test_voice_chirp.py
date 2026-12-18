@@ -117,3 +117,25 @@ def test_gemini_out_of_quota_falls_back_to_chirp_for_the_whole_video(tmp_path, m
     timeline = narrate(tmp_path / "run", BEATS, PLAN, GEMINI_TTS, tmp_path / "cache")
     assert timeline["engine"] == "chirp" and len(chirp) == 2  # every beat by Chirp, not a mix
     assert {c[0] for c in gem} == {"k1", "k2"}  # each key tried, then dropped as spent
+
+
+def test_kokoro_word_timings_reach_the_timeline(tmp_path, monkeypatch):
+    import wave
+
+    from jee_explainer.stages import voice
+
+    def fake_kokoro(text, tts, tmp):
+        with wave.open(tmp, "wb") as w:  # 1 s of silence
+            w.setnchannels(1), w.setsampwidth(2), w.setframerate(24000)
+            w.writeframes(b"\0\0" * 24000)
+        return [[text.split()[0], 0.1, 0.4, " "], [".", 0.9, 1.0, ""]]
+
+    monkeypatch.setitem(voice.ENGINES, "kokoro", fake_kokoro)
+    beats = [{"id": "b01", "kind": "step", "narration": "One."}, {"id": "b02", "kind": "step", "narration": "Two."}]
+    plan = {"scenes": [{"id": "s01", "beat_ids": ["b01", "b02"]}]}
+    tts = {"engine": "kokoro", "voice": "af_heart", "pause_seconds": 0.5}
+    t = voice.narrate(tmp_path, beats, plan, tts, tmp_path / "cache")
+    assert t["scenes"][0]["words"] == [["One.", 0.1, 0.4, " "], [".", 0.9, 1.0, ""],
+                                       ["Two.", 1.1, 1.4, " "], [".", 1.9, 2.0, ""]]  # b02 starts at 1.0 s
+    again = voice.narrate(tmp_path, beats, plan, tts, tmp_path / "cache")  # from the cache, timings included
+    assert again["scenes"][0]["words"] == t["scenes"][0]["words"]

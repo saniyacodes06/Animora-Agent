@@ -91,3 +91,22 @@ def fallback(scene: dict[str, Any], tex_dir: Path) -> tuple[dict[str, Any], list
     bad = [i for i, line in enumerate(lines) if not compiles(line, tex_dir)]
     fixed = [as_text(line) if i in bad else line for i, line in enumerate(lines)]
     return {**scene, "params": {**scene["params"], "lines": fixed}}, bad
+
+
+def note_lhs(line: str) -> str:
+    """What a result names: its left side without spaces or a power, so r = ... replaces r^2 = ..."""
+    return re.sub(r"\^\{?\d\}?", "", line.split("=")[0].replace(" ", ""))
+
+
+def is_note(line: str) -> bool:
+    """A result worth keeping in the notebook panel: an equation that names something short (P = (2, 4),
+    v^2 = gR cos theta, KE = ...) or is tagged for later use ("... (1)"). Not a working relation between
+    coordinates (x = 2y), which the next line uses up at once, nor a long expression that would shrink unreadably
+    in the panel."""
+    if "=" not in line or not line.split("=")[0].strip():  # "= 2C": a continuation line names nothing
+        return False
+    letters = set(re.findall(r"[A-Za-z]", re.sub(r"\\[A-Za-z]+", "", line)))
+    if letters and letters <= {"x", "y", "z"}:
+        return False
+    name = re.sub(r"\\[A-Za-z]+|[{}^_\s\\]", "", line.split("=")[0])
+    return len(name) <= 3 or re.search(r"\(\d\)\s*$", line) is not None

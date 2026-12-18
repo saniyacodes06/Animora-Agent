@@ -17,7 +17,7 @@ from ..llm.base import LLMClient
 from ..load import Question
 from ..route import RouteDecision
 from .script import Settings, StageCall, _call, fill
-_SENTENCE_END = re.compile(r"(?<=[.!?])\s+")
+_SENTENCE_END = re.compile(r"(?<=[.!?।])\s+")  # । ends a Hindi sentence
 
 
 def _even_chunks(words: list[str], n: int) -> list[str]:

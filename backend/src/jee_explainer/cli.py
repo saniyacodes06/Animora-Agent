@@ -13,6 +13,7 @@ plan and render work on the newest run of the question whose script passed G1 (o
 from __future__ import annotations
 
 import argparse
+import json
 import time
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
@@ -25,7 +26,7 @@ from . import ROOT, log_to_file
 from .llm.base import LLMError
 from .load import QuestionValidationError, check_set
 from .pilot import pilot_run, write_pilot
-from .runs import Project, plan_question, render_question, run_question, summary_table
+from .runs import Project, archive, plan_question, prepare_question, render_question, run_question, summary_table
 
 
 def _table(rows: list[list[str]]) -> str:
@@ -42,7 +43,8 @@ def _each(ids: list[str], fn, workers: int):
             s = fn(qid)
         except Exception as e:  # handed back so the caller decides, in order
             return e
-        s["wall_seconds"] = round(time.perf_counter() - start, 1)
+        if isinstance(s, dict):  # a run summary; make's prepare step returns (run folder, how) instead
+            s["wall_seconds"] = round(time.perf_counter() - start, 1)
         return s
     with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
         return list(zip(ids, pool.map(timed, ids)))
@@ -62,12 +64,15 @@ def main(argv: list[str] | None = None) -> int:
     p_script.add_argument("--fake", action="store_true", help="use the fake LLM (no network, no cost)")
     p_script.add_argument("--workers", type=int, default=6, help="questions run at once with --all")
     p_script.add_argument("--prompts", help="prompt set (v2, v3); default: pipeline.yaml llm.prompts")
+    p_script.add_argument("--fresh", action="store_true",
+                          help="skip the LLM cache: a new model call even for a prompt sent before (costs money)")
     for name, help_text in (("plan", "scene plan agent and G2 on a run whose script passed G1"),
                             ("render", "render each scene of a run whose plan passed G2 (silent)")):
         p = sub.add_parser(name, help=help_text)
         p.add_argument("id", nargs="?")
         p.add_argument("--all", action="store_true")
         p.add_argument("--run", help="run id (default: newest run whose script passed G1)")
+        p.add_argument("--fresh", action="store_true", help="skip the LLM cache (a new, paid model call)")
         p.add_argument("--fake", action="store_true", help="use the fake LLM (no network, no cost)")
         p.add_argument("--workers", type=int, default=6 if name == "plan" else 1,
                        help="questions run at once with --all (render: 1, Kokoro and Manim use ~1 GB each)")
@@ -79,6 +84,13 @@ def main(argv: list[str] | None = None) -> int:
             p.add_argument("--stills", action="store_true",
                            help="only the last frame of each scene, to qc/ (seconds; no voice)")
     p_pilot = sub.add_parser("pilot", help="prompt pilot: fresh script + plan runs per question and prompt set")
+    p_make = sub.add_parser("make", help="question record(s) to archived video: script, plan, render, archive")
+    p_make.add_argument("ids", nargs="*")
+    p_make.add_argument("--all", action="store_true")
+    p_make.add_argument("--attempts", type=int, default=3, help="tries per gate (each after the first is a fresh call)")
+    p_make.add_argument("--workers", type=int, default=6, help="questions scripted and planned at once")
+    p_make.add_argument("--quality", choices=["l", "m", "h", "k"], help="manim quality (default: pipeline.yaml)")
+    p_make.add_argument("--voice", choices=["kokoro", "chirp", "gemini"], help="tts engine (default: pipeline.yaml)")
     p_pilot.add_argument("ids", nargs="*", default=["maths_Adv1", "physics_Adv7"])
     p_pilot.add_argument("--prompts", nargs="+", default=["v2", "v3"], help="prompt sets to compare")
     p_pilot.add_argument("--repeat", type=int, default=3, help="runs per question per prompt set")
@@ -95,6 +107,8 @@ def main(argv: list[str] | None = None) -> int:
         project = replace(project, tts_engine=args.voice)
     if getattr(args, "quality", None):
         project = replace(project, render_quality=args.quality)
+    if getattr(args, "fresh", False):
+        project = replace(project, llm_cache=False)
     try:
         questions = project.questions()
     except QuestionValidationError as e:
@@ -114,6 +128,9 @@ def main(argv: list[str] | None = None) -> int:
         counts = {c: sum(r[4] == c for r in rows[1:]) for c in sorted({r[4] for r in rows[1:]})}
         print(f"\n{len(questions)} records valid; per config: {counts}")
         return 0
+
+    if args.cmd == "make":
+        return _make(project, by_id, list(by_id) if args.all else args.ids, args.attempts, args.workers)
 
     if args.cmd == "pilot":
         unknown = [i for i in args.ids if i not in by_id]
@@ -188,6 +205,45 @@ def main(argv: list[str] | None = None) -> int:
                        f"{' (fake LLM)' if args.fake else ''}\n\n" + table)
         print(f"wrote {out}")
     return 0 if all(s["status"] == "ok" for s in summaries) else 1
+
+
+def _make(project: Project, by_id: dict, ids: list[str], attempts: int, workers: int) -> int:
+    """Scripts and plans for all questions at once (model calls are remote), then renders one by one (Kokoro and
+    Manim use this machine), then each video is archived. Ends with one line per question."""
+    unknown = [i for i in ids if i not in by_id]
+    if not ids or unknown:
+        print(f"unknown or missing question id: {unknown or 'give ids or --all'}", file=sys.stderr)
+        return 1
+    ready, report = {}, {}
+    for qid, got in _each(ids, lambda q: prepare_question(project, by_id[q], attempts), workers):
+        if isinstance(got, Exception):
+            report[qid] = f"failed: {type(got).__name__}: {got}"
+            continue
+        run_dir, how = got
+        if run_dir is None:
+            report[qid] = f"failed: {how}"
+        else:
+            ready[qid] = run_dir
+            print(f"{qid}: script and plan ready ({how}, {run_dir.name})", flush=True)
+    for qid, run_dir in ready.items():
+        fake = bool((json.loads((run_dir / "run_summary.json").read_text(encoding="utf-8"))).get("fake"))
+        try:
+            s = render_question(project, by_id[qid], run_id=run_dir.name, fake=fake)
+        except Exception as e:  # noqa: BLE001 - one bad question must not stop the others
+            report[qid] = f"render failed: {type(e).__name__}: {e}"
+            continue
+        if s["status"] != "ok" or not (run_dir / "renders" / "preview.mp4").is_file():
+            report[qid] = f"render {s['status']}: " + "; ".join(i["problem"].splitlines()[0][:120] for i in s["issues"])
+            continue
+        out = archive(project, run_dir, s)
+        layout = [i for i in s["issues"] if i["problem"].startswith("layout")]
+        report[qid] = f"ok -> outputs/{out.relative_to(project.root / 'outputs').as_posix()}" + \
+            (f" ({len(layout)} layout note(s))" if layout else "")
+        print(f"{qid}: {report[qid]}", flush=True)
+    print("\nmake:")
+    for qid in ids:
+        print(f"  {qid}: {report.get(qid, 'not reached')}")
+    return 0 if all(report.get(q, "").startswith("ok") for q in ids) else 1
 
 
 if __name__ == "__main__":

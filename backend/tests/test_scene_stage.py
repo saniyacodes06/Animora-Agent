@@ -215,3 +215,118 @@ def test_subtitles_split_sentences_inside_their_beat():
     srt = subtitles(timeline, beats)
     assert "00:00:10,000 --> 00:00:11,466\nOne two." in srt  # 2 of 6 words in a 4.4 s beat
     assert "3\n00:00:15,000 --> 00:00:20,000\nSeven." in srt
+
+
+def test_subtitles_use_word_timings_when_given():
+    from jee_explainer.runs import subtitles
+    words = [["So", 0.1, 0.3, " "], ["v", 0.3, 0.6, ""], [".", 0.6, 0.8, " "], ["Done", 1.0, 1.5, ""],
+             ["!", 1.5, 1.6, ""]]
+    srt = subtitles({"scenes": [{"start": 2.0, "end": 4.0, "beat_starts": [0], "audio": ["audio/b01.wav"],
+                                 "words": words}]}, [])
+    assert "1\n00:00:02,100 --> 00:00:02,800\nSo v." in srt and "2\n00:00:03,000 --> 00:00:03,600\nDone!" in srt
+    # "R." comes as one token; a long sentence also breaks at a comma
+    words = [["g", 0.0, 0.1, " "], ["R.", 0.1, 0.3, " "], ["Mass", 0.5, 0.8, " "]] \
+        + [[f"w{i}", 1.0 + i, 1.5 + i, " "] for i in range(7)] + [[",", 7.5, 7.6, " "], ["end", 8.0, 8.5, ""]]
+    srt = subtitles({"scenes": [{"start": 0.0, "end": 9.0, "beat_starts": [0], "audio": ["audio/b01.wav"],
+                                 "words": words}]}, [])
+    assert [c.split("\n")[2] for c in srt.strip().split("\n\n")] == ["g R.", "Mass w0 w1 w2 w3 w4 w5 w6 ,", "end"]
+
+
+def test_word_times_follow_the_narration():
+    from jee_explainer.templates.scenes import label_said, latex_keys, text_keys, word_times
+    words = [["So", 0.0, 0.2, " "], ["cos", 1.0, 1.2, " "], ["theta", 1.2, 1.5, " "], ["is", 1.5, 1.6, " "],
+             ["5", 4.0, 4.2, " "], ["over", 4.2, 4.4, " "], ["7", 4.4, 4.6, ""], [".", 4.6, 4.7, " "],
+             ["A", 6.0, 6.1, " "], ["trap", 6.1, 6.5, ""], ["B", 7.0, 7.1, ""], [",", 7.1, 7.2, " "]]
+    assert latex_keys(r"\cos\theta = \frac{5}{7}") == {"cos", "theta", "5", "7"}
+    assert text_keys("Not zero: 5/7") == {"zero", "5", "7"}
+    times = word_times(words, [latex_keys(r"\cos\theta = x"), latex_keys(r"\frac{5}{7}"), {"never"}], [0.0, 2.0, 3.0])
+    assert times == [0.8, 3.8, 4.2]  # said at 1.0 and 4.0 (minus 0.2); no match keeps order, 0.4 s later
+    assert label_said(words, "A", 0) is None and label_said(words, "B", 0) == 7.0  # "A trap" is not option A
+    assert label_said([], "B", 0) is None  # stills have no word timings
+    assert latex_keys(r"x^2 + 4y^2 = 8") == {"squared", "4", "8"}  # an exponent is said "squared", not "2"
+    # "5" said at 4.0 would leave no time for the two lines after it (1 s each, scene ends at 4.5): moved earlier
+    assert word_times(words, [{"cos"}, {"5"}, {"never"}, {"never"}], [0.0, 1.0, 2.0, 3.0], end=4.5, step=1.0) \
+        == [0.5, 1.5, 2.0, 3.0]
+
+
+@pytest.mark.skipif(subprocess.run(["ffmpeg", "-version"], capture_output=True).returncode != 0, reason="no ffmpeg")
+def test_finish_normalises_loudness_and_adds_subtitle_track(tmp_path):
+    from jee_explainer.runs import finish
+    video, srt = tmp_path / "v.mp4", tmp_path / "v.srt"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "color=c=black:s=320x180:d=4",
+                    "-f", "lavfi", "-i", "sine=f=440:d=4", "-af", "volume=-30dB", "-c:v", "libx264", "-c:a", "aac",
+                    "-shortest", str(video)], check=True)
+    srt.write_text("1\n00:00:00,000 --> 00:00:02,000\nHello\n", encoding="utf-8")
+    finish(video, srt)
+    kinds = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=codec_type", "-of", "csv=p=0",
+                            str(video)], capture_output=True, text=True).stdout.split()
+    assert kinds == ["video", "audio", "subtitle"]
+    out = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(video), "-af", "ebur128", "-f", "null", "-"],
+                         capture_output=True, text=True).stderr
+    loud = float(out[out.rindex("I:"):].split()[1])
+    assert -15.5 < loud < -12.5
+
+
+def test_layout_problems_finds_overlaps_and_clipping(tmp_path):
+    from manim import tempconfig
+    with tempconfig({"media_dir": str(tmp_path)}):  # Text/MathTex write svg files there
+        _layout_checks()
+
+
+def _layout_checks():
+    from manim import Circle, Line, MathTex, Text
+
+    from jee_explainer.templates.scenes import layout_problems
+    a, b = Text("Hello"), Text("World").shift([0.3, 0.1, 0])
+    assert layout_problems([a, b], 14.2, 8) == ["text 'Hello' overlaps text 'World'"]
+    eq = MathTex("x^2").shift([0, 2, 0])
+    assert layout_problems([a, eq], 14.2, 8) == []  # apart
+    assert layout_problems([a, Line([-3, 0, 0], [3, 0, 0])], 14.2, 8) == ["Line crosses text 'Hello'"]
+    assert layout_problems([a, Circle(radius=2)], 14.2, 8) == []  # label inside a circle, clear of its stroke
+    far = Text("edge").move_to([7, 0, 0])
+    assert layout_problems([far], 14.2, 8) == ["'edge' goes past the frame edge"]
+
+
+def test_scene_length_matches_narration_even_when_lines_are_said_late(tmp_path):
+    from manim import tempconfig
+
+    from jee_explainer.templates.scenes import EquationBuild
+
+    class Late(EquationBuild):  # four lines all said in the last second of a 6 s scene
+        params = {"title": "T", "lines": ["x = 1", "y = 2", "z = 3", "w = 4"]}
+        seconds = 6.0
+        words = [["x", 5.0, 5.1, " "], ["2", 5.2, 5.3, " "], ["3", 5.4, 5.5, " "], ["4", 5.6, 5.7, ""]]
+
+    with tempconfig({"media_dir": str(tmp_path), "dry_run": True, "frame_rate": 60}):
+        scene = Late()
+        scene.render()
+    assert abs(scene.time - 6.0) < 0.2  # not shorter (waits kept); late reveals sped up, a few frames over
+
+
+def test_notebook_keeps_named_results_of_earlier_steps():
+    from jee_explainer.stages.render import with_context
+    eq = lambda i, *lines: {"id": f"s{i}", "beat_ids": [f"b{i}"], "template": "equation_build",  # noqa: E731
+                            "params": {"lines": list(lines)}}
+    scenes = [eq(1, "y = x^2", "P = (2, 4)"), eq(2, "x = y"), eq(3, "2x^2 = 2", "Q = (1, 1)"),
+              eq(4, "r^2 = 1", "r = 1"), eq(5, "r = 2"), {**eq(6, "z"), "template": "text_card"}]
+    beats = [{"id": f"b{i}", "step_ref": 1} for i in range(1, 7)]
+    ctx = [s["context"] for s in with_context(scenes, beats)]
+    assert [c["note_out"] for c in ctx] == ["P = (2, 4)", None, "Q = (1, 1)", "r = 1", "r = 2", None]  # x = y is working
+    assert ctx[3]["notes"] == ["P = (2, 4)", "Q = (1, 1)"] and ctx[3]["carry_in"] is None  # Q shown in the panel
+    assert ctx[2]["carry_in"] == "x = y"  # a working line still carries on in the middle
+    assert ctx[5]["notes"] == ["P = (2, 4)", "Q = (1, 1)", "r = 2"]  # r = 2 took r = 1's place
+
+
+def test_prepare_question_uses_saved_script_then_reuses_the_run(project, phy):
+    from jee_explainer.llm.fake import fake_script_for
+    from jee_explainer.runs import prepare_question
+    assert prepare_question(project, phy) == (None, "LLM calls are locked and data/scripts has no saved script "
+                                                    "for this question")
+    saved = project.root / "data" / "scripts" / phy["id"]
+    saved.mkdir(parents=True)
+    settings = project.settings()  # a saved script of the right length for the real 5 minute target
+    script = fake_script_for(phy, round(settings.target_seconds * settings.mid_wps))
+    (saved / "script.json").write_text(json.dumps(script), encoding="utf-8")
+    run_dir, how = prepare_question(project, phy)
+    assert how == "written" and (run_dir / "scene_plan.json").is_file()
+    assert prepare_question(project, phy) == (run_dir, "reused")  # nothing is made twice

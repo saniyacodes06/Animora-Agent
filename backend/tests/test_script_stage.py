@@ -119,7 +119,9 @@ def test_v3_sends_system_prompt_and_step_settings(project, phy, good_script):
     call = client.calls[0]
     assert "<rules>" in call["system"] and "<question_record>" in call["prompt"]
     assert "{{" not in call["system"] + call["prompt"]  # every placeholder filled
-    assert (call["temperature"], call["max_tokens"], call["reasoning"]) == (0.6, 16000, {"effort": "medium"})
+    # models.yaml config A sets step_reasoning.script (Haiku reasoned away all 16000 tokens at medium): it wins
+    want = decision.step_reasoning.get("script", {"effort": "medium"})
+    assert (call["temperature"], call["max_tokens"], call["reasoning"]) == (0.6, 16000, want)
     assert summary["prompts"][0]["version"] == "v3"
     log = json.loads(next((run_dir / "logs" / "llm").glob("*.json")).read_text(encoding="utf-8"))
     assert log["request"]["system"] == call["system"] and log["request"]["temperature"] == 0.6

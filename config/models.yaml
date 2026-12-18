@@ -19,6 +19,10 @@ configs:
     # writes 305 words (too short); {effort: low} writes 461 words but uses ~5900 tokens, so
     # pipeline.yaml max_tokens is 12000.
     reasoning: {effort: low}
+    # pipeline.yaml's script step asks for effort medium (good for Sonnet); Haiku then spent all 16000 output
+    # tokens reasoning on 7 of 7 questions (2026-12-18, about Rs 0.8 each, no script), and at effort low on 5 of 6.
+    # So the script is written with reasoning off (the repair round fixes length if needed).
+    step_reasoning: {script: {enabled: false}}
   B:
     script: "anthropic/claude-sonnet-5.5"
     scene_plan: "anthropic/claude-sonnet-5.5"

@@ -6,7 +6,7 @@ import copy
 import json
 import re
 import time
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass, field, replace
 from pathlib import Path
 from typing import Any
 
@@ -81,6 +81,7 @@ class Settings:
     locked: bool = False  # llm.locked: no model call is ever sent; work only from saved outputs
     response_format: str = "json_object"  # or json_schema (structured output)
     steps: dict[str, dict[str, Any]] = field(default_factory=dict)  # per-step temperature, max_tokens, reasoning
+    wps_by_language: dict[str, tuple[float, float]] = field(default_factory=dict)  # e.g. hi: Hindi narration
 
     def prompt(self, step: str) -> Prompt:
         if self.prompts not in PROMPT_SETS:
@@ -110,7 +111,12 @@ class Settings:
             locked=bool(llm.get("locked", False)),
             response_format=llm.get("response_format", "json_object"),
             steps=llm.get("steps") or {},
+            wps_by_language={k: (v["min"], v["max"]) for k, v in (cfg.get("words_per_second_by_language") or {}).items()},
         )
+
+    def for_language(self, language: str | None) -> Settings:
+        """The same settings, counted at the narration language's speaking rate (English when not listed)."""
+        return replace(self, wps=self.wps_by_language[language]) if language in self.wps_by_language else self
 
     @property
     def mid_wps(self) -> float:
@@ -177,12 +183,12 @@ class StageFailed(RuntimeError):
 def _call(stage: str, prompt: Prompt, text: str, schema: dict[str, Any], decision: RouteDecision,
           client: LLMClient, settings: Settings, model_key: str = "script", system: str = "") -> StageCall:
     """One model call. pipeline.yaml llm.steps.<stage> overrides temperature, max_tokens and reasoning
-    (a step's reasoning replaces the config's)."""
+    (a step's reasoning replaces the config's); models.yaml <config>.step_reasoning.<stage> wins over both."""
     model = decision.models[model_key]
     step = settings.steps.get(stage) or {}
     request = {"temperature": step.get("temperature", settings.temperature),
                "max_tokens": step.get("max_tokens", settings.max_tokens),
-               "reasoning": step.get("reasoning", decision.reasoning)}
+               "reasoning": decision.step_reasoning.get(stage, step.get("reasoning", decision.reasoning))}
     t0 = time.monotonic()
     try:
         result = client.complete_json(model, text, schema, system=system, **request)

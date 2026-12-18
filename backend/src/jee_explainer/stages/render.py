@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -15,12 +16,13 @@ import tempfile
 import threading
 import time
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from importlib import metadata
 from pathlib import Path
 from typing import Any
 
 from .. import PACKAGE_DIR
+from ..gates.latex import is_note, note_lhs
 from ..gates.scene_gate import TEMPLATES
 from ..llm.base import LLMClient, sha256_text
 from ..route import RouteDecision
@@ -47,6 +49,7 @@ class RenderResult:
     seconds: float
     error: str | None = None
     repaired: bool = False
+    layout: list[str] = field(default_factory=list)  # overlaps in the last frame (templates layout_problems)
 
 
 def scene_code(scene: dict[str, Any]) -> str:
@@ -61,6 +64,7 @@ def scene_code(scene: dict[str, Any]) -> str:
         f"    params = json.loads({params!r})\n"
         f"    seconds = {float(scene['duration_hint_seconds'])!r}\n"
         f"    beat_starts = {[float(x) for x in scene.get('beat_starts') or [0.0]]!r}\n"
+        f"    words = json.loads({json.dumps(scene.get('words') or [], ensure_ascii=False)!r})\n"
         f"    context = json.loads({json.dumps(scene.get('context') or {}, ensure_ascii=False, sort_keys=True)!r})\n"
     )
 
@@ -70,14 +74,22 @@ def with_context(scenes: list[dict[str, Any]], beats: list[dict[str, Any]]) -> l
     scene's last equation when both build equations (the derivation carries on from it)."""
     step_of = {b["id"]: b.get("step_ref") for b in beats}
     steps = max([s for s in step_of.values() if s] or [0])
-    out = []
+    out, notes = [], []
     for i, s in enumerate(scenes):
         prev = scenes[i - 1] if i else None
         step = next((step_of[b] for b in s["beat_ids"] if step_of.get(b)), None)
         carry = prev["params"]["lines"][-1] if prev and prev["template"] == s["template"] == "equation_build" else None
+        result = s["params"]["lines"][-1] if s["template"] == "equation_build" else None
+        note_out = result if step and result and is_note(result) else None
         out.append({**s, "context": {"index": i + 1, "total": len(scenes), "step": step, "steps": steps,
-                                     "carry_in": carry}})
+                                     "carry_in": None if carry in notes[-4:] else carry,  # the notebook shows it
+                                     "notes": notes[-4:] if step else [], "note_out": note_out}})
+        if note_out:  # a newer value of the same thing takes the older one's place; the panel shows the last 4 + 1
+            same = [j for j, n in enumerate(notes) if note_lhs(n) == note_lhs(note_out)]
+            notes = [note_out if j in same else n for j, n in enumerate(notes)] + ([] if same else [note_out])
     return out
+
+
 
 
 def cache_key(code: str, quality: str) -> str:
@@ -120,9 +132,11 @@ def render_scene(scene: dict[str, Any], run_dir: Path, cache_dir: Path, settings
     ext = ".png" if stills else ".mp4"
     out = run_dir / "qc" / f"{sid}_final.png" if stills else run_dir / "renders" / f"{sid}.mp4"
     cached = cache_dir / f"{cache_key(code, settings.render_quality + ('-still' if stills else ''))}{ext}"
+    layout_file = cached.with_suffix(".layout.json")
     if cached.is_file():
         _atomic_copy(cached, out)
-        return RenderResult(sid, True, str(out.relative_to(run_dir)), True, time.monotonic() - t0)
+        layout = json.loads(layout_file.read_text(encoding="utf-8")) if layout_file.is_file() else []
+        return RenderResult(sid, True, str(out.relative_to(run_dir)), True, time.monotonic() - t0, layout=layout)
 
     cache_dir.mkdir(parents=True, exist_ok=True)
     log = run_dir / "logs" / "render" / f"{sid}.log"
@@ -141,9 +155,11 @@ def render_scene(scene: dict[str, Any], run_dir: Path, cache_dir: Path, settings
         if failed or not videos:
             error = output[-3000:] if failed else f"manim exited 0 but wrote no {ext} file"
             return RenderResult(sid, False, None, False, time.monotonic() - t0, error)
+        layout = next((json.loads(line[7:]) for line in output.splitlines() if line.startswith("LAYOUT ")), [])
+        layout_file.write_text(json.dumps(layout, ensure_ascii=False), encoding="utf-8")
         _atomic_copy(videos[0], cached)
     _atomic_copy(cached, out)
-    return RenderResult(sid, True, str(out.relative_to(run_dir)), False, time.monotonic() - t0)
+    return RenderResult(sid, True, str(out.relative_to(run_dir)), False, time.monotonic() - t0, layout=layout)
 
 
 def repair_render(scene: dict[str, Any], error: str, decision: RouteDecision, client: LLMClient,
