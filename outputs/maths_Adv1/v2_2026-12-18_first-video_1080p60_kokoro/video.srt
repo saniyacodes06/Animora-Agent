@@ -1,0 +1,431 @@
+1
+00:00:00,350 --> 00:00:04,588
+Three points on three different curves, and one circle through them.
+
+2
+00:00:04,588 --> 00:00:06,275
+Sounds heavy, right?
+
+3
+00:00:06,275 --> 00:00:09,025
+Most students stumble before they even start,
+
+4
+00:00:09,025 --> 00:00:12,688
+because they pick the wrong sign or the wrong quadrant.
+
+5
+00:00:12,688 --> 00:00:14,700
+Let's see how to avoid that.
+
+6
+00:00:15,908 --> 00:00:17,558
+Here is the question.
+
+7
+00:00:17,558 --> 00:00:20,733
+P is on the parabola y equals x squared,
+
+8
+00:00:20,733 --> 00:00:23,183
+where the tangent has slope 4.
+
+9
+00:00:23,183 --> 00:00:27,208
+Q is on the circle x squared plus y squared equals 2,
+
+10
+00:00:27,208 --> 00:00:30,908
+in the first quadrant, with tangent slope minus 1.
+
+11
+00:00:31,413 --> 00:00:35,425
+R is on the ellipse x squared plus 4 y squared equals 8,
+
+12
+00:00:35,425 --> 00:00:39,900
+again in the first quadrant, with tangent slope minus one half.
+
+13
+00:00:39,900 --> 00:00:42,563
+We need the radius of the circle through P,
+
+14
+00:00:42,563 --> 00:00:44,063
+Q and R.
+
+15
+00:00:45,208 --> 00:00:47,608
+The options are A, root 10.
+
+16
+00:00:47,608 --> 00:00:49,045
+B, root 5.
+
+17
+00:00:49,045 --> 00:00:51,058
+C, root of 5 over 2.
+
+18
+00:00:51,058 --> 00:00:52,808
+D, 2 root 5.
+
+19
+00:00:52,808 --> 00:00:54,233
+Which one feels right?
+
+20
+00:00:54,233 --> 00:00:56,783
+Pause and guess before we compute.
+
+21
+00:00:57,208 --> 00:00:59,158
+Here is the answer early.
+
+22
+00:00:59,158 --> 00:01:03,983
+It is option C, radius equal to root of 5 over 2.
+
+23
+00:01:03,983 --> 00:01:06,821
+Now let us earn it, one tangent at a time,
+
+24
+00:01:06,821 --> 00:01:09,558
+so you can do this yourself in an exam.
+
+25
+00:01:11,175 --> 00:01:16,899
+The common wrong approach is to start with the circle's general equation and unknown points.
+
+26
+00:01:16,899 --> 00:01:18,149
+Not this.
+
+27
+00:01:18,149 --> 00:01:21,788
+First find P, Q and R using slopes.
+
+28
+00:01:21,788 --> 00:01:24,774
+Once they are numbers, the circle is easy.
+
+29
+00:01:25,792 --> 00:01:27,142
+Step 1, point P.
+
+30
+00:01:27,142 --> 00:01:29,929
+The parabola is y equals x squared,
+
+31
+00:01:29,929 --> 00:01:32,329
+so the slope of the tangent is 2 x.
+
+32
+00:01:32,329 --> 00:01:34,779
+Set 2 x equal to 4.
+
+33
+00:01:34,779 --> 00:01:36,629
+Then x is 2.
+
+34
+00:01:36,629 --> 00:01:39,542
+Putting that back gives y equal to 4.
+
+35
+00:01:40,533 --> 00:01:41,621
+Now point Q.
+
+36
+00:01:41,621 --> 00:01:46,183
+Differentiating the circle gives the slope as minus x over y.
+
+37
+00:01:46,183 --> 00:01:48,621
+Set that equal to minus 1.
+
+38
+00:01:48,621 --> 00:01:49,908
+So x equals y.
+
+39
+00:01:49,908 --> 00:01:54,770
+Here the first quadrant condition matters: it picks positive values,
+
+40
+00:01:54,770 --> 00:01:56,258
+not minus ones.
+
+41
+00:01:57,149 --> 00:02:01,600
+Put x equals y into x squared plus y squared equals 2.
+
+42
+00:02:01,600 --> 00:02:03,887
+We get 2 x squared equals 2,
+
+43
+00:02:03,887 --> 00:02:05,850
+so x squared is 1.
+
+44
+00:02:05,850 --> 00:02:08,088
+Since Q is in the first quadrant,
+
+45
+00:02:08,088 --> 00:02:10,600
+x is 1 and y is 1.
+
+46
+00:02:11,558 --> 00:02:13,971
+Now point R on the ellipse.
+
+47
+00:02:13,971 --> 00:02:17,970
+Differentiating gives the slope as minus x over 4 y.
+
+48
+00:02:17,970 --> 00:02:20,632
+Set that equal to minus one half.
+
+49
+00:02:20,632 --> 00:02:23,507
+Cross-multiplying, x equals 2 y.
+
+50
+00:02:23,507 --> 00:02:26,208
+Did you get the 4 in the denominator right?
+
+51
+00:02:27,150 --> 00:02:32,250
+Substitute x equals 2 y into x squared plus 4 y squared equals 8.
+
+52
+00:02:32,250 --> 00:02:35,250
+That gives 4 y squared plus 4 y squared,
+
+53
+00:02:35,250 --> 00:02:38,325
+which is 8 y squared, equal to 8.
+
+54
+00:02:38,325 --> 00:02:41,150
+So y is 1, and x is 2.
+
+55
+00:02:42,100 --> 00:02:44,288
+So step 1 gives three points.
+
+56
+00:02:44,288 --> 00:02:45,538
+P is 2, 4.
+
+57
+00:02:45,538 --> 00:02:47,188
+Q is 1, 1.
+
+58
+00:02:47,188 --> 00:02:49,100
+R is 2, 1.
+
+59
+00:02:49,100 --> 00:02:51,988
+Notice that P and R share the same x value,
+
+60
+00:02:51,988 --> 00:02:55,075
+2, and Q and R share the same y value,
+
+61
+00:02:55,075 --> 00:02:55,950
+1.
+
+62
+00:02:56,875 --> 00:02:57,800
+Step 2.
+
+63
+00:02:57,800 --> 00:02:59,575
+Here is a neat idea.
+
+64
+00:02:59,575 --> 00:03:02,662
+P and R lie on the line x equals 2,
+
+65
+00:03:02,662 --> 00:03:05,538
+so P R is a vertical chord.
+
+66
+00:03:05,538 --> 00:03:08,738
+The centre must sit on its perpendicular bisector,
+
+67
+00:03:08,738 --> 00:03:10,525
+a horizontal line.
+
+68
+00:03:10,945 --> 00:03:14,258
+The midpoint of P R sits at height 2.5,
+
+69
+00:03:14,258 --> 00:03:16,657
+halfway between 4 and 1.
+
+70
+00:03:16,657 --> 00:03:22,808
+Likewise Q R is horizontal, and its midpoint sits at x equal to 1.5,
+
+71
+00:03:22,808 --> 00:03:24,870
+halfway between 1 and 2.
+
+72
+00:03:24,870 --> 00:03:28,695
+So the centre is 1.5, 2.5.
+
+73
+00:03:29,675 --> 00:03:31,175
+Now the radius.
+
+74
+00:03:31,175 --> 00:03:33,787
+Measure from the centre to R, which is 2,
+
+75
+00:03:33,787 --> 00:03:34,725
+1.
+
+76
+00:03:34,725 --> 00:03:39,413
+Across is 2 minus 1.5, which is 0.5.
+
+77
+00:03:39,413 --> 00:03:43,712
+Up is 2.5 minus 1, which is 1.5.
+
+78
+00:03:43,712 --> 00:03:48,975
+So radius squared is 0.5 squared plus 1.5 squared.
+
+79
+00:03:49,917 --> 00:03:52,755
+Add the two squares and you get 5 over 2.
+
+80
+00:03:52,755 --> 00:03:54,692
+That is 2.5.
+
+81
+00:03:54,692 --> 00:04:00,917
+Radius squared is 5 over 2, so the radius is the square root of 5 over 2.
+
+82
+00:04:01,800 --> 00:04:02,538
+Quick check.
+
+83
+00:04:02,538 --> 00:04:07,925
+P is 2, 4, so across is 0.5 and up is 1.5.
+
+84
+00:04:07,925 --> 00:04:14,062
+Q is 1, 1, so across is 0.5 and down is 1.5.
+
+85
+00:04:14,062 --> 00:04:17,524
+Same distances, so all three are on this circle.
+
+86
+00:04:18,942 --> 00:04:20,004
+Step 3.
+
+87
+00:04:20,004 --> 00:04:23,580
+The radius is the square root of 5 over 2.
+
+88
+00:04:23,580 --> 00:04:26,354
+That matches option C exactly.
+
+89
+00:04:26,354 --> 00:04:29,754
+Notice we never wrote a general circle equation.
+
+90
+00:04:29,754 --> 00:04:33,805
+Three tangent slopes, three points, one midpoint idea,
+
+91
+00:04:33,805 --> 00:04:35,092
+and we were done.
+
+92
+00:04:36,008 --> 00:04:38,582
+Why not option B, root 5?
+
+93
+00:04:38,582 --> 00:04:41,433
+It comes from forgetting the 2 under the 5.
+
+94
+00:04:41,433 --> 00:04:43,983
+Always check your final fraction.
+
+95
+00:04:43,983 --> 00:04:47,383
+Option D, 2 root 5, is far too big,
+
+96
+00:04:47,383 --> 00:04:50,582
+since every point is within two units of the centre.
+
+97
+00:04:51,991 --> 00:04:52,917
+Recap.
+
+98
+00:04:52,917 --> 00:04:54,753
+Slopes gave P at 2, 4,
+
+99
+00:04:54,753 --> 00:04:56,566
+Q at 1, 1 and R at 2,
+
+100
+00:04:56,566 --> 00:04:57,417
+1.
+
+101
+00:04:57,417 --> 00:05:00,417
+The centre is 1.5, 2.5.
+
+102
+00:05:00,417 --> 00:05:02,828
+Radius squared is 5 over 2.
+
+103
+00:05:02,828 --> 00:05:05,203
+So the radius is root of 5 over 2,
+
+104
+00:05:05,203 --> 00:05:06,292
+option C.
+
+105
+00:05:07,157 --> 00:05:08,008
+Try this.
+
+106
+00:05:08,008 --> 00:05:12,258
+Keep the same Q and R, but change the tangent slope at P to 2.
+
+107
+00:05:12,258 --> 00:05:13,645
+Where does the centre move?
+
+108
+00:05:13,645 --> 00:05:15,032
+Work it out yourself.
