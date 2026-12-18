@@ -49,6 +49,11 @@ def _in(v: float, lo_hi: list[float]) -> bool:
     return lo_hi[0] <= v <= lo_hi[1]
 
 
+GEOMETRY_NEEDS = {"surface": ["points"], "circle": ["center", "radius"], "line": ["from", "to"], "arrow": ["from", "to"],
+                  "dot": ["at"], "arc": ["center", "radius", "start_deg", "end_deg"], "angle": ["vertex", "from", "to"],
+                  "move": ["targets", "by"], "rotate": ["targets", "about", "degrees"]}
+
+
 def _semantic(template: str, p: dict[str, Any]) -> list[str]:
     """Checks the schema cannot express. Each would otherwise fail or draw wrong in Manim."""
     problems = []
@@ -78,6 +83,22 @@ def _semantic(template: str, p: dict[str, Any]) -> list[str]:
         for line in p["lines"]:
             if line.count("{") != line.count("}") or "$" in line:
                 problems.append(f"LaTeX line {line!r}: unbalanced braces or a $ sign")
+    elif template == "geometry":
+        ids: set[str] = set()
+        for i, it in enumerate(p["items"]):
+            missing = [k for k in GEOMETRY_NEEDS[it["kind"]] if k not in it]
+            if missing:
+                problems.append(f"items[{i}] ({it['kind']}) needs {', '.join(missing)}")
+            if it["kind"] in ("move", "rotate"):
+                unknown = [t for t in it.get("targets", []) if t not in ids]
+                if unknown:
+                    problems.append(f"items[{i}] moves {unknown}: no earlier shape has that id")
+            elif "id" in it:
+                if it["id"] in ids:
+                    problems.append(f"items[{i}]: id {it['id']!r} is used twice")
+                ids.add(it["id"])
+            if it["kind"] == "angle" and {tuple(it.get("from", ())), tuple(it.get("to", ()))} & {tuple(it.get("vertex", ()))}:
+                problems.append(f"items[{i}]: an angle's from and to must differ from its vertex")
     elif template == "answer_reveal":
         if p["options"] and p["correct"] not in {o["label"] for o in p["options"]}:
             problems.append(f"correct {p['correct']!r} is not one of the option labels")

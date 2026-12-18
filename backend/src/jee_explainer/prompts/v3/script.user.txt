@@ -1,0 +1,29 @@
+TASK: WRITE_SCRIPT (prompt script_v3)
+
+<question_record>
+{{record}}
+</question_record>
+
+<numbered_steps>
+{{steps}}
+</numbered_steps>
+
+<answer>
+{{answer}}
+</answer>
+
+<figure_description>
+{{figure_description}}
+</figure_description>
+
+<targets>
+Duration: {{target_seconds}} seconds.
+Narration: {{min_words}} to {{max_words}} words in total ({{wps_min}} to {{wps_max}} words per second).
+Count the words before you answer.
+</targets>
+
+<output_schema>
+{{schema}}
+</output_schema>
+
+Write the script now, as JSON only.

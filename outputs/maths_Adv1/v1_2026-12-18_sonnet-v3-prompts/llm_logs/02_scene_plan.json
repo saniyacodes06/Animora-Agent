@@ -1,0 +1,416 @@
+{
+  "stage": "scene_plan",
+  "model": "anthropic/claude-sonnet-5.5",
+  "prompt_name": "scene_plan",
+  "prompt_version": "v3",
+  "prompt_hash": "ce13b743ccbc30c9b4ff88ec0c69c35a1f732f098427898813bbb0336bd8c9f3",
+  "cache_hit": false,
+  "request": {
+    "system": "<role>\nYou plan the visuals for a short explainer video. The narration is already written and split into beats. You choose one template for each scene and fill in its parameters. Our code draws the scenes. You never write code.\n</role>\n\n<rules>\n1. One scene per visual topic, not one per beat. Neighbouring beats that build the same formula or show the same diagram share one scene, as one build with more lines. A beat shorter than 2 seconds always joins a neighbour.\n2. Titles. Every scene has its own title. Two neighbouring scenes never share a title, even when their contents differ. When a second scene continues a derivation, give it a new title that says what it does, such as \"Solving for b²\" rather than \"Equation (2)\".\n3. Coverage. Every beat appears in exactly one scene, in script order. List the beat ids in beat_ids.\n4. Length. A scene is at least 2 and at most 25 seconds, counting its beats' spoken seconds.\n5. Answer. Use exactly one answer_reveal scene. Set its options to [] and its correct to \"-\". Our code fills in the options and the answer from the record.\n6. Text. The screen shows labels, formulas and numbers, never narration sentences. Respect text_limits.\n7. Equations. equation_build lines are LaTeX math without $ signs. Copy formulas from on_screen and formula_refs. Do not introduce any value that is not in the beats.\n8. Ellipses. For an ellipse scene, give a2 and b2 exactly as they appear in the beats. Set show_foci or show_latus_rectum only when a beat talks about them.\n9. Graphs and number lines. Use only values from the beats. Points stay inside the ranges.\n10. Use only the parameters listed in the catalogue. Any extra key fails the check.\n11. Reply with JSON only, matching the schema.\n</rules>\n\n<examples>\nBAD (rejected by the check):\n  s08 \"Equation (1)\" then s09 \"Equation (1)\" in a row, because the second scene was given the same title.\n\nGOOD:\n  s08 \"Equation (1)\" for beat b10.\n  s09 \"Step 2: eccentricity\" for beat b11, then s10 \"Solving for a²\" for beat b12.\n\nBAD (two answer scenes):\n  s04 answer_reveal, then s18 answer_reveal. Use one.\n</examples>\n",
+    "prompt": "TASK: PLAN_SCENES (prompt scene_plan_v3)\n\n<question>\nLet P be the point on the parabola y = x² such that the slope of the tangent to the parabola at the point P is 4. Let Q be the point in the first quadrant lying on the circle x² + y² = 2 such that the slope of the tangent to the circle at the point Q is −1. Let R be the point in the first quadrant lying on the ellipse x² + 4y² = 8 such that the slope of the tangent to the ellipse at the point R is −1/2. Then the radius of the circle passing through the points P, Q and R is\n</question>\n\n<beats>\n[\n {\n  \"id\": \"b01\",\n  \"kind\": \"hook\",\n  \"narration\": \"Three points on three different curves, and one circle through them. Sounds heavy, right? Most students stumble before they even start, because they pick the wrong sign or the wrong quadrant. Let's see how to avoid that.\",\n  \"on_screen\": \"The trap\",\n  \"visual\": \"text_card\",\n  \"formula_refs\": [],\n  \"seconds\": 15.1\n },\n {\n  \"id\": \"b02\",\n  \"kind\": \"setup\",\n  \"narration\": \"Here is the question. P is on the parabola y equals x squared, where the tangent has slope 4. Q is on the circle x squared plus y squared equals 2, in the first quadrant, with tangent slope minus 1.\",\n  \"on_screen\": \"P and Q\",\n  \"visual\": \"text_card\",\n  \"formula_refs\": [],\n  \"seconds\": 16.3\n },\n {\n  \"id\": \"b03\",\n  \"kind\": \"setup\",\n  \"narration\": \"R is on the ellipse x squared plus 4 y squared equals 8, again in the first quadrant, with tangent slope minus one half. We need the radius of the circle through P, Q and R.\",\n  \"on_screen\": \"R, then the radius\",\n  \"visual\": \"ellipse\",\n  \"formula_refs\": [],\n  \"seconds\": 14.7\n },\n {\n  \"id\": \"b04\",\n  \"kind\": \"setup\",\n  \"narration\": \"The options are A, root 10. B, root 5. C, root of 5 over 2. D, 2 root 5. Which one feels right? Pause and guess before we compute.\",\n  \"on_screen\": \"A, B, C, D\",\n  \"visual\": \"grid_table\",\n  \"formula_refs\": [],\n  \"seconds\": 11.8\n },\n {\n  \"id\": \"b05\",\n  \"kind\": \"answer\",\n  \"narration\": \"Here is the answer early. It is option C, radius equal to root of 5 over 2. Now let us earn it, one tangent at a time, so you can do this yourself in an exam.\",\n  \"on_screen\": \"Answer: C\",\n  \"visual\": \"answer_reveal\",\n  \"formula_refs\": [],\n  \"seconds\": 14.7\n },\n {\n  \"id\": \"b06\",\n  \"kind\": \"setup\",\n  \"narration\": \"The common wrong approach is to start with the circle's general equation and unknown points. Not this. First find P, Q and R using slopes. Once they are numbers, the circle is easy.\",\n  \"on_screen\": \"Points first\",\n  \"visual\": \"text_card\",\n  \"formula_refs\": [],\n  \"seconds\": 13.5\n },\n {\n  \"id\": \"b07\",\n  \"kind\": \"step\",\n  \"narration\": \"Step 1, point P. The parabola is y equals x squared, so the slope of the tangent is 2 x. Set 2 x equal to 4. Then x is 2. Putting that back gives y equal to 4.\",\n  \"on_screen\": \"P = (2, 4)\",\n  \"visual\": \"equation_build\",\n  \"formula_refs\": [],\n  \"seconds\": 15.5\n },\n {\n  \"id\": \"b08\",\n  \"kind\": \"step\",\n  \"narration\": \"Now point Q. Differentiating the circle gives the slope as minus x over y. Set that equal to minus 1. So x equals y. Here the first quadrant condition matters: it picks positive values, not minus ones.\",\n  \"on_screen\": \"Slope = −x/y\",\n  \"visual\": \"equation_build\",\n  \"formula_refs\": [],\n  \"seconds\": 15.1\n },\n {\n  \"id\": \"b09\",\n  \"kind\": \"step\",\n  \"narration\": \"Put x equals y into x squared plus y squared equals 2. We get 2 x squared equals 2, so x squared is 1. Since Q is in the first quadrant, x is 1 and y is 1.\",\n  \"on_screen\": \"Q = (1, 1)\",\n  \"visual\": \"equation_build\",\n  \"formula_refs\": [],\n  \"seconds\": 15.5\n },\n {\n  \"id\": \"b10\",\n  \"kind\": \"step\",\n  \"narration\": \"Now point R on the ellipse. Differentiating gives the slope as minus x over 4 y. Set that equal to minus one half. Cross-multiplying, x equals 2 y. Did you get the 4 in the denominator right?\",\n  \"on_screen\": \"x = 2y\",\n  \"visual\": \"equation_build\",\n  \"formula_refs\": [],\n  \"seconds\": 15.1\n },\n {\n  \"id\": \"b11\",\n  \"kind\": \"step\",\n  \"narration\": \"Substitute x equals 2 y into x squared plus 4 y squared equals 8. That gives 4 y squared plus 4 y squared, which is 8 y squared, equal to 8. So y is 1, and x is 2.\",\n  \"on_screen\": \"R = (2, 1)\",\n  \"visual\": \"equation_build\",\n  \"formula_refs\": [],\n  \"seconds\": 15.9\n },\n {\n  \"id\": \"b12\",\n  \"kind\": \"step\",\n  \"narration\": \"So step 1 gives three points. P is 2, 4. Q is 1, 1. R is 2, 1. Notice that P and R share the same x value, 2, and Q and R share the same y value, 1.\",\n  \"on_screen\": \"P, Q, R found\",\n  \"visual\": \"grid_table\",\n  \"formula_refs\": [],\n  \"seconds\": 15.9\n },\n {\n  \"id\": \"b13\",\n  \"kind\": \"step\",\n  \"narration\": \"Step 2. Here is a neat idea. P and R lie on the line x equals 2, so P R is a vertical chord. The centre must sit on its perpendicular bisector, a horizontal line.\",\n  \"on_screen\": \"Vertical chord PR\",\n  \"visual\": \"graph_line\",\n  \"formula_refs\": [],\n  \"seconds\": 14.3\n },\n {\n  \"id\": \"b14\",\n  \"kind\": \"step\",\n  \"narration\": \"The midpoint of P R sits at height 2.5, halfway between 4 and 1. Likewise Q R is horizontal, and its midpoint sits at x equal to 1.5, halfway between 1 and 2. So the centre is 1.5, 2.5.\",\n  \"on_screen\": \"Centre (1.5, 2.5)\",\n  \"visual\": \"graph_line\",\n  \"formula_refs\": [],\n  \"seconds\": 15.9\n },\n {\n  \"id\": \"b15\",\n  \"kind\": \"step\",\n  \"narration\": \"Now the radius. Measure from the centre to R, which is 2, 1. Across is 2 minus 1.5, which is 0.5. Up is 2.5 minus 1, which is 1.5. So radius squared is 0.5 squared plus 1.5 squared.\",\n  \"on_screen\": \"r² = 0.5² + 1.5²\",\n  \"visual\": \"equation_build\",\n  \"formula_refs\": [],\n  \"seconds\": 15.5\n },\n {\n  \"id\": \"b16\",\n  \"kind\": \"step\",\n  \"narration\": \"Add the two squares and you get 5 over 2. That is 2.5. Radius squared is 5 over 2, so the radius is the square root of 5 over 2.\",\n  \"on_screen\": \"r² = 5/2\",\n  \"visual\": \"equation_build\",\n  \"formula_refs\": [],\n  \"seconds\": 12.2\n },\n {\n  \"id\": \"b17\",\n  \"kind\": \"check\",\n  \"narration\": \"Quick check. P is 2, 4, so across is 0.5 and up is 1.5. Q is 1, 1, so across is 0.5 and down is 1.5. Same distances, so all three are on this circle.\",\n  \"on_screen\": \"Same distances\",\n  \"visual\": \"grid_table\",\n  \"formula_refs\": [],\n  \"seconds\": 14.3\n },\n {\n  \"id\": \"b18\",\n  \"kind\": \"step\",\n  \"narration\": \"Step 3. The radius is the square root of 5 over 2. That matches option C exactly. Notice we never wrote a general circle equation. Three tangent slopes, three points, one midpoint idea, and we were done.\",\n  \"on_screen\": \"r = √(5/2)\",\n  \"visual\": \"answer_reveal\",\n  \"formula_refs\": [],\n  \"seconds\": 15.1\n },\n {\n  \"id\": \"b19\",\n  \"kind\": \"check\",\n  \"narration\": \"Why not option B, root 5? It comes from forgetting the 2 under the 5. Always check your final fraction. Option D, 2 root 5, is far too big, since every point is within two units of the centre.\",\n  \"on_screen\": \"B and D are traps\",\n  \"visual\": \"text_card\",\n  \"formula_refs\": [],\n  \"seconds\": 15.9\n },\n {\n  \"id\": \"b20\",\n  \"kind\": \"recap\",\n  \"narration\": \"Recap. Slopes gave P at 2, 4, Q at 1, 1 and R at 2, 1. The centre is 1.5, 2.5. Radius squared is 5 over 2. So the radius is root of 5 over 2, option C.\",\n  \"on_screen\": \"r = √(5/2), C\",\n  \"visual\": \"answer_reveal\",\n  \"formula_refs\": [],\n  \"seconds\": 15.5\n },\n {\n  \"id\": \"b21\",\n  \"kind\": \"recap\",\n  \"narration\": \"Try this. Keep the same Q and R, but change the tangent slope at P to 2. Where does the centre move? Work it out yourself.\",\n  \"on_screen\": \"Your turn\",\n  \"visual\": \"text_card\",\n  \"formula_refs\": [],\n  \"seconds\": 10.6\n }\n]\n</beats>\n\n<catalogue>\n{\n \"text_card\": {\n  \"use_for\": \"A title and a few lines of plain text: hooks, setup facts, checks, recaps.\",\n  \"params_schema\": {\n   \"type\": \"object\",\n   \"additionalProperties\": false,\n   \"required\": [\n    \"title\",\n    \"body\"\n   ],\n   \"properties\": {\n    \"title\": {\n     \"type\": \"string\",\n     \"minLength\": 1\n    },\n    \"body\": {\n     \"type\": \"string\"\n    }\n   }\n  },\n  \"text_limits_[chars_per_line,max_lines]\": {\n   \"title\": [\n    36,\n    1\n   ],\n   \"body\": [\n    42,\n    6\n   ]\n  }\n },\n \"equation_build\": {\n  \"use_for\": \"One to five LaTeX lines written one after another (a derivation). Lines are LaTeX math without $ signs.\",\n  \"params_schema\": {\n   \"type\": \"object\",\n   \"additionalProperties\": false,\n   \"required\": [\n    \"lines\"\n   ],\n   \"properties\": {\n    \"title\": {\n     \"type\": \"string\"\n    },\n    \"lines\": {\n     \"type\": \"array\",\n     \"minItems\": 1,\n     \"maxItems\": 5,\n     \"items\": {\n      \"type\": \"string\",\n      \"minLength\": 1\n     }\n    }\n   }\n  },\n  \"text_limits_[chars_per_line,max_lines]\": {\n   \"title\": [\n    36,\n    1\n   ],\n   \"lines[]\": [\n    60,\n    1\n   ]\n  }\n },\n \"diagram_free_body\": {\n  \"use_for\": \"A labelled box with up to six labelled force arrows. angle_deg: 0 = right, 90 = up, 180 = left, 270 = down.\",\n  \"params_schema\": {\n   \"type\": \"object\",\n   \"additionalProperties\": false,\n   \"required\": [\n    \"body_label\",\n    \"forces\"\n   ],\n   \"properties\": {\n    \"title\": {\n     \"type\": \"string\"\n    },\n    \"body_label\": {\n     \"type\": \"string\",\n     \"minLength\": 1\n    },\n    \"forces\": {\n     \"type\": \"array\",\n     \"minItems\": 1,\n     \"maxItems\": 6,\n     \"items\": {\n      \"type\": \"object\",\n      \"additionalProperties\": false,\n      \"required\": [\n       \"label\",\n       \"angle_deg\"\n      ],\n      \"properties\": {\n       \"label\": {\n        \"type\": \"string\",\n        \"minLength\": 1\n       },\n       \"angle_deg\": {\n        \"type\": \"number\",\n        \"minimum\": 0,\n        \"maximum\": 360\n       }\n      }\n     }\n    }\n   }\n  },\n  \"text_limits_[chars_per_line,max_lines]\": {\n   \"title\": [\n    36,\n    1\n   ],\n   \"body_label\": [\n    10,\n    1\n   ],\n   \"forces[].label\": [\n    14,\n    1\n   ]\n  }\n },\n \"graph_line\": {\n  \"use_for\": \"Axes with one or two curves given as (x, y) points (no formulas). All points must lie inside the ranges.\",\n  \"params_schema\": {\n   \"type\": \"object\",\n   \"additionalProperties\": false,\n   \"required\": [\n    \"x_label\",\n    \"y_label\",\n    \"x_range\",\n    \"y_range\",\n    \"curves\"\n   ],\n   \"properties\": {\n    \"title\": {\n     \"type\": \"string\"\n    },\n    \"equal_aspect\": {\n     \"type\": \"boolean\",\n     \"description\": \"Same scale on both axes, for true shapes (circles, ellipses); points may then go in any drawing order, so a closed curve is allowed\"\n    },\n    \"x_label\": {\n     \"type\": \"string\"\n    },\n    \"y_label\": {\n     \"type\": \"string\"\n    },\n    \"x_range\": {\n     \"type\": \"array\",\n     \"items\": {\n      \"type\": \"number\"\n     },\n     \"minItems\": 2,\n     \"maxItems\": 2\n    },\n    \"y_range\": {\n     \"type\": \"array\",\n     \"items\": {\n      \"type\": \"number\"\n     },\n     \"minItems\": 2,\n     \"maxItems\": 2\n    },\n    \"curves\": {\n     \"type\": \"array\",\n     \"minItems\": 1,\n     \"maxItems\": 2,\n     \"items\": {\n      \"type\": \"object\",\n      \"additionalProperties\": false,\n      \"required\": [\n       \"label\",\n       \"points\"\n      ],\n      \"properties\": {\n       \"label\": {\n        \"type\": \"string\"\n       },\n       \"points\": {\n        \"type\": \"array\",\n        \"minItems\": 2,\n        \"maxItems\": 60,\n        \"items\": {\n         \"type\": \"array\",\n         \"items\": {\n          \"type\": \"number\"\n         },\n         \"minItems\": 2,\n         \"maxItems\": 2\n        }\n       }\n      }\n     }\n    }\n   }\n  },\n  \"text_limits_[chars_per_line,max_lines]\": {\n   \"title\": [\n    36,\n    1\n   ],\n   \"x_label\": [\n    16,\n    1\n   ],\n   \"y_label\": [\n    16,\n    1\n   ],\n   \"curves[].label\": [\n    16,\n    1\n   ]\n  }\n },\n \"number_line\": {\n  \"use_for\": \"A number line with marked values and up to three intervals (ranges, inequalities).\",\n  \"params_schema\": {\n   \"type\": \"object\",\n   \"additionalProperties\": false,\n   \"required\": [\n    \"x_range\"\n   ],\n   \"properties\": {\n    \"title\": {\n     \"type\": \"string\"\n    },\n    \"x_range\": {\n     \"type\": \"array\",\n     \"items\": {\n      \"type\": \"number\"\n     },\n     \"minItems\": 2,\n     \"maxItems\": 2\n    },\n    \"marks\": {\n     \"type\": \"array\",\n     \"maxItems\": 6,\n     \"items\": {\n      \"type\": \"object\",\n      \"additionalProperties\": false,\n      \"required\": [\n       \"value\",\n       \"label\"\n      ],\n      \"properties\": {\n       \"value\": {\n        \"type\": \"number\"\n       },\n       \"label\": {\n        \"type\": \"string\"\n       }\n      }\n     }\n    },\n    \"intervals\": {\n     \"type\": \"array\",\n     \"maxItems\": 3,\n     \"items\": {\n      \"type\": \"object\",\n      \"additionalProperties\": false,\n      \"required\": [\n       \"from\",\n       \"to\"\n      ],\n      \"properties\": {\n       \"from\": {\n        \"type\": \"number\"\n       },\n       \"to\": {\n        \"type\": \"number\"\n       },\n       \"include_from\": {\n        \"type\": \"boolean\"\n       },\n       \"include_to\": {\n        \"type\": \"boolean\"\n       },\n       \"label\": {\n        \"type\": \"string\"\n       }\n      }\n     }\n    }\n   }\n  },\n  \"text_limits_[chars_per_line,max_lines]\": {\n   \"title\": [\n    36,\n    1\n   ],\n   \"marks[].label\": [\n    10,\n    1\n   ],\n   \"intervals[].label\": [\n    18,\n    1\n   ]\n  }\n },\n \"grid_table\": {\n  \"use_for\": \"A small table (2 to 4 columns, up to 6 rows), e.g. comparing options or listing values.\",\n  \"params_schema\": {\n   \"type\": \"object\",\n   \"additionalProperties\": false,\n   \"required\": [\n    \"header\",\n    \"rows\"\n   ],\n   \"properties\": {\n    \"title\": {\n     \"type\": \"string\"\n    },\n    \"header\": {\n     \"type\": \"array\",\n     \"minItems\": 2,\n     \"maxItems\": 4,\n     \"items\": {\n      \"type\": \"string\"\n     }\n    },\n    \"rows\": {\n     \"type\": \"array\",\n     \"minItems\": 1,\n     \"maxItems\": 6,\n     \"items\": {\n      \"type\": \"array\",\n      \"minItems\": 2,\n      \"maxItems\": 4,\n      \"items\": {\n       \"type\": \"string\"\n      }\n     }\n    }\n   }\n  },\n  \"text_limits_[chars_per_line,max_lines]\": {\n   \"title\": [\n    36,\n    1\n   ],\n   \"header[]\": [\n    18,\n    1\n   ],\n   \"rows[][]\": [\n    22,\n    1\n   ]\n  }\n },\n \"ellipse\": {\n  \"use_for\": \"An ellipse xÂ²/aÂ² + yÂ²/bÂ² = 1 drawn to scale from aÂ² and bÂ² (give the numbers, not points). Our code draws the curve, labels the axes with âˆšaÂ² and âˆšbÂ², and can mark the foci and the latus rectum.\",\n  \"params_schema\": {\n   \"type\": \"object\",\n   \"additionalProperties\": false,\n   \"required\": [\n    \"a2\",\n    \"b2\"\n   ],\n   \"properties\": {\n    \"title\": {\n     \"type\": \"string\"\n    },\n    \"a2\": {\n     \"type\": \"number\",\n     \"exclusiveMinimum\": 0\n    },\n    \"b2\": {\n     \"type\": \"number\",\n     \"exclusiveMinimum\": 0\n    },\n    \"show_foci\": {\n     \"type\": \"boolean\"\n    },\n    \"show_latus_rectum\": {\n     \"type\": \"boolean\"\n    }\n   }\n  },\n  \"text_limits_[chars_per_line,max_lines]\": {\n   \"title\": [\n    36,\n    1\n   ]\n  }\n },\n \"answer_reveal\": {\n  \"use_for\": \"The final answer. Give only an optional title: our code fills the options and the correct answer from the question record.\",\n  \"params_schema\": {\n   \"type\": \"object\",\n   \"additionalProperties\": false,\n   \"required\": [\n    \"options\",\n    \"correct\"\n   ],\n   \"properties\": {\n    \"title\": {\n     \"type\": \"string\"\n    },\n    \"options\": {\n     \"type\": \"array\",\n     \"maxItems\": 5,\n     \"items\": {\n      \"type\": \"object\",\n      \"additionalProperties\": false,\n      \"required\": [\n       \"label\",\n       \"text\"\n      ],\n      \"properties\": {\n       \"label\": {\n        \"type\": \"string\"\n       },\n       \"text\": {\n        \"type\": \"string\"\n       }\n      }\n     }\n    },\n    \"correct\": {\n     \"type\": \"string\",\n     \"minLength\": 1\n    }\n   }\n  },\n  \"text_limits_[chars_per_line,max_lines]\": {\n   \"title\": [\n    36,\n    1\n   ],\n   \"options[].text\": [\n    44,\n    1\n   ]\n  }\n }\n}\n</catalogue>\n\n<output_schema>\n{\n \"$schema\": \"https://json-schema.org/draft/2020-12/schema\",\n \"version\": \"v1\",\n \"title\": \"scene_plan.json (master document 8.2)\",\n \"type\": \"object\",\n \"required\": [\n  \"scenes\"\n ],\n \"properties\": {\n  \"question_id\": {\n   \"type\": \"string\"\n  },\n  \"scenes\": {\n   \"type\": \"array\",\n   \"minItems\": 1,\n   \"items\": {\n    \"$ref\": \"#/$defs/scene\"\n   }\n  }\n },\n \"$defs\": {\n  \"scene\": {\n   \"type\": \"object\",\n   \"required\": [\n    \"id\",\n    \"beat_ids\",\n    \"template\",\n    \"params\"\n   ],\n   \"properties\": {\n    \"id\": {\n     \"type\": \"string\",\n     \"pattern\": \"^s[0-9]{2}$\"\n    },\n    \"beat_ids\": {\n     \"type\": \"array\",\n     \"minItems\": 1,\n     \"items\": {\n      \"type\": \"string\"\n     }\n    },\n    \"template\": {\n     \"type\": \"string\"\n    },\n    \"params\": {\n     \"type\": \"object\"\n    },\n    \"duration_hint_seconds\": {\n     \"type\": \"number\"\n    }\n   }\n  }\n }\n}\n</output_schema>\n\nPlan the scenes now, as JSON only.\n",
+    "temperature": 0.2,
+    "max_tokens": 12000,
+    "reasoning": {
+      "effort": "low"
+    }
+  },
+  "response": {
+    "raw": "{\"scenes\":[{\"id\":\"s01\",\"beat_ids\":[\"b01\"],\"template\":\"text_card\",\"params\":{\"title\":\"The trap\",\"body\":\"Three curves, one circle\\nWatch the sign and the quadrant\"}},{\"id\":\"s02\",\"beat_ids\":[\"b02\"],\"template\":\"text_card\",\"params\":{\"title\":\"Points P and Q\",\"body\":\"P on y = x², slope 4\\nQ on x² + y² = 2, slope −1\\nQ in the first quadrant\"}},{\"id\":\"s03\",\"beat_ids\":[\"b03\"],\"template\":\"ellipse\",\"params\":{\"title\":\"R on the ellipse\",\"a2\":8,\"b2\":2}},{\"id\":\"s04\",\"beat_ids\":[\"b04\"],\"template\":\"grid_table\",\"params\":{\"title\":\"The options\",\"header\":[\"Option\",\"Radius\"],\"rows\":[[\"A\",\"√10\"],[\"B\",\"√5\"],[\"C\",\"√5 / 2\"],[\"D\",\"2√5\"]]}},{\"id\":\"s05\",\"beat_ids\":[\"b05\"],\"template\":\"answer_reveal\",\"params\":{\"title\":\"Answer: C\",\"options\":[],\"correct\":\"-\"}},{\"id\":\"s06\",\"beat_ids\":[\"b06\"],\"template\":\"text_card\",\"params\":{\"title\":\"Points first\",\"body\":\"Find P, Q, R using slopes\\nThen the circle is easy\"}},{\"id\":\"s07\",\"beat_ids\":[\"b07\"],\"template\":\"equation_build\",\"params\":{\"title\":\"Step 1: point P\",\"lines\":[\"y = x^2\",\"\\\\frac{dy}{dx} = 2x = 4\",\"x = 2, \\\\; y = 4\",\"P = (2, 4)\"]}},{\"id\":\"s08\",\"beat_ids\":[\"b08\"],\"template\":\"equation_build\",\"params\":{\"title\":\"Slope at Q\",\"lines\":[\"x^2 + y^2 = 2\",\"\\\\frac{dy}{dx} = -\\\\frac{x}{y}\",\"-\\\\frac{x}{y} = -1\",\"x = y\"]}},{\"id\":\"s09\",\"beat_ids\":[\"b09\"],\"template\":\"equation_build\",\"params\":{\"title\":\"Solving for Q\",\"lines\":[\"x^2 + x^2 = 2\",\"x^2 = 1\",\"Q = (1, 1)\"]}},{\"id\":\"s10\",\"beat_ids\":[\"b10\"],\"template\":\"equation_build\",\"params\":{\"title\":\"Slope at R\",\"lines\":[\"x^2 + 4y^2 = 8\",\"\\\\frac{dy}{dx} = -\\\\frac{x}{4y}\",\"-\\\\frac{x}{4y} = -\\\\frac{1}{2}\",\"x = 2y\"]}},{\"id\":\"s11\",\"beat_ids\":[\"b11\"],\"template\":\"equation_build\",\"params\":{\"title\":\"Solving for R\",\"lines\":[\"4y^2 + 4y^2 = 8\",\"8y^2 = 8\",\"y = 1, \\\\; x = 2\",\"R = (2, 1)\"]}},{\"id\":\"s12\",\"beat_ids\":[\"b12\"],\"template\":\"grid_table\",\"params\":{\"title\":\"The three points\",\"header\":[\"Point\",\"Coordinates\"],\"rows\":[[\"P\",\"(2, 4)\"],[\"Q\",\"(1, 1)\"],[\"R\",\"(2, 1)\"]]}},{\"id\":\"s13\",\"beat_ids\":[\"b13\"],\"template\":\"graph_line\",\"params\":{\"title\":\"Vertical chord PR\",\"x_label\":\"x\",\"y_label\":\"y\",\"x_range\":[0,4],\"y_range\":[0,5],\"equal_aspect\":true,\"curves\":[{\"label\":\"Chord PR\",\"points\":[[2,1],[2,4]]},{\"label\":\"Chord QR\",\"points\":[[1,1],[2,1]]}]}},{\"id\":\"s14\",\"beat_ids\":[\"b14\"],\"template\":\"graph_line\",\"params\":{\"title\":\"Finding the centre\",\"x_label\":\"x\",\"y_label\":\"y\",\"x_range\":[0,4],\"y_range\":[0,5],\"equal_aspect\":true,\"curves\":[{\"label\":\"y = 2.5\",\"points\":[[0,2.5],[4,2.5]]},{\"label\":\"x = 1.5\",\"points\":[[1.5,0],[1.5,5]]}]}},{\"id\":\"s15\",\"beat_ids\":[\"b15\"],\"template\":\"equation_build\",\"params\":{\"title\":\"Radius from centre to R\",\"lines\":[\"C = (1.5, 2.5), \\\\; R = (2, 1)\",\"r^2 = 0.5^2 + 1.5^2\"]}},{\"id\":\"s16\",\"beat_ids\":[\"b16\"],\"template\":\"equation_build\",\"params\":{\"title\":\"Adding the squares\",\"lines\":[\"r^2 = 0.25 + 2.25 = \\\\frac{5}{2}\",\"r = \\\\sqrt{\\\\frac{5}{2}}\"]}},{\"id\":\"s17\",\"beat_ids\":[\"b17\"],\"template\":\"grid_table\",\"params\":{\"title\":\"Quick check\",\"header\":[\"Point\",\"From centre\"],\"rows\":[[\"P (2, 4)\",\"0.5 across, 1.5 up\"],[\"Q (1, 1)\",\"0.5 across, 1.5 down\"],[\"R (2, 1)\",\"0.5 across, 1.5 down\"]]}},{\"id\":\"s18\",\"beat_ids\":[\"b18\"],\"template\":\"answer_reveal\",\"params\":{\"title\":\"Step 3: r = √(5/2)\",\"options\":[],\"correct\":\"-\"}},{\"id\":\"s19\",\"beat_ids\":[\"b19\"],\"template\":\"text_card\",\"params\":{\"title\":\"B and D are traps\",\"body\":\"B: forgot the 2 under the 5\\nD: too big for these points\"}},{\"id\":\"s20\",\"beat_ids\":[\"b20\",\"b21\"],\"template\":\"text_card\",\"params\":{\"title\":\"Recap and your turn\",\"body\":\"P(2,4), Q(1,1), R(2,1)\\nCentre (1.5, 2.5)\\nr² = 5/2, option C\\nTry slope 2 at P\"}}]}",
+    "parsed": {
+      "scenes": [
+        {
+          "id": "s01",
+          "beat_ids": [
+            "b01"
+          ],
+          "template": "text_card",
+          "params": {
+            "title": "The trap",
+            "body": "Three curves, one circle\nWatch the sign and the quadrant"
+          }
+        },
+        {
+          "id": "s02",
+          "beat_ids": [
+            "b02"
+          ],
+          "template": "text_card",
+          "params": {
+            "title": "Points P and Q",
+            "body": "P on y = x², slope 4\nQ on x² + y² = 2, slope −1\nQ in the first quadrant"
+          }
+        },
+        {
+          "id": "s03",
+          "beat_ids": [
+            "b03"
+          ],
+          "template": "ellipse",
+          "params": {
+            "title": "R on the ellipse",
+            "a2": 8,
+            "b2": 2
+          }
+        },
+        {
+          "id": "s04",
+          "beat_ids": [
+            "b04"
+          ],
+          "template": "grid_table",
+          "params": {
+            "title": "The options",
+            "header": [
+              "Option",
+              "Radius"
+            ],
+            "rows": [
+              [
+                "A",
+                "√10"
+              ],
+              [
+                "B",
+                "√5"
+              ],
+              [
+                "C",
+                "√5 / 2"
+              ],
+              [
+                "D",
+                "2√5"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "s05",
+          "beat_ids": [
+            "b05"
+          ],
+          "template": "answer_reveal",
+          "params": {
+            "title": "Answer: C",
+            "options": [],
+            "correct": "-"
+          }
+        },
+        {
+          "id": "s06",
+          "beat_ids": [
+            "b06"
+          ],
+          "template": "text_card",
+          "params": {
+            "title": "Points first",
+            "body": "Find P, Q, R using slopes\nThen the circle is easy"
+          }
+        },
+        {
+          "id": "s07",
+          "beat_ids": [
+            "b07"
+          ],
+          "template": "equation_build",
+          "params": {
+            "title": "Step 1: point P",
+            "lines": [
+              "y = x^2",
+              "\\frac{dy}{dx} = 2x = 4",
+              "x = 2, \\; y = 4",
+              "P = (2, 4)"
+            ]
+          }
+        },
+        {
+          "id": "s08",
+          "beat_ids": [
+            "b08"
+          ],
+          "template": "equation_build",
+          "params": {
+            "title": "Slope at Q",
+            "lines": [
+              "x^2 + y^2 = 2",
+              "\\frac{dy}{dx} = -\\frac{x}{y}",
+              "-\\frac{x}{y} = -1",
+              "x = y"
+            ]
+          }
+        },
+        {
+          "id": "s09",
+          "beat_ids": [
+            "b09"
+          ],
+          "template": "equation_build",
+          "params": {
+            "title": "Solving for Q",
+            "lines": [
+              "x^2 + x^2 = 2",
+              "x^2 = 1",
+              "Q = (1, 1)"
+            ]
+          }
+        },
+        {
+          "id": "s10",
+          "beat_ids": [
+            "b10"
+          ],
+          "template": "equation_build",
+          "params": {
+            "title": "Slope at R",
+            "lines": [
+              "x^2 + 4y^2 = 8",
+              "\\frac{dy}{dx} = -\\frac{x}{4y}",
+              "-\\frac{x}{4y} = -\\frac{1}{2}",
+              "x = 2y"
+            ]
+          }
+        },
+        {
+          "id": "s11",
+          "beat_ids": [
+            "b11"
+          ],
+          "template": "equation_build",
+          "params": {
+            "title": "Solving for R",
+            "lines": [
+              "4y^2 + 4y^2 = 8",
+              "8y^2 = 8",
+              "y = 1, \\; x = 2",
+              "R = (2, 1)"
+            ]
+          }
+        },
+        {
+          "id": "s12",
+          "beat_ids": [
+            "b12"
+          ],
+          "template": "grid_table",
+          "params": {
+            "title": "The three points",
+            "header": [
+              "Point",
+              "Coordinates"
+            ],
+            "rows": [
+              [
+                "P",
+                "(2, 4)"
+              ],
+              [
+                "Q",
+                "(1, 1)"
+              ],
+              [
+                "R",
+                "(2, 1)"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "s13",
+          "beat_ids": [
+            "b13"
+          ],
+          "template": "graph_line",
+          "params": {
+            "title": "Vertical chord PR",
+            "x_label": "x",
+            "y_label": "y",
+            "x_range": [
+              0,
+              4
+            ],
+            "y_range": [
+              0,
+              5
+            ],
+            "equal_aspect": true,
+            "curves": [
+              {
+                "label": "Chord PR",
+                "points": [
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    4
+                  ]
+                ]
+              },
+              {
+                "label": "Chord QR",
+                "points": [
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    2,
+                    1
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "s14",
+          "beat_ids": [
+            "b14"
+          ],
+          "template": "graph_line",
+          "params": {
+            "title": "Finding the centre",
+            "x_label": "x",
+            "y_label": "y",
+            "x_range": [
+              0,
+              4
+            ],
+            "y_range": [
+              0,
+              5
+            ],
+            "equal_aspect": true,
+            "curves": [
+              {
+                "label": "y = 2.5",
+                "points": [
+                  [
+                    0,
+                    2.5
+                  ],
+                  [
+                    4,
+                    2.5
+                  ]
+                ]
+              },
+              {
+                "label": "x = 1.5",
+                "points": [
+                  [
+                    1.5,
+                    0
+                  ],
+                  [
+                    1.5,
+                    5
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "s15",
+          "beat_ids": [
+            "b15"
+          ],
+          "template": "equation_build",
+          "params": {
+            "title": "Radius from centre to R",
+            "lines": [
+              "C = (1.5, 2.5), \\; R = (2, 1)",
+              "r^2 = 0.5^2 + 1.5^2"
+            ]
+          }
+        },
+        {
+          "id": "s16",
+          "beat_ids": [
+            "b16"
+          ],
+          "template": "equation_build",
+          "params": {
+            "title": "Adding the squares",
+            "lines": [
+              "r^2 = 0.25 + 2.25 = \\frac{5}{2}",
+              "r = \\sqrt{\\frac{5}{2}}"
+            ]
+          }
+        },
+        {
+          "id": "s17",
+          "beat_ids": [
+            "b17"
+          ],
+          "template": "grid_table",
+          "params": {
+            "title": "Quick check",
+            "header": [
+              "Point",
+              "From centre"
+            ],
+            "rows": [
+              [
+                "P (2, 4)",
+                "0.5 across, 1.5 up"
+              ],
+              [
+                "Q (1, 1)",
+                "0.5 across, 1.5 down"
+              ],
+              [
+                "R (2, 1)",
+                "0.5 across, 1.5 down"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "s18",
+          "beat_ids": [
+            "b18"
+          ],
+          "template": "answer_reveal",
+          "params": {
+            "title": "Step 3: r = √(5/2)",
+            "options": [],
+            "correct": "-"
+          }
+        },
+        {
+          "id": "s19",
+          "beat_ids": [
+            "b19"
+          ],
+          "template": "text_card",
+          "params": {
+            "title": "B and D are traps",
+            "body": "B: forgot the 2 under the 5\nD: too big for these points"
+          }
+        },
+        {
+          "id": "s20",
+          "beat_ids": [
+            "b20",
+            "b21"
+          ],
+          "template": "text_card",
+          "params": {
+            "title": "Recap and your turn",
+            "body": "P(2,4), Q(1,1), R(2,1)\nCentre (1.5, 2.5)\nr² = 5/2, option C\nTry slope 2 at P"
+          }
+        }
+      ]
+    }
+  },
+  "usage": {
+    "tokens_in": 7819,
+    "tokens_out": 1888,
+    "cached_tokens": 774,
+    "cost_usd": 0.0330474
+  },
+  "seconds": 10.078
+}

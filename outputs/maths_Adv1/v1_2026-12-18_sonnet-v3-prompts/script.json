@@ -1,0 +1,316 @@
+{
+  "final_answer": {
+    "label": "C",
+    "value": null
+  },
+  "beats": [
+    {
+      "id": "b01",
+      "kind": "hook",
+      "narration": "Three points on three different curves, and one circle through them. Sounds heavy, right? Most students stumble before they even start, because they pick the wrong sign or the wrong quadrant. Let's see how to avoid that.",
+      "on_screen": "The trap",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [],
+      "word_count": 37
+    },
+    {
+      "id": "b02",
+      "kind": "setup",
+      "narration": "Here is the question. P is on the parabola y equals x squared, where the tangent has slope 4. Q is on the circle x squared plus y squared equals 2, in the first quadrant, with tangent slope minus 1.",
+      "on_screen": "P and Q",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [
+        "4 (question)",
+        "2 (question)",
+        "1 (question)"
+      ],
+      "word_count": 40
+    },
+    {
+      "id": "b03",
+      "kind": "setup",
+      "narration": "R is on the ellipse x squared plus 4 y squared equals 8, again in the first quadrant, with tangent slope minus one half. We need the radius of the circle through P, Q and R.",
+      "on_screen": "R, then the radius",
+      "visual": "ellipse",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [
+        "4 (question)",
+        "8 (question)",
+        "1/2 (question)"
+      ],
+      "word_count": 36
+    },
+    {
+      "id": "b04",
+      "kind": "setup",
+      "narration": "The options are A, root 10. B, root 5. C, root of 5 over 2. D, 2 root 5. Which one feels right? Pause and guess before we compute.",
+      "on_screen": "A, B, C, D",
+      "visual": "grid_table",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [
+        "10 (option A)",
+        "5 (option B)",
+        "5/2 (option C)",
+        "2√5 (option D)"
+      ],
+      "word_count": 29
+    },
+    {
+      "id": "b05",
+      "kind": "answer",
+      "narration": "Here is the answer early. It is option C, radius equal to root of 5 over 2. Now let us earn it, one tangent at a time, so you can do this yourself in an exam.",
+      "on_screen": "Answer: C",
+      "visual": "answer_reveal",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [
+        "5/2 (option C)"
+      ],
+      "word_count": 36
+    },
+    {
+      "id": "b06",
+      "kind": "setup",
+      "narration": "The common wrong approach is to start with the circle's general equation and unknown points. Not this. First find P, Q and R using slopes. Once they are numbers, the circle is easy.",
+      "on_screen": "Points first",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [],
+      "word_count": 33
+    },
+    {
+      "id": "b07",
+      "kind": "step",
+      "narration": "Step 1, point P. The parabola is y equals x squared, so the slope of the tangent is 2 x. Set 2 x equal to 4. Then x is 2. Putting that back gives y equal to 4.",
+      "on_screen": "P = (2, 4)",
+      "visual": "equation_build",
+      "step_ref": 1,
+      "formula_refs": [],
+      "numbers_used": [
+        "2 (step 1)",
+        "4 (step 1)"
+      ],
+      "word_count": 38
+    },
+    {
+      "id": "b08",
+      "kind": "step",
+      "narration": "Now point Q. Differentiating the circle gives the slope as minus x over y. Set that equal to minus 1. So x equals y. Here the first quadrant condition matters: it picks positive values, not minus ones.",
+      "on_screen": "Slope = −x/y",
+      "visual": "equation_build",
+      "step_ref": 1,
+      "formula_refs": [],
+      "numbers_used": [
+        "1 (step 1)"
+      ],
+      "word_count": 37
+    },
+    {
+      "id": "b09",
+      "kind": "step",
+      "narration": "Put x equals y into x squared plus y squared equals 2. We get 2 x squared equals 2, so x squared is 1. Since Q is in the first quadrant, x is 1 and y is 1.",
+      "on_screen": "Q = (1, 1)",
+      "visual": "equation_build",
+      "step_ref": 1,
+      "formula_refs": [],
+      "numbers_used": [
+        "2 (question)",
+        "1 (step 1)"
+      ],
+      "word_count": 38
+    },
+    {
+      "id": "b10",
+      "kind": "step",
+      "narration": "Now point R on the ellipse. Differentiating gives the slope as minus x over 4 y. Set that equal to minus one half. Cross-multiplying, x equals 2 y. Did you get the 4 in the denominator right?",
+      "on_screen": "x = 2y",
+      "visual": "equation_build",
+      "step_ref": 1,
+      "formula_refs": [],
+      "numbers_used": [
+        "4 (question)",
+        "1/2 (question)",
+        "2 (step 1)"
+      ],
+      "word_count": 37
+    },
+    {
+      "id": "b11",
+      "kind": "step",
+      "narration": "Substitute x equals 2 y into x squared plus 4 y squared equals 8. That gives 4 y squared plus 4 y squared, which is 8 y squared, equal to 8. So y is 1, and x is 2.",
+      "on_screen": "R = (2, 1)",
+      "visual": "equation_build",
+      "step_ref": 1,
+      "formula_refs": [],
+      "numbers_used": [
+        "4 (question)",
+        "8 (question)",
+        "1 (step 1)",
+        "2 (step 1)"
+      ],
+      "word_count": 39
+    },
+    {
+      "id": "b12",
+      "kind": "step",
+      "narration": "So step 1 gives three points. P is 2, 4. Q is 1, 1. R is 2, 1. Notice that P and R share the same x value, 2, and Q and R share the same y value, 1.",
+      "on_screen": "P, Q, R found",
+      "visual": "grid_table",
+      "step_ref": 1,
+      "formula_refs": [],
+      "numbers_used": [
+        "2 (step 1)",
+        "4 (step 1)",
+        "1 (step 1)"
+      ],
+      "word_count": 39
+    },
+    {
+      "id": "b13",
+      "kind": "step",
+      "narration": "Step 2. Here is a neat idea. P and R lie on the line x equals 2, so P R is a vertical chord. The centre must sit on its perpendicular bisector, a horizontal line.",
+      "on_screen": "Vertical chord PR",
+      "visual": "graph_line",
+      "step_ref": 2,
+      "formula_refs": [],
+      "numbers_used": [
+        "2 (step 1)"
+      ],
+      "word_count": 35
+    },
+    {
+      "id": "b14",
+      "kind": "step",
+      "narration": "The midpoint of P R sits at height 2.5, halfway between 4 and 1. Likewise Q R is horizontal, and its midpoint sits at x equal to 1.5, halfway between 1 and 2. So the centre is 1.5, 2.5.",
+      "on_screen": "Centre (1.5, 2.5)",
+      "visual": "graph_line",
+      "step_ref": 2,
+      "formula_refs": [],
+      "numbers_used": [
+        "2.5 (step 2)",
+        "1.5 (step 2)",
+        "4 (step 1)",
+        "1 (step 1)",
+        "2 (step 1)"
+      ],
+      "word_count": 39
+    },
+    {
+      "id": "b15",
+      "kind": "step",
+      "narration": "Now the radius. Measure from the centre to R, which is 2, 1. Across is 2 minus 1.5, which is 0.5. Up is 2.5 minus 1, which is 1.5. So radius squared is 0.5 squared plus 1.5 squared.",
+      "on_screen": "r² = 0.5² + 1.5²",
+      "visual": "equation_build",
+      "step_ref": 2,
+      "formula_refs": [],
+      "numbers_used": [
+        "0.5 = 2 − 1.5 (step 2)",
+        "1.5 = 2.5 − 1 (step 2)",
+        "2 (step 1)",
+        "1 (step 1)"
+      ],
+      "word_count": 38
+    },
+    {
+      "id": "b16",
+      "kind": "step",
+      "narration": "Add the two squares and you get 5 over 2. That is 2.5. Radius squared is 5 over 2, so the radius is the square root of 5 over 2.",
+      "on_screen": "r² = 5/2",
+      "visual": "equation_build",
+      "step_ref": 2,
+      "formula_refs": [],
+      "numbers_used": [
+        "5/2 (step 2)",
+        "2.5 (step 2)"
+      ],
+      "word_count": 30
+    },
+    {
+      "id": "b17",
+      "kind": "check",
+      "narration": "Quick check. P is 2, 4, so across is 0.5 and up is 1.5. Q is 1, 1, so across is 0.5 and down is 1.5. Same distances, so all three are on this circle.",
+      "on_screen": "Same distances",
+      "visual": "grid_table",
+      "step_ref": 2,
+      "formula_refs": [],
+      "numbers_used": [
+        "0.5 = 2 − 1.5 (step 2)",
+        "1.5 = 4 − 2.5 (step 2)",
+        "0.5 = 1.5 − 1 (step 2)",
+        "1.5 = 2.5 − 1 (step 2)"
+      ],
+      "word_count": 35
+    },
+    {
+      "id": "b18",
+      "kind": "step",
+      "narration": "Step 3. The radius is the square root of 5 over 2. That matches option C exactly. Notice we never wrote a general circle equation. Three tangent slopes, three points, one midpoint idea, and we were done.",
+      "on_screen": "r = √(5/2)",
+      "visual": "answer_reveal",
+      "step_ref": 3,
+      "formula_refs": [],
+      "numbers_used": [
+        "5/2 (step 3)",
+        "3 (counting)",
+        "1 (counting)"
+      ],
+      "word_count": 37
+    },
+    {
+      "id": "b19",
+      "kind": "check",
+      "narration": "Why not option B, root 5? It comes from forgetting the 2 under the 5. Always check your final fraction. Option D, 2 root 5, is far too big, since every point is within two units of the centre.",
+      "on_screen": "B and D are traps",
+      "visual": "text_card",
+      "step_ref": 3,
+      "formula_refs": [],
+      "numbers_used": [
+        "5 (option B)",
+        "2 (counting)",
+        "2√5 (option D)"
+      ],
+      "word_count": 39
+    },
+    {
+      "id": "b20",
+      "kind": "recap",
+      "narration": "Recap. Slopes gave P at 2, 4, Q at 1, 1 and R at 2, 1. The centre is 1.5, 2.5. Radius squared is 5 over 2. So the radius is root of 5 over 2, option C.",
+      "on_screen": "r = √(5/2), C",
+      "visual": "answer_reveal",
+      "step_ref": 3,
+      "formula_refs": [],
+      "numbers_used": [
+        "2 (step 1)",
+        "4 (step 1)",
+        "1 (step 1)",
+        "1.5 (step 2)",
+        "2.5 (step 2)",
+        "5/2 (step 2)"
+      ],
+      "word_count": 38
+    },
+    {
+      "id": "b21",
+      "kind": "recap",
+      "narration": "Try this. Keep the same Q and R, but change the tangent slope at P to 2. Where does the centre move? Work it out yourself.",
+      "on_screen": "Your turn",
+      "visual": "text_card",
+      "step_ref": 3,
+      "formula_refs": [],
+      "numbers_used": [
+        "2 (counting)"
+      ],
+      "word_count": 26
+    }
+  ],
+  "question_id": "maths_Adv1",
+  "config": "B",
+  "target_seconds": 300
+}

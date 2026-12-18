@@ -1,0 +1,78 @@
+{
+  "run_id": "20261218T114225_B",
+  "question_id": "maths_Adv1",
+  "config": "B",
+  "status": "ok",
+  "fake": false,
+  "models_verified": true,
+  "models": {
+    "script": "anthropic/claude-sonnet-5.5",
+    "scene_plan": "anthropic/claude-sonnet-5.5"
+  },
+  "prompts": [
+    {
+      "name": "script",
+      "version": "v3",
+      "hash": "e5f458b427999c58941e92031dfd80efb83bd6d89f5a7a7c85a813c10c04d08a"
+    },
+    {
+      "name": "scene_plan",
+      "version": "v3",
+      "hash": "c32b9649ec5f089b15d496b0bf6d29942e05dace71cf29002b6810d1a2632cee"
+    },
+    {
+      "name": "scene_plan_repair",
+      "version": "v3",
+      "hash": "fcae2c3272e59d0eb6ca5677c2c5ed05019173f9131c061d40fa785a3b3f762d"
+    }
+  ],
+  "stages": [
+    {
+      "name": "script",
+      "model": "anthropic/claude-sonnet-5.5",
+      "calls": 1,
+      "tokens_in": 3298,
+      "tokens_out": 11887,
+      "cached_tokens": 0,
+      "cost_usd": 0.1263115,
+      "seconds": 75.469,
+      "cache_hits": 0,
+      "cost_inr": 11.9996
+    },
+    {
+      "name": "scene_plan",
+      "model": "anthropic/claude-sonnet-5.5",
+      "calls": 1,
+      "tokens_in": 7903,
+      "tokens_out": 1632,
+      "cached_tokens": 0,
+      "cost_usd": 0.032555,
+      "seconds": 9.109,
+      "cache_hits": 0,
+      "cost_inr": 3.0927
+    },
+    {
+      "name": "scene_plan_repair",
+      "model": "anthropic/claude-sonnet-5.5",
+      "calls": 1,
+      "tokens_in": 10288,
+      "tokens_out": 2276,
+      "cached_tokens": 0,
+      "cost_usd": 0.043336,
+      "seconds": 10.297,
+      "cache_hits": 0,
+      "cost_inr": 4.1169
+    }
+  ],
+  "total_calls": 3,
+  "total_cost_usd": 0.2022025,
+  "total_cost_inr": 19.2092,
+  "total_seconds": 94.875,
+  "final_answer": {
+    "label": "C",
+    "value": null
+  },
+  "issues": [],
+  "last_stage": "scene_plan",
+  "output": null
+}

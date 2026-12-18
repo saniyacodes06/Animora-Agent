@@ -12,6 +12,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 from collections.abc import Callable
 from dataclasses import dataclass
@@ -26,7 +27,8 @@ from ..route import RouteDecision
 from .script import Settings, StageCall, _call, fill, load_prompt
 
 RENDER_REPAIR_PROMPT = load_prompt("render_repair_v1.txt")
-TEMPLATE_SOURCE = (PACKAGE_DIR / "templates" / "scenes.py").read_text(encoding="utf-8")
+# The templates and their theme: a change to either re-renders every scene
+TEMPLATE_SOURCE = "".join((PACKAGE_DIR / "templates" / f).read_text(encoding="utf-8") for f in ("scenes.py", "theme.yaml"))
 REPAIR_SCHEMA: dict[str, Any] = {"type": "object", "required": ["params"], "properties": {"params": {"type": "object"}}}
 Runner = Callable[..., subprocess.CompletedProcess]
 
@@ -59,7 +61,23 @@ def scene_code(scene: dict[str, Any]) -> str:
         f"    params = json.loads({params!r})\n"
         f"    seconds = {float(scene['duration_hint_seconds'])!r}\n"
         f"    beat_starts = {[float(x) for x in scene.get('beat_starts') or [0.0]]!r}\n"
+        f"    context = json.loads({json.dumps(scene.get('context') or {}, ensure_ascii=False, sort_keys=True)!r})\n"
     )
+
+
+def with_context(scenes: list[dict[str, Any]], beats: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """What a scene knows about its neighbours: position (progress bar), solution step (chip), and the previous
+    scene's last equation when both build equations (the derivation carries on from it)."""
+    step_of = {b["id"]: b.get("step_ref") for b in beats}
+    steps = max([s for s in step_of.values() if s] or [0])
+    out = []
+    for i, s in enumerate(scenes):
+        prev = scenes[i - 1] if i else None
+        step = next((step_of[b] for b in s["beat_ids"] if step_of.get(b)), None)
+        carry = prev["params"]["lines"][-1] if prev and prev["template"] == s["template"] == "equation_build" else None
+        out.append({**s, "context": {"index": i + 1, "total": len(scenes), "step": step, "steps": steps,
+                                     "carry_in": carry}})
+    return out
 
 
 def cache_key(code: str, quality: str) -> str:
@@ -74,16 +92,34 @@ def _atomic_copy(src: Path, dst: Path) -> None:
     os.replace(tmp, dst)
 
 
+def _shared_dirs_cfg(cache_dir: Path) -> Path:
+    """A manim.cfg whose tex_dir and text_dir live in the cache: a formula or text is compiled once and reused by
+    every later scene, render and question (a fresh media folder per scene recompiled all LaTeX every time).
+    One folder per pool worker (thread names end in _<index>), so two scenes rendering at once never write the
+    same file. ponytail: two render pools at once (two API requests) can share a slot; give each its own if so."""
+    slot = threading.current_thread().name.rpartition("_")[2]
+    slot = slot if slot.isdigit() else "0"
+    shared = (cache_dir.parent / "manim" / f"slot{slot}").absolute()
+    cfg = shared / "manim.cfg"
+    if not cfg.is_file():
+        shared.mkdir(parents=True, exist_ok=True)
+        cfg.write_text(f"[CLI]\ntex_dir = {(shared / 'Tex').as_posix()}\ntext_dir = {(shared / 'texts').as_posix()}\n",
+                       encoding="utf-8")
+    return cfg
+
+
 def render_scene(scene: dict[str, Any], run_dir: Path, cache_dir: Path, settings: Settings,
-                 run: Runner = subprocess.run) -> RenderResult:
-    """Render one scene to renders/<id>.mp4. Same generated code means the cached video is reused."""
+                 run: Runner = subprocess.run, stills: bool = False) -> RenderResult:
+    """Render one scene to renders/<id>.mp4, or with `stills` only its last frame to qc/<id>_final.png (manim -s:
+    animations are skipped, so a whole video's stills take seconds). Same generated code reuses the cached file."""
     sid, t0 = scene["id"], time.monotonic()
     code = scene_code(scene)
     py = run_dir / "scenes" / f"{sid}.py"
     py.parent.mkdir(parents=True, exist_ok=True)
     py.write_text(code, encoding="utf-8")
-    out = run_dir / "renders" / f"{sid}.mp4"
-    cached = cache_dir / f"{cache_key(code, settings.render_quality)}.mp4"
+    ext = ".png" if stills else ".mp4"
+    out = run_dir / "qc" / f"{sid}_final.png" if stills else run_dir / "renders" / f"{sid}.mp4"
+    cached = cache_dir / f"{cache_key(code, settings.render_quality + ('-still' if stills else ''))}{ext}"
     if cached.is_file():
         _atomic_copy(cached, out)
         return RenderResult(sid, True, str(out.relative_to(run_dir)), True, time.monotonic() - t0)
@@ -93,16 +129,17 @@ def render_scene(scene: dict[str, Any], run_dir: Path, cache_dir: Path, settings
     log.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=cache_dir, prefix="media_") as media:
         cmd = [sys.executable, "-m", "manim", "render", f"-q{settings.render_quality}", "--disable_caching",
-               "--media_dir", media, "-o", sid, str(py), f"Scene_{sid}"]
+               "--config_file", str(_shared_dirs_cfg(cache_dir)), "--media_dir", media,
+               *(["-s"] if stills else []), "-o", sid, str(py), f"Scene_{sid}"]
         try:
             proc = run(cmd, capture_output=True, text=True, timeout=settings.render_timeout_seconds)
             output, failed = (proc.stdout or "") + (proc.stderr or ""), proc.returncode != 0
         except subprocess.TimeoutExpired:
             output, failed = f"timed out after {settings.render_timeout_seconds} s", True
         log.write_text(" ".join(cmd) + "\n\n" + output, encoding="utf-8")
-        videos = [p for p in Path(media).rglob(f"{sid}.mp4") if "partial_movie_files" not in p.parts]
+        videos = [p for p in Path(media).rglob(f"{sid}*{ext}") if "partial_movie_files" not in p.parts]
         if failed or not videos:
-            error = output[-3000:] if failed else "manim exited 0 but wrote no video"
+            error = output[-3000:] if failed else f"manim exited 0 but wrote no {ext} file"
             return RenderResult(sid, False, None, False, time.monotonic() - t0, error)
         _atomic_copy(videos[0], cached)
     _atomic_copy(cached, out)

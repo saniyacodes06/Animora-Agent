@@ -12,7 +12,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from pydantic import BaseModel
 
-from . import ROOT
+from . import ROOT, load_env, log_to_file
 from .llm.base import LLMError
 from .load import Question, QuestionValidationError
 from .runs import (
@@ -39,6 +39,7 @@ class RunRequest(BaseModel):
 
 def create_app(root: Path = ROOT, data_dir: Path | None = None) -> FastAPI:
     project = Project.at(root, data_dir)
+    log_to_file(root)
     app = FastAPI(title="JEE explainer, Phase 1")
     app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173"],
                        allow_methods=["GET", "POST"], allow_headers=["Content-Type"])
@@ -138,6 +139,7 @@ def create_app(root: Path = ROOT, data_dir: Path | None = None) -> FastAPI:
                 if stage == "plan":
                     execute_scene_plan(run_dir, q, decision, client, settings)
                 else:
+                    load_env(project.root)  # backend/.env: Gemini keys and Google credentials for the voice
                     execute_render(run_dir, q, decision, client, settings, project.runs_dir / "_cache" / "render",
                                    tts=project.tts())
             except Exception as e:  # never leave the run stuck at 'running'

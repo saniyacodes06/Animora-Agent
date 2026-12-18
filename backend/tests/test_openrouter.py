@@ -97,3 +97,27 @@ def test_reasoning_is_sent_only_when_set(monkeypatch):
     _ask(client)
     assert json.loads(seen[0].content)["reasoning"] == {"enabled": False}
     assert "reasoning" not in json.loads(seen[1].content)
+
+
+def test_system_prompt_is_cached_and_cached_tokens_read(monkeypatch):
+    client, seen = _client(monkeypatch, [_ok("{}", {"prompt_tokens_details": {"cached_tokens": 900}}),
+                                         _ok("{}", {})])
+    result = client.complete_json("m", "user part", {}, temperature=0, max_tokens=10, system="static rules")
+    first = json.loads(seen[0].content)["messages"]
+    assert first[0] == {"role": "system", "content": [
+        {"type": "text", "text": "static rules", "cache_control": {"type": "ephemeral"}}]}
+    assert first[1] == {"role": "user", "content": "user part"}
+    assert result.cached_tokens == 900
+    _ask(client)
+    assert [m["role"] for m in json.loads(seen[1].content)["messages"]] == ["user"]  # no system: one message
+
+
+def test_json_schema_mode_sends_the_schema(monkeypatch):
+    monkeypatch.setenv("OPENROUTER_API_KEY", "test-key")
+    seen = []
+    client = OpenRouterClient(PRICES, response_format="json_schema", transport=httpx.MockTransport(
+        lambda r: seen.append(r) or _ok("{}", {})))
+    schema = {"$schema": "x", "version": "1", "type": "object", "required": ["beats"]}
+    client.complete_json("m", "p", schema, temperature=0, max_tokens=10)
+    fmt = json.loads(seen[0].content)["response_format"]
+    assert fmt["type"] == "json_schema" and fmt["json_schema"]["schema"] == {"type": "object", "required": ["beats"]}

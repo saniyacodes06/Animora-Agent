@@ -1,0 +1,34 @@
+[
+  {
+    "question": "maths_Adv1",
+    "prompts": "v3",
+    "run_id": "20261218T114225_B",
+    "status": "needs_review",
+    "g1_first_pass": true,
+    "g2_first_pass": false,
+    "repairs": 1,
+    "words": 756,
+    "narration_seconds_est": 309,
+    "cost_usd": 0.1744,
+    "cost_inr": 16.57,
+    "cached_tokens": 774,
+    "seconds": 89.6,
+    "wall_seconds": 90.0
+  },
+  {
+    "question": "physics_Adv7",
+    "prompts": "v3",
+    "run_id": "20261218T114225_B",
+    "status": "needs_review",
+    "g1_first_pass": true,
+    "g2_first_pass": false,
+    "repairs": 1,
+    "words": 756,
+    "narration_seconds_est": 309,
+    "cost_usd": 0.1942,
+    "cost_inr": 18.45,
+    "cached_tokens": 0,
+    "seconds": 89.1,
+    "wall_seconds": 89.5
+  }
+]

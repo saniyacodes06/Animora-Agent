@@ -1,0 +1,29 @@
+TASK: REPAIR_SCENE_PLAN (prompt scene_plan_repair_v3)
+
+<task>
+An automatic checker found problems in a scene plan. Return the full corrected plan: every scene, in order, numbered s01, s02, ... Change only what the problems need and keep every other scene as it is.
+</task>
+
+<problems>
+{{issues}}
+</problems>
+
+<plan>
+{{plan}}
+</plan>
+
+<context>
+Beats, with their spoken seconds: {{beats}}
+Catalogue (the only templates, with their parameters): {{catalogue}}
+</context>
+
+<how_to_fix>
+- A scene too long: split it into two scenes at a beat boundary, each with its own title, then renumber the scenes.
+- A scene too short: merge it with a neighbouring scene.
+- A duplicate title: give the later scene a new title that says what it does.
+- A text problem: shorten to the limit, keeping labels, formulas and numbers only.
+- A second answer_reveal: make that scene a text_card or an equation_build. Only the scene with the options beat and the answer beat is an answer_reveal.
+- Every beat stays in exactly one scene, in script order. Never drop a beat.
+</how_to_fix>
+
+Reply with JSON only: {"scenes": [ ...every scene... ]}

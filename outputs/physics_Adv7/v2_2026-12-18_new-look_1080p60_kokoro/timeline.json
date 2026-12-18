@@ -1,0 +1,209 @@
+{
+  "engine": "kokoro",
+  "voice": "af_heart",
+  "total_seconds": 317.1,
+  "scenes": [
+    {
+      "id": "s01",
+      "start": 0.0,
+      "end": 15.05,
+      "seconds": 15.05,
+      "beat_starts": [
+        0
+      ],
+      "audio": [
+        "audio/b01.wav"
+      ]
+    },
+    {
+      "id": "s02",
+      "start": 15.05,
+      "end": 46.2,
+      "seconds": 31.15,
+      "beat_starts": [
+        0,
+        16.35
+      ],
+      "audio": [
+        "audio/b02.wav",
+        "audio/b03.wav"
+      ]
+    },
+    {
+      "id": "s03",
+      "start": 46.2,
+      "end": 72.17,
+      "seconds": 25.97,
+      "beat_starts": [
+        0,
+        13.82
+      ],
+      "audio": [
+        "audio/b04.wav",
+        "audio/b05.wav"
+      ]
+    },
+    {
+      "id": "s04",
+      "start": 72.17,
+      "end": 85.72,
+      "seconds": 13.55,
+      "beat_starts": [
+        0
+      ],
+      "audio": [
+        "audio/b06.wav"
+      ]
+    },
+    {
+      "id": "s05",
+      "start": 85.72,
+      "end": 102.9,
+      "seconds": 17.18,
+      "beat_starts": [
+        0
+      ],
+      "audio": [
+        "audio/b07.wav"
+      ]
+    },
+    {
+      "id": "s06",
+      "start": 102.9,
+      "end": 130.1,
+      "seconds": 27.2,
+      "beat_starts": [
+        0,
+        13.78
+      ],
+      "audio": [
+        "audio/b08.wav",
+        "audio/b09.wav"
+      ]
+    },
+    {
+      "id": "s07",
+      "start": 130.1,
+      "end": 143.72,
+      "seconds": 13.62,
+      "beat_starts": [
+        0
+      ],
+      "audio": [
+        "audio/b10.wav"
+      ]
+    },
+    {
+      "id": "s08",
+      "start": 143.72,
+      "end": 163.4,
+      "seconds": 19.68,
+      "beat_starts": [
+        0
+      ],
+      "audio": [
+        "audio/b11.wav"
+      ]
+    },
+    {
+      "id": "s09",
+      "start": 163.4,
+      "end": 179.42,
+      "seconds": 16.02,
+      "beat_starts": [
+        0
+      ],
+      "audio": [
+        "audio/b12.wav"
+      ]
+    },
+    {
+      "id": "s10",
+      "start": 179.42,
+      "end": 197.54,
+      "seconds": 18.12,
+      "beat_starts": [
+        0
+      ],
+      "audio": [
+        "audio/b13.wav"
+      ]
+    },
+    {
+      "id": "s11",
+      "start": 197.54,
+      "end": 212.64,
+      "seconds": 15.1,
+      "beat_starts": [
+        0
+      ],
+      "audio": [
+        "audio/b14.wav"
+      ]
+    },
+    {
+      "id": "s12",
+      "start": 212.64,
+      "end": 243.71,
+      "seconds": 31.07,
+      "beat_starts": [
+        0,
+        13.45
+      ],
+      "audio": [
+        "audio/b15.wav",
+        "audio/b16.wav"
+      ]
+    },
+    {
+      "id": "s13",
+      "start": 243.71,
+      "end": 259.33,
+      "seconds": 15.62,
+      "beat_starts": [
+        0
+      ],
+      "audio": [
+        "audio/b17.wav"
+      ]
+    },
+    {
+      "id": "s14",
+      "start": 259.33,
+      "end": 272.95,
+      "seconds": 13.62,
+      "beat_starts": [
+        0
+      ],
+      "audio": [
+        "audio/b18.wav"
+      ]
+    },
+    {
+      "id": "s15",
+      "start": 272.95,
+      "end": 288.3,
+      "seconds": 15.35,
+      "beat_starts": [
+        0
+      ],
+      "audio": [
+        "audio/b19.wav"
+      ]
+    },
+    {
+      "id": "s16",
+      "start": 288.3,
+      "end": 317.1,
+      "seconds": 28.8,
+      "beat_starts": [
+        0,
+        16.27
+      ],
+      "audio": [
+        "audio/b20.wav",
+        "audio/b21.wav"
+      ]
+    }
+  ]
+}

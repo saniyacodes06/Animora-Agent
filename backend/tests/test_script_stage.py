@@ -29,7 +29,7 @@ def test_pass_first_time(project, phy, good_script):
     assert script["final_answer"]["label"] == "B" and script["question_id"] == "test_phy_1"
     gates = _read(run_dir / "gates.json")
     assert gates["G1"]["before"] == [] and gates["G1"]["after"] is None
-    assert summary["prompts"] == [{"name": "script", "version": "v2"}]
+    assert [{k: p[k] for k in ("name", "version")} for p in summary["prompts"]] == [{"name": "script", "version": "v2"}]
     assert len(list((run_dir / "logs" / "llm").glob("*.json"))) == 1
 
 
@@ -107,3 +107,28 @@ def test_repair_fills_a_beat_with_no_id_by_position(project, phy, good_script):
     beats = _read(run_dir / "script_repair.json")["beats"]
     assert [b["id"] for b in beats] == ["b01", "b02", "b03", "b04", "b05"]
     assert not any("beats/4" in i["problem"] for i in summary["issues"])
+
+
+def test_v3_sends_system_prompt_and_step_settings(project, phy, good_script):
+    settings = Settings(target_seconds=25, prompts="v3",
+                        steps={"script": {"temperature": 0.6, "max_tokens": 16000, "reasoning": {"effort": "medium"}}})
+    decision = project.route(phy)
+    run_dir = create_run(project, phy, decision, settings, fake=True)
+    client = FakeClient({"TASK: WRITE_SCRIPT": good_script})
+    summary = execute_run(run_dir, phy, decision, client, settings, fake=True)
+    call = client.calls[0]
+    assert "<rules>" in call["system"] and "<question_record>" in call["prompt"]
+    assert "{{" not in call["system"] + call["prompt"]  # every placeholder filled
+    assert (call["temperature"], call["max_tokens"], call["reasoning"]) == (0.6, 16000, {"effort": "medium"})
+    assert summary["prompts"][0]["version"] == "v3"
+    log = json.loads(next((run_dir / "logs" / "llm").glob("*.json")).read_text(encoding="utf-8"))
+    assert log["request"]["system"] == call["system"] and log["request"]["temperature"] == 0.6
+
+
+def test_repair_gets_only_failing_beats(good_script):
+    from jee_explainer.gates.script_gate import Issue
+    from jee_explainer.stages.script import failing_beats
+    beats = good_script["beats"]
+    assert [b["id"] for b in failing_beats(good_script, [Issue("b02", "x", "y")])] == ["b02"]
+    assert failing_beats(good_script, [Issue("script", "too short", "y")]) == beats  # whole-script issue
+    assert failing_beats(good_script, [Issue("final_answer", "x", "y")]) == []

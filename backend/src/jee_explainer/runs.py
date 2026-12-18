@@ -7,11 +7,14 @@ import logging
 import re
 import subprocess
 import time
-from dataclasses import asdict, dataclass
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import asdict, dataclass, replace
 from datetime import datetime
 from pathlib import Path
 from typing import Any
 
+from . import load_env
+from .gates.latex import fallback as latex_fallback
 from .gates.scene_gate import check_plan, check_scene
 from .gates.script_gate import Issue, check_script
 from .llm.base import LLMClient, LLMError
@@ -21,7 +24,7 @@ from .llm.fake import FakeClient, fake_plan_for, fake_script_for
 from .llm.openrouter import OpenRouterClient
 from .load import Question, load_set
 from .route import RouteDecision, price_table, route
-from .stages.render import RenderResult, render_scene, repair_render
+from .stages.render import RenderResult, render_scene, repair_render, with_context
 from .stages.scene_plan import finalize_scene, max_beat_words, repair_plan, split_beats, write_plan
 from .stages.voice import mux_scene, narrate
 from .stages.script import Settings, StageCall, StageFailed, repair_script, write_script
@@ -36,6 +39,10 @@ class Project:
 
     root: Path
     data_dir: Path
+    prompts: str | None = None  # overrides pipeline.yaml llm.prompts (cli --prompts, the pilot)
+    tts_engine: str | None = None  # overrides pipeline.yaml tts.engine (cli render --voice)
+    render_quality: str | None = None  # overrides pipeline.yaml render.quality (cli render --quality)
+    llm_cache: bool = True  # the pilot turns it off: repeated runs must be fresh model calls
 
     @classmethod
     def at(cls, root: Path, data_dir: Path | None = None) -> Project:
@@ -50,7 +57,10 @@ class Project:
         return self.root / "runs"
 
     def settings(self) -> Settings:
-        return Settings.from_yaml(self.root / "config" / "pipeline.yaml")
+        settings = Settings.from_yaml(self.root / "config" / "pipeline.yaml")
+        if self.prompts:
+            settings = replace(settings, prompts=self.prompts)
+        return replace(settings, render_quality=self.render_quality) if self.render_quality else settings
 
     def questions(self) -> list[Question]:
         return load_set(self.data_dir, self.root)
@@ -58,10 +68,19 @@ class Project:
     def tts(self) -> dict[str, Any] | None:
         """pipeline.yaml `tts` block (voice, rate, pause_seconds), or None to render without narration."""
         import yaml
-        return (yaml.safe_load((self.root / "config" / "pipeline.yaml").read_text()) or {}).get("tts")
+        tts = (yaml.safe_load((self.root / "config" / "pipeline.yaml").read_text()) or {}).get("tts")
+        return {**tts, "engine": self.tts_engine} if tts and self.tts_engine else tts
 
     def route(self, question: Question) -> RouteDecision:
         return route(question, self.models_file)
+
+
+class LockedClient:
+    """pipeline.yaml llm.locked: refuses every call, so nothing reaches OpenRouter. A stage that needs the model
+    (a new script, a render repair) then ends as failed or needs_review instead of spending money."""
+
+    def complete_json(self, *args: Any, **kwargs: Any) -> Any:
+        raise LLMError("LLM calls are locked (config/pipeline.yaml llm.locked: true); nothing was sent")
 
 
 def make_client(project: Project, question: Question, settings: Settings, fake: bool,
@@ -81,9 +100,12 @@ def make_client(project: Project, question: Question, settings: Settings, fake: 
             return _read(written / "script.json") or fake_script_for(question, target)
 
         return FakeClient(respond)
+    if settings.locked:
+        return LockedClient()
+    load_env(project.root)  # backend/.env: OPENROUTER_API_KEY
     real = OpenRouterClient(price_table(project.models_file), timeout=settings.timeout_seconds,
-                            retries=settings.retries)
-    return CachedClient(real, LLMCache(project.runs_dir / "_cache" / "llm"))
+                            retries=settings.retries, response_format=settings.response_format)
+    return CachedClient(real, LLMCache(project.runs_dir / "_cache" / "llm")) if project.llm_cache else real
 
 
 def write_json(path: Path, data: Any) -> None:
@@ -121,10 +143,11 @@ def log_call(run_dir: Path, call: StageCall, settings: Settings, usable: bool = 
     write_json(folder / f"{n:02d}_{call.stage}{'' if usable else '_failed'}.json", {
         "stage": call.stage, "model": call.model, "prompt_name": call.prompt.name,
         "prompt_version": call.prompt.version, "prompt_hash": r.prompt_hash, "cache_hit": r.cache_hit,
-        "request": {"prompt": call.prompt_text, "temperature": settings.temperature,
-                    "max_tokens": settings.max_tokens},
+        "request": {"system": call.system_text, "prompt": call.prompt_text,
+                    **(call.request or {"temperature": settings.temperature, "max_tokens": settings.max_tokens})},
         "response": {"raw": r.raw, "parsed": r.parsed},
-        "usage": {"tokens_in": r.tokens_in, "tokens_out": r.tokens_out, "cost_usd": r.cost_usd},
+        "usage": {"tokens_in": r.tokens_in, "tokens_out": r.tokens_out, "cached_tokens": r.cached_tokens,
+                  "cost_usd": r.cost_usd},
         "seconds": round(call.seconds, 3),
     })
     log.info("llm %s %s model=%s in=%d out=%d cost_usd=%.6f cache_hit=%s", run_dir.parent.name, call.stage,
@@ -137,10 +160,12 @@ def stage_rows(calls: list[StageCall], decision: RouteDecision) -> list[dict[str
     for c in calls:
         r = c.result
         row = rows.setdefault(c.stage, {"name": c.stage, "model": c.model, "calls": 0, "tokens_in": 0,
-                                        "tokens_out": 0, "cost_usd": 0.0, "seconds": 0.0, "cache_hits": 0})
+                                        "tokens_out": 0, "cached_tokens": 0, "cost_usd": 0.0, "seconds": 0.0,
+                                        "cache_hits": 0})
         row["calls"] += 1
         row["tokens_in"] += r.tokens_in
         row["tokens_out"] += r.tokens_out
+        row["cached_tokens"] += r.cached_tokens
         row["cost_usd"] += r.cost_usd
         row["seconds"] = round(row["seconds"] + c.seconds, 3)
         row["cache_hits"] += int(r.cache_hit)
@@ -197,7 +222,8 @@ def execute_run(run_dir: Path, question: Question, decision: RouteDecision, clie
         "fake": fake,
         "models_verified": decision.verified,
         "models": decision.models,
-        "prompts": [{"name": c.prompt.name, "version": c.prompt.version} for c in calls],
+        "prompts": [{"name": c.prompt.name, "version": c.prompt.version, "hash": c.result.prompt_hash}
+                    for c in calls],
         "stages": stages,
         "total_calls": len(calls),
         "total_cost_usd": total_usd,
@@ -261,7 +287,7 @@ def _update_summary(run_dir: Path, rows: list[dict[str, Any]], calls: list[Stage
     s = _read(run_dir / "run_summary.json")
     s["stages"] = [r for r in s.get("stages", []) if r["name"] not in drop] + rows
     s["prompts"] = [p for p in s.get("prompts", []) if p["name"] not in drop] + [
-        {"name": c.prompt.name, "version": c.prompt.version} for c in calls]
+        {"name": c.prompt.name, "version": c.prompt.version, "hash": c.result.prompt_hash} for c in calls]
     s["total_calls"] = sum(r["calls"] for r in s["stages"])
     s["total_cost_usd"] = sum(r["cost_usd"] for r in s["stages"])
     s["total_cost_inr"] = usd_to_inr(s["total_cost_usd"], decision.rate_inr_per_usd)
@@ -322,6 +348,26 @@ def execute_scene_plan(run_dir: Path, question: Question, decision: RouteDecisio
                            status=status, issues=final_issues, last_stage="scene_plan", output=None)
 
 
+def subtitles(timeline: dict[str, Any], beats: list[dict[str, Any]], pause: float = 0.6) -> str:
+    """SRT cues from the narration: one per sentence, timed by its share of words inside its beat's audio
+    (no word timings from the voice engines, so a long sentence may lead or lag a little)."""
+    said = {b["id"]: b["narration"] for b in beats}
+    stamp = lambda t: f"{int(t // 3600):02d}:{int(t % 3600 // 60):02d}:{int(t % 60):02d},{int(t * 1000 % 1000):03d}"  # noqa: E731
+    cues = []
+    for s in timeline["scenes"]:
+        ids = [Path(a).stem for a in s["audio"]]
+        edges = [s["start"] + b for b in s["beat_starts"]] + [s["end"]]
+        for i, bid in enumerate(ids):
+            parts = [p for p in re.split(r"(?<=[.?!])\s+", said.get(bid, "").strip()) if p]
+            words = [len(p.split()) for p in parts]
+            t, end = edges[i], max(edges[i + 1] - pause, edges[i] + 0.5)
+            for p, w in zip(parts, words, strict=True):
+                d = (end - edges[i]) * w / sum(words)
+                cues.append(f"{len(cues) + 1}\n{stamp(t)} --> {stamp(t + d)}\n{p}\n")
+                t += d
+    return "\n".join(cues)
+
+
 def write_preview(run_dir: Path, results: list[RenderResult], timeline: dict[str, Any] | None = None) -> str | None:
     """All scene videos joined in order into renders/preview.mp4, with the narration when a timeline exists.
     Scenes share one encoder setting, so FFmpeg copies the streams without re-encoding."""
@@ -338,6 +384,11 @@ def write_preview(run_dir: Path, results: list[RenderResult], timeline: dict[str
             log.warning("voiced preview %s failed: %s", run_dir.name, e)
             return None
         paths = voiced
+        try:
+            (run_dir / "renders" / "preview.srt").write_text(
+                subtitles(timeline, _read(run_dir / "beats.json")["beats"]), encoding="utf-8")
+        except (OSError, KeyError, TypeError) as e:
+            log.warning("subtitles %s failed: %s", run_dir.name, e)
     listing = run_dir / "renders" / "preview.txt"
     listing.write_text("".join(f"file '{p.as_posix()}'\n" for p in paths), encoding="utf-8")
     out = run_dir / "renders" / "preview.mp4"
@@ -362,11 +413,41 @@ def write_stills(run_dir: Path, results: list[RenderResult]) -> None:
         out = run_dir / "qc" / f"{r.scene_id}_final.png"
         out.parent.mkdir(parents=True, exist_ok=True)
         try:
-            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-sseof", "-0.1", "-i",
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-sseof", "-0.5", "-i",  # before the 0.3 s fade
                             str(run_dir / "renders" / f"{r.scene_id}.mp4"), "-frames:v", "1", str(out)],
                            capture_output=True, text=True, timeout=60, check=True)
         except (OSError, subprocess.SubprocessError) as e:
             log.warning("final still %s %s failed: %s", run_dir.name, r.scene_id, e)
+
+
+def _latex_fallback(scene: dict[str, Any], result: RenderResult, run_dir: Path, cache_dir: Path, settings: Settings,
+                    run: Any) -> tuple[RenderResult, dict[str, str] | None]:
+    """An equation scene failed: compile its lines one by one, show the failing ones as plain text, render again."""
+    patched, bad = latex_fallback(scene, cache_dir.parent / "manim" / "check" / "Tex")
+    if not bad:
+        return result, None
+    log.warning("render %s: LaTeX lines %s shown as text", scene["id"], bad)
+    note = {"target": scene["id"], "problem": f"LaTeX line(s) {bad} did not compile; shown as plain text",
+            "fix_hint": "Correct the LaTeX in scene_plan.json and render again"}
+    return render_scene(patched, run_dir, cache_dir, settings, run), note
+
+
+def execute_stills(run_dir: Path, settings: Settings, cache_dir: Path, run: Any = subprocess.run) -> list[RenderResult]:
+    """Last frame of every scene to qc/<id>_final.png (manim -s), in parallel: check layout in seconds before a
+    full render. Lengths are the word estimates; no voice, no model call."""
+    if last_gate(_read(run_dir / "gates.json"), "G2") != []:
+        raise ValueError(f"{run_dir.name}: the scene plan has not passed G2")
+    scenes = with_context(final_plan(run_dir)["scenes"], _read(run_dir / "beats.json")["beats"])
+    with ThreadPoolExecutor(max_workers=max(1, settings.render_workers)) as pool:
+        results = list(pool.map(lambda s: render_scene(s, run_dir, cache_dir, settings, run, stills=True), scenes))
+    for i, (s, r) in enumerate(zip(scenes, results, strict=True)):
+        if not r.ok and s["template"] == "equation_build":
+            patched, bad = latex_fallback(s, cache_dir.parent / "manim" / "check" / "Tex")
+            if bad:
+                results[i] = render_scene(patched, run_dir, cache_dir, settings, run, stills=True)
+                results[i].error = f"LaTeX line(s) {bad} shown as plain text"
+                results[i].ok = False  # still reported, so someone fixes the plan
+    return results
 
 
 def execute_render(run_dir: Path, question: Question, decision: RouteDecision, client: LLMClient,
@@ -381,6 +462,7 @@ def execute_render(run_dir: Path, question: Question, decision: RouteDecision, c
     calls: list[StageCall] = []
     results: list[RenderResult] = []
     fixes: dict[str, Any] = {}
+    latex_notes: list[dict[str, str]] = []
     timeline = None
     (run_dir / "timeline.json").unlink(missing_ok=True)
     try:
@@ -390,8 +472,15 @@ def execute_render(run_dir: Path, question: Question, decision: RouteDecision, c
             fit = {s["id"]: s for s in timeline["scenes"]}
             plan = {**plan, "scenes": [{**s, "duration_hint_seconds": fit[s["id"]]["seconds"],
                                         "beat_starts": fit[s["id"]]["beat_starts"]} for s in plan["scenes"]]}
-        for scene in plan["scenes"]:
-            result = render_scene(scene, run_dir, cache_dir, settings, run)
+        plan = {**plan, "scenes": with_context(plan["scenes"], beats)}
+        # Scenes are independent manim processes: render them at once, then repair failures one by one
+        with ThreadPoolExecutor(max_workers=max(1, settings.render_workers)) as pool:
+            first = list(pool.map(lambda s: render_scene(s, run_dir, cache_dir, settings, run), plan["scenes"]))
+        for scene, result in zip(plan["scenes"], first):
+            if not result.ok and scene["template"] == "equation_build":  # LaTeX last resort, before any model call
+                result, note = _latex_fallback(scene, result, run_dir, cache_dir, settings, run)
+                if note:
+                    latex_notes.append(note)
             if not result.ok:  # 6R: one repair call, parameters only, checked by G2 before rendering again
                 try:
                     fixed, call = repair_render(scene, result.error, decision, client, settings)
@@ -418,7 +507,7 @@ def execute_render(run_dir: Path, question: Question, decision: RouteDecision, c
         failed = [r for r in results if not r.ok]
         status = "ok" if not failed else "needs_review"
         final_issues = [{"target": r.scene_id, "problem": "render failed: " + (r.error or "").strip()[-300:],
-                         "fix_hint": f"See logs/render/{r.scene_id}.log"} for r in failed]
+                         "fix_hint": f"See logs/render/{r.scene_id}.log"} for r in failed] + latex_notes
     except Exception as e:
         log.exception("render %s failed", run_dir.name)
         status, final_issues = "failed", _failure(e)
@@ -446,10 +535,18 @@ def plan_question(project: Project, question: Question, *, run_id: str | None = 
 
 
 def render_question(project: Project, question: Question, *, run_id: str | None = None,
-                    fake: bool = False) -> dict[str, Any]:
+                    fake: bool = False, stills: bool = False) -> dict[str, Any]:
     settings, decision = project.settings(), project.route(question)
     run_dir = find_run(project, question["id"], run_id, fake)
+    if stills:
+        results = execute_stills(run_dir, settings, project.runs_dir / "_cache" / "render")
+        failed = [r for r in results if not r.ok]
+        return {**(_read(run_dir / "run_summary.json") or {}), "status": "ok" if not failed else "needs_review",
+                "issues": [{"target": r.scene_id, "problem": "still failed: " + (r.error or "")[-300:],
+                            "fix_hint": f"See logs/render/{r.scene_id}.log"} for r in failed],
+                "stills": [str(run_dir / "qc" / f"{r.scene_id}_final.png") for r in results if r.ok]}
     client = make_client(project, question, settings, fake, run_dir)
+    load_env(project.root)  # backend/.env: Gemini keys and Google credentials for the voice
     return execute_render(run_dir, question, decision, client, settings, project.runs_dir / "_cache" / "render",
                           tts=project.tts())
 

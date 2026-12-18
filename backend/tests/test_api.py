@@ -68,7 +68,9 @@ def test_duplicate_start_409(client, monkeypatch):
     _wait(client, "test_phy_1", first.json()["run_id"])
 
 
-def test_real_run_without_key_400(client):
+def test_real_run_without_key_400(client, project):
+    from conftest import unlock
+    unlock(project)
     r = client.post("/api/runs", json={"question_id": "test_phy_1", "fake": False})
     assert r.status_code == 400 and "OPENROUTER_API_KEY" in r.json()["detail"]
 

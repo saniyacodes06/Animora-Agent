@@ -37,6 +37,8 @@ def test_script_fake_all_writes_summary(project):
 
 
 def test_script_real_without_key_fails(project, capsys):
+    from conftest import unlock
+    unlock(project)
     assert main(_args(project, "script", "test_phy_1")) == 1
     assert "OPENROUTER_API_KEY" in capsys.readouterr().err
 
@@ -47,3 +49,17 @@ def test_unknown_id(project):
 
 def test_fixtures_dir_is_good():
     assert GOOD.is_dir()
+
+
+def test_script_all_parallel_matches_serial(project, capsys):
+    def lines(workers):
+        assert main(_args(project, "script", "--all", "--fake", "--workers", workers)) == 0
+        return [ln.split(" (")[0] for ln in capsys.readouterr().out.splitlines() if ln.startswith("test_")]
+    serial = lines("1")
+    assert serial == lines("6") and len(serial) == 3
+
+
+def test_locked_config_sends_nothing(project, capsys, monkeypatch):
+    monkeypatch.setenv("OPENROUTER_API_KEY", "would-be-used")
+    assert main(_args(project, "script", "test_phy_1")) == 1
+    assert "LLM calls are locked" in capsys.readouterr().out

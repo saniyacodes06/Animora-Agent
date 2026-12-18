@@ -18,3 +18,6 @@ env.local
 # iteration videos kept locally (script, plan and notes are tracked)
 outputs/**/*.mp4
 out/
+# pipeline logs (cli and api write logs/pipeline.log)
+logs/
+*.log

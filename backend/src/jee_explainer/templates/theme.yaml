@@ -1,0 +1,14 @@
+# One look for every video (render plan L1). Every template reads its colours and fonts from here; changing this
+# file changes every render cache key. tests/test_theme.py checks the contrast of each colour on the background.
+background: "#0F172A"      # dark navy, easier on the eye than pure black
+text: "#E2E8F0"            # body text
+title: "#F8FAFC"           # scene titles
+muted: "#64748B"           # earlier equation lines, axes, guides
+accent: "#38BDF8"          # the title rule and small chrome
+roles:                     # the same colour means the same thing in every video
+  given: "#60A5FA"         # known values, forces, the first curve
+  unknown: "#FACC15"       # what we are finding; the line being said now
+  result: "#4ADE80"        # results and the right answer
+  wrong: "#F87171"         # traps and wrong options
+# First installed font wins. Sans-serif with lining figures, so 0 never reads as the letter o.
+fonts: ["Inter", "Segoe UI", "Helvetica Neue", "Arial"]

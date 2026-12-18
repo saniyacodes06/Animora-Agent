@@ -13,19 +13,39 @@ plan and render work on the newest run of the question whose script passed G1 (o
 from __future__ import annotations
 
 import argparse
+import time
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import replace
+from functools import partial
 import logging
 import sys
 from pathlib import Path
 
-from . import ROOT
+from . import ROOT, log_to_file
 from .llm.base import LLMError
 from .load import QuestionValidationError, check_set
+from .pilot import pilot_run, write_pilot
 from .runs import Project, plan_question, render_question, run_question, summary_table
 
 
 def _table(rows: list[list[str]]) -> str:
     widths = [max(len(str(r[i])) for r in rows) for i in range(len(rows[0]))]
     return "\n".join("  ".join(str(c).ljust(w) for c, w in zip(r, widths, strict=True)) for r in rows)
+
+
+def _each(ids: list[str], fn, workers: int):
+    """(id, result or exception) in id order, with up to `workers` questions running at once.
+    Each result gets wall_seconds, the time that question took."""
+    def timed(qid: str):
+        start = time.perf_counter()
+        try:
+            s = fn(qid)
+        except Exception as e:  # handed back so the caller decides, in order
+            return e
+        s["wall_seconds"] = round(time.perf_counter() - start, 1)
+        return s
+    with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
+        return list(zip(ids, pool.map(timed, ids)))
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -40,6 +60,8 @@ def main(argv: list[str] | None = None) -> int:
     p_script.add_argument("id", nargs="?")
     p_script.add_argument("--all", action="store_true")
     p_script.add_argument("--fake", action="store_true", help="use the fake LLM (no network, no cost)")
+    p_script.add_argument("--workers", type=int, default=6, help="questions run at once with --all")
+    p_script.add_argument("--prompts", help="prompt set (v2, v3); default: pipeline.yaml llm.prompts")
     for name, help_text in (("plan", "scene plan agent and G2 on a run whose script passed G1"),
                             ("render", "render each scene of a run whose plan passed G2 (silent)")):
         p = sub.add_parser(name, help=help_text)
@@ -47,10 +69,32 @@ def main(argv: list[str] | None = None) -> int:
         p.add_argument("--all", action="store_true")
         p.add_argument("--run", help="run id (default: newest run whose script passed G1)")
         p.add_argument("--fake", action="store_true", help="use the fake LLM (no network, no cost)")
+        p.add_argument("--workers", type=int, default=6 if name == "plan" else 1,
+                       help="questions run at once with --all (render: 1, Kokoro and Manim use ~1 GB each)")
+        p.add_argument("--prompts", help="prompt set (v2, v3); default: pipeline.yaml llm.prompts")
+        if name == "render":
+            p.add_argument("--voice", choices=["kokoro", "chirp", "gemini"], help="tts engine for this render")
+            p.add_argument("--quality", choices=["l", "m", "h", "k"],
+                           help="manim quality: l draft 480p15, m 720p30, h 1080p60, k 4K")
+            p.add_argument("--stills", action="store_true",
+                           help="only the last frame of each scene, to qc/ (seconds; no voice)")
+    p_pilot = sub.add_parser("pilot", help="prompt pilot: fresh script + plan runs per question and prompt set")
+    p_pilot.add_argument("ids", nargs="*", default=["maths_Adv1", "physics_Adv7"])
+    p_pilot.add_argument("--prompts", nargs="+", default=["v2", "v3"], help="prompt sets to compare")
+    p_pilot.add_argument("--repeat", type=int, default=3, help="runs per question per prompt set")
+    p_pilot.add_argument("--workers", type=int, default=6)
+    p_pilot.add_argument("--fake", action="store_true", help="use the fake LLM (no network, no cost)")
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
+    log_to_file(args.root)
 
     project = Project.at(args.root, args.data)
+    if isinstance(getattr(args, "prompts", None), str):
+        project = replace(project, prompts=args.prompts)
+    if getattr(args, "voice", None):
+        project = replace(project, tts_engine=args.voice)
+    if getattr(args, "quality", None):
+        project = replace(project, render_quality=args.quality)
     try:
         questions = project.questions()
     except QuestionValidationError as e:
@@ -71,6 +115,23 @@ def main(argv: list[str] | None = None) -> int:
         print(f"\n{len(questions)} records valid; per config: {counts}")
         return 0
 
+    if args.cmd == "pilot":
+        unknown = [i for i in args.ids if i not in by_id]
+        if unknown:
+            print(f"unknown question id: {unknown}", file=sys.stderr)
+            return 1
+        jobs = [f"{q}|{v}|{n}" for q in args.ids for v in args.prompts for n in range(args.repeat)]
+        rows = []
+        for job, row in _each(jobs, lambda j: pilot_run(project, by_id[j.split("|")[0]], j.split("|")[1],
+                                                        fake=args.fake), args.workers):
+            if isinstance(row, Exception):
+                print(f"{job}: error: {row}", file=sys.stderr)
+                continue
+            rows.append(row)
+        out = write_pilot(project.runs_dir, rows)
+        print(out.read_text(encoding="utf-8"))
+        return 0 if len(rows) == len(jobs) else 1
+
     ids = list(by_id) if getattr(args, "all", False) else [args.id]
     unknown = [i for i in ids if i not in by_id]
     if not ids or None in ids or unknown:
@@ -88,15 +149,17 @@ def main(argv: list[str] | None = None) -> int:
             print("--run needs one question id, not --all", file=sys.stderr)
             return 1
         stage = plan_question if args.cmd == "plan" else render_question
+        if args.cmd == "render" and args.stills:
+            stage = partial(render_question, stills=True)
         summaries = []
-        for qid in ids:
-            try:
-                s = stage(project, by_id[qid], run_id=args.run, fake=args.fake)
-            except (LLMError, FileNotFoundError, ValueError) as e:
-                print(f"{qid}: error: {e}", file=sys.stderr)
+        for qid, s in _each(ids, lambda q: stage(project, by_id[q], run_id=args.run, fake=args.fake), args.workers):
+            if isinstance(s, (LLMError, FileNotFoundError, ValueError)):
+                print(f"{qid}: error: {s}", file=sys.stderr)
                 continue
+            if isinstance(s, Exception):
+                raise s
             summaries.append(s)
-            print(f"{qid}: {s['status']} ({s['run_id']}), {len(s['issues'])} issue(s)")
+            print(f"{qid}: {s['status']} ({s['run_id']}), {len(s['issues'])} issue(s), {s['wall_seconds']} s")
             for issue in s["issues"]:
                 print(f"  - [{issue['target']}] {issue['problem'].splitlines()[0][:200]}")
         if summaries:
@@ -104,14 +167,14 @@ def main(argv: list[str] | None = None) -> int:
         return 0 if len(summaries) == len(ids) and all(s["status"] == "ok" for s in summaries) else 1
 
     summaries = []
-    for qid in ids:
-        try:
-            summaries.append(run_question(project, by_id[qid], fake=args.fake))
-        except LLMError as e:  # e.g. missing API key: nothing to run
-            print(f"error: {e}", file=sys.stderr)
+    for qid, s in _each(ids, lambda q: run_question(project, by_id[q], fake=args.fake), args.workers):
+        if isinstance(s, LLMError):  # e.g. missing API key: nothing to run
+            print(f"error: {s}", file=sys.stderr)
             return 1
-        s = summaries[-1]
-        print(f"{qid}: {s['status']} ({s['run_id']}), {len(s['issues'])} issue(s)")
+        if isinstance(s, Exception):
+            raise s
+        summaries.append(s)
+        print(f"{qid}: {s['status']} ({s['run_id']}), {len(s['issues'])} issue(s), {s['wall_seconds']} s")
         for issue in s["issues"]:
             print(f"  - [{issue['target']}] {issue['problem']}")
     table = summary_table(summaries)

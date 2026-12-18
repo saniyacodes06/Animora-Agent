@@ -50,7 +50,7 @@ def test_unknown_template_and_extra_param():
 
 def test_text_too_long_for_frame():
     issues = check_scene(card("s01", ["b01"], 5, body="word " * 200))
-    assert issues and "lines" in issues[0].problem
+    assert issues and "text too long" in issues[0].problem and "line(s)" in issues[0].fix_hint
 
 
 def test_semantic_checks():
@@ -97,3 +97,24 @@ def test_one_options_scene_only():
     assert any("second answer_reveal" in i.problem for i in check_plan(two, ["b01", "b02"], **LIMITS))
     one = {"scenes": [{**reveal("s01", ["b01", "b02"]), "duration_hint_seconds": 20}]}
     assert check_plan(one, ["b01", "b02"], **LIMITS) == []
+
+
+def geo(*items):
+    return {"id": "s01", "template": "geometry", "params": {"title": "Fig", "items": list(items)}}
+
+
+def test_geometry_needs_fields_and_known_targets():
+    ok = geo({"kind": "circle", "id": "c", "center": [0, 1], "radius": 1},
+             {"kind": "rotate", "targets": ["c"], "about": [0, 0], "degrees": -30})
+    assert check_scene(ok) == []
+    problems = [i.problem for i in check_scene(geo({"kind": "circle", "center": [0, 1]},
+                                                   {"kind": "move", "targets": ["x"], "by": [1, 0]}))]
+    assert any("needs radius" in p for p in problems) and any("no earlier shape" in p for p in problems)
+
+
+def test_geometry_fits_where_motions_end():
+    from jee_explainer.templates.scenes import geometry_layout
+    items = [{"kind": "circle", "id": "c", "center": [-2, 1], "radius": 1},
+             {"kind": "move", "targets": ["c"], "by": [10, 0]}]
+    k, (cx, _) = geometry_layout(items, w=12, h=6)
+    assert cx == 3 and k == 1  # x from -3 (start) to 9 (after the move): 12 wide into 12

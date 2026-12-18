@@ -1,22 +1,48 @@
 target_seconds: 300          # 5 minutes (fix plan #9): 690 to 780 words at 2.3 to 2.6 words per second
 words_per_second: {min: 2.3, max: 2.6}
-word_tolerance: 0.08         # G1: total words within target +/- 8 percent (target = midpoint wps)
+# G1: total words within target +/- 5 percent (target = midpoint wps). Same as G2's sum_tolerance, so a script
+# that passes G1 cannot fail G2's total length, which only the script stage can fix (LLM plan 03, 2026-12-18).
+word_tolerance: 0.05
 llm:
   temperature: 0.2
   max_tokens: 12000        # Haiku with reasoning effort low used ~5900 of 6000
   timeout_seconds: 120
   retries: 3
+  # Locked (owner, 2026-12-18): no request goes to OpenRouter. We work only from the scripts and scene plans
+  # the LLM already wrote (data/scripts/<id>/). Set false to call the model again.
+  locked: true
+  prompts: v3              # prompt set: v2 (one file per step) or v3 (system + user, LLM plan 03)
+  # json_object, or json_schema (structured output; check OpenRouter supports it for the model first)
+  response_format: json_object
+  # Per-step overrides (LLM plan 03, 3.1). A step's reasoning replaces the config's in models.yaml.
+  # max_tokens is above the plan's (6000/4000/2500/2000): reasoning tokens count against it, and Haiku
+  # used ~5900 tokens on the script at effort low (2026-12-16), so the plan's numbers would cut it off.
+  steps:
+    script: {temperature: 0.6, max_tokens: 16000, reasoning: {effort: medium}}
+    scene_plan: {temperature: 0.2, max_tokens: 12000, reasoning: {effort: low}}
+    script_repair: {temperature: 0.2, max_tokens: 8000, reasoning: {effort: low}}
+    scene_plan_repair: {temperature: 0.2, max_tokens: 8000, reasoning: {effort: low}}
 scenes:                    # Phase 2, gate G2 (master doc 6.2)
   min_seconds: 2
-  max_seconds: 25          # beats longer than this are split at sentence ends before planning
-  # Sum of scene durations vs target: 8 percent (same as G1) while durations are estimated from
-  # word counts. Master doc says 5 percent; tighten in Phase 3 when real audio lengths exist.
-  sum_tolerance: 0.08
+  max_seconds: 45          # a scene may hold several beats of one topic (pilot 2026-12-18: 25 s split them)
+  beat_max_seconds: 25     # beats longer than this are split at sentence ends before planning
+  # Sum of scene durations vs target: 5 percent, 285 to 315 s (LLM plan 03, G2 rule 5)
+  sum_tolerance: 0.05
 render:
   quality: m               # manim -q<quality>: l, m, h, k
+  workers: 6               # scenes rendered at once (12 threads here; each manim process ~0.3 to 0.5 GB)
   timeout_seconds: 300     # per scene
 tts:                       # Stage 4. Remove this block to render silent scenes.
-  # Local Kokoro-82M on CPU (about 0.5 s per audio second), the only engine (owner, 2026-12-17)
+  # gemini: Gemini TTS (most natural), falls back to Chirp for the whole video if it fails (same as animora).
+  #   Keys GEMINI_API_KEY, _KEY2, _KEY3 in backend/.env; free tier is about 10 requests a day per key.
+  # chirp: Google Cloud TTS Chirp 3 HD; GOOGLE_APPLICATION_CREDENTIALS and GOOGLE_CLOUD_PROJECT in backend/.env.
+  # kokoro: local Kokoro-82M on CPU (about 0.5 s per audio second), free and offline.
+  engine: gemini
+  gemini_voice: Charon     # same voice name in Gemini TTS and Chirp 3 HD
+  gemini_model: gemini-3.8-flash-tts
+  gemini_rate: 1.0         # Gemini has no rate setting; other values are applied with ffmpeg atempo
+  chirp_voice: en-IN-Chirp3-HD-Charon
+  chirp_rate: 1.0
   voice: af_heart          # lang a (American English), grade A in Kokoro's VOICES.md
   lang: a                  # a American, b British, h Hindi
   speed: 0.85              # 1.0 is about 3 words per second; 0.9 was 2.7, above the 2.3 to 2.6 target

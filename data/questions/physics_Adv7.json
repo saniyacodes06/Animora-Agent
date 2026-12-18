@@ -42,7 +42,7 @@
   "figure": {
     "present": true,
     "path": "data/figs/adv_p3.png",
-    "description": "Figure from the source paper."
+    "description": "A solid cylinder rests on the flat, horizontal top of a block and moves to the right with speed v0 (an arrow from its centre). At the right end, the top surface stops at a sharp right-angled corner, where the block's vertical face drops straight down. The cylinder rolls towards this corner and turns about it as it goes over the edge."
   },
-  "notes": "Figure shows a cylinder at a corner; step 2 geometry is hand-derived, verify. Checked 2026-12-17 (Claude Code): figure is a cylinder rolling off the edge of a block; re-derived (3/4)v^2 = (3/4)v0^2 + gR(1 - cos t) with v^2 = gR cos t, so cos t = 5/7 and v = sqrt(5gR/7). Contact holds at the start (v0^2 = gR/3 < gR). Answer B. Owner sign-off pending."
+  "notes": "Figure shows a cylinder at a corner; step 2 geometry is hand-derived, verify. Checked 2026-12-17 (Claude Code): figure is a cylinder rolling off the edge of a block; re-derived (3/4)v^2 = (3/4)v0^2 + gR(1 - cos t) with v^2 = gR cos t, so cos t = 5/7 and v = sqrt(5gR/7). Contact holds at the start (v0^2 = gR/3 < gR). Answer B. Owner sign-off pending. figure.description written 2026-12-18 (Claude Code) from data/figs/adv_p3.png; owner sign-off pending."
 }

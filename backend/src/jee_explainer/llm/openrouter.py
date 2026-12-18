@@ -25,25 +25,34 @@ class OpenRouterClient:
         *,
         timeout: float = 120.0,
         retries: int = 3,
+        response_format: str = "json_object",
         transport: httpx.BaseTransport | None = None,
     ):
         key = os.environ.get("OPENROUTER_API_KEY")
         if not key:
             raise LLMError("OPENROUTER_API_KEY is not set")
-        self.prices, self.retries = prices, retries
+        self.prices, self.retries, self.response_format = prices, retries, response_format
         self._http = httpx.Client(timeout=timeout, transport=transport, headers={"Authorization": f"Bearer {key}"})
 
     def complete_json(
         self, model: str, prompt: str, schema: dict[str, Any], *, temperature: float, max_tokens: int,
-        reasoning: dict[str, Any] | None = None,
+        reasoning: dict[str, Any] | None = None, system: str = "",
     ) -> LLMResult:
-        # The prompt already holds the schema; json_object mode is ignored by models that lack it.
+        messages: list[dict[str, Any]] = [{"role": "user", "content": prompt}]
+        if system:  # static rules first, marked for Anthropic's prompt cache (OpenRouter passes cache_control on)
+            messages.insert(0, {"role": "system", "content": [
+                {"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}]})
+        # The prompt also holds the schema; json_object mode is ignored by models that lack it.
+        fmt: dict[str, Any] = {"type": "json_object"}
+        if self.response_format == "json_schema":
+            fmt = {"type": "json_schema", "json_schema": {"name": "output", "strict": False, "schema": {
+                k: v for k, v in schema.items() if k not in ("$schema", "$id", "version", "title")}}}
         body = {
             "model": model,
-            "messages": [{"role": "user", "content": prompt}],
+            "messages": messages,
             "temperature": temperature,
             "max_tokens": max_tokens,
-            "response_format": {"type": "json_object"},
+            "response_format": fmt,
             "usage": {"include": True},
         }
         if reasoning is not None:
@@ -73,7 +82,9 @@ class OpenRouterClient:
         cost = usage.get("cost")
         if cost is None:
             cost = cost_from_tokens(tokens_in, tokens_out, self.prices[model])
-        billed = LLMResult({}, raw, sha256_text(prompt), tokens_in, tokens_out, float(cost))
+        cached = int((usage.get("prompt_tokens_details") or {}).get("cached_tokens") or 0)
+        billed = LLMResult({}, raw, sha256_text(system, prompt) if system else sha256_text(prompt), tokens_in,
+                           tokens_out, float(cost), cached_tokens=cached)
         if choice.get("finish_reason") == "length":
             thinking = (usage.get("completion_tokens_details") or {}).get("reasoning_tokens", 0)
             raise LLMError(f"output cut off at max_tokens={max_tokens} ({thinking} of {tokens_out} output tokens "

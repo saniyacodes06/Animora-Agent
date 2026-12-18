@@ -21,9 +21,11 @@ class FakeClient:
 
     def complete_json(
         self, model: str, prompt: str, schema: dict[str, Any], *, temperature: float, max_tokens: int,
+        system: str = "",
         reasoning: dict[str, Any] | None = None,
     ) -> LLMResult:
-        self.calls.append({"model": model, "prompt": prompt})
+        self.calls.append({"model": model, "prompt": prompt, "system": system, "temperature": temperature,
+                           "max_tokens": max_tokens, "reasoning": reasoning})
         if callable(self.responses):
             resp = self.responses(prompt)
         else:

@@ -42,6 +42,12 @@ def project(tmp_path) -> Project:
     return Project.at(tmp_path, GOOD)
 
 
+def unlock(project: Project) -> None:
+    """Turn llm.locked off in the throwaway config, to test what a real (unlocked) run does."""
+    cfg = project.root / "config" / "pipeline.yaml"
+    cfg.write_text(cfg.read_text(encoding="utf-8").replace("locked: true", "locked: false"), encoding="utf-8")
+
+
 def load(path: Path) -> dict:
     return json.loads(path.read_text())
 

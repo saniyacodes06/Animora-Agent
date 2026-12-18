@@ -1,0 +1,290 @@
+{
+  "stage": "scene_plan",
+  "model": "anthropic/claude-sonnet-5.5",
+  "prompt_name": "scene_plan",
+  "prompt_version": "v3",
+  "prompt_hash": "4f85ff80b95bd658f4d211fa6a915570e2b32dd5fb67194e6048fbc38361a57c",
+  "cache_hit": false,
+  "request": {
+    "system": "<role>\nYou plan the visuals for a short explainer video. The narration is already written and split into beats. You choose one template for each scene and fill in its parameters. Our code draws the scenes. You never write code.\n</role>\n\n<rules>\n1. One scene per visual topic, not one per beat. Neighbouring beats that build the same formula or show the same diagram share one scene, as one build with more lines. A beat shorter than 2 seconds always joins a neighbour.\n2. Titles. Every scene has its own title. Two neighbouring scenes never share a title, even when their contents differ. When a second scene continues a derivation, give it a new title that says what it does, such as \"Solving for b²\" rather than \"Equation (2)\".\n3. Coverage. Every beat appears in exactly one scene, in script order. List the beat ids in beat_ids.\n4. Length. A scene is at least 2 and at most 25 seconds, counting its beats' spoken seconds.\n5. Answer. Use exactly one answer_reveal scene. Set its options to [] and its correct to \"-\". Our code fills in the options and the answer from the record.\n6. Text. The screen shows labels, formulas and numbers, never narration sentences. Respect text_limits.\n7. Equations. equation_build lines are LaTeX math without $ signs. Copy formulas from on_screen and formula_refs. Do not introduce any value that is not in the beats.\n8. Ellipses. For an ellipse scene, give a2 and b2 exactly as they appear in the beats. Set show_foci or show_latus_rectum only when a beat talks about them.\n9. Graphs and number lines. Use only values from the beats. Points stay inside the ranges.\n10. Use only the parameters listed in the catalogue. Any extra key fails the check.\n11. Reply with JSON only, matching the schema.\n</rules>\n\n<examples>\nBAD (rejected by the check):\n  s08 \"Equation (1)\" then s09 \"Equation (1)\" in a row, because the second scene was given the same title.\n\nGOOD:\n  s08 \"Equation (1)\" for beat b10.\n  s09 \"Step 2: eccentricity\" for beat b11, then s10 \"Solving for a²\" for beat b12.\n\nBAD (two answer scenes):\n  s04 answer_reveal, then s18 answer_reveal. Use one.\n</examples>\n",
+    "prompt": "TASK: PLAN_SCENES (prompt scene_plan_v3)\n\n<question>\nA solid cylinder of radius R rolls without slipping with centre-of-mass speed v0 = √(gR/3) on a horizontal surface with a vertical edge (see figure). The speed of its centre of mass at the moment it loses contact with the surface due to rotation about the corner is:\n</question>\n\n<beats>\n[\n {\n  \"id\": \"b01\",\n  \"kind\": \"hook\",\n  \"narration\": \"A cylinder rolls towards an edge. Most students say it leaves the surface the instant it reaches the corner. Is that true? Or does it pivot first, and leave later? Let us find out where it really lets go.\",\n  \"on_screen\": \"The trap\",\n  \"visual\": \"text_card\",\n  \"formula_refs\": [],\n  \"seconds\": 15.9\n },\n {\n  \"id\": \"b02\",\n  \"kind\": \"setup\",\n  \"narration\": \"A solid cylinder of radius R rolls without slipping on a horizontal surface. Its centre moves at speed root of gR over 3. The surface ends at a sharp edge. We want the centre's speed when contact is lost.\",\n  \"on_screen\": \"v0 = √(gR/3)\",\n  \"visual\": \"diagram_free_body\",\n  \"formula_refs\": [],\n  \"seconds\": 15.9\n },\n {\n  \"id\": \"b03\",\n  \"kind\": \"setup\",\n  \"narration\": \"Notice the key condition. The cylinder does not fly off at the corner. It turns about the corner, like a wheel pivoting on a point. So the centre follows a circle of radius R around that corner.\",\n  \"on_screen\": \"Pivot about the corner\",\n  \"visual\": \"diagram_free_body\",\n  \"formula_refs\": [],\n  \"seconds\": 15.1\n },\n {\n  \"id\": \"b04\",\n  \"kind\": \"setup\",\n  \"narration\": \"The options are: A, zero. B, root of 5gR over 7. C, root of gR over 15. D, root of 3gR over 7. Zero is tempting if you think it stops.\",\n  \"on_screen\": \"A 0, B, C, D\",\n  \"visual\": \"grid_table\",\n  \"formula_refs\": [],\n  \"seconds\": 12.7\n },\n {\n  \"id\": \"b05\",\n  \"kind\": \"answer\",\n  \"narration\": \"Here is the answer early. It is option B, root of 5gR over 7. Now let us see why, one step at a time, so you could have found it yourself.\",\n  \"on_screen\": \"Answer: B\",\n  \"visual\": \"text_card\",\n  \"formula_refs\": [],\n  \"seconds\": 12.7\n },\n {\n  \"id\": \"b06\",\n  \"kind\": \"setup\",\n  \"narration\": \"The common mistake is to assume the speed stays the same as it turns. Not this. On the circle the centre drops, so gravity changes the speed. This is an energy problem.\",\n  \"on_screen\": \"Speed does not stay v0\",\n  \"visual\": \"text_card\",\n  \"formula_refs\": [],\n  \"seconds\": 13.1\n },\n {\n  \"id\": \"b07\",\n  \"kind\": \"step\",\n  \"narration\": \"Step 1. The cylinder rolls, so it has translation plus rotation. With I equal to m R squared over 2 and omega equal to v over R, the kinetic energy is 3 over 4 times m v0 squared.\",\n  \"on_screen\": \"KE = (3/4)m v0²\",\n  \"visual\": \"equation_build\",\n  \"formula_refs\": [],\n  \"seconds\": 15.5\n },\n {\n  \"id\": \"b08\",\n  \"kind\": \"step\",\n  \"narration\": \"Also in step 1, the starting height. The cylinder sits on the flat top, and its centre is a height R above the corner. That gives the starting potential energy, g R per unit mass.\",\n  \"on_screen\": \"Start height = R\",\n  \"visual\": \"diagram_free_body\",\n  \"formula_refs\": [],\n  \"seconds\": 14.3\n },\n {\n  \"id\": \"b09\",\n  \"kind\": \"step\",\n  \"narration\": \"Step 2. Let theta be the angle of the centre from the vertical through the corner. The centre moves on a circle of radius R about the corner. So its height is R cos theta.\",\n  \"on_screen\": \"Height = R cos θ\",\n  \"visual\": \"diagram_free_body\",\n  \"formula_refs\": [],\n  \"seconds\": 14.3\n },\n {\n  \"id\": \"b10\",\n  \"kind\": \"check\",\n  \"narration\": \"Quick sanity check. At theta equal to zero, cos theta is 1, and the height is R. That matches the start. As theta grows, cos theta falls, so the centre drops.\",\n  \"on_screen\": \"θ = 0 gives height R\",\n  \"visual\": \"graph_line\",\n  \"formula_refs\": [],\n  \"seconds\": 12.7\n },\n {\n  \"id\": \"b11\",\n  \"kind\": \"step\",\n  \"narration\": \"Step 3. Write energy conservation. Kinetic plus potential now equals kinetic plus potential before. So 3 over 4 v squared plus g R cos theta equals 3 over 4 v0 squared plus g R. Mass cancels from every term.\",\n  \"on_screen\": \"Energy conservation\",\n  \"visual\": \"equation_build\",\n  \"formula_refs\": [],\n  \"seconds\": 15.9\n },\n {\n  \"id\": \"b12\",\n  \"kind\": \"step\",\n  \"narration\": \"Now use v0 squared equal to g R over 3. Then 3 over 4 of that is g R over 4. So the right side becomes g R over 4 plus g R. Only v and theta remain unknown.\",\n  \"on_screen\": \"RHS = gR/4 + gR\",\n  \"visual\": \"equation_build\",\n  \"formula_refs\": [],\n  \"seconds\": 15.9\n },\n {\n  \"id\": \"b13\",\n  \"kind\": \"step\",\n  \"narration\": \"Step 4. One equation is not enough, so use the moment contact is lost. The normal force is zero. Then gravity's component towards the corner supplies the circular motion: m v squared over R equals m g cos theta.\",\n  \"on_screen\": \"N = 0\",\n  \"visual\": \"diagram_free_body\",\n  \"formula_refs\": [],\n  \"seconds\": 15.9\n },\n {\n  \"id\": \"b14\",\n  \"kind\": \"step\",\n  \"narration\": \"Cancel m and multiply by R. So v squared equals g R cos theta. Why does this make sense? Before this, the surface pushes up. Now the push is gone, and gravity alone bends the path.\",\n  \"on_screen\": \"v² = gR cos θ\",\n  \"visual\": \"equation_build\",\n  \"formula_refs\": [],\n  \"seconds\": 14.7\n },\n {\n  \"id\": \"b15\",\n  \"kind\": \"step\",\n  \"narration\": \"Step 5. Substitute for v squared. The left side becomes 3 over 4 g R cos theta. The right side is g R over 4 plus g R times 1 minus cos theta.\",\n  \"on_screen\": \"Substitute v²\",\n  \"visual\": \"equation_build\",\n  \"formula_refs\": [],\n  \"seconds\": 13.5\n },\n {\n  \"id\": \"b16\",\n  \"kind\": \"step\",\n  \"narration\": \"Cancel g R everywhere. Then 3 over 4 cos theta equals 1 over 4 plus 1 minus cos theta. Collect the cos terms: 7 over 4 cos theta equals 5 over 4. So cos theta is 5 over 7.\",\n  \"on_screen\": \"cos θ = 5/7\",\n  \"visual\": \"equation_build\",\n  \"formula_refs\": [],\n  \"seconds\": 15.9\n },\n {\n  \"id\": \"b17\",\n  \"kind\": \"step\",\n  \"narration\": \"Step 6. Now the speed. Since v squared is g R cos theta, it is g R times 5 over 7. Take the square root. v equals root of 5 g R over 7. That is option B.\",\n  \"on_screen\": \"v = √(5gR/7)\",\n  \"visual\": \"equation_build\",\n  \"formula_refs\": [],\n  \"seconds\": 15.5\n },\n {\n  \"id\": \"b18\",\n  \"kind\": \"answer\",\n  \"narration\": \"So the centre's speed at the moment contact is lost is root of 5 g R over 7. That is option B. Not zero: the cylinder is still moving when it leaves the corner.\",\n  \"on_screen\": \"B: √(5gR/7)\",\n  \"visual\": \"answer_reveal\",\n  \"formula_refs\": [],\n  \"seconds\": 13.9\n },\n {\n  \"id\": \"b19\",\n  \"kind\": \"check\",\n  \"narration\": \"Why not option D, root of 3 g R over 7? It looks close. But it would need cos theta equal to 3 over 7. Our balance gave 5 over 7. A would mean it stops, which is wrong.\",\n  \"on_screen\": \"D needs cos θ = 3/7\",\n  \"visual\": \"text_card\",\n  \"formula_refs\": [],\n  \"seconds\": 15.9\n },\n {\n  \"id\": \"b20\",\n  \"kind\": \"recap\",\n  \"narration\": \"Recap. The cylinder pivots on the corner, so its centre moves on a circle. Energy gives one equation. Zero normal force gives another: v squared equals g R cos theta. Together they give cos theta equal to 5 over 7.\",\n  \"on_screen\": \"Energy + N = 0\",\n  \"visual\": \"text_card\",\n  \"formula_refs\": [],\n  \"seconds\": 16.3\n },\n {\n  \"id\": \"b21\",\n  \"kind\": \"recap\",\n  \"narration\": \"Your challenge. Suppose the cylinder were a thin hoop instead, rolling at the same speed. Would it leave the corner earlier or later? Try it yourself, starting from the new kinetic energy.\",\n  \"on_screen\": \"Try a hoop\",\n  \"visual\": \"text_card\",\n  \"formula_refs\": [],\n  \"seconds\": 13.1\n }\n]\n</beats>\n\n<catalogue>\n{\n \"text_card\": {\n  \"use_for\": \"A title and a few lines of plain text: hooks, setup facts, checks, recaps.\",\n  \"params_schema\": {\n   \"type\": \"object\",\n   \"additionalProperties\": false,\n   \"required\": [\n    \"title\",\n    \"body\"\n   ],\n   \"properties\": {\n    \"title\": {\n     \"type\": \"string\",\n     \"minLength\": 1\n    },\n    \"body\": {\n     \"type\": \"string\"\n    }\n   }\n  },\n  \"text_limits_[chars_per_line,max_lines]\": {\n   \"title\": [\n    36,\n    1\n   ],\n   \"body\": [\n    42,\n    6\n   ]\n  }\n },\n \"equation_build\": {\n  \"use_for\": \"One to five LaTeX lines written one after another (a derivation). Lines are LaTeX math without $ signs.\",\n  \"params_schema\": {\n   \"type\": \"object\",\n   \"additionalProperties\": false,\n   \"required\": [\n    \"lines\"\n   ],\n   \"properties\": {\n    \"title\": {\n     \"type\": \"string\"\n    },\n    \"lines\": {\n     \"type\": \"array\",\n     \"minItems\": 1,\n     \"maxItems\": 5,\n     \"items\": {\n      \"type\": \"string\",\n      \"minLength\": 1\n     }\n    }\n   }\n  },\n  \"text_limits_[chars_per_line,max_lines]\": {\n   \"title\": [\n    36,\n    1\n   ],\n   \"lines[]\": [\n    60,\n    1\n   ]\n  }\n },\n \"diagram_free_body\": {\n  \"use_for\": \"A labelled box with up to six labelled force arrows. angle_deg: 0 = right, 90 = up, 180 = left, 270 = down.\",\n  \"params_schema\": {\n   \"type\": \"object\",\n   \"additionalProperties\": false,\n   \"required\": [\n    \"body_label\",\n    \"forces\"\n   ],\n   \"properties\": {\n    \"title\": {\n     \"type\": \"string\"\n    },\n    \"body_label\": {\n     \"type\": \"string\",\n     \"minLength\": 1\n    },\n    \"forces\": {\n     \"type\": \"array\",\n     \"minItems\": 1,\n     \"maxItems\": 6,\n     \"items\": {\n      \"type\": \"object\",\n      \"additionalProperties\": false,\n      \"required\": [\n       \"label\",\n       \"angle_deg\"\n      ],\n      \"properties\": {\n       \"label\": {\n        \"type\": \"string\",\n        \"minLength\": 1\n       },\n       \"angle_deg\": {\n        \"type\": \"number\",\n        \"minimum\": 0,\n        \"maximum\": 360\n       }\n      }\n     }\n    }\n   }\n  },\n  \"text_limits_[chars_per_line,max_lines]\": {\n   \"title\": [\n    36,\n    1\n   ],\n   \"body_label\": [\n    10,\n    1\n   ],\n   \"forces[].label\": [\n    14,\n    1\n   ]\n  }\n },\n \"graph_line\": {\n  \"use_for\": \"Axes with one or two curves given as (x, y) points (no formulas). All points must lie inside the ranges.\",\n  \"params_schema\": {\n   \"type\": \"object\",\n   \"additionalProperties\": false,\n   \"required\": [\n    \"x_label\",\n    \"y_label\",\n    \"x_range\",\n    \"y_range\",\n    \"curves\"\n   ],\n   \"properties\": {\n    \"title\": {\n     \"type\": \"string\"\n    },\n    \"equal_aspect\": {\n     \"type\": \"boolean\",\n     \"description\": \"Same scale on both axes, for true shapes (circles, ellipses); points may then go in any drawing order, so a closed curve is allowed\"\n    },\n    \"x_label\": {\n     \"type\": \"string\"\n    },\n    \"y_label\": {\n     \"type\": \"string\"\n    },\n    \"x_range\": {\n     \"type\": \"array\",\n     \"items\": {\n      \"type\": \"number\"\n     },\n     \"minItems\": 2,\n     \"maxItems\": 2\n    },\n    \"y_range\": {\n     \"type\": \"array\",\n     \"items\": {\n      \"type\": \"number\"\n     },\n     \"minItems\": 2,\n     \"maxItems\": 2\n    },\n    \"curves\": {\n     \"type\": \"array\",\n     \"minItems\": 1,\n     \"maxItems\": 2,\n     \"items\": {\n      \"type\": \"object\",\n      \"additionalProperties\": false,\n      \"required\": [\n       \"label\",\n       \"points\"\n      ],\n      \"properties\": {\n       \"label\": {\n        \"type\": \"string\"\n       },\n       \"points\": {\n        \"type\": \"array\",\n        \"minItems\": 2,\n        \"maxItems\": 60,\n        \"items\": {\n         \"type\": \"array\",\n         \"items\": {\n          \"type\": \"number\"\n         },\n         \"minItems\": 2,\n         \"maxItems\": 2\n        }\n       }\n      }\n     }\n    }\n   }\n  },\n  \"text_limits_[chars_per_line,max_lines]\": {\n   \"title\": [\n    36,\n    1\n   ],\n   \"x_label\": [\n    16,\n    1\n   ],\n   \"y_label\": [\n    16,\n    1\n   ],\n   \"curves[].label\": [\n    16,\n    1\n   ]\n  }\n },\n \"number_line\": {\n  \"use_for\": \"A number line with marked values and up to three intervals (ranges, inequalities).\",\n  \"params_schema\": {\n   \"type\": \"object\",\n   \"additionalProperties\": false,\n   \"required\": [\n    \"x_range\"\n   ],\n   \"properties\": {\n    \"title\": {\n     \"type\": \"string\"\n    },\n    \"x_range\": {\n     \"type\": \"array\",\n     \"items\": {\n      \"type\": \"number\"\n     },\n     \"minItems\": 2,\n     \"maxItems\": 2\n    },\n    \"marks\": {\n     \"type\": \"array\",\n     \"maxItems\": 6,\n     \"items\": {\n      \"type\": \"object\",\n      \"additionalProperties\": false,\n      \"required\": [\n       \"value\",\n       \"label\"\n      ],\n      \"properties\": {\n       \"value\": {\n        \"type\": \"number\"\n       },\n       \"label\": {\n        \"type\": \"string\"\n       }\n      }\n     }\n    },\n    \"intervals\": {\n     \"type\": \"array\",\n     \"maxItems\": 3,\n     \"items\": {\n      \"type\": \"object\",\n      \"additionalProperties\": false,\n      \"required\": [\n       \"from\",\n       \"to\"\n      ],\n      \"properties\": {\n       \"from\": {\n        \"type\": \"number\"\n       },\n       \"to\": {\n        \"type\": \"number\"\n       },\n       \"include_from\": {\n        \"type\": \"boolean\"\n       },\n       \"include_to\": {\n        \"type\": \"boolean\"\n       },\n       \"label\": {\n        \"type\": \"string\"\n       }\n      }\n     }\n    }\n   }\n  },\n  \"text_limits_[chars_per_line,max_lines]\": {\n   \"title\": [\n    36,\n    1\n   ],\n   \"marks[].label\": [\n    10,\n    1\n   ],\n   \"intervals[].label\": [\n    18,\n    1\n   ]\n  }\n },\n \"grid_table\": {\n  \"use_for\": \"A small table (2 to 4 columns, up to 6 rows), e.g. comparing options or listing values.\",\n  \"params_schema\": {\n   \"type\": \"object\",\n   \"additionalProperties\": false,\n   \"required\": [\n    \"header\",\n    \"rows\"\n   ],\n   \"properties\": {\n    \"title\": {\n     \"type\": \"string\"\n    },\n    \"header\": {\n     \"type\": \"array\",\n     \"minItems\": 2,\n     \"maxItems\": 4,\n     \"items\": {\n      \"type\": \"string\"\n     }\n    },\n    \"rows\": {\n     \"type\": \"array\",\n     \"minItems\": 1,\n     \"maxItems\": 6,\n     \"items\": {\n      \"type\": \"array\",\n      \"minItems\": 2,\n      \"maxItems\": 4,\n      \"items\": {\n       \"type\": \"string\"\n      }\n     }\n    }\n   }\n  },\n  \"text_limits_[chars_per_line,max_lines]\": {\n   \"title\": [\n    36,\n    1\n   ],\n   \"header[]\": [\n    18,\n    1\n   ],\n   \"rows[][]\": [\n    22,\n    1\n   ]\n  }\n },\n \"ellipse\": {\n  \"use_for\": \"An ellipse xÂ²/aÂ² + yÂ²/bÂ² = 1 drawn to scale from aÂ² and bÂ² (give the numbers, not points). Our code draws the curve, labels the axes with âˆšaÂ² and âˆšbÂ², and can mark the foci and the latus rectum.\",\n  \"params_schema\": {\n   \"type\": \"object\",\n   \"additionalProperties\": false,\n   \"required\": [\n    \"a2\",\n    \"b2\"\n   ],\n   \"properties\": {\n    \"title\": {\n     \"type\": \"string\"\n    },\n    \"a2\": {\n     \"type\": \"number\",\n     \"exclusiveMinimum\": 0\n    },\n    \"b2\": {\n     \"type\": \"number\",\n     \"exclusiveMinimum\": 0\n    },\n    \"show_foci\": {\n     \"type\": \"boolean\"\n    },\n    \"show_latus_rectum\": {\n     \"type\": \"boolean\"\n    }\n   }\n  },\n  \"text_limits_[chars_per_line,max_lines]\": {\n   \"title\": [\n    36,\n    1\n   ]\n  }\n },\n \"answer_reveal\": {\n  \"use_for\": \"The final answer. Give only an optional title: our code fills the options and the correct answer from the question record.\",\n  \"params_schema\": {\n   \"type\": \"object\",\n   \"additionalProperties\": false,\n   \"required\": [\n    \"options\",\n    \"correct\"\n   ],\n   \"properties\": {\n    \"title\": {\n     \"type\": \"string\"\n    },\n    \"options\": {\n     \"type\": \"array\",\n     \"maxItems\": 5,\n     \"items\": {\n      \"type\": \"object\",\n      \"additionalProperties\": false,\n      \"required\": [\n       \"label\",\n       \"text\"\n      ],\n      \"properties\": {\n       \"label\": {\n        \"type\": \"string\"\n       },\n       \"text\": {\n        \"type\": \"string\"\n       }\n      }\n     }\n    },\n    \"correct\": {\n     \"type\": \"string\",\n     \"minLength\": 1\n    }\n   }\n  },\n  \"text_limits_[chars_per_line,max_lines]\": {\n   \"title\": [\n    36,\n    1\n   ],\n   \"options[].text\": [\n    44,\n    1\n   ]\n  }\n }\n}\n</catalogue>\n\n<output_schema>\n{\n \"$schema\": \"https://json-schema.org/draft/2020-12/schema\",\n \"version\": \"v1\",\n \"title\": \"scene_plan.json (master document 8.2)\",\n \"type\": \"object\",\n \"required\": [\n  \"scenes\"\n ],\n \"properties\": {\n  \"question_id\": {\n   \"type\": \"string\"\n  },\n  \"scenes\": {\n   \"type\": \"array\",\n   \"minItems\": 1,\n   \"items\": {\n    \"$ref\": \"#/$defs/scene\"\n   }\n  }\n },\n \"$defs\": {\n  \"scene\": {\n   \"type\": \"object\",\n   \"required\": [\n    \"id\",\n    \"beat_ids\",\n    \"template\",\n    \"params\"\n   ],\n   \"properties\": {\n    \"id\": {\n     \"type\": \"string\",\n     \"pattern\": \"^s[0-9]{2}$\"\n    },\n    \"beat_ids\": {\n     \"type\": \"array\",\n     \"minItems\": 1,\n     \"items\": {\n      \"type\": \"string\"\n     }\n    },\n    \"template\": {\n     \"type\": \"string\"\n    },\n    \"params\": {\n     \"type\": \"object\"\n    },\n    \"duration_hint_seconds\": {\n     \"type\": \"number\"\n    }\n   }\n  }\n }\n}\n</output_schema>\n\nPlan the scenes now, as JSON only.\n",
+    "temperature": 0.2,
+    "max_tokens": 12000,
+    "reasoning": {
+      "effort": "low"
+    }
+  },
+  "response": {
+    "raw": "{\"scenes\":[\n{\"id\":\"s01\",\"beat_ids\":[\"b01\"],\"template\":\"text_card\",\"params\":{\"title\":\"The trap\",\"body\":\"Does it leave at the corner?\\nOr pivot first, then leave?\"}},\n{\"id\":\"s02\",\"beat_ids\":[\"b02\",\"b03\"],\"template\":\"diagram_free_body\",\"params\":{\"title\":\"Pivot about the corner\",\"body_label\":\"Cylinder\",\"forces\":[{\"label\":\"mg\",\"angle_deg\":270},{\"label\":\"N\",\"angle_deg\":90}]}},\n{\"id\":\"s03\",\"beat_ids\":[\"b04\"],\"template\":\"grid_table\",\"params\":{\"title\":\"The options\",\"header\":[\"Option\",\"Speed\"],\"rows\":[[\"A\",\"0\"],[\"B\",\"√(5gR/7)\"],[\"C\",\"√(gR/15)\"],[\"D\",\"√(3gR/7)\"]]}},\n{\"id\":\"s04\",\"beat_ids\":[\"b05\",\"b06\"],\"template\":\"text_card\",\"params\":{\"title\":\"Answer: B\",\"body\":\"Speed does not stay v0\\nThis is an energy problem\"}},\n{\"id\":\"s05\",\"beat_ids\":[\"b07\"],\"template\":\"equation_build\",\"params\":{\"title\":\"Step 1: kinetic energy\",\"lines\":[\"I = \\\\frac{1}{2} m R^2\",\"\\\\omega = \\\\frac{v}{R}\",\"KE = \\\\frac{3}{4} m v_0^2\"]}},\n{\"id\":\"s06\",\"beat_ids\":[\"b08\",\"b09\"],\"template\":\"diagram_free_body\",\"params\":{\"title\":\"Height of the centre\",\"body_label\":\"Centre\",\"forces\":[{\"label\":\"mg\",\"angle_deg\":270},{\"label\":\"R cos θ\",\"angle_deg\":90}]}},\n{\"id\":\"s07\",\"beat_ids\":[\"b10\"],\"template\":\"graph_line\",\"params\":{\"title\":\"Height falls as θ grows\",\"x_label\":\"θ\",\"y_label\":\"height / R\",\"x_range\":[0,1],\"y_range\":[0,1],\"curves\":[{\"label\":\"R cos θ\",\"points\":[[0,1],[0.25,0.97],[0.5,0.88],[0.75,0.73],[1,0.54]]}]}},\n{\"id\":\"s08\",\"beat_ids\":[\"b11\",\"b12\"],\"template\":\"equation_build\",\"params\":{\"title\":\"Step 3: energy conservation\",\"lines\":[\"\\\\frac{3}{4}v^2 + gR\\\\cos\\\\theta = \\\\frac{3}{4}v_0^2 + gR\",\"v_0^2 = \\\\frac{gR}{3}\",\"\\\\text{RHS} = \\\\frac{gR}{4} + gR\"]}},\n{\"id\":\"s09\",\"beat_ids\":[\"b13\",\"b14\"],\"template\":\"equation_build\",\"params\":{\"title\":\"Step 4: contact lost\",\"lines\":[\"N = 0\",\"\\\\frac{m v^2}{R} = m g \\\\cos\\\\theta\",\"v^2 = gR\\\\cos\\\\theta\"]}},\n{\"id\":\"s10\",\"beat_ids\":[\"b15\",\"b16\"],\"template\":\"equation_build\",\"params\":{\"title\":\"Solving for cos θ\",\"lines\":[\"\\\\frac{3}{4}gR\\\\cos\\\\theta = \\\\frac{gR}{4} + gR(1-\\\\cos\\\\theta)\",\"\\\\frac{3}{4}\\\\cos\\\\theta = \\\\frac{1}{4} + 1 - \\\\cos\\\\theta\",\"\\\\frac{7}{4}\\\\cos\\\\theta = \\\\frac{5}{4}\",\"\\\\cos\\\\theta = \\\\frac{5}{7}\"]}},\n{\"id\":\"s11\",\"beat_ids\":[\"b17\"],\"template\":\"equation_build\",\"params\":{\"title\":\"Step 6: the speed\",\"lines\":[\"v^2 = gR\\\\cos\\\\theta = \\\\frac{5gR}{7}\",\"v = \\\\sqrt{\\\\frac{5gR}{7}}\"]}},\n{\"id\":\"s12\",\"beat_ids\":[\"b18\"],\"template\":\"answer_reveal\",\"params\":{\"title\":\"Answer\",\"options\":[],\"correct\":\"-\"}},\n{\"id\":\"s13\",\"beat_ids\":[\"b19\"],\"template\":\"text_card\",\"params\":{\"title\":\"Why not D or A?\",\"body\":\"D needs cos θ = 3/7\\nWe found 5/7\\nA would mean it stops\"}},\n{\"id\":\"s14\",\"beat_ids\":[\"b20\",\"b21\"],\"template\":\"text_card\",\"params\":{\"title\":\"Recap and challenge\",\"body\":\"Energy + N = 0\\ncos θ = 5/7\\nTry a hoop\"}}\n]}",
+    "parsed": {
+      "scenes": [
+        {
+          "id": "s01",
+          "beat_ids": [
+            "b01"
+          ],
+          "template": "text_card",
+          "params": {
+            "title": "The trap",
+            "body": "Does it leave at the corner?\nOr pivot first, then leave?"
+          }
+        },
+        {
+          "id": "s02",
+          "beat_ids": [
+            "b02",
+            "b03"
+          ],
+          "template": "diagram_free_body",
+          "params": {
+            "title": "Pivot about the corner",
+            "body_label": "Cylinder",
+            "forces": [
+              {
+                "label": "mg",
+                "angle_deg": 270
+              },
+              {
+                "label": "N",
+                "angle_deg": 90
+              }
+            ]
+          }
+        },
+        {
+          "id": "s03",
+          "beat_ids": [
+            "b04"
+          ],
+          "template": "grid_table",
+          "params": {
+            "title": "The options",
+            "header": [
+              "Option",
+              "Speed"
+            ],
+            "rows": [
+              [
+                "A",
+                "0"
+              ],
+              [
+                "B",
+                "√(5gR/7)"
+              ],
+              [
+                "C",
+                "√(gR/15)"
+              ],
+              [
+                "D",
+                "√(3gR/7)"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "s04",
+          "beat_ids": [
+            "b05",
+            "b06"
+          ],
+          "template": "text_card",
+          "params": {
+            "title": "Answer: B",
+            "body": "Speed does not stay v0\nThis is an energy problem"
+          }
+        },
+        {
+          "id": "s05",
+          "beat_ids": [
+            "b07"
+          ],
+          "template": "equation_build",
+          "params": {
+            "title": "Step 1: kinetic energy",
+            "lines": [
+              "I = \\frac{1}{2} m R^2",
+              "\\omega = \\frac{v}{R}",
+              "KE = \\frac{3}{4} m v_0^2"
+            ]
+          }
+        },
+        {
+          "id": "s06",
+          "beat_ids": [
+            "b08",
+            "b09"
+          ],
+          "template": "diagram_free_body",
+          "params": {
+            "title": "Height of the centre",
+            "body_label": "Centre",
+            "forces": [
+              {
+                "label": "mg",
+                "angle_deg": 270
+              },
+              {
+                "label": "R cos θ",
+                "angle_deg": 90
+              }
+            ]
+          }
+        },
+        {
+          "id": "s07",
+          "beat_ids": [
+            "b10"
+          ],
+          "template": "graph_line",
+          "params": {
+            "title": "Height falls as θ grows",
+            "x_label": "θ",
+            "y_label": "height / R",
+            "x_range": [
+              0,
+              1
+            ],
+            "y_range": [
+              0,
+              1
+            ],
+            "curves": [
+              {
+                "label": "R cos θ",
+                "points": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    0.25,
+                    0.97
+                  ],
+                  [
+                    0.5,
+                    0.88
+                  ],
+                  [
+                    0.75,
+                    0.73
+                  ],
+                  [
+                    1,
+                    0.54
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "s08",
+          "beat_ids": [
+            "b11",
+            "b12"
+          ],
+          "template": "equation_build",
+          "params": {
+            "title": "Step 3: energy conservation",
+            "lines": [
+              "\\frac{3}{4}v^2 + gR\\cos\\theta = \\frac{3}{4}v_0^2 + gR",
+              "v_0^2 = \\frac{gR}{3}",
+              "\\text{RHS} = \\frac{gR}{4} + gR"
+            ]
+          }
+        },
+        {
+          "id": "s09",
+          "beat_ids": [
+            "b13",
+            "b14"
+          ],
+          "template": "equation_build",
+          "params": {
+            "title": "Step 4: contact lost",
+            "lines": [
+              "N = 0",
+              "\\frac{m v^2}{R} = m g \\cos\\theta",
+              "v^2 = gR\\cos\\theta"
+            ]
+          }
+        },
+        {
+          "id": "s10",
+          "beat_ids": [
+            "b15",
+            "b16"
+          ],
+          "template": "equation_build",
+          "params": {
+            "title": "Solving for cos θ",
+            "lines": [
+              "\\frac{3}{4}gR\\cos\\theta = \\frac{gR}{4} + gR(1-\\cos\\theta)",
+              "\\frac{3}{4}\\cos\\theta = \\frac{1}{4} + 1 - \\cos\\theta",
+              "\\frac{7}{4}\\cos\\theta = \\frac{5}{4}",
+              "\\cos\\theta = \\frac{5}{7}"
+            ]
+          }
+        },
+        {
+          "id": "s11",
+          "beat_ids": [
+            "b17"
+          ],
+          "template": "equation_build",
+          "params": {
+            "title": "Step 6: the speed",
+            "lines": [
+              "v^2 = gR\\cos\\theta = \\frac{5gR}{7}",
+              "v = \\sqrt{\\frac{5gR}{7}}"
+            ]
+          }
+        },
+        {
+          "id": "s12",
+          "beat_ids": [
+            "b18"
+          ],
+          "template": "answer_reveal",
+          "params": {
+            "title": "Answer",
+            "options": [],
+            "correct": "-"
+          }
+        },
+        {
+          "id": "s13",
+          "beat_ids": [
+            "b19"
+          ],
+          "template": "text_card",
+          "params": {
+            "title": "Why not D or A?",
+            "body": "D needs cos θ = 3/7\nWe found 5/7\nA would mean it stops"
+          }
+        },
+        {
+          "id": "s14",
+          "beat_ids": [
+            "b20",
+            "b21"
+          ],
+          "template": "text_card",
+          "params": {
+            "title": "Recap and challenge",
+            "body": "Energy + N = 0\ncos θ = 5/7\nTry a hoop"
+          }
+        }
+      ]
+    }
+  },
+  "usage": {
+    "tokens_in": 7741,
+    "tokens_out": 1465,
+    "cached_tokens": 0,
+    "cost_usd": 0.030519
+  },
+  "seconds": 7.922
+}
