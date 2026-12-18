@@ -11,6 +11,7 @@ the last frame until that length. Audio is cached by engine, voice, speed and te
 from __future__ import annotations
 
 import io
+import json
 import logging
 import os
 import re
@@ -24,6 +25,7 @@ from pathlib import Path
 from typing import Any
 
 from ..llm.base import sha256_text
+from ..llm.cache import atomic_write_text
 
 log = logging.getLogger(__name__)
 
@@ -37,16 +39,27 @@ def probe_seconds(path: Path) -> float:
 _KOKORO: dict[str, Any] = {}  # lang code -> KPipeline, loaded once per process (~11 s, ~330 MB model)
 
 
-def _kokoro(text: str, tts: dict[str, Any], tmp: str) -> None:
-    """Local Kokoro-82M on CPU (about 0.5 s per second of audio here). 24 kHz WAV."""
+def _kokoro(text: str, tts: dict[str, Any], tmp: str) -> list[list[Any]]:
+    """Local Kokoro-82M on CPU (about 0.5 s per second of audio here). 24 kHz WAV.
+    Returns word timings [text, start, end, following whitespace] in seconds: Kokoro predicts them from phoneme
+    lengths, so they are close (good for whole-word reveals), not exact."""
     import numpy as np
     import soundfile as sf
     from kokoro import KPipeline
     lang = tts.get("lang", "a")
     if lang not in _KOKORO:
         _KOKORO[lang] = KPipeline(lang_code=lang, repo_id="hexgrad/Kokoro-82M")
-    parts = [r.audio.numpy() for r in _KOKORO[lang](text, voice=tts["voice"], speed=float(tts.get("speed", 1.0)))]
+    parts, words, offset = [], [], 0.0
+    for r in _KOKORO[lang](text, voice=tts["voice"], speed=float(tts.get("speed", 1.0))):
+        audio = r.audio.numpy()
+        parts.append(audio)
+        for t in r.tokens or []:  # times are per chunk: add where the chunk starts
+            if t.start_ts is not None:
+                end = t.end_ts if t.end_ts is not None else t.start_ts
+                words.append([t.text, round(offset + t.start_ts, 3), round(offset + end, 3), t.whitespace or ""])
+        offset += len(audio) / 24000
     sf.write(tmp, np.concatenate(parts), 24000, format="WAV")
+    return words
 
 
 def _chirp(text: str, tts: dict[str, Any], tmp: str) -> None:
@@ -155,8 +168,9 @@ def engine_voice(tts: dict[str, Any]) -> tuple[str, str]:
     return engine, tts[VOICE_FIELD[engine]]
 
 
-def speak(text: str, tts: dict[str, Any], out: Path, cache_dir: Path) -> None:
-    """One beat's narration to `out` (WAV). Cached by (engine, voice, speed, lang, text); written atomically."""
+def speak(text: str, tts: dict[str, Any], out: Path, cache_dir: Path) -> list[list[Any]] | None:
+    """One beat's narration to `out` (WAV). Cached by (engine, voice, speed, lang, text); written atomically.
+    Returns the word timings when the engine gives them (Kokoro), else None."""
     engine, voice = engine_voice(tts)
     rate = tts.get(f"{engine}_rate", "") if engine != "kokoro" else tts.get("rate", "")
     # Kokoro keeps its old key, so clips already made stay cached
@@ -166,18 +180,22 @@ def speak(text: str, tts: dict[str, Any], out: Path, cache_dir: Path) -> None:
         parts.append(tts.get("gemini_model", ""))
     key = sha256_text(*parts)
     cached = cache_dir / f"{key}{out.suffix}"
-    if not cached.is_file():
+    timed = cache_dir / f"{key}.words.json"
+    if not cached.is_file() or (engine == "kokoro" and not timed.is_file()):  # older Kokoro clips had no timings
         cache_dir.mkdir(parents=True, exist_ok=True)
         fd, tmp = tempfile.mkstemp(dir=cache_dir, suffix=".part")
         os.close(fd)
         try:
-            ENGINES[engine](text, tts, tmp)
+            words = ENGINES[engine](text, tts, tmp)
+            if words is not None:
+                atomic_write_text(timed, json.dumps(words, ensure_ascii=False))
             os.replace(tmp, cached)
         finally:
             if os.path.exists(tmp):
                 os.remove(tmp)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_bytes(cached.read_bytes())
+    return json.loads(timed.read_text(encoding="utf-8")) if timed.is_file() else None
 
 
 def narrate(run_dir: Path, beats: list[dict[str, Any]], plan: dict[str, Any], tts: dict[str, Any],
@@ -188,11 +206,13 @@ def narrate(run_dir: Path, beats: list[dict[str, Any]], plan: dict[str, Any], tt
     audio_dir = run_dir / "audio"
     for old in audio_dir.glob("*.*"):  # files of an earlier run would otherwise linger
         old.unlink()
+    words: dict[str, list[list[Any]] | None] = {}
+
     def voice_all(cfg: dict[str, Any]) -> None:
         def voice_beat(b: dict[str, Any]) -> None:
             speed = (cfg.get("speed_by_kind") or {}).get(b["kind"])
-            speak(b["narration"], {**cfg, "speed": speed} if speed else cfg, audio_dir / f"{b['id']}{ext}",
-                  cache_dir)
+            words[b["id"]] = speak(b["narration"], {**cfg, "speed": speed} if speed else cfg,
+                                   audio_dir / f"{b['id']}{ext}", cache_dir)
         with ThreadPoolExecutor(max_workers=WORKERS[engine_voice(cfg)[0]]) as pool:
             list(pool.map(voice_beat, beats))
 
@@ -213,9 +233,12 @@ def narrate(run_dir: Path, beats: list[dict[str, Any]], plan: dict[str, Any], tt
         pause = float(pauses.get(kind[s["beat_ids"][-1]], default))
         length = round(sum(seconds[b] for b in s["beat_ids"]) + pause, 2)
         starts = [round(sum(seconds[x] for x in s["beat_ids"][:i]), 2) for i in range(len(s["beat_ids"]))]
-        scenes.append({"id": s["id"], "start": round(t, 2), "end": round(t + length, 2), "seconds": length,
-                       "beat_starts": starts,
-                       "audio": [f"audio/{b}{ext}" for b in s["beat_ids"]]})
+        scene = {"id": s["id"], "start": round(t, 2), "end": round(t + length, 2), "seconds": length,
+                 "beat_starts": starts, "audio": [f"audio/{b}{ext}" for b in s["beat_ids"]]}
+        if all(words.get(b) is not None for b in s["beat_ids"]):  # word times from the scene's start
+            scene["words"] = [[w, round(st + a, 3), round(st + e, 3), sp]
+                              for b, st in zip(s["beat_ids"], starts, strict=True) for w, a, e, sp in words[b]]
+        scenes.append(scene)
         t += length
     return {"engine": engine, "voice": voice, "total_seconds": round(t, 2), "scenes": scenes}
 

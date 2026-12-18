@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
@@ -19,6 +19,7 @@ class RouteDecision:
     verified: bool
     rate_inr_per_usd: float
     reasoning: dict[str, Any] | None = None  # OpenRouter `reasoning` request field for this config
+    step_reasoning: dict[str, Any] = field(default_factory=dict)  # per step, for this config only (wins)
 
 
 def read_models(models_file: Path | str) -> dict[str, Any]:
@@ -39,6 +40,7 @@ def route(question: Question, models_file: Path | str) -> RouteDecision:
         verified=bool(cfg.get("verified", False)),
         rate_inr_per_usd=float(cfg["rate_inr_per_usd"]),
         reasoning=conf.get("reasoning"),
+        step_reasoning=conf.get("step_reasoning") or {},
     )
 
 

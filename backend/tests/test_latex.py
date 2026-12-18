@@ -38,3 +38,12 @@ def test_fallback_shows_only_the_broken_line_as_text(tmp_path):
     assert bad == [1] and fixed["params"]["lines"][0] == "a^2 + b^2"
     assert compiles(fixed["params"]["lines"][1], tmp_path)
     assert as_text("a_b") == "\\text{a\\_b}"
+
+
+def test_notebook_keeps_short_named_or_tagged_results():
+    from jee_explainer.gates.latex import is_note, note_lhs
+    assert is_note("Q = (1, 1)") and is_note(r"\cos\theta = \frac{5}{7}") and is_note("b^2 = 45")
+    assert is_note(r"\frac{16}{a^2} + \frac{9}{b^2} = 1 \qquad (1)")  # tagged for later
+    assert not is_note("x = 2y") and not is_note(r"\text{Option C}") and not is_note(r"= 66.67\%")
+    assert not is_note(r"\frac{3}{4}v^2 + gR\cos\theta = \frac{3}{4}v_0^2 + gR")  # too long for the panel
+    assert note_lhs("r^2 = 1") == note_lhs("r = 1")

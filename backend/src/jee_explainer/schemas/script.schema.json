@@ -9,6 +9,7 @@
     "question_id": {"type": "string"},
     "config": {"type": "string"},
     "target_seconds": {"type": "number"},
+    "language": {"enum": ["en", "hi"], "description": "narration language; on-screen text stays English. Default en"},
     "final_answer": {
       "type": "object",
       "properties": {

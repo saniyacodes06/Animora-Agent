@@ -37,6 +37,11 @@ everything into one video.
 | 9 | physics_Adv7 | v1b | Same as v1 | Chirp 3 HD, Charon, Indian English | 4:41 | ₹0 extra | ₹0 | About 2 min |
 | 10 | physics_Adv7 | v1c | Same as v1 | Kokoro, af_heart, speed 0.85 | 5:16 | ₹0 extra | ₹0 | 2 min 48 s |
 | 11 | physics_Adv7 | v2 ⭐ **Liked** | Same as v1; 3 diagram scenes hand-edited to the new geometry template (no LLM) | Kokoro, af_heart, speed 0.85 | 5:17 | ₹0 extra | ₹0 | 2 min 0 s at 1080p60 (6 scenes at once; voice from cache) |
+| 12 | physics_Adv7 | v3 | Same as v2; items appear on the spoken word, word-timed subtitles (branch enhance_v1) | Kokoro, af_heart, speed 0.85 | 5:17 | ₹0 extra | ₹0 | 4 min 16 s (2 min of it re-voicing once for word timings) |
+| 13 | physics_Adv7 | v4 | v3 plus review fixes: audio at -14 LUFS, subtitles inside the mp4, v₀ in titles, clearer recap | Kokoro, af_heart, speed 0.85 | 5:17 | ₹0 extra | ₹0 | 2 min 30 s |
+| 14 | maths_Adv1 (circle through 3 points on curves) | v2 | **LLM-written** in v1 (Sonnet 5.5, v3 prompts); first video, new look, word sync | Kokoro, af_heart, speed 0.85 | 5:16 | ₹19.2 (script ₹12.0 + plan ₹3.1 + one repair ₹4.1) | ₹0 | 2 min 11 s at 1080p60 |
+| 15 | maths_Adv1 | v3 | Same as v2; "So far" notebook panel on the left with earlier results; timing fixes | Kokoro, af_heart, speed 0.85 | 5:16 | ₹0 extra | ₹0 | 2 min 49 s |
+| 16 | physics_Adv7 | v5 | Same as v4; "So far" notebook panel on the left with earlier results; timing fixes | Kokoro, af_heart, speed 0.85 | 5:17 | ₹0 extra | ₹0 | 2 min 8 s |
 | — | maths_Adv1 (circle through three points) | v1 | **LLM-written** (Sonnet 5.5, v3 prompts). 756 words, 18 scenes. No video yet | — | — | ₹23.8 (script ₹12 + scene plan ₹11.8 over two attempts) | — | — |
 
 **Total spent on the LLM so far: about ₹45.** All voices used free options.

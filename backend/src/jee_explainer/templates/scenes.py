@@ -6,7 +6,9 @@ A generated scene file subclasses one of these and sets `params` (already checke
 
 from __future__ import annotations
 
+import json
 import math
+import re
 from pathlib import Path
 from typing import Any
 
@@ -41,6 +43,7 @@ from manim import (
     FadeOut,
     RoundedRectangle,
     Text,
+    TransformFromCopy,
     UpdateFromAlphaFunc,
     VGroup,
     VMobject,
@@ -48,6 +51,7 @@ from manim import (
     config,
 )
 
+from jee_explainer.gates.latex import note_lhs
 from jee_explainer.gates.scene_gate import TEMPLATES, wrap_lines
 
 THEME = yaml.safe_load((Path(__file__).parent / "theme.yaml").read_text(encoding="utf-8"))
@@ -59,6 +63,7 @@ config.background_color = THEME["background"]
 COLOURS = [ROLE["given"], ROLE["unknown"], ROLE["wrong"]]  # curves, arrows, intervals, in order
 AREA_W, AREA_H = 12.4, 5.4  # drawing area below the title; frame is 14.2 x 8
 AREA_CENTRE = DOWN * 0.45
+PANEL_W = 3.0  # the notebook panel on the left: results of earlier steps
 
 
 def txt(s: str, size: float, color: str = TEXT, **kw: Any) -> Text:
@@ -68,6 +73,17 @@ def txt(s: str, size: float, color: str = TEXT, **kw: Any) -> Text:
 
 def tex(s: str, size: float, color: str = TEXT) -> MathTex:
     return MathTex(s, font_size=size, color=color)
+
+
+def label(s: str, size: float, color: str = TEXT) -> Mobject:
+    """A figure label. E_A, v_0 or x^2 is typeset as maths (a real subscript, not an underscore); a plain word
+    stays text. Falls back to text if the maths does not compile."""
+    if re.search(r"[_^]", s) and re.fullmatch(r"[\w\s=+\-−.,()/'^{}]+", s):
+        try:
+            return tex(re.sub(r"(\w{2,}) (\w{2,})", r"\1\\ \2", s), size * 1.15, color)
+        except Exception:  # noqa: BLE001 - LaTeX failed: show the text as written
+            pass
+    return txt(s, size, color)
 
 
 def fit(m: Mobject, w: float = AREA_W, h: float = AREA_H) -> Mobject:
@@ -83,6 +99,131 @@ def num(v: float) -> str:
     return f"{v:g}"
 
 
+_STOP = {"the", "an", "of", "is", "and", "or", "to", "in", "on", "at", "it", "we", "so", "not", "by", "for", "with",
+         "as", "be", "this", "that", "are", "was", "its", "our", "you", "your", "over", "times", "plus", "minus",
+         "equals", "then", "now", "here", "one", "first"}
+_SPOKEN = {"sqrt": "root", "frac": "", "cdot": "", "times": "", "left": "", "right": "", "text": "", "mathrm": "",
+           "quad": "", "qquad": ""}
+
+
+def norm(word: str) -> str:
+    return re.sub(r"[^0-9a-z]", "", word.lower())
+
+
+def text_keys(s: str) -> set[str]:
+    """Words a narrator would say for this on-screen text: numbers and words of 2+ letters, minus fillers."""
+    keys = {norm(w) for w in re.split(r"[\s/=+\-−,:;()?!.√]+", s)}
+    return {k for k in keys if k and k not in _STOP and (len(k) >= 2 or k.isdigit())}
+
+
+def latex_keys(s: str) -> set[str]:
+    """Same for a LaTeX line: \theta says theta, \sqrt says root, numbers stay, commands like \frac say nothing."""
+    s = re.sub(r"\^\{?2\}?", " squared ", re.sub(r"\^\{?3\}?", " cubed ", s))  # x^2 is said "x squared"
+    s = re.sub(r"(\d)([a-zA-Z])", r"\1 \2", s)  # 4y is said "4 y"
+    names = {_SPOKEN.get(n, n) for n in re.findall(r"\\([a-zA-Z]+)", s)}
+    rest = re.sub(r"\\[a-zA-Z]+", " ", s)
+    return {n for n in names if n} | text_keys(re.sub(r"[{}^_\\]", " ", rest))
+
+
+def said_at(words: list[list[Any]], keys: set[str], after: float) -> float | None:
+    """When a key word is first said at or after `after` (scene seconds), from the voice's word timings."""
+    return next((float(w[1]) for w in words if float(w[1]) >= after and norm(str(w[0])) in keys), None)
+
+
+def word_times(words: list[list[Any]], keysets: list[set[str]], fallback: list[float], gap: float = 0.4,
+               end: float = math.inf, step: float = 0.0) -> list[float]:
+    """Each item appears just before the narration first says one of its new words; items with no match keep
+    their beat-based time. Always in order and at least `gap` apart. A match so late that the items after it
+    (each `step` seconds to animate) could not finish by `end` is moved earlier: a wrong match never squeezes
+    the rest of the scene."""
+    times: list[float] = []
+    seen: set[str] = set()
+    for keys, fb in zip(keysets, fallback, strict=True):
+        new = keys - seen or keys
+        seen |= keys
+        t = said_at(words, new, times[-1] + gap if times else 0.0) if words else None
+        t = max(t - 0.2, 0.0) if t is not None else fb
+        t = min(t, end - (len(keysets) - len(times)) * step)
+        times.append(max(t, times[-1] + gap) if times else t)
+    return times
+
+
+def _name(m: Mobject) -> str:
+    s = getattr(m, "text", None) or getattr(m, "tex_string", "") or type(m).__name__
+    return repr(s[:30])
+
+
+def _curve_points(m: Mobject) -> np.ndarray:
+    """Points along the drawn stroke (each cubic Bezier sampled), not just its control points."""
+    p = m.points[: len(m.points) // 4 * 4].reshape(-1, 4, 3)
+    t = np.linspace(0, 1, 33)[:, None, None]
+    return ((1 - t) ** 3 * p[:, 0] + 3 * (1 - t) ** 2 * t * p[:, 1] + 3 * (1 - t) * t ** 2 * p[:, 2]
+            + t ** 3 * p[:, 3]).reshape(-1, 3)
+
+
+def _box(m: Mobject) -> tuple[float, float, float, float]:
+    return m.get_left()[0], m.get_bottom()[1], m.get_right()[0], m.get_top()[1]
+
+
+def _occupied(mobjects: list[Mobject]) -> tuple[list[Mobject], list[np.ndarray]]:
+    """Texts on screen, and points along every other stroke."""
+    texts = [m for top in mobjects for m in top.get_family() if isinstance(m, (Text, MathTex))]
+    inside = {id(x) for t in texts for x in t.get_family()}
+    strokes = [_curve_points(m) for top in mobjects for m in top.get_family()
+               if id(m) not in inside and len(m.points) >= 4 and m.get_stroke_opacity() > 0]
+    return texts, strokes
+
+
+def free_spot(m: Mobject, mobjects: list[Mobject], tol: float = 0.04) -> None:
+    """Move a label to the nearest place (rings of 0.3 units, 8 directions) where it touches no text and no
+    stroke; left where it is if every place is taken. The same test as layout_problems, applied before drawing."""
+    texts, strokes = _occupied(mobjects)
+    texts = [t for t in texts if t is not m and t not in m.get_family()]
+
+    def clash() -> bool:
+        x0, y0, x1, y1 = _box(m)
+        if any(min(x1, b[2]) - max(x0, b[0]) > tol and min(y1, b[3]) - max(y0, b[1]) > tol
+               for b in map(_box, texts)):
+            return True
+        return any(np.any((p[:, 0] > x0 + tol) & (p[:, 0] < x1 - tol) & (p[:, 1] > y0 + tol) & (p[:, 1] < y1 - tol))
+                   for p in strokes)
+
+    base = m.get_center()
+    for r in (0.0, 0.3, 0.6, 0.9, 1.2):
+        for k in range(8 if r else 1):
+            a = math.pi / 4 * k
+            m.move_to(base + r * np.array([math.cos(a), math.sin(a), 0.0]))
+            if not clash():
+                return
+    m.move_to(base)
+
+
+def layout_problems(mobjects: list[Mobject], frame_w: float, frame_h: float, tol: float = 0.04) -> list[str]:
+    """Bounding-box check of a settled frame: text on text, a stroke through text, anything past the frame edge.
+    ponytail: boxes, not glyph outlines, so a stroke through the empty corner of a text box also counts."""
+    texts = [m for top in mobjects for m in top.get_family() if isinstance(m, (Text, MathTex))]
+    inside = {id(x) for t in texts for x in t.get_family()}
+    shapes = [m for top in mobjects for m in top.get_family()
+              if id(m) not in inside and len(m.points) >= 4 and m.get_stroke_opacity() > 0]
+    box = lambda m: (m.get_left()[0], m.get_bottom()[1], m.get_right()[0], m.get_top()[1])  # noqa: E731
+    problems = []
+    for i, a in enumerate(texts):
+        ax0, ay0, ax1, ay1 = box(a)
+        for b in texts[i + 1:]:
+            bx0, by0, bx1, by1 = box(b)
+            if min(ax1, bx1) - max(ax0, bx0) > tol and min(ay1, by1) - max(ay0, by0) > tol:
+                problems.append(f"text {_name(a)} overlaps text {_name(b)}")
+        for s in shapes:
+            p = _curve_points(s)
+            if np.any((p[:, 0] > ax0 + tol) & (p[:, 0] < ax1 - tol) & (p[:, 1] > ay0 + tol) & (p[:, 1] < ay1 - tol)):
+                problems.append(f"{type(s).__name__} crosses text {_name(a)}")
+    for top in mobjects:
+        x0, y0, x1, y1 = box(top)
+        if x0 < -frame_w / 2 - tol or x1 > frame_w / 2 + tol or y0 < -frame_h / 2 - tol or y1 > frame_h / 2 + tol:
+            problems.append(f"{_name(top)} goes past the frame edge")
+    return list(dict.fromkeys(problems))
+
+
 FADE = 0.3  # each scene dips to the background at its end; the progress bar stays, so the cut feels continuous
 
 
@@ -91,6 +232,8 @@ class Template(Scene):
     seconds: float = 5.0
     beat_starts: list[float] = [0.0]  # when each narration beat starts, in seconds from the scene start
     context: dict[str, Any] = {}  # index, total, step, steps, carry_in (stages/render.py with_context)
+    words: list[list[Any]] = []  # [word, start, end, space] from the scene start, when the voice gives timings
+    area_w, area_c = AREA_W, AREA_CENTRE  # drawing area; narrower and to the right when the notebook shows
 
     def construct(self) -> None:
         bar = self.progress()
@@ -106,13 +249,44 @@ class Template(Scene):
             chip = VGroup(RoundedRectangle(corner_radius=0.18, width=label.width + 0.4, height=0.5, color=ACCENT,
                                            stroke_width=2), label).to_corner(UP + LEFT, buff=0.35)
             intro.append(FadeIn(chip))
+        notes = self.context.get("notes") or []
+        if self.context.get("step") and (notes or self.context.get("note_out")):
+            intro.append(FadeIn(self.notebook(notes)))
         if intro:
             self.play(*intro, run_time=self.anim(0.6))
         self.draw()
         if self.seconds - FADE - self.time > 0.02:  # hold the last frame until the narration ends
             self.wait(self.seconds - FADE - self.time)
+        # read by stages/render.py: overlaps in the settled frame
+        try:
+            found = layout_problems(self.mobjects, config.frame_width, config.frame_height)
+        except Exception as e:  # noqa: BLE001 - a checker bug must never fail the render
+            found = [f"layout check failed: {type(e).__name__}: {e}"]
+        if self.time > self.seconds - FADE + 0.25:  # much longer than its narration (a few frames are normal)
+            found.append(f"scene runs {self.time + FADE - self.seconds:.2f} s past its narration")
+        print("LAYOUT " + json.dumps(found))
         if not config.save_last_frame:  # a still (-s) keeps the settled frame
-            self.play(FadeOut(*[m for m in self.mobjects if m is not bar]), run_time=FADE)
+            Scene.play(self, FadeOut(*[m for m in self.mobjects if m is not bar]), run_time=FADE)
+
+    def notebook(self, notes: list[str]) -> Mobject:
+        """Left panel, "So far": the results of earlier steps that this step builds on, like a notebook margin."""
+        self.area_w = AREA_W - PANEL_W - 0.3
+        self.area_c = AREA_CENTRE + RIGHT * (PANEL_W + 0.3) / 2
+        frame = RoundedRectangle(corner_radius=0.15, width=PANEL_W, height=AREA_H, color=MUTED, stroke_width=2,
+                                 stroke_opacity=0.6)
+        frame.move_to([-config.frame_width / 2 + 0.35 + PANEL_W / 2, AREA_CENTRE[1], 0])
+        head = txt("So far", 24, MUTED).next_to(frame.get_corner(UP + LEFT), DOWN + RIGHT, buff=0.25)
+        self.note_items = VGroup(*[self._note(n) for n in notes])
+        for i, m in enumerate(self.note_items):
+            self._slot(m, i, head)
+        self.note_head = head
+        return VGroup(frame, head, self.note_items)
+
+    def _note(self, latex: str) -> Mobject:
+        return fit(tex(latex, 40, TEXT), PANEL_W - 0.5, 0.75)
+
+    def _slot(self, m: Mobject, i: int, head: Mobject) -> Mobject:
+        return m.move_to(head.get_corner(DOWN + LEFT) + DOWN * (0.65 + i * 0.95), aligned_edge=LEFT)
 
     def progress(self) -> Mobject | None:
         """A thin bar along the bottom that fills across the whole video, scene by scene."""
@@ -145,7 +319,16 @@ class Template(Scene):
             times.append(starts[b] + span * 0.8 * mine.index(i) / len(mine))
         return times
 
+    def play(self, *args: Any, **kwargs: Any) -> None:
+        """Every animation fits in the time the narration has left, so reveals said near the end speed up
+        instead of making the scene longer than its audio (later subtitles would drift)."""
+        if "run_time" in kwargs:  # Scene.wait() calls play() with the time inside its Wait: leave that alone
+            left = self.seconds - FADE - self.time
+            kwargs["run_time"] = max(min(kwargs["run_time"], left), 1 / config.frame_rate)
+        super().play(*args, **kwargs)
+
     def wait_until(self, t: float) -> None:
+        t = min(t, self.seconds - FADE - 1.0)  # a reveal said at the very end still finishes before the scene does
         if t - self.time > 0.02:
             self.wait(t - self.time)
 
@@ -159,8 +342,8 @@ class Template(Scene):
         """Fit inside the drawing area and centre it. `grow` > 1 lets small content scale up to fill more of the
         area (at most that factor), so a short equation is not a small island in an empty frame."""
         if grow > 1 and m.width and m.height:
-            m.scale(max(1.0, min(grow, 0.8 * AREA_W / m.width, 0.8 * AREA_H / m.height)))
-        return fit(m).move_to(AREA_CENTRE)
+            m.scale(max(1.0, min(grow, 0.8 * self.area_w / m.width, 0.8 * AREA_H / m.height)))
+        return fit(m, self.area_w).move_to(self.area_c)
 
     def draw(self) -> None:
         raise NotImplementedError
@@ -175,7 +358,10 @@ class TextCard(Template):
             lines = VGroup(*[txt(line or " ", size) for line in wrap_lines(body, cpl)])
             lines.arrange(DOWN, aligned_edge=LEFT, buff=0.25)
             self.place(lines)
-            for line, t in zip(lines, self.reveal_times(len(lines), 0.6), strict=True):  # reveal with the narration
+            plain = wrap_lines(body, cpl)
+            times = word_times(self.words, [text_keys(x) for x in plain], self.reveal_times(len(lines), 0.6),
+                               end=self.seconds - FADE, step=self.anim(0.6))
+            for line, t in zip(lines, times, strict=True):  # each line shows as the narration reaches it
                 self.wait_until(t)
                 self.play(FadeIn(line, shift=UP * 0.2), run_time=self.anim(0.6))
 
@@ -195,7 +381,10 @@ class EquationBuild(Template):
         first = 1 if carry else 0
         if carry:  # already seen: shown at once, dimmed
             self.play(FadeIn(lines[0].set_color(TEXT).set_opacity(0.5)), run_time=self.anim(0.4))
-        for i, t in zip(range(first, len(lines)), self.reveal_times(len(lines) - first), strict=True):
+        times = word_times(self.words, [latex_keys(x) for x in src[first:]], self.reveal_times(len(lines) - first),
+                           end=self.seconds - FADE - self.anim(0.5) - self.anim(0.8),
+                           step=self.anim(0.3) + self.anim(1.2))
+        for i, t in zip(range(first, len(lines)), times, strict=True):
             self.wait_until(t)
             line = lines[i]
             if i:
@@ -205,6 +394,13 @@ class EquationBuild(Template):
         self.play(lines[-1].animate.set_color(ROLE["result"]),
                   Create(SurroundingRectangle(lines[-1], color=ROLE["result"], buff=0.18, corner_radius=0.08)),
                   run_time=self.anim(0.5))
+        note = self.context.get("note_out")
+        if note and hasattr(self, "note_items"):  # the result is copied into the notebook for later steps
+            same = [m for m, n in zip(self.note_items, self.context.get("notes") or [], strict=True)
+                    if note_lhs(n) == note_lhs(note)]
+            slot = list(self.note_items).index(same[0]) if same else len(self.note_items)
+            new = self._slot(self._note(note).set_color(ROLE["result"]), slot, self.note_head)
+            self.play(TransformFromCopy(lines[-1], new), *[FadeOut(m) for m in same], run_time=self.anim(0.8))
 
 
 class FreeBody(Template):
@@ -217,7 +413,9 @@ class FreeBody(Template):
             start = d * 0.8 / max(abs(d[0]), abs(d[1]))  # on the square's edge
             arrow = Arrow(start, start + d * 1.8, buff=0, color=COLOURS[i % len(COLOURS)])
             arrows.add(arrow)
-            labels.add(txt(force["label"], 28, COLOURS[i % len(COLOURS)]).move_to(start + d * 2.35))
+            lb = label(force["label"], 28, COLOURS[i % len(COLOURS)])
+            reach = abs(d[0]) * lb.width / 2 + abs(d[1]) * lb.height / 2  # past the tip by the label's own size
+            labels.add(lb.move_to(start + d * (1.8 + 0.2 + reach)))
         group = self.place(VGroup(box, arrows, labels))
         self.play(FadeIn(group[0]), run_time=self.anim(0.6))
         for arrow, label in zip(group[1], group[2], strict=True):
@@ -381,8 +579,8 @@ class GeometryScene(Template):
 
     def draw(self) -> None:
         items = self.params["items"]
-        k, (cx, cy) = geometry_layout(items)
-        at = lambda q: AREA_CENTRE + np.array([(q[0] - cx) * k, (q[1] - cy) * k, 0.0])  # noqa: E731
+        k, (cx, cy) = geometry_layout(items, w=self.area_w * 0.82)
+        at = lambda q: self.area_c + np.array([(q[0] - cx) * k, (q[1] - cy) * k, 0.0])  # noqa: E731
         shapes: dict[str, tuple[Mobject, Mobject | None]] = {}
         spokes: dict[int, float] = {}  # id(body) -> radius on screen, for rolling
         # Items fill their beat evenly; at_beat starts a new group at that beat
@@ -446,7 +644,7 @@ class GeometryScene(Template):
             it = {**it, "_label_pos": at(v) + np.array([math.cos(mid), math.sin(mid), 0.0]) * 0.95}
         if not it.get("label"):
             return body, None
-        label = txt(it["label"], 28, colour)
+        label = globals()["label"](it["label"], 28, colour)
         if "label_at" in it:
             label.move_to(at(it["label_at"]))
         elif "_label_pos" in it:
@@ -464,6 +662,8 @@ class GeometryScene(Template):
             label.next_to(body, UP, buff=0.15)
         else:
             label.next_to(body, UR, buff=0.1)
+        if "label_at" not in it:  # the model's own placement is kept; ours moves off anything in the way
+            free_spot(label, [*self.mobjects, body])
         return body, label
 
     def _motion(self, it: dict[str, Any], parts: list[tuple[Mobject, Mobject | None]], spokes: dict[int, float],
@@ -500,6 +700,14 @@ def _rotate_vec(v: np.ndarray, a: float) -> np.ndarray:
     return np.array([v[0] * math.cos(a) - v[1] * math.sin(a), v[0] * math.sin(a) + v[1] * math.cos(a), 0.0])
 
 
+def label_said(words: list[list[Any]], label: str, after: float) -> float | None:
+    """An option letter read out: the token is exactly the letter and punctuation follows ("B, root of...")."""
+    for w, nxt in zip(words, [*words[1:], ["", 0, 0, ""]], strict=False):  # no words (stills): no match
+        if float(w[1]) >= after and w[0] == label and (not str(nxt[0]).strip(".,:;)!?") or w[3] == ""):
+            return float(w[1])
+    return None
+
+
 class GridTable(Template):
     def draw(self) -> None:
         p = self.params
@@ -513,6 +721,13 @@ class GridTable(Template):
 class AnswerReveal(Template):
     default_title = "Answer"
 
+    def _label_times(self, labels: list[str], after: float, fallback: list[float]) -> list[float]:
+        times: list[float] = []
+        for label, fb in zip(labels, fallback, strict=True):
+            t = label_said(self.words, label, max(after, times[-1] + 0.3 if times else after))
+            times.append(max(t - 0.2, 0.0) if t is not None else max(fb, times[-1] + 0.3 if times else fb))
+        return times
+
     def draw(self) -> None:
         p = self.params
         if not p["options"]:
@@ -525,12 +740,12 @@ class AnswerReveal(Template):
         rows.arrange(DOWN, aligned_edge=LEFT, buff=0.45)
         self.place(rows)
         reading = self.beat_starts[1] if len(self.beat_starts) > 1 else self.seconds * 0.4
-        gap = max(reading * 0.8 / len(rows) - self.anim(0.5), 0)
-        for row in rows:  # options appear one by one while they are read out
+        fallback = [i * reading * 0.8 / len(rows) for i in range(len(rows))]
+        for row, t in zip(rows, self._label_times([o["label"] for o in p["options"]], 0.0, fallback), strict=True):
+            self.wait_until(t)  # each option appears as its letter is read out
             self.play(FadeIn(row, shift=LEFT * 0.3), run_time=self.anim(0.5))
-            self.wait(gap)
-        if len(self.beat_starts) > 1:  # options and answer share a scene: highlight when the answer beat starts
-            self.wait(max(self.beat_starts[-1] - self.time, 0))
+        if len(self.beat_starts) > 1:  # options and answer share a scene: highlight when the answer is said
+            self.wait_until(self._label_times([p["correct"]], self.beat_starts[-1], [self.beat_starts[-1]])[0])
         right = next(r for r, o in zip(rows, p["options"], strict=True) if o["label"] == p["correct"])
         others = [r for r in rows if r is not right]
         self.play(right.animate.set_color(ROLE["result"]),

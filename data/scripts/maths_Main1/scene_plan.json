@@ -1,0 +1,231 @@
+{
+  "scenes": [
+    {
+      "id": "s01",
+      "beat_ids": [
+        "b01"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Zero determinant, no solution",
+        "lines": [
+          "\\det(A)=0"
+        ]
+      },
+      "duration_hint_seconds": 24.08,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s02",
+      "beat_ids": [
+        "b02a",
+        "b02b"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "The system",
+        "body": "x + 2y + z = 5\n2x + y + αz = 5\n8x + 4y + βz = 18"
+      },
+      "duration_hint_seconds": 27.35,
+      "beat_starts": [
+        0.0,
+        24.08
+      ]
+    },
+    {
+      "id": "s03",
+      "beat_ids": [
+        "b03"
+      ],
+      "template": "grid_table",
+      "params": {
+        "title": "Options",
+        "header": [
+          "Label",
+          "Value"
+        ],
+        "rows": [
+          [
+            "A",
+            "−4"
+          ],
+          [
+            "B",
+            "4"
+          ],
+          [
+            "C",
+            "8"
+          ],
+          [
+            "D",
+            "−8"
+          ]
+        ]
+      },
+      "duration_hint_seconds": 24.9,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s04",
+      "beat_ids": [
+        "b04",
+        "b05"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Steps 1 and 2: expand Δ",
+        "lines": [
+          "\\begin{vmatrix}1&2&1\\\\2&1&\\alpha\\\\8&4&\\beta\\end{vmatrix}",
+          "\\Delta=1(\\beta-4\\alpha)-2(2\\beta-8\\alpha)+1(8-8)"
+        ]
+      },
+      "duration_hint_seconds": 44.9,
+      "beat_starts": [
+        0.0,
+        20.41
+      ]
+    },
+    {
+      "id": "s05",
+      "beat_ids": [
+        "b06"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Step 2, continued: simplify",
+        "lines": [
+          "\\Delta=\\beta-4\\alpha-4\\beta+16\\alpha",
+          "\\Delta=12\\alpha-3\\beta"
+        ]
+      },
+      "duration_hint_seconds": 23.67,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s06",
+      "beat_ids": [
+        "b07"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Condition: Δ = 0",
+        "lines": [
+          "\\Delta=0"
+        ]
+      },
+      "duration_hint_seconds": 23.67,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s07",
+      "beat_ids": [
+        "b08",
+        "b09"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Steps 3 and 4: solve for β/α",
+        "lines": [
+          "12\\alpha-3\\beta=0",
+          "3\\beta=12\\alpha",
+          "\\frac{\\beta}{\\alpha}=4"
+        ]
+      },
+      "duration_hint_seconds": 40.0,
+      "beat_starts": [
+        0.0,
+        20.0
+      ]
+    },
+    {
+      "id": "s08",
+      "beat_ids": [
+        "b10"
+      ],
+      "template": "answer_reveal",
+      "params": {
+        "title": "Answer",
+        "options": [
+          {
+            "label": "A",
+            "text": "−4"
+          },
+          {
+            "label": "B",
+            "text": "4"
+          },
+          {
+            "label": "C",
+            "text": "8"
+          },
+          {
+            "label": "D",
+            "text": "−8"
+          }
+        ],
+        "correct": "B"
+      },
+      "duration_hint_seconds": 17.14,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s09",
+      "beat_ids": [
+        "b11"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Why not A, C, D?",
+        "body": "A: sign slip\nC: keep the −8 term\nD: same slip twice"
+      },
+      "duration_hint_seconds": 22.86,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s10",
+      "beat_ids": [
+        "b12"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Recap",
+        "body": "Δ = 12α − 3β\nΔ = 0 gives β/α = 4"
+      },
+      "duration_hint_seconds": 21.22,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s11",
+      "beat_ids": [
+        "b13"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Try it yourself",
+        "lines": [
+          "8x+4y+\\beta z=20"
+        ]
+      },
+      "duration_hint_seconds": 18.37,
+      "beat_starts": [
+        0.0
+      ]
+    }
+  ],
+  "question_id": "maths_Main1"
+}

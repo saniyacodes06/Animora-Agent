@@ -1,0 +1,226 @@
+{
+  "scenes": [
+    {
+      "id": "s01",
+      "beat_ids": [
+        "b01"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "The shared rate",
+        "body": "Two first-order steps run in opposite directions.\nBoth curves share one rate."
+      },
+      "duration_hint_seconds": 20.41,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s02",
+      "beat_ids": [
+        "b02a",
+        "b02b"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Reaction setup",
+        "body": "R ⇌ P\nkf: forward, kb: backward\nkb = 4kf\nAt t = 0: [R] = [R]0, [P] = 0"
+      },
+      "duration_hint_seconds": 28.57,
+      "beat_starts": [
+        0.0,
+        22.86
+      ]
+    },
+    {
+      "id": "s03",
+      "beat_ids": [
+        "b03a",
+        "b03b"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "The question",
+        "body": "Plot [R]/[R]0 and [P]/[R]0 against time.\nWhich graph is correct?"
+      },
+      "duration_hint_seconds": 26.53,
+      "beat_starts": [
+        0.0,
+        24.08
+      ]
+    },
+    {
+      "id": "s04",
+      "beat_ids": [
+        "b04a",
+        "b04b"
+      ],
+      "template": "answer_reveal",
+      "params": {
+        "title": "Answer",
+        "options": [
+          {
+            "label": "A",
+            "text": "Graph A (see figure)"
+          },
+          {
+            "label": "B",
+            "text": "Graph B (see figure)"
+          },
+          {
+            "label": "C",
+            "text": "Graph C (see figure)"
+          },
+          {
+            "label": "D",
+            "text": "Graph D (see figure)"
+          }
+        ],
+        "correct": "C"
+      },
+      "duration_hint_seconds": 25.31,
+      "beat_starts": [
+        0.0,
+        21.22
+      ]
+    },
+    {
+      "id": "s05",
+      "beat_ids": [
+        "b05"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Step 1: balance rates",
+        "lines": [
+          "k_f R = k_b P",
+          "k_b = 4k_f",
+          "P = \\frac{R}{4}"
+        ]
+      },
+      "duration_hint_seconds": 19.59,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s06",
+      "beat_ids": [
+        "b06a",
+        "b06b"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Conservation: R + P = R_0",
+        "lines": [
+          "R + P = R_0",
+          "R = 0.8 R_0",
+          "P = 0.2 R_0"
+        ]
+      },
+      "duration_hint_seconds": 25.31,
+      "beat_starts": [
+        0.0,
+        22.45
+      ]
+    },
+    {
+      "id": "s07",
+      "beat_ids": [
+        "b07"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Final levels check",
+        "body": "0.8 + 0.2 = 1\nBoth curves level off at these values."
+      },
+      "duration_hint_seconds": 22.45,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s08",
+      "beat_ids": [
+        "b08a",
+        "b08b"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Step 2: relaxation rate",
+        "lines": [
+          "k_f + k_b",
+          "= k_f + 4k_f = 5k_f"
+        ]
+      },
+      "duration_hint_seconds": 26.12,
+      "beat_starts": [
+        0.0,
+        22.45
+      ]
+    },
+    {
+      "id": "s09",
+      "beat_ids": [
+        "b09a",
+        "b09b"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Same rate, graph C",
+        "body": "Both curves relax at rate 5kf.\nThis matches graph C."
+      },
+      "duration_hint_seconds": 26.94,
+      "beat_starts": [
+        0.0,
+        23.67
+      ]
+    },
+    {
+      "id": "s10",
+      "beat_ids": [
+        "b10"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Sum, not one rate",
+        "body": "Rate = kf + kb\nNot kf alone, not kb alone."
+      },
+      "duration_hint_seconds": 24.49,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s11",
+      "beat_ids": [
+        "b11"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Recap",
+        "body": "[R]/[R]0 = 0.8, [P]/[R]0 = 0.2\nRate 5kf, graph C"
+      },
+      "duration_hint_seconds": 24.9,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s12",
+      "beat_ids": [
+        "b12"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Try it yourself",
+        "body": "Set kb = kf.\nFind the equilibrium [R]/[R]0 and [P]/[R]0."
+      },
+      "duration_hint_seconds": 23.67,
+      "beat_starts": [
+        0.0
+      ]
+    }
+  ],
+  "question_id": "chemistry_Adv11"
+}

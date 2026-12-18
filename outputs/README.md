@@ -14,4 +14,9 @@ Videos are git-ignored (see .gitignore); everything else is tracked.
 | physics_Adv7/v1b (2026-12-18) | The same video, Chirp voice |
 | physics_Adv7/v1c (2026-12-18) | The same video, Kokoro voice |
 | physics_Adv7/v2 (2026-12-18) ⭐ Liked | New look, drawn diagrams, 1080p60, Kokoro voice, subtitles |
+| physics_Adv7/v3 (2026-12-18) | v2 plus word-synced reveals and subtitles |
+| physics_Adv7/v4 (2026-12-18) | v3 plus -14 LUFS audio, subtitle track, v₀ titles, clearer recap |
+| maths_Adv1/v2 (2026-12-18) | First video: LLM script and plan from v1, new look, 1080p60 |
+| maths_Adv1/v3 (2026-12-18) | Notebook panel: earlier results stay on the left |
+| physics_Adv7/v5 (2026-12-18) | Notebook panel: earlier results stay on the left |
 | _pilot/2026-12-18_v3_sonnet | Prompt pilot table and notes |

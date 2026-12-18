@@ -172,7 +172,7 @@
       "template": "text_card",
       "params": {
         "title": "Energy problem",
-        "body": "Speed does not stay v0\nCentre drops, gravity acts"
+        "body": "Speed does not stay v₀\nCentre drops, gravity acts"
       },
       "duration_hint_seconds": 13.06,
       "beat_starts": [
@@ -403,7 +403,7 @@
       ],
       "template": "equation_build",
       "params": {
-        "title": "Using v0²",
+        "title": "Using v₀²",
         "lines": [
           "v_0^2 = \\frac{gR}{3}",
           "\\frac{3}{4}v_0^2 = \\frac{gR}{4}",
@@ -624,7 +624,7 @@
       "template": "text_card",
       "params": {
         "title": "Recap and challenge",
-        "body": "Energy + N = 0\ncos θ = 5/7\nTry a hoop: earlier or later?"
+        "body": "At N = 0: v² = gR cos θ\nso cos θ = 5/7\nTry a hoop: earlier or later?"
       },
       "duration_hint_seconds": 29.39,
       "beat_starts": [
