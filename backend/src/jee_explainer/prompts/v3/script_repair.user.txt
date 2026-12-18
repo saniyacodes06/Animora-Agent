@@ -1,0 +1,29 @@
+TASK: REPAIR_SCRIPT (prompt script_repair_v3)
+
+<task>
+An automatic checker found problems in some beats of a narration script. Fix only the listed problems. Return only the beats you changed, each in full, with the same id. Do not add, remove or renumber beats.
+</task>
+
+<problems>
+{{issues}}
+</problems>
+
+<failing_beats>
+{{failing_beats}}
+</failing_beats>
+
+<context>
+Numbered steps (step_ref refers to these): {{steps}}
+Answer (only if final_answer is a problem): {{answer}}
+Allowed kinds: {{kinds}}. Allowed visuals: {{visuals}}.
+</context>
+
+<how_to_fix>
+- A number problem: either remove the number, or rewrite the sentence so the number is one of the sources in numbers_used, with a valid one-operation source.
+- A length problem: shorten or lengthen this beat only. Keep the same idea.
+- An on_screen problem: replace it with a label, a formula or a number of at most 6 words.
+- A step_ref problem: correct the step_ref to the step this beat explains.
+- Keep every other rule: formulas exactly as in the record, plain English, no links.
+</how_to_fix>
+
+Reply with JSON only: {"beats": [ ...changed beats only... ]}

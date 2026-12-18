@@ -52,7 +52,7 @@ def _set(path, value):
         (_set(["beats", 0, "on_screen"], "on a smooth floor. How fast"), "b01", "on_screen repeats the narration"),
         # 7. unsupported numbers
         (_set(["beats", 3, "narration"], "That gives 7 metres per second squared, so 42 is wrong, option B."),
-         "b04", "numbers not in the question, options or steps: 42"),
+         "b04", "nor one operation on them: 42"),
         # 8. beat ids
         (_set(["beats", 1, "id"], "b01"), "script", "beat ids are"),
         (_set(["beats", 1, "id"], "b05"), "script", "beat ids are"),
@@ -86,3 +86,16 @@ def test_numeric_answer_tolerance():
 def test_malformed_script_reports_schema_issue(phy):
     found = problems({"beats": "nope"}, phy)
     assert found and all(t == "script" for t, _ in found)
+
+
+def test_numbers_one_operation_away_are_allowed():
+    from jee_explainer.gates.script_gate import one_step, supported
+    allowed = one_step({16.0, 20.0, 5.0})
+    assert supported(36, allowed) and supported(4, allowed) and supported(320, allowed)  # 16+20, 20/5, 16x20
+    assert supported(4.47, allowed)  # root 20, said rounded
+    assert not supported(37, allowed)
+
+
+def test_formula_notation_is_normalised():
+    from jee_explainer.gates.script_gate import _norm
+    assert _norm("v² = u² − 2as") == _norm("v^2 = u^2 - 2 a s")

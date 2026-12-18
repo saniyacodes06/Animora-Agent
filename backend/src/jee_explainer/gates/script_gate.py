@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import math
 import re
 from dataclasses import dataclass
 from typing import Any
@@ -60,8 +61,31 @@ def numbers_in(text: str) -> set[float]:
     return {float(n) for n in _NUMBER.findall(_THOUSANDS.sub("", text))}
 
 
+_SAME_NOTATION = str.maketrans({"²": "^2", "³": "^3", "⁴": "^4", "−": "-", "–": "-", "×": "*", "·": "*",
+                                "÷": "/", "√": "sqrt"})
+
+
 def _norm(s: str) -> str:
-    return re.sub(r"\s+", "", s)
+    """Formula text compared without spaces and with one spelling of powers, minus and times."""
+    return re.sub(r"\s+", "", s.translate(_SAME_NOTATION))
+
+
+def one_step(base: set[float]) -> set[float]:
+    """`base` plus every result of one operation (+, -, x, /, square root) on its numbers: explaining a
+    step may say "16 plus 20 is 36" when only 16 and 20 are written in the record."""
+    out = set(base)
+    for a in base:
+        out.add(round(math.sqrt(a), 6))
+        for b in base:
+            out |= {round(a + b, 6), round(abs(a - b), 6), round(a * b, 6)}
+            if b:
+                out.add(round(a / b, 6))
+    return out
+
+
+def supported(n: float, allowed: set[float]) -> bool:
+    """A spoken number may be rounded (root 20 said as 4.47): within 0.01, or 0.1 percent."""
+    return any(abs(n - a) <= max(0.01, 0.001 * abs(a)) for a in allowed)
 
 
 def check_script(
@@ -123,8 +147,8 @@ def check_script(
         issues.append(Issue("script", f"narration has {total} words; allowed {low} to {high}",
                             "Lengthen or shorten the narration of existing beats, keeping the same steps"))
 
-    allowed_numbers = numbers_in(" ".join([question["text"], *steps,
-                                           *(o["text"] for o in question.get("options") or [])]))
+    allowed_numbers = one_step(numbers_in(" ".join([question["text"], *steps,
+                                                    *(o["text"] for o in question.get("options") or [])])))
     allowed_numbers |= {float(i) for i in range(1, 11)}
     for b in beats:
         bid = b["id"]
@@ -145,11 +169,13 @@ def check_script(
         elif echoes(b["on_screen"], b["narration"]):
             issues.append(Issue(bid, "on_screen repeats the narration", "Show what is not said: a label or formula"))
         # 7. Unsupported numbers.
-        extra = sorted(numbers_in(b["narration"]) - allowed_numbers)
+        extra = sorted(n for n in numbers_in(b["narration"]) if not supported(n, allowed_numbers))
         if extra:
             shown = ", ".join(f"{n:g}" for n in extra)
-            issues.append(Issue(bid, f"numbers not in the question, options or steps: {shown}",
-                                "Use only numbers that appear in the question, options or steps"))
+            issues.append(Issue(bid, f"numbers not in the question, options or steps, nor one operation on "
+                                     f"them: {shown}",
+                                "Use numbers from the question, options or steps, or one +, -, x, / or square "
+                                "root of them"))
 
     # 8. Beat ids unique and ordered b01, b02, ...
     ids = [b["id"] for b in beats]

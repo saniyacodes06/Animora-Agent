@@ -1,4 +1,8 @@
-"""Stage 4 and 5: narration audio per beat (local Kokoro-82M) and the timeline that fits scenes to it.
+"""Stage 4 and 5: narration audio per beat and the timeline that fits scenes to it. Engines (tts.engine):
+- gemini: Gemini TTS, the most natural; keys GEMINI_API_KEY, _KEY2, _KEY3. If it fails (e.g. the daily free quota
+  of ~10 requests per key), the whole video is voiced again by Chirp: one voice per video. Same as animora.
+- chirp: Google Cloud TTS Chirp 3 HD; credentials from GOOGLE_APPLICATION_CREDENTIALS.
+- kokoro: local Kokoro-82M on CPU, free and offline.
 
 Scene length = its beats' audio + a fixed pause (master document 5.6); the Manim templates then hold
 the last frame until that length. Audio is cached by engine, voice, speed and text, written atomically.
@@ -6,13 +10,22 @@ the last frame until that length. Audio is cached by engine, voice, speed and te
 
 from __future__ import annotations
 
+import io
+import logging
 import os
+import re
 import subprocess
 import tempfile
+import threading
+import time
+import wave
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any
 
 from ..llm.base import sha256_text
+
+log = logging.getLogger(__name__)
 
 
 def probe_seconds(path: Path) -> float:
@@ -36,17 +49,129 @@ def _kokoro(text: str, tts: dict[str, Any], tmp: str) -> None:
     sf.write(tmp, np.concatenate(parts), 24000, format="WAV")
 
 
+def _chirp(text: str, tts: dict[str, Any], tmp: str) -> None:
+    """Google Cloud TTS, Chirp 3 HD voice (e.g. en-IN-Chirp3-HD-Charon). LINEAR16 comes back as a 24 kHz WAV."""
+    from google.cloud import texttospeech as gtts
+    voice = tts["chirp_voice"]
+    response = gtts.TextToSpeechClient().synthesize_speech(
+        input=gtts.SynthesisInput(text=text),
+        voice=gtts.VoiceSelectionParams(language_code="-".join(voice.split("-")[:2]), name=voice),
+        audio_config=gtts.AudioConfig(audio_encoding=gtts.AudioEncoding.LINEAR16, sample_rate_hertz=24000,
+                                      speaking_rate=float(tts.get("chirp_rate", 1.0))),
+    )
+    Path(tmp).write_bytes(response.audio_content)
+
+
+class VoiceError(RuntimeError):
+    """Gemini TTS could not voice a clip (every key out of quota, overloaded, or a bad clip)."""
+
+
+GEMINI_KEYS = ("GEMINI_API_KEY", "GEMINI_API_KEY2", "GEMINI_API_KEY3")
+_spent: set[str] = set()  # keys out of daily quota, for this process (animora keeps them in Postgres)
+_spent_lock = threading.Lock()
+
+
+def _pcm_to_wav(pcm: bytes, rate: int) -> bytes:
+    out = io.BytesIO()
+    with wave.open(out, "wb") as w:
+        w.setnchannels(1), w.setsampwidth(2), w.setframerate(rate)
+        w.writeframes(pcm)
+    return out.getvalue()
+
+
+def _wav_seconds(wav: bytes) -> float:
+    with wave.open(io.BytesIO(wav)) as w:
+        return w.getnframes() / w.getframerate()
+
+
+def _gemini(text: str, tts: dict[str, Any], tmp: str) -> None:
+    """Gemini TTS (animora's narration.py _gemini_wav, without Postgres): keys are tried in turn; a key out of
+    daily quota is dropped, one over its per-minute limit waits as long as Google says; a clip far longer than
+    the text needs (Gemini sometimes adds words) is asked for again."""
+    from google import genai
+    from google.genai import errors, types
+
+    keys = [os.environ[k] for k in GEMINI_KEYS if os.environ.get(k)]
+    config = types.GenerateContentConfig(response_modalities=["AUDIO"], speech_config=types.SpeechConfig(
+        voice_config=types.VoiceConfig(prebuilt_voice_config=types.PrebuiltVoiceConfig(
+            voice_name=tts["gemini_voice"]))))
+    error: Exception | None = None
+    for attempt in range(10):
+        with _spent_lock:
+            live = [k for k in keys if k not in _spent]
+        if not live:
+            break
+        key = live[attempt % len(live)]
+        try:
+            # keep a reference (a dropped client closes its connection); speech_config needs the v1beta API
+            client = genai.Client(api_key=key, http_options=types.HttpOptions(api_version="v1beta"))
+            reply = client.models.generate_content(model=tts.get("gemini_model", "gemini-3.8-flash-tts"),
+                                                   contents=text, config=config)
+            data = reply.candidates[0].content.parts[0].inline_data
+            if data and data.data:
+                mime = data.mime_type or ""
+                rate = re.search(r"rate=(\d+)", mime)
+                wav = data.data if "wav" in mime else _pcm_to_wav(data.data, int(rate.group(1)) if rate else 24000)
+                if _wav_seconds(wav) <= len(text.split()) / 2 + 2:  # 2 words a second is slow speech
+                    Path(tmp).write_bytes(wav)
+                    speed = float(tts.get("gemini_rate", 1.0))  # Gemini TTS has no rate setting: ffmpeg tempo
+                    if speed != 1.0:
+                        subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "wav", "-i", "pipe:0", "-filter:a",
+                                        f"atempo={speed:.3f}", "-f", "wav", tmp], input=wav, capture_output=True,
+                                       check=True)
+                    return
+                error = VoiceError("Gemini TTS clip far longer than the text (it added words)")
+            else:
+                error = VoiceError("Gemini TTS returned no audio")
+        except errors.ClientError as exc:
+            error = exc
+            message = str(exc).lower()
+            if exc.code == 429 and "per day" in message:
+                with _spent_lock:
+                    _spent.add(key)
+                log.warning("Gemini TTS key %d of %d is out of daily quota", keys.index(key) + 1, len(keys))
+                continue
+            if exc.code == 429:
+                wait = re.search(r"retry in ([\d.]+)s", message)
+                time.sleep(min(float(wait.group(1)) + 1, 40) if wait else 20)
+                continue
+            if 400 <= exc.code < 500:
+                break  # a bad request will not get better
+        except Exception as exc:  # overloaded, timeout: try again
+            error = exc
+        time.sleep(2)
+    raise VoiceError(f"Gemini TTS failed: {error}") from error
+
+
+ENGINES = {"kokoro": _kokoro, "chirp": _chirp, "gemini": _gemini}
+VOICE_FIELD = {"kokoro": "voice", "chirp": "chirp_voice", "gemini": "gemini_voice"}
+WORKERS = {"kokoro": 1, "chirp": 8, "gemini": 3}  # Kokoro is this CPU; Gemini's free tier allows a few a minute
+
+
+def engine_voice(tts: dict[str, Any]) -> tuple[str, str]:
+    engine = tts.get("engine", "kokoro")
+    if engine not in ENGINES:
+        raise ValueError(f"tts.engine {engine!r} is not one of {sorted(ENGINES)}")
+    return engine, tts[VOICE_FIELD[engine]]
+
+
 def speak(text: str, tts: dict[str, Any], out: Path, cache_dir: Path) -> None:
-    """One beat's narration to `out` (WAV). Cached by (voice, speed, lang, text); written atomically."""
-    key = sha256_text("kokoro", text, tts["voice"], str(tts.get("rate", "")), str(tts.get("speed", "")),
-                      str(tts.get("lang", "")))
+    """One beat's narration to `out` (WAV). Cached by (engine, voice, speed, lang, text); written atomically."""
+    engine, voice = engine_voice(tts)
+    rate = tts.get(f"{engine}_rate", "") if engine != "kokoro" else tts.get("rate", "")
+    # Kokoro keeps its old key, so clips already made stay cached
+    parts = [engine, text, voice, str(rate), str(tts.get("speed", "")) if engine == "kokoro" else "",
+             str(tts.get("lang", "")) if engine == "kokoro" else ""]
+    if engine == "gemini":
+        parts.append(tts.get("gemini_model", ""))
+    key = sha256_text(*parts)
     cached = cache_dir / f"{key}{out.suffix}"
     if not cached.is_file():
         cache_dir.mkdir(parents=True, exist_ok=True)
         fd, tmp = tempfile.mkstemp(dir=cache_dir, suffix=".part")
         os.close(fd)
         try:
-            _kokoro(text, tts, tmp)
+            ENGINES[engine](text, tts, tmp)
             os.replace(tmp, cached)
         finally:
             if os.path.exists(tmp):
@@ -63,11 +188,23 @@ def narrate(run_dir: Path, beats: list[dict[str, Any]], plan: dict[str, Any], tt
     audio_dir = run_dir / "audio"
     for old in audio_dir.glob("*.*"):  # files of an earlier run would otherwise linger
         old.unlink()
+    def voice_all(cfg: dict[str, Any]) -> None:
+        def voice_beat(b: dict[str, Any]) -> None:
+            speed = (cfg.get("speed_by_kind") or {}).get(b["kind"])
+            speak(b["narration"], {**cfg, "speed": speed} if speed else cfg, audio_dir / f"{b['id']}{ext}",
+                  cache_dir)
+        with ThreadPoolExecutor(max_workers=WORKERS[engine_voice(cfg)[0]]) as pool:
+            list(pool.map(voice_beat, beats))
+
+    try:
+        voice_all(tts)
+    except VoiceError as e:  # one voice per video: Gemini failed somewhere, so Chirp voices all of it
+        log.warning("%s; voicing the whole video with Chirp instead", e)
+        tts = {**tts, "engine": "chirp"}
+        voice_all(tts)
+    engine, voice = engine_voice(tts)
     for b in beats:
-        out = audio_dir / f"{b['id']}{ext}"
-        speed = (tts.get("speed_by_kind") or {}).get(b["kind"])
-        speak(b["narration"], {**tts, "speed": speed} if speed else tts, out, cache_dir)
-        seconds[b["id"]] = probe_seconds(out)
+        seconds[b["id"]] = probe_seconds(audio_dir / f"{b['id']}{ext}")
     pauses = tts.get("pause_by_kind") or {}
     kind = {b["id"]: b["kind"] for b in beats}
     default, t, scenes = float(tts.get("pause_seconds", 0.8)), 0.0, []
@@ -80,7 +217,7 @@ def narrate(run_dir: Path, beats: list[dict[str, Any]], plan: dict[str, Any], tt
                        "beat_starts": starts,
                        "audio": [f"audio/{b}{ext}" for b in s["beat_ids"]]})
         t += length
-    return {"engine": "kokoro", "voice": tts["voice"], "total_seconds": round(t, 2), "scenes": scenes}
+    return {"engine": engine, "voice": voice, "total_seconds": round(t, 2), "scenes": scenes}
 
 
 def mux_scene(video: Path, audio: list[Path], out: Path) -> None:

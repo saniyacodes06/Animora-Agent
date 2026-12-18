@@ -6,7 +6,7 @@ import copy
 import json
 import re
 import time
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
 
@@ -34,7 +34,8 @@ REPAIR_SCHEMA: dict[str, Any] = {
 class Prompt:
     name: str
     version: str
-    text: str
+    text: str  # per question: the user message
+    system: str = ""  # static rules and example, sent first so the provider can cache it
 
 
 def load_prompt(filename: str) -> Prompt:
@@ -43,8 +44,22 @@ def load_prompt(filename: str) -> Prompt:
     return Prompt(name, version, path.read_text(encoding="utf-8"))
 
 
-SCRIPT_PROMPT = load_prompt("script_v2.txt")
-REPAIR_PROMPT = load_prompt("script_repair_v1.txt")
+def load_split_prompt(version: str, step: str) -> Prompt:
+    """prompts/<version>/<step>.system.txt (optional) and <step>.user.txt."""
+    folder = PACKAGE_DIR / "prompts" / version
+    system = folder / f"{step}.system.txt"
+    return Prompt(step, version, (folder / f"{step}.user.txt").read_text(encoding="utf-8"),
+                  system.read_text(encoding="utf-8") if system.is_file() else "")
+
+
+# Prompt sets, picked by pipeline.yaml llm.prompts (or cli --prompts). v2: one file per step. v3: system + user.
+STEPS = ("script", "script_repair", "scene_plan", "scene_plan_repair")
+PROMPT_SETS: dict[str, dict[str, Prompt]] = {
+    "v2": {"script": load_prompt("script_v2.txt"), "script_repair": load_prompt("script_repair_v1.txt"),
+           "scene_plan": load_prompt("scene_plan_v2.txt"),
+           "scene_plan_repair": load_prompt("scene_plan_repair_v1.txt")},
+    "v3": {step: load_split_prompt("v3", step) for step in STEPS},
+}
 
 
 @dataclass(frozen=True)
@@ -57,9 +72,20 @@ class Settings:
     timeout_seconds: float = 120
     retries: int = 3
     scene_seconds: tuple[float, float] = (2, 25)  # G2 min and max scene length
+    beat_max_seconds: float = 25  # longer beats are split at sentence ends before planning (one idea each)
     sum_tolerance: float = 0.08  # G2: scene durations sum vs target
     render_quality: str = "h"
+    render_workers: int = 1  # scenes rendered at once (each is its own manim process, ~0.3 to 0.5 GB)
     render_timeout_seconds: float = 300
+    prompts: str = "v2"  # key of PROMPT_SETS
+    locked: bool = False  # llm.locked: no model call is ever sent; work only from saved outputs
+    response_format: str = "json_object"  # or json_schema (structured output)
+    steps: dict[str, dict[str, Any]] = field(default_factory=dict)  # per-step temperature, max_tokens, reasoning
+
+    def prompt(self, step: str) -> Prompt:
+        if self.prompts not in PROMPT_SETS:
+            raise ValueError(f"llm.prompts {self.prompts!r} is not one of {sorted(PROMPT_SETS)}")
+        return PROMPT_SETS[self.prompts][step]
 
     @classmethod
     def from_yaml(cls, path: Path | str) -> Settings:
@@ -75,9 +101,15 @@ class Settings:
             timeout_seconds=llm.get("timeout_seconds", 120),
             retries=llm.get("retries", 3),
             scene_seconds=(scenes.get("min_seconds", 2), scenes.get("max_seconds", 25)),
+            beat_max_seconds=scenes.get("beat_max_seconds", scenes.get("max_seconds", 25)),
             sum_tolerance=scenes.get("sum_tolerance", 0.08),
             render_quality=render.get("quality", "h"),
+            render_workers=render.get("workers", 1),
             render_timeout_seconds=render.get("timeout_seconds", 300),
+            prompts=llm.get("prompts", "v2"),
+            locked=bool(llm.get("locked", False)),
+            response_format=llm.get("response_format", "json_object"),
+            steps=llm.get("steps") or {},
         )
 
     @property
@@ -100,6 +132,8 @@ class StageCall:
     model: str
     result: LLMResult
     seconds: float
+    system_text: str = ""
+    request: dict[str, Any] = field(default_factory=dict)  # temperature, max_tokens, reasoning as sent
 
 
 _PLACEHOLDER = re.compile(r"\{\{(\w+)\}\}")
@@ -118,6 +152,7 @@ def _common(question: Question, settings: Settings) -> dict[str, Any]:
     record = {k: question.get(k) for k in ("text", "options", "answer", "steps", "formulas")}
     record["figure_description"] = (question.get("figure") or {}).get("description")
     return {
+        "figure_description": record["figure_description"] or "none",
         "record": json.dumps(record, indent=2, ensure_ascii=False),
         "steps": "\n".join(f"{i}. {s}" for i, s in enumerate(question["steps"], start=1)),
         "answer": json.dumps(question["answer"]),
@@ -140,17 +175,23 @@ class StageFailed(RuntimeError):
 
 
 def _call(stage: str, prompt: Prompt, text: str, schema: dict[str, Any], decision: RouteDecision,
-          client: LLMClient, settings: Settings, model_key: str = "script") -> StageCall:
+          client: LLMClient, settings: Settings, model_key: str = "script", system: str = "") -> StageCall:
+    """One model call. pipeline.yaml llm.steps.<stage> overrides temperature, max_tokens and reasoning
+    (a step's reasoning replaces the config's)."""
     model = decision.models[model_key]
+    step = settings.steps.get(stage) or {}
+    request = {"temperature": step.get("temperature", settings.temperature),
+               "max_tokens": step.get("max_tokens", settings.max_tokens),
+               "reasoning": step.get("reasoning", decision.reasoning)}
     t0 = time.monotonic()
     try:
-        result = client.complete_json(model, text, schema, temperature=settings.temperature,
-                                      max_tokens=settings.max_tokens, reasoning=decision.reasoning)
+        result = client.complete_json(model, text, schema, system=system, **request)
     except LLMError as e:
         if e.result is None:
             raise
-        raise StageFailed(StageCall(stage, prompt, text, model, e.result, time.monotonic() - t0), e) from e
-    return StageCall(stage, prompt, text, model, result, time.monotonic() - t0)
+        raise StageFailed(StageCall(stage, prompt, text, model, e.result, time.monotonic() - t0, system, request),
+                          e) from e
+    return StageCall(stage, prompt, text, model, result, time.monotonic() - t0, system, request)
 
 
 def finalize(script: dict[str, Any], question: Question, decision: RouteDecision,
@@ -166,9 +207,10 @@ def finalize(script: dict[str, Any], question: Question, decision: RouteDecision
 
 def write_script(question: Question, decision: RouteDecision, client: LLMClient,
                  settings: Settings) -> tuple[dict[str, Any], StageCall]:
-    text = fill(SCRIPT_PROMPT.text, **_common(question, settings),
-                schema=json.dumps(SCRIPT_SCHEMA, indent=2))
-    call = _call("script", SCRIPT_PROMPT, text, SCRIPT_SCHEMA, decision, client, settings)
+    prompt, values = settings.prompt("script"), {**_common(question, settings),
+                                                 "schema": json.dumps(SCRIPT_SCHEMA, indent=2)}
+    text, system = fill(prompt.text, **values), fill(prompt.system, **values)
+    call = _call("script", prompt, text, SCRIPT_SCHEMA, decision, client, settings, system=system)
     return finalize(call.result.parsed, question, decision, settings), call
 
 
@@ -196,12 +238,26 @@ def merge_repair(script: dict[str, Any], repair: dict[str, Any], issues: list[Is
     return merged
 
 
+def failing_beats(script: dict[str, Any], issues: list[Issue]) -> list[Any]:
+    """The beats a repair may change: the flagged ones, or every beat when an issue is about the whole script
+    (length, a missing step). Sending only these saves tokens and keeps good beats untouched."""
+    beats = script.get("beats") or []
+    targets = {i.target for i in issues} - {"final_answer"}
+    ids = {b.get("id") for b in beats if isinstance(b, dict)}
+    if targets - ids:
+        return beats
+    return [b for b in beats if isinstance(b, dict) and b.get("id") in targets]
+
+
 def repair_script(script: dict[str, Any], issues: list[Issue], question: Question, decision: RouteDecision,
                   client: LLMClient, settings: Settings) -> tuple[dict[str, Any], StageCall]:
-    text = fill(REPAIR_PROMPT.text, **_common(question, settings),
-                script=json.dumps(script, indent=2, ensure_ascii=False),
-                issues=json.dumps([asdict(i) for i in issues], indent=2, ensure_ascii=False),
-                schema=json.dumps(SCRIPT_SCHEMA["$defs"]["beat"], indent=2))
-    call = _call("script_repair", REPAIR_PROMPT, text, REPAIR_SCHEMA, decision, client, settings)
+    prompt = settings.prompt("script_repair")
+    values = {**_common(question, settings),
+              "script": json.dumps(script, indent=2, ensure_ascii=False),
+              "failing_beats": json.dumps(failing_beats(script, issues), indent=2, ensure_ascii=False),
+              "issues": json.dumps([asdict(i) for i in issues], indent=2, ensure_ascii=False),
+              "schema": json.dumps(SCRIPT_SCHEMA["$defs"]["beat"], indent=2)}
+    call = _call("script_repair", prompt, fill(prompt.text, **values), REPAIR_SCHEMA, decision, client, settings,
+                 system=fill(prompt.system, **values))
     merged = merge_repair(script, call.result.parsed, issues)
     return finalize(merged, question, decision, settings), call

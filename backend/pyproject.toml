@@ -11,13 +11,13 @@ dependencies = ["fastapi", "uvicorn", "pydantic", "pyyaml", "httpx", "jsonschema
 [project.optional-dependencies]
 dev = ["pytest", "ruff", "httpx"]
 # Phase 2 rendering. Also needs LaTeX (BasicTeX + tlmgr packages, see README) and FFmpeg.
-render = ["manim==0.22.1", "kokoro==0.9.4", "soundfile", "torch==2.8.0"]  # torch 2.9+ breaks curated_transformers (torch.jit.script)
+render = ["manim==0.22.1", "kokoro==0.9.4", "soundfile", "torch==2.8.0", "google-cloud-texttospeech>=2.21", "google-genai>=3.6,<4"]  # torch 2.9+ breaks curated_transformers (torch.jit.script)
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-jee_explainer = ["prompts/*.txt", "schemas/*.json"]
+jee_explainer = ["prompts/*.txt", "prompts/v3/*.txt", "schemas/*.json", "templates/*.yaml"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

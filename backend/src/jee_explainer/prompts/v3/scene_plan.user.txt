@@ -1,0 +1,19 @@
+TASK: PLAN_SCENES (prompt scene_plan_v3)
+
+<question>
+{{question}}
+</question>
+
+<beats>
+{{beats}}
+</beats>
+
+<catalogue>
+{{catalogue}}
+</catalogue>
+
+<output_schema>
+{{schema}}
+</output_schema>
+
+Plan the scenes now, as JSON only.

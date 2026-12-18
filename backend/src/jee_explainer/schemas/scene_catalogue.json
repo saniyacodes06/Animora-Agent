@@ -169,6 +169,154 @@
         }
       },
       "text_limits": {"title": [36, 1], "options[].text": [44, 1]}
+    },
+    "geometry": {
+      "class": "GeometryScene",
+      "use_for": "A physics or geometry figure drawn to scale and then moved: surfaces (hatched), circles (a cylinder, a wheel), lines, arrows (forces, velocities), dots, arcs (a path), angles. Coordinates are plain numbers in one unit (say R = 1); our code fits the whole figure, including where motions take it, to the screen. Items appear in order across their beat; at_beat (0 = the scene's first beat) holds an item until that beat starts. Motions: move shifts shapes by [dx, dy] (a circle with spoke true rolls as it moves); rotate turns shapes by degrees (positive = anticlockwise) about a point. Labels stay upright.",
+      "params": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["items"],
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 14,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["kind"],
+              "properties": {
+                "kind": {
+                  "enum": ["surface", "circle", "line", "arrow", "dot", "arc", "angle", "move", "rotate"]
+                },
+                "id": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "label_at": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "role": {
+                  "enum": ["given", "unknown", "result", "wrong"]
+                },
+                "at_beat": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "points": {
+                  "type": "array",
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    },
+                    "minItems": 2,
+                    "maxItems": 2
+                  },
+                  "minItems": 2
+                },
+                "center": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "radius": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "spoke": {
+                  "type": "boolean"
+                },
+                "from": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "to": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "at": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "vertex": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "dashed": {
+                  "type": "boolean"
+                },
+                "start_deg": {
+                  "type": "number"
+                },
+                "end_deg": {
+                  "type": "number"
+                },
+                "targets": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "minItems": 1
+                },
+                "by": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "about": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "degrees": {
+                  "type": "number"
+                }
+              }
+            }
+          }
+        }
+      },
+      "text_limits": {
+        "title": [36, 1],
+        "items[].label": [24, 1]
+      }
     }
   }
 }

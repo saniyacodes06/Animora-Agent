@@ -10,15 +10,13 @@ import string
 from dataclasses import asdict
 from typing import Any
 
+from ..gates.latex import sanitize_scene
 from ..gates.scene_gate import PLAN_SCHEMA, TEMPLATES
 from ..gates.script_gate import Issue, count_words
 from ..llm.base import LLMClient
 from ..load import Question
 from ..route import RouteDecision
-from .script import Settings, StageCall, _call, fill, load_prompt
-
-PLAN_PROMPT = load_prompt("scene_plan_v2.txt")
-PLAN_REPAIR_PROMPT = load_prompt("scene_plan_repair_v1.txt")
+from .script import Settings, StageCall, _call, fill
 _SENTENCE_END = re.compile(r"(?<=[.!?])\s+")
 
 
@@ -28,23 +26,23 @@ def _even_chunks(words: list[str], n: int) -> list[str]:
 
 
 def split_narration(text: str, max_words: int) -> list[str]:
-    """Cut text into the fewest parts of at most `max_words`, at sentence ends where possible, sizes balanced."""
+    """Cut text into parts of at most `max_words`, only at sentence ends where possible (a cut mid-sentence
+    sounds and looks wrong). A sentence over the limit is cut evenly between words. A last part too short
+    for a scene (under max_words // 10, at least 2 words) is joined to the one before, re-cut evenly if needed."""
     words = text.split()
     if len(words) <= max_words:
         return [text]
-    n = math.ceil(len(words) / max_words)
-    goal = len(words) / n
-    parts: list[list[str]] = [[]]
-    done = 0
+    parts: list[list[str]] = []
     for sentence in _SENTENCE_END.split(text.strip()):
-        if parts[-1] and done >= goal * len(parts) and len(parts) < n:
-            parts.append([])
-        parts[-1] += sentence.split()
-        done += len(sentence.split())
-    out: list[str] = []
-    for p in parts:  # a sentence longer than the limit is cut between words
-        out += _even_chunks(p, math.ceil(len(p) / max_words))
-    return out
+        w = sentence.split()
+        if parts and len(parts[-1]) + len(w) <= max_words:
+            parts[-1] += w
+        else:
+            parts += [c.split() for c in _even_chunks(w, math.ceil(len(w) / max_words))]
+    if len(parts) > 1 and len(parts[-1]) < max(2, max_words // 10):
+        tail = parts.pop(-2) + parts.pop()
+        parts += [c.split() for c in _even_chunks(tail, math.ceil(len(tail) / max_words))]
+    return [" ".join(p) for p in parts]
 
 
 def split_beats(beats: list[dict[str, Any]], max_words: int) -> list[dict[str, Any]]:
@@ -62,7 +60,7 @@ def split_beats(beats: list[dict[str, Any]], max_words: int) -> list[dict[str, A
 
 
 def max_beat_words(settings: Settings) -> int:
-    return math.floor(settings.scene_seconds[1] * settings.mid_wps)
+    return math.floor(settings.beat_max_seconds * settings.mid_wps)
 
 
 def answer_params(question: Question) -> dict[str, Any]:
@@ -83,7 +81,7 @@ def finalize_scene(scene: dict[str, Any], question: Question, words: dict[str, i
     scene["beat_starts"] = [round(sum(words.get(b, 0) for b in ids[:i]) / settings.mid_wps, 2) for i in range(len(ids))]
     if scene.get("template") == "answer_reveal" and isinstance(scene.get("params"), dict):
         scene["params"].update(answer_params(question))
-    return scene
+    return sanitize_scene(scene)  # LaTeX clean-up before G2 sees the lines
 
 
 def finalize_plan(plan: dict[str, Any], question: Question, beats: list[dict[str, Any]],
@@ -115,15 +113,19 @@ def _common(question: Question, beats: list[dict[str, Any]], settings: Settings)
 
 def write_plan(question: Question, beats: list[dict[str, Any]], decision: RouteDecision, client: LLMClient,
                settings: Settings) -> tuple[dict[str, Any], StageCall]:
-    text = fill(PLAN_PROMPT.text, **_common(question, beats, settings), schema=json.dumps(PLAN_SCHEMA, indent=1))
-    call = _call("scene_plan", PLAN_PROMPT, text, PLAN_SCHEMA, decision, client, settings, "scene_plan")
+    prompt = settings.prompt("scene_plan")
+    values = {**_common(question, beats, settings), "schema": json.dumps(PLAN_SCHEMA, indent=1)}
+    call = _call("scene_plan", prompt, fill(prompt.text, **values), PLAN_SCHEMA, decision, client, settings,
+                 "scene_plan", system=fill(prompt.system, **values))
     return finalize_plan(call.result.parsed, question, beats, settings), call
 
 
-def merge_plan_repair(plan: dict[str, Any], repair: dict[str, Any], issues: list[Issue]) -> dict[str, Any]:
-    """A plan-level issue takes the repaired scene list whole; otherwise only flagged scenes are replaced by id."""
+def merge_plan_repair(plan: dict[str, Any], repair: dict[str, Any], issues: list[Issue],
+                      whole: bool = False) -> dict[str, Any]:
+    """`whole` or a plan-level issue takes the repaired scene list whole; otherwise only flagged scenes are
+    replaced by id."""
     new = [s for s in repair.get("scenes") or [] if isinstance(s, dict)]
-    if any(i.target == "plan" for i in issues):
+    if whole or any(i.target == "plan" for i in issues):
         return {**copy.deepcopy(plan), "scenes": new} if new else copy.deepcopy(plan)
     targets = {i.target for i in issues}
     by_id = {s.get("id"): s for s in new}
@@ -133,11 +135,15 @@ def merge_plan_repair(plan: dict[str, Any], repair: dict[str, Any], issues: list
 
 def repair_plan(plan: dict[str, Any], issues: list[Issue], question: Question, beats: list[dict[str, Any]],
                 decision: RouteDecision, client: LLMClient, settings: Settings) -> tuple[dict[str, Any], StageCall]:
-    text = fill(PLAN_REPAIR_PROMPT.text, **_common(question, beats, settings),
-                plan=json.dumps(plan, indent=1, ensure_ascii=False),
-                issues=json.dumps([asdict(i) for i in issues], indent=1, ensure_ascii=False),
-                schema=json.dumps(PLAN_SCHEMA, indent=1))
-    call = _call("scene_plan_repair", PLAN_REPAIR_PROMPT, text, PLAN_SCHEMA, decision, client, settings,
-                 "scene_plan")
-    merged = merge_plan_repair(plan, call.result.parsed, issues)
+    prompt = settings.prompt("scene_plan_repair")
+    # v3 returns the whole plan: fixing a scene's length means splitting or merging scenes, which a by-id
+    # replacement cannot do (pilot 2026-12-18: 7 long scenes left as they were, a beat dropped)
+    whole = prompt.version == "v3"
+    values = {**_common(question, beats, settings),
+              "plan": json.dumps(plan, indent=1, ensure_ascii=False),
+              "issues": json.dumps([asdict(i) for i in issues], indent=1, ensure_ascii=False),
+              "schema": json.dumps(PLAN_SCHEMA, indent=1)}
+    call = _call("scene_plan_repair", prompt, fill(prompt.text, **values), PLAN_SCHEMA, decision, client,
+                 settings, "scene_plan", system=fill(prompt.system, **values))
+    merged = merge_plan_repair(plan, call.result.parsed, issues, whole)
     return finalize_plan(merged, question, beats, settings), call

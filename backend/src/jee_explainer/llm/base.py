@@ -17,6 +17,7 @@ class LLMResult:
     tokens_out: int
     cost_usd: float
     cache_hit: bool = False
+    cached_tokens: int = 0  # input tokens the provider read from its prompt cache (cheaper)
 
 
 class LLMError(RuntimeError):
@@ -34,7 +35,7 @@ class LLMError(RuntimeError):
 class LLMClient(Protocol):
     def complete_json(
         self, model: str, prompt: str, schema: dict[str, Any], *, temperature: float, max_tokens: int,
-        reasoning: dict[str, Any] | None = None,
+        reasoning: dict[str, Any] | None = None, system: str = "",
     ) -> LLMResult: ...
 
 

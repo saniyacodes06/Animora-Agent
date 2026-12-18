@@ -24,7 +24,8 @@ def fake_manim(fail_ids=()):
         sid = cmd[cmd.index("-o") + 1]
         if sid in fail_ids:
             return subprocess.CompletedProcess(cmd, 1, "", "LaTeX Error: something broke")
-        out = Path(cmd[cmd.index("--media_dir") + 1]) / "videos" / "x" / f"{sid}.mp4"
+        ext = ".png" if "-s" in cmd else ".mp4"  # -s: last frame only
+        out = Path(cmd[cmd.index("--media_dir") + 1]) / "videos" / "x" / f"{sid}{ext}"
         out.parent.mkdir(parents=True)
         out.write_bytes(b"fake mp4 " + sid.encode())
         return subprocess.CompletedProcess(cmd, 0, "", "")
@@ -35,12 +36,18 @@ def fake_manim(fail_ids=()):
 
 # ---- splitting long beats (decision 2026-12-16: split in code, keep the narration word for word) ----
 
-def test_split_keeps_every_word_and_respects_limit():
+def test_split_cuts_only_at_sentence_ends():
+    text = "One two three four five. Six seven eight. Nine ten eleven twelve thirteen fourteen."
+    assert split_narration(text, 6) == ["One two three four five.", "Six seven eight.",
+                                        "Nine ten eleven twelve thirteen fourteen."]
+
+
+def test_split_joins_a_tiny_last_part():
     text = "One two three four five. Six seven eight. Nine ten eleven twelve thirteen fourteen. Fifteen."
     parts = split_narration(text, 6)
     assert " ".join(parts).split() == text.split()
-    assert all(count_words(p) <= 6 for p in parts)
-    assert len(parts) == 3  # the fewest parts that fit
+    assert all(2 <= count_words(p) <= 6 for p in parts)  # no one-word scene
+    assert parts[:2] == ["One two three four five.", "Six seven eight."]
 
 
 def test_short_beat_is_untouched_and_long_beat_gets_letters():
@@ -136,7 +143,7 @@ def test_plan_repair_round(project, phy, scripted):
                         "params": {"title": f"T{n}", "body": "B\nC"}} for n, b in enumerate(beats, 1)]}
     broken = json.loads(json.dumps(good))
     broken["scenes"][0]["template"] = "free_code"
-    client = FakeClient({"TASK: REPAIR_SCENE_PLAN": {"scenes": [good["scenes"][0]]},
+    client = FakeClient({"TASK: REPAIR_SCENE_PLAN": good,  # v3: the repair returns the whole plan
                          "TASK: PLAN_SCENES": broken})
     s = execute_scene_plan(scripted, phy, project.route(phy), client, project.settings())
     gates = _read(scripted / "gates.json")
@@ -158,3 +165,53 @@ def test_render_refuses_plan_that_did_not_pass(project, phy, scripted):
     with pytest.raises(ValueError):
         execute_render(scripted, phy, project.route(phy), FakeClient({}), project.settings(),
                        project.runs_dir / "_cache" / "render", fake_manim())
+
+
+
+def test_v3_repair_takes_the_whole_plan():
+    from jee_explainer.gates.script_gate import Issue
+    from jee_explainer.stages.scene_plan import merge_plan_repair
+    plan = {"scenes": [{"id": "s01"}, {"id": "s02"}]}
+    split = {"scenes": [{"id": "s01"}, {"id": "s02"}, {"id": "s03"}]}  # s02 split in two
+    assert merge_plan_repair(plan, split, [Issue("s02", "too long", "x")], whole=True) == split
+    assert merge_plan_repair(plan, split, [Issue("s02", "too long", "x")]) == plan | {"scenes": [{"id": "s01"}, {"id": "s02"}]}
+
+
+def test_parallel_render_matches_serial_and_shares_the_formula_cache(project, phy, scripted):
+    from dataclasses import replace
+    plan_question(project, phy, fake=True)
+    settings, decision = project.settings(), project.route(phy)
+    out = {}
+    for workers in (1, 4):
+        manim = fake_manim()
+        cache = project.runs_dir / f"_cache_{workers}" / "render"
+        s = execute_render(scripted, phy, decision, FakeClient({}), replace(settings, render_workers=workers), cache,
+                           manim)
+        assert s["status"] == "ok"
+        out[workers] = {p.name: p.read_bytes() for p in (scripted / "renders").glob("s*.mp4")}
+        cfgs = {Path(c[c.index("--config_file") + 1]) for c in manim.calls}
+        assert all(c.parent.parent.name == "manim" and c.is_file() and cache.parent.name in str(c) for c in cfgs), cfgs
+        assert len(cfgs) <= workers
+        assert "tex_dir" in next(iter(cfgs)).read_text()
+    assert out[1] == out[4] and out[1]
+
+
+def test_stills_render_last_frames_and_cache(project, phy, scripted):
+    from jee_explainer.runs import execute_stills
+    plan_question(project, phy, fake=True)
+    manim = fake_manim()
+    cache = project.runs_dir / "_cache" / "render"
+    results = execute_stills(scripted, project.settings(), cache, manim)
+    assert results and all(r.ok for r in results) and all("-s" in c for c in manim.calls)
+    assert all((scripted / "qc" / f"{r.scene_id}_final.png").is_file() for r in results)
+    again = fake_manim()
+    assert all(r.cache_hit for r in execute_stills(scripted, project.settings(), cache, again)) and not again.calls
+
+
+def test_subtitles_split_sentences_inside_their_beat():
+    from jee_explainer.runs import subtitles
+    timeline = {"scenes": [{"start": 10.0, "end": 20.6, "beat_starts": [0, 5], "audio": ["audio/b01.wav", "audio/b02.wav"]}]}
+    beats = [{"id": "b01", "narration": "One two. Three four five six."}, {"id": "b02", "narration": "Seven."}]
+    srt = subtitles(timeline, beats)
+    assert "00:00:10,000 --> 00:00:11,466\nOne two." in srt  # 2 of 6 words in a 4.4 s beat
+    assert "3\n00:00:15,000 --> 00:00:20,000\nSeven." in srt
