@@ -1,0 +1,159 @@
+{
+  "question_id": "chemistry_Main11",
+  "config": "A",
+  "target_seconds": 300,
+  "language": "en",
+  "final_answer": {
+    "label": "D",
+    "value": null
+  },
+  "beats": [
+    {
+      "id": "b01",
+      "kind": "hook",
+      "narration": "This Hess's law question looks like a long list of numbers, and that can feel intimidating at first. The trap is the sign of each heat value, because a single flipped sign changes the whole answer. Take a breath and scan the four reactions slowly. Can you spot where a sign flips before I show you?",
+      "on_screen": "Watch the signs",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [],
+      "word_count": 56
+    },
+    {
+      "id": "b02",
+      "kind": "setup",
+      "narration": "Here is the setup. Four reactions are given, each with its heat change, and they are all measured under the same conditions. We need the enthalpy of formation of anhydrous solid aluminium chloride, Al2Cl6, which is the solid made directly from its elements. Formation means starting from the pure elements in their standard states and building one mole of compound. So our job is to rebuild that single reaction from the four given ones, and the heat we get at the end is the answer we want.",
+      "on_screen": "Find ΔHf of Al2Cl6(s)",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [],
+      "word_count": 87
+    },
+    {
+      "id": "b03",
+      "kind": "answer",
+      "narration": "The answer is option D, minus 1527 kilojoules per mole. Let us see how we get there, step by step. Each stage below adds one idea, so you can follow the reasoning without jumping ahead. Keep the final value in mind as we go, and check each result against it.",
+      "on_screen": "ΔHf = −1527 kJ/mol",
+      "visual": "answer_reveal",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [
+        "1527 (step 4)"
+      ],
+      "word_count": 50
+    },
+    {
+      "id": "b04",
+      "kind": "step",
+      "narration": "Step 1. First, write the target reaction. Two moles of solid aluminium react with three moles of chlorine gas to give one mole of solid Al2Cl6. Every given reaction must be made to add up to this. Notice that the aluminium and chlorine start as elements, which is exactly what a formation reaction requires. Keep this equation on screen, because every adjustment in the next steps aims at matching it exactly.",
+      "on_screen": "Step 1: target",
+      "visual": "equation_build",
+      "step_ref": 1,
+      "formula_refs": [],
+      "numbers_used": [
+        "2 (question)",
+        "3 (question)"
+      ],
+      "word_count": 71
+    },
+    {
+      "id": "b05",
+      "kind": "step",
+      "narration": "Step 2. Now combine the reactions. Take reaction one as it is, reaction two three times, reaction three six times, and subtract reaction four. Notice that reaction four is reversed, which flips its heat sign. Each multiplier is chosen so that the unwanted species cancel out and only the target species remain. Check the bookkeeping carefully before moving on, since one wrong multiplier would spoil everything.",
+      "on_screen": "Step 2: combine",
+      "visual": "equation_build",
+      "step_ref": 2,
+      "formula_refs": [],
+      "numbers_used": [
+        "3 (step 2)",
+        "6 (step 2)"
+      ],
+      "word_count": 66
+    },
+    {
+      "id": "b06",
+      "kind": "step",
+      "narration": "Step 3. Now add up the heat values with their signs. Reaction one gives minus 1200. Reaction two, times three, gives minus 492. Reaction three, times six, gives minus 498. Reversed reaction four gives plus 663. Read each sign aloud as you go, because the signs carry the direction of heat flow. Writing them in one column makes the sum much easier to follow and to check.",
+      "on_screen": "Step 3: add signed heats",
+      "visual": "equation_build",
+      "step_ref": 3,
+      "formula_refs": [],
+      "numbers_used": [
+        "1200 (question)",
+        "492 = 3 × 164 (step 3)",
+        "498 = 6 × 83 (step 3)",
+        "663 (question)"
+      ],
+      "word_count": 67
+    },
+    {
+      "id": "b07",
+      "kind": "check",
+      "narration": "Pause here and check the sum. Minus 1200, minus 492, minus 498, plus 663. The negative total is the answer you should expect for a formation reaction that releases heat. If your total came out positive, look back at the sign you gave each reversed or multiplied term. Most mistakes in this kind of problem come from a single sign that was copied incorrectly, so recheck every term before going on.",
+      "on_screen": "Sign check",
+      "visual": "number_line",
+      "step_ref": 3,
+      "formula_refs": [],
+      "numbers_used": [
+        "1200 (question)",
+        "492 (step 3)",
+        "498 (step 3)",
+        "663 (question)"
+      ],
+      "word_count": 71
+    },
+    {
+      "id": "b08",
+      "kind": "step",
+      "narration": "Step 4. Carry out the arithmetic. Minus 1200 minus 492 is minus 1692. Minus 1692 minus 498 is minus 2190. Plus 663 brings it to minus 1527 kilojoules per mole. Work through the subtractions one at a time rather than all at once. Doing it in small stages keeps the running total easy to check against the earlier sum, and it makes any slip easy to spot.",
+      "on_screen": "Step 4: total",
+      "visual": "equation_build",
+      "step_ref": 4,
+      "formula_refs": [],
+      "numbers_used": [
+        "1692 = 1200 + 492 (step 4)",
+        "2190 = 1692 + 498 (step 4)",
+        "1527 = 2190 − 663 (step 4)"
+      ],
+      "word_count": 67
+    },
+    {
+      "id": "b09",
+      "kind": "recap",
+      "narration": "Here is what matters. Reverse a reaction and flip its heat. Multiply a reaction and multiply its heat. Then add everything. Minus 1527 is the enthalpy of formation. These three rules work for any Hess's law problem, so keep them in mind when you meet similar questions. Practise them on a fresh set of reactions until they feel automatic.",
+      "on_screen": "Key rules",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [
+        "1527 (step 4)"
+      ],
+      "word_count": 59
+    },
+    {
+      "id": "b10",
+      "kind": "answer",
+      "narration": "So the enthalpy of formation of anhydrous Al2Cl6 is minus 1527 kilojoules per mole. That is option D. The negative sign tells us the formation releases heat, which matches what we expect for a stable solid. Choose D with confidence, and move on to the next question when you are ready.",
+      "on_screen": "Answer: D",
+      "visual": "answer_reveal",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [
+        "1527 (step 4)"
+      ],
+      "word_count": 51
+    },
+    {
+      "id": "b11",
+      "kind": "check",
+      "narration": "Now try this yourself. If you reverse reaction three and keep everything else the same, what does the total become? Do not solve it yet, just predict the sign. Think about how the sign of the reversed term changes the sum, and whether the total would move toward zero or away from it. Make your prediction before checking the explanation, and say it out loud.",
+      "on_screen": "Your challenge",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [],
+      "word_count": 65
+    }
+  ]
+}

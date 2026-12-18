@@ -1,0 +1,322 @@
+{
+  "scenes": [
+    {
+      "id": "s01",
+      "beat_ids": [
+        "b01"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "The hidden angle",
+        "body": "Two modulus terms, one maximum"
+      },
+      "duration_hint_seconds": 12.24,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s02",
+      "beat_ids": [
+        "b02"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "The question",
+        "body": "|a| = 2,  |b| = 3\n3|3a + 2b| + 4|3a − 2b|\nFind the maximum"
+      },
+      "duration_hint_seconds": 13.88,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s03",
+      "beat_ids": [
+        "b03"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "The angle is free",
+        "body": "θ is not given\nTry every value of θ"
+      },
+      "duration_hint_seconds": 12.24,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s04",
+      "beat_ids": [
+        "b04",
+        "b05"
+      ],
+      "template": "answer_reveal",
+      "params": {
+        "title": "Answer: the maximum",
+        "options": [
+          {
+            "label": "A",
+            "text": "30"
+          },
+          {
+            "label": "B",
+            "text": "36"
+          },
+          {
+            "label": "C",
+            "text": "60"
+          },
+          {
+            "label": "D",
+            "text": "72"
+          }
+        ],
+        "correct": "C"
+      },
+      "duration_hint_seconds": 22.45,
+      "beat_starts": [
+        0.0,
+        10.61
+      ]
+    },
+    {
+      "id": "s05",
+      "beat_ids": [
+        "b06",
+        "b07"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Common traps",
+        "body": "Assuming a and b are perpendicular\nTesting only one angle\nMaximising each modulus on its own"
+      },
+      "duration_hint_seconds": 23.67,
+      "beat_starts": [
+        0.0,
+        12.24
+      ]
+    },
+    {
+      "id": "s06",
+      "beat_ids": [
+        "b08"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Step 1: square it",
+        "lines": [
+          "|3a \\pm 2b|^2 = 9|a|^2 + 4|b|^2 \\pm 12\\, a\\cdot b",
+          "= 72 \\pm 72\\cos\\theta"
+        ]
+      },
+      "duration_hint_seconds": 15.92,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s07",
+      "beat_ids": [
+        "b09"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Why square first?",
+        "body": "Squaring removes the square root\nThe root is taken again at the end"
+      },
+      "duration_hint_seconds": 12.65,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s08",
+      "beat_ids": [
+        "b10"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Keeping the signs",
+        "lines": [
+          "|3a+2b|^2 = 72 + 72\\cos\\theta",
+          "|3a-2b|^2 = 72 - 72\\cos\\theta"
+        ]
+      },
+      "duration_hint_seconds": 12.65,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s09",
+      "beat_ids": [
+        "b11"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Step 2: half angles",
+        "lines": [
+          "72 + 72\\cos\\theta = 144\\cos^2\\frac{\\theta}{2}",
+          "72 - 72\\cos\\theta = 144\\sin^2\\frac{\\theta}{2}",
+          "12|\\cos\\frac{\\theta}{2}| and 12|\\sin\\frac{\\theta}{2}|"
+        ]
+      },
+      "duration_hint_seconds": 13.06,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s10",
+      "beat_ids": [
+        "b12"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Why half angles?",
+        "body": "Cosine sum becomes one squared term\nThe root then handles it cleanly"
+      },
+      "duration_hint_seconds": 12.24,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s11",
+      "beat_ids": [
+        "b13",
+        "b14",
+        "b15"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Step 3: combine",
+        "lines": [
+          "3|3a+2b| = 36\\left|\\cos\\frac{\\theta}{2}\\right|",
+          "4|3a-2b| = 48\\left|\\sin\\frac{\\theta}{2}\\right|",
+          "3|3a+2b|+4|3a-2b| = 36|\\cos x|+48|\\sin x|"
+        ]
+      },
+      "duration_hint_seconds": 40.82,
+      "beat_starts": [
+        0.0,
+        11.43,
+        28.16
+      ]
+    },
+    {
+      "id": "s12",
+      "beat_ids": [
+        "b16"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Look at the form",
+        "body": "A|cos x| + B|sin x|, with x = θ/2"
+      },
+      "duration_hint_seconds": 12.24,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s13",
+      "beat_ids": [
+        "b17"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Step 4: maximum",
+        "lines": [
+          "\\max\\left(A|\\cos x| + B|\\sin x|\\right) = \\sqrt{A^2 + B^2}",
+          "\\sqrt{36^2 + 48^2} = \\sqrt{3600} = 60"
+        ]
+      },
+      "duration_hint_seconds": 14.29,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s14",
+      "beat_ids": [
+        "b18"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Matches option C",
+        "body": "Maximum = 60\nThis is option C"
+      },
+      "duration_hint_seconds": 10.2,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s15",
+      "beat_ids": [
+        "b19",
+        "b20",
+        "b21"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Ruling out wrong options",
+        "body": "A: 30 is below 36\nB: one value, not the maximum\nD: 72 is the step 1 constant"
+      },
+      "duration_hint_seconds": 33.88,
+      "beat_starts": [
+        0.0,
+        11.02,
+        22.86
+      ]
+    },
+    {
+      "id": "s16",
+      "beat_ids": [
+        "b22"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Key results",
+        "body": "Squared: 72 ± 72 cos θ\nHalf angles: 36 cos and 48 sin\nMaximum: √(36² + 48²) = 60"
+      },
+      "duration_hint_seconds": 12.65,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s17",
+      "beat_ids": [
+        "b23"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Three ideas",
+        "body": "Square to remove the bars\nHalf angles split the expression\nRoot of squares gives the maximum"
+      },
+      "duration_hint_seconds": 11.84,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s18",
+      "beat_ids": [
+        "b24"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Your challenge",
+        "body": "For which angle is the maximum reached?"
+      },
+      "duration_hint_seconds": 11.43,
+      "beat_starts": [
+        0.0
+      ]
+    }
+  ],
+  "question_id": "maths_Main3"
+}

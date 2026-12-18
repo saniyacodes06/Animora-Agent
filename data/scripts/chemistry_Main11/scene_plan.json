@@ -1,0 +1,234 @@
+{
+  "scenes": [
+    {
+      "id": "s01",
+      "beat_ids": [
+        "b01"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Watch the signs",
+        "body": "Four reactions, one target.\nCheck the sign of every heat value."
+      },
+      "duration_hint_seconds": 22.86,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s02",
+      "beat_ids": [
+        "b02a",
+        "b02b"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "The target: ΔHf of Al2Cl6(s)",
+        "body": "Formation: elements in standard states to 1 mol compound.\nRebuild the target from the four given reactions."
+      },
+      "duration_hint_seconds": 35.51,
+      "beat_starts": [
+        0.0,
+        24.49
+      ]
+    },
+    {
+      "id": "s03",
+      "beat_ids": [
+        "b03"
+      ],
+      "template": "answer_reveal",
+      "params": {
+        "title": "Multiple-choice answer",
+        "options": [
+          {
+            "label": "A",
+            "text": "−648 kJ/mol"
+          },
+          {
+            "label": "B",
+            "text": "−1350 kJ/mol"
+          },
+          {
+            "label": "C",
+            "text": "−2002 kJ/mol"
+          },
+          {
+            "label": "D",
+            "text": "−1527 kJ/mol"
+          }
+        ],
+        "correct": "D"
+      },
+      "duration_hint_seconds": 20.41,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s04",
+      "beat_ids": [
+        "b04a",
+        "b04b"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Step 1: target reaction",
+        "lines": [
+          "2Al(s) + 3Cl_2(g) \\rightarrow Al_2Cl_6(s)"
+        ]
+      },
+      "duration_hint_seconds": 28.98,
+      "beat_starts": [
+        0.0,
+        22.04
+      ]
+    },
+    {
+      "id": "s05",
+      "beat_ids": [
+        "b05a",
+        "b05b"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Step 2: combine the reactions",
+        "lines": [
+          "\\text{(i)} + 3\\,\\text{(ii)} + 6\\,\\text{(iii)} - \\text{(iv)}"
+        ]
+      },
+      "duration_hint_seconds": 26.94,
+      "beat_starts": [
+        0.0,
+        21.22
+      ]
+    },
+    {
+      "id": "s06",
+      "beat_ids": [
+        "b06a",
+        "b06b"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Step 3: add the signed heats",
+        "lines": [
+          "-1200 + (-492) + (-498) + 663"
+        ]
+      },
+      "duration_hint_seconds": 27.35,
+      "beat_starts": [
+        0.0,
+        21.22
+      ]
+    },
+    {
+      "id": "s07",
+      "beat_ids": [
+        "b07a",
+        "b07b"
+      ],
+      "template": "number_line",
+      "params": {
+        "title": "Sign check",
+        "x_range": [
+          -2200,
+          1000
+        ],
+        "marks": [
+          {
+            "value": -1200,
+            "label": "-1200"
+          },
+          {
+            "value": 663,
+            "label": "+663"
+          }
+        ],
+        "intervals": [
+          {
+            "from": -2200,
+            "to": 0,
+            "include_from": true,
+            "include_to": false,
+            "label": "heat released"
+          }
+        ]
+      },
+      "duration_hint_seconds": 28.98,
+      "beat_starts": [
+        0.0,
+        19.59
+      ]
+    },
+    {
+      "id": "s08",
+      "beat_ids": [
+        "b08a",
+        "b08b"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Step 4: running total",
+        "lines": [
+          "-1200 - 492 = -1692",
+          "-1692 - 498 = -2190",
+          "-2190 + 663 = -1527"
+        ]
+      },
+      "duration_hint_seconds": 27.35,
+      "beat_starts": [
+        0.0,
+        17.55
+      ]
+    },
+    {
+      "id": "s09",
+      "beat_ids": [
+        "b09"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Three Hess's law rules",
+        "body": "Reverse a reaction: flip its heat sign.\nMultiply a reaction: multiply its heat.\nAdd everything: the total is ΔHf."
+      },
+      "duration_hint_seconds": 24.08,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s10",
+      "beat_ids": [
+        "b10"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Answer: D",
+        "body": "ΔHf(Al2Cl6, s) = −1527 kJ/mol\nThe negative sign: heat is released."
+      },
+      "duration_hint_seconds": 20.82,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s11",
+      "beat_ids": [
+        "b11a",
+        "b11b"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Your challenge",
+        "body": "Reverse reaction (iii), keep the rest.\nPredict the sign of the new total."
+      },
+      "duration_hint_seconds": 26.53,
+      "beat_starts": [
+        0.0,
+        21.63
+      ]
+    }
+  ],
+  "question_id": "chemistry_Main11"
+}

@@ -1,0 +1,177 @@
+{
+  "question_id": "chemistry_Main12",
+  "config": "A",
+  "target_seconds": 300,
+  "language": "hi",
+  "final_answer": {
+    "label": "D",
+    "value": null
+  },
+  "beats": [
+    {
+      "id": "b01",
+      "kind": "hook",
+      "narration": "Freezing point से acid की strength? सुनने में अजीब लगता है, लेकिन यही इस सवाल का मज़ा है। पानी थोड़ा कम तापमान पर जमता है, और उसी छोटे से फ़र्क़ में छुपा है कि acid कितना dissociate हुआ। आज हम उसी फ़र्क़ से के ए निकालेंगे, step by step।",
+      "on_screen": "Freezing point to Ka",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [],
+      "word_count": 49
+    },
+    {
+      "id": "b02",
+      "kind": "setup",
+      "narration": "पहले सवाल पढ़ते हैं। उन्नीस दशमलव पाँच gram fluoroacetic acid, जिसका molar mass 78 gram per mole है, 500 gram पानी में घोला गया है। पानी का freezing point 1 degree कम हो जाता है। पानी का के एफ एक दशमलव आठ छह है, और हमें molarity और molality बराबर मान लेनी है। हमें निकालना है acid का के ए।",
+      "on_screen": "Find Ka",
+      "visual": "grid_table",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [],
+      "word_count": 60
+    },
+    {
+      "id": "b03",
+      "kind": "answer",
+      "narration": "Options देखते हैं। A, 10 की power minus 6। B, 4 into 10 की power minus 4। C, 3 into 10 की power minus 5। D, 3 into 10 की power minus 3। सही जवाब है D, यानी 3 into 10 की power minus 3। अब देखते हैं यह कैसे आता है, और C पर लोग क्यों अटकते हैं।",
+      "on_screen": "Answer: D",
+      "visual": "answer_reveal",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [],
+      "word_count": 59
+    },
+    {
+      "id": "b04",
+      "kind": "formula",
+      "narration": "पूरा सवाल एक formula पर टिका है। Delta T f बराबर i into के एफ into m। यहाँ m है molality, यानी एक kilogram solvent में कितने moles घुले हैं। और i है van't Hoff factor, जो बताता है कि घुलने के बाद हर molecule कितने particles में टूटता है। Freezing point सिर्फ़ particles की गिनती पर depend करता है, उनकी पहचान पर नहीं।",
+      "on_screen": "ΔTf = i Kf m",
+      "visual": "equation_build",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [],
+      "word_count": 64
+    },
+    {
+      "id": "b05",
+      "kind": "step",
+      "narration": "Step 1, moles निकालो। Moles बराबर mass upon molar mass, यानी उन्नीस दशमलव पाँच upon 78, जो आता है शून्य दशमलव दो पाँच mole। अब molality। पानी 500 gram है, यानी आधा kilogram। तो molality बराबर शून्य दशमलव दो पाँच upon शून्य दशमलव पाँच, यानी शून्य दशमलव पाँच mole per kilogram। Gram को kilogram में बदलना मत भूलना।",
+      "on_screen": "Moles and molality",
+      "visual": "equation_build",
+      "step_ref": 1,
+      "formula_refs": [],
+      "numbers_used": [],
+      "word_count": 58
+    },
+    {
+      "id": "b06",
+      "kind": "check",
+      "narration": "अब एक छोटा सा check। अगर acid बिल्कुल dissociate ना होता, तो i बराबर 1 होता। तब delta T f होता एक दशमलव आठ छह into शून्य दशमलव पाँच, यानी शून्य दशमलव नौ तीन degree। लेकिन सवाल कहता है 1 degree। यानी particles उम्मीद से ज़्यादा हैं। इसका मतलब, acid का कुछ हिस्सा ions में टूट गया है।",
+      "on_screen": "Without i: 0.93 K",
+      "visual": "equation_build",
+      "step_ref": 2,
+      "formula_refs": [],
+      "numbers_used": [],
+      "word_count": 58
+    },
+    {
+      "id": "b07",
+      "kind": "step",
+      "narration": "Acid ऐसे टूटता है: एक HA molecule से एक H plus और एक A minus बनता है। अगर alpha हिस्सा dissociate होता है, तो 1 minus alpha हिस्सा बचा रहता है, और alpha plus alpha नए ions बनते हैं। कुल particles हो जाते हैं 1 plus alpha। इसलिए i बराबर 1 plus alpha।",
+      "on_screen": "i = 1 + α",
+      "visual": "text_card",
+      "step_ref": 2,
+      "formula_refs": [],
+      "numbers_used": [],
+      "word_count": 53
+    },
+    {
+      "id": "b08",
+      "kind": "step",
+      "narration": "अब formula में सब रखो। 1 बराबर 1 plus alpha, into एक दशमलव आठ छह, into शून्य दशमलव पाँच। दाईं तरफ़ एक दशमलव आठ छह into शून्य दशमलव पाँच होता है शून्य दशमलव नौ तीन। तो 1 plus alpha बराबर 1 upon शून्य दशमलव नौ तीन, यानी लगभग एक दशमलव शून्य सात पाँच। इसलिए alpha बराबर शून्य दशमलव शून्य सात पाँच।",
+      "on_screen": "Solve for α",
+      "visual": "equation_build",
+      "step_ref": 2,
+      "formula_refs": [],
+      "numbers_used": [],
+      "word_count": 61
+    },
+    {
+      "id": "b09",
+      "kind": "check",
+      "narration": "ज़रा रुककर सोचो। Alpha लगभग शून्य दशमलव शून्य सात पाँच है, यानी सौ में से लगभग साढ़े सात molecules ही टूटते हैं। यह weak acid के लिए बिल्कुल सही लगता है। अगर alpha 1 के पास आता, तो acid strong होता, और के ए बहुत बड़ा।",
+      "on_screen": "α small: weak acid",
+      "visual": "text_card",
+      "step_ref": 2,
+      "formula_refs": [],
+      "numbers_used": [],
+      "word_count": 46
+    },
+    {
+      "id": "b10",
+      "kind": "step",
+      "narration": "Step 3, के ए। Weak acid के लिए के ए बराबर C alpha square upon 1 minus alpha। यहाँ C concentration है, और सवाल ने कहा है molarity और molality बराबर मानो, तो C बराबर शून्य दशमलव पाँच। Alpha square होता है शून्य दशमलव शून्य शून्य पाँच छह, और 1 minus alpha होता है शून्य दशमलव नौ दो पाँच।",
+      "on_screen": "Ka = Cα²/(1 − α)",
+      "visual": "equation_build",
+      "step_ref": 3,
+      "formula_refs": [],
+      "numbers_used": [],
+      "word_count": 59
+    },
+    {
+      "id": "b11",
+      "kind": "step",
+      "narration": "अब गुणा करो। शून्य दशमलव पाँच into शून्य दशमलव शून्य शून्य पाँच छह, upon शून्य दशमलव नौ दो पाँच। यह आता है लगभग शून्य दशमलव शून्य शून्य तीन, यानी 3 into 10 की power minus 3। अगर 1 minus alpha को 1 मान लेते, तब भी answer लगभग यही आता, क्योंकि alpha छोटा है।",
+      "on_screen": "Ka ≈ 3 × 10^-3",
+      "visual": "equation_build",
+      "step_ref": 3,
+      "formula_refs": [],
+      "numbers_used": [],
+      "word_count": 54
+    },
+    {
+      "id": "b12",
+      "kind": "answer",
+      "narration": "तो final answer है option D, के ए लगभग 3 into 10 की power minus 3। यह एक weak acid है, लेकिन बहुत weak नहीं। Fluorine atom electrons को अपनी तरफ़ खींचता है, इसलिए यह acid simple acetic acid से ज़्यादा strong है।",
+      "on_screen": "Option D",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [],
+      "word_count": 43
+    },
+    {
+      "id": "b13",
+      "kind": "check",
+      "narration": "अब traps। सबसे बड़ी गलती: i को भूल जाना। तब delta T f कभी 1 नहीं आएगा, और लोग उलझ जाते हैं। दूसरी गलती: 500 gram को kilogram में ना बदलना, जिससे molality हज़ार गुना गलत हो जाती है। तीसरी गलती: alpha को square करना भूल जाना, या powers of 10 गड़बड़ करना, जिससे लोग option C या B पर पहुँच जाते हैं।",
+      "on_screen": "Common slips",
+      "visual": "grid_table",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [],
+      "word_count": 63
+    },
+    {
+      "id": "b14",
+      "kind": "recap",
+      "narration": "Recap करते हैं। पहला, moles और molality निकालो। दूसरा, delta T f बराबर i के एफ m से i निकालो, और i बराबर 1 plus alpha से alpha। तीसरा, के ए बराबर C alpha square upon 1 minus alpha। तीन steps, और freezing point से acid की strength मिल गई।",
+      "on_screen": "Recap",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [],
+      "word_count": 50
+    },
+    {
+      "id": "b15",
+      "kind": "recap",
+      "narration": "अब आपकी बारी। अगर freezing point 1 degree की जगह थोड़ा कम गिरता, तो alpha और के ए पर क्या असर पड़ता? बढ़ते या घटते? Same formula लगाकर ख़ुद सोचो।",
+      "on_screen": "Your turn",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [],
+      "word_count": 30
+    }
+  ]
+}

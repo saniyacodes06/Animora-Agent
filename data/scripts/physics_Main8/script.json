@@ -1,0 +1,311 @@
+{
+  "question_id": "physics_Main8",
+  "config": "A",
+  "target_seconds": 300,
+  "language": "en",
+  "final_answer": {
+    "label": "B",
+    "value": null
+  },
+  "beats": [
+    {
+      "id": "b01",
+      "kind": "hook",
+      "narration": "Two dipoles, one field, and one angle. Most students fall into a trap with a single factor of two. Can you spot where it hides before I show you?",
+      "on_screen": "The trap",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [],
+      "word_count": 29
+    },
+    {
+      "id": "b02",
+      "kind": "setup",
+      "narration": "Two short dipoles, A and B, have moments p1 and p2. Their axes are mutually perpendicular. The resultant field at the point x makes an angle of 60 degrees with the line joining O and x. Find p2 over p1.",
+      "on_screen": "The setup",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [
+        "60 (question)"
+      ],
+      "word_count": 40
+    },
+    {
+      "id": "b03",
+      "kind": "setup",
+      "narration": "Read the condition carefully. Dipole A sits on the line from O to x. Dipole B sits at O, perpendicular to that line. So x is on one axis and broadside to the other.",
+      "on_screen": "Easy-to-miss condition",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [],
+      "word_count": 34
+    },
+    {
+      "id": "b04",
+      "kind": "answer",
+      "narration": "So the answer is B, which is 2 root 3. Keep that number in mind while we check each step. Here is why it works.",
+      "on_screen": "Answer: B, 2√3",
+      "visual": "answer_reveal",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [
+        "2√3 (step 4)"
+      ],
+      "word_count": 25
+    },
+    {
+      "id": "b05",
+      "kind": "check",
+      "narration": "A common mistake is to treat both dipoles as if their fields lie along one line. Then the factor of two on the axial field simply goes missing, and the ratio comes out wrong.",
+      "on_screen": "The common mistake",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [
+        "two (counting)"
+      ],
+      "word_count": 34
+    },
+    {
+      "id": "b06",
+      "kind": "step",
+      "narration": "Step one. Dipole A lies along the line from O to x, so x sits on its axis. The axial field is 2 k p1 over r cubed, pointing along that axis.",
+      "on_screen": "Step 1: axial field",
+      "visual": "equation_build",
+      "step_ref": 1,
+      "formula_refs": [],
+      "numbers_used": [
+        "2 (step 1)"
+      ],
+      "word_count": 32
+    },
+    {
+      "id": "b07",
+      "kind": "check",
+      "narration": "Look at that factor of 2 carefully. It belongs to the axial formula, not the broadside one. Ask yourself whether the point sits on the axis or off it before you write it.",
+      "on_screen": "Keep the factor of 2",
+      "visual": "equation_build",
+      "step_ref": 1,
+      "formula_refs": [],
+      "numbers_used": [
+        "2 (step 1)"
+      ],
+      "word_count": 33
+    },
+    {
+      "id": "b08",
+      "kind": "step",
+      "narration": "Step two. Dipole B is perpendicular to the line at O, so x is broadside to it. Its field is k p2 over r cubed, perpendicular to the axis, with no factor of 2.",
+      "on_screen": "Step 2: broadside field",
+      "visual": "diagram_free_body",
+      "step_ref": 2,
+      "formula_refs": [],
+      "numbers_used": [
+        "2 (step 1)"
+      ],
+      "word_count": 34
+    },
+    {
+      "id": "b09",
+      "kind": "check",
+      "narration": "Compare the two fields side by side. The axial one carries the factor of 2 from step one. The broadside one does not. That asymmetry decides the whole question. Nothing else changes.",
+      "on_screen": "Asymmetry decides",
+      "visual": "diagram_free_body",
+      "step_ref": 2,
+      "formula_refs": [],
+      "numbers_used": [
+        "2 (step 1)"
+      ],
+      "word_count": 32
+    },
+    {
+      "id": "b10",
+      "kind": "step",
+      "narration": "Step three. The resultant makes 60 degrees with the axis. The axis field is the adjacent side and the broadside field is the opposite side, so tan 60 equals E B over E A.",
+      "on_screen": "Step 3: the angle",
+      "visual": "geometry",
+      "step_ref": 3,
+      "formula_refs": [],
+      "numbers_used": [
+        "60 (question)"
+      ],
+      "word_count": 34
+    },
+    {
+      "id": "b11",
+      "kind": "step",
+      "narration": "Why divide these two? Because the angle is measured from the axis, and tan is opposite over adjacent. The broadside component sits opposite, the axial one sits next to it.",
+      "on_screen": "Opposite over adjacent",
+      "visual": "geometry",
+      "step_ref": 3,
+      "formula_refs": [],
+      "numbers_used": [],
+      "word_count": 30
+    },
+    {
+      "id": "b12",
+      "kind": "step",
+      "narration": "So tan 60 equals E B over E A, which is p2 over 2 p1. The k and the r cubed cancel, leaving only the moments. Notice the 2 stays in the denominator.",
+      "on_screen": "tan 60° = p2/(2p1)",
+      "visual": "equation_build",
+      "step_ref": 3,
+      "formula_refs": [],
+      "numbers_used": [
+        "60 (question)",
+        "2 (step 1)"
+      ],
+      "word_count": 33
+    },
+    {
+      "id": "b13",
+      "kind": "check",
+      "narration": "Here is the reason the angle matters. The resultant is the vector sum of the two fields, and its direction depends only on their ratio. Read the ratio from the angle.",
+      "on_screen": "Direction depends on ratio",
+      "visual": "geometry",
+      "step_ref": 3,
+      "formula_refs": [],
+      "numbers_used": [],
+      "word_count": 31
+    },
+    {
+      "id": "b14",
+      "kind": "step",
+      "narration": "Step four. Rearrange to isolate the ratio. p2 over p1 equals 2 times tan 60. Tan 60 is root 3, so the ratio is 2 root 3. That is the whole algebra.",
+      "on_screen": "Step 4: isolate ratio",
+      "visual": "equation_build",
+      "step_ref": 4,
+      "formula_refs": [],
+      "numbers_used": [
+        "2√3 (step 4)",
+        "√3 (option D)"
+      ],
+      "word_count": 32
+    },
+    {
+      "id": "b15",
+      "kind": "check",
+      "narration": "Notice how little arithmetic remains. The angle already gives root 3, so no further calculation is needed here, just care with the factor. Keep it in view.",
+      "on_screen": "Care with the factor",
+      "visual": "equation_build",
+      "step_ref": 4,
+      "formula_refs": [],
+      "numbers_used": [
+        "√3 (option D)",
+        "2 (step 1)"
+      ],
+      "word_count": 27
+    },
+    {
+      "id": "b16",
+      "kind": "check",
+      "narration": "Now the key result. p2 over p1 is 2 root 3. Not root 3, and not one over root 3. Pause here and check it against the options.",
+      "on_screen": "p2/p1 = 2√3",
+      "visual": "answer_reveal",
+      "step_ref": 4,
+      "formula_refs": [],
+      "numbers_used": [
+        "2√3 (step 4)",
+        "√3 (option D)",
+        "1/√3 (option C)"
+      ],
+      "word_count": 28
+    },
+    {
+      "id": "b17",
+      "kind": "check",
+      "narration": "Notice that the answer is larger than one. Dipole B must be the stronger source, since the broadside field has to be large enough to tilt the resultant this far.",
+      "on_screen": "B must be stronger",
+      "visual": "number_line",
+      "step_ref": 4,
+      "formula_refs": [],
+      "numbers_used": [
+        "2√3 (step 4)"
+      ],
+      "word_count": 30
+    },
+    {
+      "id": "b18",
+      "kind": "check",
+      "narration": "Option D, root 3, is the trap answer. It comes from dropping the factor of 2 on the axial field. Not this. This. Keep the 2 and the ratio becomes two root 3.",
+      "on_screen": "Not this. This.",
+      "visual": "text_card",
+      "step_ref": 4,
+      "formula_refs": [],
+      "numbers_used": [
+        "√3 (option D)",
+        "2 (step 1)",
+        "2√3 (step 4)"
+      ],
+      "word_count": 33
+    },
+    {
+      "id": "b19",
+      "kind": "check",
+      "narration": "Option A is root 3 over 2, and option C is one over root 3. Both fail the same test. Neither has the factor of 2 that the axial field must carry, so neither matches.",
+      "on_screen": "Both options fail",
+      "visual": "text_card",
+      "step_ref": 4,
+      "formula_refs": [],
+      "numbers_used": [
+        "√3/2 (option A)",
+        "1/√3 (option C)",
+        "2 (step 1)"
+      ],
+      "word_count": 35
+    },
+    {
+      "id": "b20",
+      "kind": "recap",
+      "narration": "Recap. The axial field is 2 k p1 over r cubed. The broadside field is k p2 over r cubed. The angle of 60 degrees gives tan 60 equals p2 over 2 p1.",
+      "on_screen": "Recap: the two fields",
+      "visual": "text_card",
+      "step_ref": 4,
+      "formula_refs": [],
+      "numbers_used": [
+        "2 (step 1)",
+        "60 (question)"
+      ],
+      "word_count": 33
+    },
+    {
+      "id": "b21",
+      "kind": "recap",
+      "narration": "So p2 over p1 equals 2 tan 60, which is 2 root 3. That is the ratio of the two moments, and it matches option B.",
+      "on_screen": "p2/p1 = 2√3",
+      "visual": "answer_reveal",
+      "step_ref": 4,
+      "formula_refs": [],
+      "numbers_used": [
+        "2√3 (step 4)"
+      ],
+      "word_count": 26
+    },
+    {
+      "id": "b22",
+      "kind": "recap",
+      "narration": "Three things to remember. Find which dipole sits on the axis. Apply the factor of 2 only to that axial field. Then use tan as opposite over adjacent. Every time.",
+      "on_screen": "Three things to remember",
+      "visual": "text_card",
+      "step_ref": 4,
+      "formula_refs": [],
+      "numbers_used": [
+        "2 (step 1)"
+      ],
+      "word_count": 30
+    },
+    {
+      "id": "b23",
+      "kind": "recap",
+      "narration": "Your turn. Suppose dipole B also sat on the axis through x. What would p2 over p1 become? Try it yourself before you look at the answer.",
+      "on_screen": "Your turn",
+      "visual": "text_card",
+      "step_ref": 4,
+      "formula_refs": [],
+      "numbers_used": [],
+      "word_count": 27
+    }
+  ]
+}

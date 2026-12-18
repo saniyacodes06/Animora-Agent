@@ -1,0 +1,429 @@
+{
+  "question_id": "physics_Main8",
+  "scenes": [
+    {
+      "id": "s01",
+      "beat_ids": [
+        "b01"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "The Trap",
+        "body": "A single factor of two"
+      },
+      "duration_hint_seconds": 11.84,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s02",
+      "beat_ids": [
+        "b02"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "The Setup",
+        "body": "Dipoles A and B, moments p1 and p2\nAxes mutually perpendicular\nResultant field at x makes 60° with Ox\nFind p2 / p1"
+      },
+      "duration_hint_seconds": 16.33,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s03",
+      "beat_ids": [
+        "b03"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Read the Condition",
+        "body": "A: axial, on Ox\nB: at O, broadside"
+      },
+      "duration_hint_seconds": 13.88,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s04",
+      "beat_ids": [
+        "b04"
+      ],
+      "template": "answer_reveal",
+      "params": {
+        "title": "Answer",
+        "options": [
+          {
+            "label": "A",
+            "text": "√3/2"
+          },
+          {
+            "label": "B",
+            "text": "2√3"
+          },
+          {
+            "label": "C",
+            "text": "1/√3"
+          },
+          {
+            "label": "D",
+            "text": "√3"
+          }
+        ],
+        "correct": "B"
+      },
+      "duration_hint_seconds": 10.2,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s05",
+      "beat_ids": [
+        "b05"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Common Mistake",
+        "body": "Treating both fields as collinear\nThe axial factor of 2 goes missing"
+      },
+      "duration_hint_seconds": 13.88,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s06",
+      "beat_ids": [
+        "b06",
+        "b07"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Step 1: axial field",
+        "lines": [
+          "E_A = \\frac{2 k p_1}{r^3}",
+          "\\text{point on axis: keep the factor } 2"
+        ]
+      },
+      "duration_hint_seconds": 26.53,
+      "beat_starts": [
+        0.0,
+        13.06
+      ]
+    },
+    {
+      "id": "s07",
+      "beat_ids": [
+        "b08",
+        "b09"
+      ],
+      "template": "diagram_free_body",
+      "params": {
+        "title": "Step 2: broadside field",
+        "body_label": "Point x",
+        "forces": [
+          {
+            "label": "E_A = 2kp1/r³",
+            "angle_deg": 0
+          },
+          {
+            "label": "E_B = kp2/r³",
+            "angle_deg": 90
+          }
+        ]
+      },
+      "duration_hint_seconds": 26.94,
+      "beat_starts": [
+        0.0,
+        13.88
+      ]
+    },
+    {
+      "id": "s08",
+      "beat_ids": [
+        "b10",
+        "b11"
+      ],
+      "template": "geometry",
+      "params": {
+        "title": "Step 3: the angle",
+        "items": [
+          {
+            "kind": "line",
+            "id": "axis",
+            "from": [
+              0,
+              0
+            ],
+            "to": [
+              1.2,
+              0
+            ],
+            "label": "Ox",
+            "label_at": [
+              1.25,
+              -0.1
+            ]
+          },
+          {
+            "kind": "arrow",
+            "id": "EA",
+            "from": [
+              0,
+              0
+            ],
+            "to": [
+              1,
+              0
+            ],
+            "label": "E_A",
+            "role": "given"
+          },
+          {
+            "kind": "arrow",
+            "id": "EB",
+            "from": [
+              1,
+              0
+            ],
+            "to": [
+              1,
+              1.73
+            ],
+            "label": "E_B",
+            "role": "given"
+          },
+          {
+            "kind": "arrow",
+            "id": "R",
+            "from": [
+              0,
+              0
+            ],
+            "to": [
+              1,
+              1.73
+            ],
+            "label": "E resultant",
+            "role": "result"
+          },
+          {
+            "kind": "angle",
+            "vertex": [
+              0,
+              0
+            ],
+            "from": [
+              1,
+              0
+            ],
+            "to": [
+              1,
+              1.73
+            ],
+            "label": "60°"
+          }
+        ]
+      },
+      "duration_hint_seconds": 26.12,
+      "beat_starts": [
+        0.0,
+        13.88
+      ]
+    },
+    {
+      "id": "s09",
+      "beat_ids": [
+        "b12"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Ratio of the fields",
+        "lines": [
+          "\\tan 60^\\circ = \\frac{E_B}{E_A}",
+          "= \\frac{p_2}{2 p_1}"
+        ]
+      },
+      "duration_hint_seconds": 13.47,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s10",
+      "beat_ids": [
+        "b13"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Direction Set by Ratio",
+        "body": "Resultant = vector sum of E_A and E_B\nDirection depends only on E_B / E_A"
+      },
+      "duration_hint_seconds": 12.65,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s11",
+      "beat_ids": [
+        "b14",
+        "b15"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Step 4: isolate ratio",
+        "lines": [
+          "\\frac{p_2}{p_1} = 2 \\tan 60^\\circ",
+          "\\tan 60^\\circ = \\sqrt{3}",
+          "\\frac{p_2}{p_1} = 2\\sqrt{3}"
+        ]
+      },
+      "duration_hint_seconds": 24.08,
+      "beat_starts": [
+        0.0,
+        13.06
+      ]
+    },
+    {
+      "id": "s12",
+      "beat_ids": [
+        "b16"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Key Result",
+        "lines": [
+          "\\frac{p_2}{p_1} = 2\\sqrt{3}"
+        ]
+      },
+      "duration_hint_seconds": 11.43,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s13",
+      "beat_ids": [
+        "b17"
+      ],
+      "template": "number_line",
+      "params": {
+        "title": "Ratio Larger Than One",
+        "x_range": [
+          0,
+          4
+        ],
+        "marks": [
+          {
+            "value": 1,
+            "label": "1"
+          },
+          {
+            "value": 3.46,
+            "label": "2√3"
+          }
+        ]
+      },
+      "duration_hint_seconds": 12.24,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s14",
+      "beat_ids": [
+        "b18"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "The Trap Answer",
+        "body": "Dropping the axial factor of 2\nKeep the 2: ratio becomes 2√3"
+      },
+      "duration_hint_seconds": 13.47,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s15",
+      "beat_ids": [
+        "b19"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Both Options Fail",
+        "body": "Neither keeps the axial factor of 2"
+      },
+      "duration_hint_seconds": 14.29,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s16",
+      "beat_ids": [
+        "b20"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Recap: The Two Fields",
+        "body": "E_A = 2kp1/r³ (axial)\nE_B = kp2/r³ (broadside)\ntan 60° = p2 / (2p1)"
+      },
+      "duration_hint_seconds": 13.47,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s17",
+      "beat_ids": [
+        "b21"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Final Ratio",
+        "lines": [
+          "\\frac{p_2}{p_1} = 2\\tan 60^\\circ = 2\\sqrt{3}"
+        ]
+      },
+      "duration_hint_seconds": 10.61,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s18",
+      "beat_ids": [
+        "b22"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Three Things to Remember",
+        "body": "Find the dipole on the axis\nApply factor 2 only to the axial field\ntan = opposite / adjacent"
+      },
+      "duration_hint_seconds": 12.24,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s19",
+      "beat_ids": [
+        "b23"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Your Turn",
+        "body": "Dipole B also on the axis through x\nFind p2 / p1"
+      },
+      "duration_hint_seconds": 11.02,
+      "beat_starts": [
+        0.0
+      ]
+    }
+  ]
+}
