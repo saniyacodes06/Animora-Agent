@@ -1,0 +1,89 @@
+{
+  "run_id": "20261218T114225_B",
+  "question_id": "physics_Adv7",
+  "config": "B",
+  "status": "ok",
+  "fake": false,
+  "models_verified": true,
+  "models": {
+    "script": "anthropic/claude-sonnet-5.5",
+    "scene_plan": "anthropic/claude-sonnet-5.5"
+  },
+  "prompts": [
+    {
+      "name": "script",
+      "version": "v3",
+      "hash": "2f25a8ead5e3720a05acbd1756cf7bfed8da199f535b4db3a39deff5c3b2e3b5"
+    },
+    {
+      "name": "scene_plan",
+      "version": "v3",
+      "hash": "25c669ab3c3a503a74132681551dec312a8e73ab6b8af25f8b367ab969f0bd12"
+    }
+  ],
+  "stages": [
+    {
+      "name": "script",
+      "model": "anthropic/claude-sonnet-5.5",
+      "calls": 1,
+      "tokens_in": 3745,
+      "tokens_out": 12129,
+      "cached_tokens": 0,
+      "cost_usd": 0.1296255,
+      "seconds": 71.766,
+      "cache_hits": 0,
+      "cost_inr": 12.3144
+    },
+    {
+      "name": "scene_plan",
+      "model": "anthropic/claude-sonnet-5.5",
+      "calls": 1,
+      "tokens_in": 7825,
+      "tokens_out": 1535,
+      "cached_tokens": 858,
+      "cost_usd": 0.0293698,
+      "seconds": 8.063,
+      "cache_hits": 0,
+      "cost_inr": 2.7901
+    },
+    {
+      "name": "render",
+      "model": null,
+      "calls": 0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd": 0.0,
+      "seconds": 72.422,
+      "cache_hits": 0,
+      "cost_inr": 0.0
+    }
+  ],
+  "total_calls": 2,
+  "total_cost_usd": 0.1589953,
+  "total_cost_inr": 15.1046,
+  "total_seconds": 152.251,
+  "final_answer": {
+    "label": "B",
+    "value": null
+  },
+  "issues": [],
+  "last_stage": "render",
+  "output": [
+    "renders\\s01.mp4",
+    "renders\\s02.mp4",
+    "renders\\s03.mp4",
+    "renders\\s04.mp4",
+    "renders\\s05.mp4",
+    "renders\\s06.mp4",
+    "renders\\s07.mp4",
+    "renders\\s08.mp4",
+    "renders\\s09.mp4",
+    "renders\\s10.mp4",
+    "renders\\s11.mp4",
+    "renders\\s12.mp4",
+    "renders\\s13.mp4",
+    "renders\\s14.mp4",
+    "renders\\s15.mp4",
+    "renders\\s16.mp4"
+  ]
+}

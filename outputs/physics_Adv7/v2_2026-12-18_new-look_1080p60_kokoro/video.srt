@@ -1,0 +1,351 @@
+1
+00:00:00,000 --> 00:00:02,223
+A cylinder rolls towards an edge.
+
+2
+00:00:02,223 --> 00:00:07,039
+Most students say it leaves the surface the instant it reaches the corner.
+
+3
+00:00:07,039 --> 00:00:08,151
+Is that true?
+
+4
+00:00:08,151 --> 00:00:11,115
+Or does it pivot first, and leave later?
+
+5
+00:00:11,115 --> 00:00:14,450
+Let us find out where it really lets go.
+
+6
+00:00:15,050 --> 00:00:20,300
+A solid cylinder of radius R rolls without slipping on a horizontal surface.
+
+7
+00:00:20,300 --> 00:00:24,338
+Its centre moves at speed root of gR over 3.
+
+8
+00:00:24,338 --> 00:00:27,165
+The surface ends at a sharp edge.
+
+9
+00:00:27,165 --> 00:00:30,799
+We want the centre's speed when contact is lost.
+
+10
+00:00:31,400 --> 00:00:32,935
+Notice the key condition.
+
+11
+00:00:32,935 --> 00:00:36,389
+The cylinder does not fly off at the corner.
+
+12
+00:00:36,389 --> 00:00:40,994
+It turns about the corner, like a wheel pivoting on a point.
+
+13
+00:00:40,994 --> 00:00:45,600
+So the centre follows a circle of radius R around that corner.
+
+14
+00:00:46,200 --> 00:00:48,332
+The options are: A, zero.
+
+15
+00:00:48,332 --> 00:00:50,890
+B, root of 5gR over 7.
+
+16
+00:00:50,890 --> 00:00:53,449
+C, root of gR over 15.
+
+17
+00:00:53,449 --> 00:00:56,008
+D, root of 3gR over 7.
+
+18
+00:00:56,008 --> 00:00:59,420
+Zero is tempting if you think it stops.
+
+19
+00:01:00,020 --> 00:01:01,882
+Here is the answer early.
+
+20
+00:01:01,882 --> 00:01:05,236
+It is option B, root of 5gR over 7.
+
+21
+00:01:05,236 --> 00:01:11,570
+Now let us see why, one step at a time, so you could have found it yourself.
+
+22
+00:01:12,170 --> 00:01:17,835
+The common mistake is to assume the speed stays the same as it turns.
+
+23
+00:01:17,835 --> 00:01:18,645
+Not this.
+
+24
+00:01:18,645 --> 00:01:23,096
+On the circle the centre drops, so gravity changes the speed.
+
+25
+00:01:23,096 --> 00:01:25,120
+This is an energy problem.
+
+26
+00:01:25,720 --> 00:01:26,592
+Step 1.
+
+27
+00:01:26,592 --> 00:01:30,519
+The cylinder rolls, so it has translation plus rotation.
+
+28
+00:01:30,519 --> 00:01:42,300
+With I equal to m R squared over 2 and omega equal to v over R, the kinetic energy is 3 over 4 times m v0 squared.
+
+29
+00:01:42,900 --> 00:01:45,536
+Also in step 1, the starting height.
+
+30
+00:01:45,536 --> 00:01:51,937
+The cylinder sits on the flat top, and its centre is a height R above the corner.
+
+31
+00:01:51,937 --> 00:01:56,080
+That gives the starting potential energy, g R per unit mass.
+
+32
+00:01:56,680 --> 00:01:57,412
+Step 2.
+
+33
+00:01:57,412 --> 00:02:02,540
+Let theta be the angle of the centre from the vertical through the corner.
+
+34
+00:02:02,540 --> 00:02:06,936
+The centre moves on a circle of radius R about the corner.
+
+35
+00:02:06,936 --> 00:02:09,500
+So its height is R cos theta.
+
+36
+00:02:10,100 --> 00:02:11,359
+Quick sanity check.
+
+37
+00:02:11,359 --> 00:02:17,239
+At theta equal to zero, cos theta is 1, and the height is R.
+
+38
+00:02:17,239 --> 00:02:18,920
+That matches the start.
+
+39
+00:02:18,920 --> 00:02:23,120
+As theta grows, cos theta falls, so the centre drops.
+
+40
+00:02:23,720 --> 00:02:24,698
+Step 3.
+
+41
+00:02:24,698 --> 00:02:26,166
+Write energy conservation.
+
+42
+00:02:26,166 --> 00:02:30,569
+Kinetic plus potential now equals kinetic plus potential before.
+
+43
+00:02:30,569 --> 00:02:40,353
+So 3 over 4 v squared plus g R cos theta equals 3 over 4 v0 squared plus g R.
+
+44
+00:02:40,353 --> 00:02:42,800
+Mass cancels from every term.
+
+45
+00:02:43,400 --> 00:02:47,353
+Now use v0 squared equal to g R over 3.
+
+46
+00:02:47,353 --> 00:02:51,703
+Then 3 over 4 of that is g R over 4.
+
+47
+00:02:51,703 --> 00:02:56,447
+So the right side becomes g R over 4 plus g R.
+
+48
+00:02:56,447 --> 00:02:58,819
+Only v and theta remain unknown.
+
+49
+00:02:59,420 --> 00:03:00,318
+Step 4.
+
+50
+00:03:00,318 --> 00:03:05,709
+One equation is not enough, so use the moment contact is lost.
+
+51
+00:03:05,709 --> 00:03:07,955
+The normal force is zero.
+
+52
+00:03:07,955 --> 00:03:16,939
+Then gravity's component towards the corner supplies the circular motion: m v squared over R equals m g cos theta.
+
+53
+00:03:17,540 --> 00:03:19,956
+Cancel m and multiply by R.
+
+54
+00:03:19,956 --> 00:03:23,178
+So v squared equals g R cos theta.
+
+55
+00:03:23,178 --> 00:03:25,192
+Why does this make sense?
+
+56
+00:03:25,192 --> 00:03:27,609
+Before this, the surface pushes up.
+
+57
+00:03:27,609 --> 00:03:32,039
+Now the push is gone, and gravity alone bends the path.
+
+58
+00:03:32,640 --> 00:03:33,418
+Step 5.
+
+59
+00:03:33,418 --> 00:03:34,976
+Substitute for v squared.
+
+60
+00:03:34,976 --> 00:03:39,259
+The left side becomes 3 over 4 g R cos theta.
+
+61
+00:03:39,259 --> 00:03:45,489
+The right side is g R over 4 plus g R times 1 minus cos theta.
+
+62
+00:03:46,089 --> 00:03:47,835
+Cancel g R everywhere.
+
+63
+00:03:47,835 --> 00:03:54,381
+Then 3 over 4 cos theta equals 1 over 4 plus 1 minus cos theta.
+
+64
+00:03:54,381 --> 00:04:00,055
+Collect the cos terms: 7 over 4 cos theta equals 5 over 4.
+
+65
+00:04:00,055 --> 00:04:03,110
+So cos theta is 5 over 7.
+
+66
+00:04:03,710 --> 00:04:04,500
+Step 6.
+
+67
+00:04:04,500 --> 00:04:05,686
+Now the speed.
+
+68
+00:04:05,686 --> 00:04:12,010
+Since v squared is g R cos theta, it is g R times 5 over 7.
+
+69
+00:04:12,010 --> 00:04:13,591
+Take the square root.
+
+70
+00:04:13,591 --> 00:04:17,148
+v equals root of 5 g R over 7.
+
+71
+00:04:17,148 --> 00:04:18,729
+That is option B.
+
+72
+00:04:19,329 --> 00:04:26,222
+So the centre's speed at the moment contact is lost is root of 5 g R over 7.
+
+73
+00:04:26,222 --> 00:04:27,754
+That is option B.
+
+74
+00:04:27,754 --> 00:04:32,349
+Not zero: the cylinder is still moving when it leaves the corner.
+
+75
+00:04:32,950 --> 00:04:37,110
+Why not option D, root of 3 g R over 7?
+
+76
+00:04:37,110 --> 00:04:38,244
+It looks close.
+
+77
+00:04:38,244 --> 00:04:42,405
+But it would need cos theta equal to 3 over 7.
+
+78
+00:04:42,405 --> 00:04:44,674
+Our balance gave 5 over 7.
+
+79
+00:04:44,674 --> 00:04:47,700
+A would mean it stops, which is wrong.
+
+80
+00:04:48,300 --> 00:04:48,691
+Recap.
+
+81
+00:04:48,691 --> 00:04:53,784
+The cylinder pivots on the corner, so its centre moves on a circle.
+
+82
+00:04:53,784 --> 00:04:55,351
+Energy gives one equation.
+
+83
+00:04:55,351 --> 00:05:00,052
+Zero normal force gives another: v squared equals g R cos theta.
+
+84
+00:05:00,052 --> 00:05:03,969
+Together they give cos theta equal to 5 over 7.
+
+85
+00:05:04,570 --> 00:05:05,315
+Your challenge.
+
+86
+00:05:05,315 --> 00:05:10,162
+Suppose the cylinder were a thin hoop instead, rolling at the same speed.
+
+87
+00:05:10,162 --> 00:05:13,144
+Would it leave the corner earlier or later?
+
+88
+00:05:13,144 --> 00:05:16,500
+Try it yourself, starting from the new kinetic energy.

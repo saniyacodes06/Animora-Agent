@@ -1,0 +1,413 @@
+{
+  "scenes": [
+    {
+      "id": "s01",
+      "beat_ids": [
+        "b01"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "The trap",
+        "body": "Wrong sign\nWrong quadrant"
+      },
+      "duration_hint_seconds": 15.1,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s02",
+      "beat_ids": [
+        "b02",
+        "b03"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "The question",
+        "body": "P: y = x², slope 4\nQ: x² + y² = 2, slope −1\nR: x² + 4y² = 8, slope −1/2\nFind the radius of circle PQR"
+      },
+      "duration_hint_seconds": 31.02,
+      "beat_starts": [
+        0.0,
+        16.33
+      ]
+    },
+    {
+      "id": "s03",
+      "beat_ids": [
+        "b04",
+        "b05"
+      ],
+      "template": "answer_reveal",
+      "params": {
+        "title": "Options and answer",
+        "options": [
+          {
+            "label": "A",
+            "text": "√10"
+          },
+          {
+            "label": "B",
+            "text": "√5"
+          },
+          {
+            "label": "C",
+            "text": "√(5/2)"
+          },
+          {
+            "label": "D",
+            "text": "2√5"
+          }
+        ],
+        "correct": "C"
+      },
+      "duration_hint_seconds": 26.53,
+      "beat_starts": [
+        0.0,
+        11.84
+      ]
+    },
+    {
+      "id": "s04",
+      "beat_ids": [
+        "b06"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Points first",
+        "body": "1. Find P, Q, R from slopes\n2. Then build the circle"
+      },
+      "duration_hint_seconds": 13.47,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s05",
+      "beat_ids": [
+        "b07"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Step 1: point P",
+        "lines": [
+          "y = x^2",
+          "\\frac{dy}{dx} = 2x = 4",
+          "x = 2,\\ y = 4",
+          "P = (2, 4)"
+        ]
+      },
+      "duration_hint_seconds": 15.51,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s06",
+      "beat_ids": [
+        "b08"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Slope at Q",
+        "lines": [
+          "x^2 + y^2 = 2",
+          "\\frac{dy}{dx} = -\\frac{x}{y}",
+          "-\\frac{x}{y} = -1",
+          "x = y"
+        ]
+      },
+      "duration_hint_seconds": 15.1,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s07",
+      "beat_ids": [
+        "b09"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Solving for Q",
+        "lines": [
+          "2x^2 = 2",
+          "x^2 = 1",
+          "Q = (1, 1)"
+        ]
+      },
+      "duration_hint_seconds": 15.51,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s08",
+      "beat_ids": [
+        "b10"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Slope at R",
+        "lines": [
+          "x^2 + 4y^2 = 8",
+          "\\frac{dy}{dx} = -\\frac{x}{4y}",
+          "-\\frac{x}{4y} = -\\frac{1}{2}",
+          "x = 2y"
+        ]
+      },
+      "duration_hint_seconds": 15.1,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s09",
+      "beat_ids": [
+        "b11"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Solving for R",
+        "lines": [
+          "4y^2 + 4y^2 = 8",
+          "8y^2 = 8",
+          "y = 1,\\ x = 2",
+          "R = (2, 1)"
+        ]
+      },
+      "duration_hint_seconds": 15.92,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s10",
+      "beat_ids": [
+        "b12"
+      ],
+      "template": "grid_table",
+      "params": {
+        "title": "The three points",
+        "header": [
+          "Point",
+          "Coordinates"
+        ],
+        "rows": [
+          [
+            "P",
+            "(2, 4)"
+          ],
+          [
+            "Q",
+            "(1, 1)"
+          ],
+          [
+            "R",
+            "(2, 1)"
+          ]
+        ]
+      },
+      "duration_hint_seconds": 15.92,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s11",
+      "beat_ids": [
+        "b13",
+        "b14"
+      ],
+      "template": "graph_line",
+      "params": {
+        "title": "Finding the centre",
+        "equal_aspect": true,
+        "x_label": "x",
+        "y_label": "y",
+        "x_range": [
+          0,
+          3
+        ],
+        "y_range": [
+          0,
+          5
+        ],
+        "curves": [
+          {
+            "label": "Chord PR",
+            "points": [
+              [
+                2,
+                1
+              ],
+              [
+                2,
+                4
+              ]
+            ]
+          },
+          {
+            "label": "Chord QR",
+            "points": [
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ]
+          }
+        ]
+      },
+      "duration_hint_seconds": 30.2,
+      "beat_starts": [
+        0.0,
+        14.29
+      ]
+    },
+    {
+      "id": "s12",
+      "beat_ids": [
+        "b15"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Radius from the centre",
+        "lines": [
+          "r^2 = (2-1.5)^2 + (1-2.5)^2",
+          "r^2 = 0.5^2 + 1.5^2"
+        ]
+      },
+      "duration_hint_seconds": 15.51,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s13",
+      "beat_ids": [
+        "b16"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Adding the squares",
+        "lines": [
+          "r^2 = \\frac{5}{2}",
+          "r = \\sqrt{\\frac{5}{2}}"
+        ]
+      },
+      "duration_hint_seconds": 12.24,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s14",
+      "beat_ids": [
+        "b17"
+      ],
+      "template": "grid_table",
+      "params": {
+        "title": "Check distances",
+        "header": [
+          "Point",
+          "Across",
+          "Up/down"
+        ],
+        "rows": [
+          [
+            "P (2, 4)",
+            "0.5",
+            "1.5 up"
+          ],
+          [
+            "Q (1, 1)",
+            "0.5",
+            "1.5 down"
+          ],
+          [
+            "R (2, 1)",
+            "0.5",
+            "1.5 down"
+          ]
+        ]
+      },
+      "duration_hint_seconds": 14.29,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s15",
+      "beat_ids": [
+        "b18"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Step 3: match the option",
+        "lines": [
+          "r = \\sqrt{\\frac{5}{2}}",
+          "\\text{Option C}"
+        ]
+      },
+      "duration_hint_seconds": 15.1,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s16",
+      "beat_ids": [
+        "b19"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "B and D are traps",
+        "body": "B: √5, forgot the 2 under the 5\nD: 2√5, far too big"
+      },
+      "duration_hint_seconds": 15.92,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s17",
+      "beat_ids": [
+        "b20"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Recap",
+        "lines": [
+          "P(2,4),\\ Q(1,1),\\ R(2,1)",
+          "\\text{Centre } (1.5, 2.5)",
+          "r^2 = \\frac{5}{2}",
+          "r = \\sqrt{\\frac{5}{2}},\\ \\text{C}"
+        ]
+      },
+      "duration_hint_seconds": 15.51,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s18",
+      "beat_ids": [
+        "b21"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Your turn",
+        "body": "Slope at P becomes 2\nNew centre?"
+      },
+      "duration_hint_seconds": 10.61,
+      "beat_starts": [
+        0.0
+      ]
+    }
+  ],
+  "question_id": "maths_Adv1"
+}

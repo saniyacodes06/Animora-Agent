@@ -1,0 +1,21 @@
+{
+  "G1": {
+    "before": [],
+    "after": null
+  },
+  "G2": {
+    "before": [
+      {
+        "target": "s18",
+        "problem": "text_card body repeats the narration word for word",
+        "fix_hint": "Show a short label, formula or number (under about 6 words), not the spoken sentence"
+      },
+      {
+        "target": "s17",
+        "problem": "a second answer_reveal scene (first is s03): options would show twice",
+        "fix_hint": "Use one answer_reveal scene; put the options beat and the answer beat in it"
+      }
+    ],
+    "after": []
+  }
+}

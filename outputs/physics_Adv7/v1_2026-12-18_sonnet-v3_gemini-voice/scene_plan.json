@@ -1,0 +1,362 @@
+{
+  "scenes": [
+    {
+      "id": "s01",
+      "beat_ids": [
+        "b01"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "The trap",
+        "body": "Leaves at the corner?\nOr pivots first?"
+      },
+      "duration_hint_seconds": 15.92,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s02",
+      "beat_ids": [
+        "b02",
+        "b03"
+      ],
+      "template": "diagram_free_body",
+      "params": {
+        "title": "Pivot about the corner",
+        "body_label": "Cylinder",
+        "forces": [
+          {
+            "label": "mg",
+            "angle_deg": 270
+          },
+          {
+            "label": "N",
+            "angle_deg": 90
+          }
+        ]
+      },
+      "duration_hint_seconds": 31.02,
+      "beat_starts": [
+        0.0,
+        15.92
+      ]
+    },
+    {
+      "id": "s03",
+      "beat_ids": [
+        "b04",
+        "b05"
+      ],
+      "template": "answer_reveal",
+      "params": {
+        "title": "Options and answer",
+        "options": [
+          {
+            "label": "A",
+            "text": "0"
+          },
+          {
+            "label": "B",
+            "text": "√(5gR/7)"
+          },
+          {
+            "label": "C",
+            "text": "√(gR/15)"
+          },
+          {
+            "label": "D",
+            "text": "√(3gR/7)"
+          }
+        ],
+        "correct": "B"
+      },
+      "duration_hint_seconds": 25.31,
+      "beat_starts": [
+        0.0,
+        12.65
+      ]
+    },
+    {
+      "id": "s04",
+      "beat_ids": [
+        "b06"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Energy problem",
+        "body": "Speed does not stay v0\nCentre drops, gravity acts"
+      },
+      "duration_hint_seconds": 13.06,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s05",
+      "beat_ids": [
+        "b07"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Step 1: kinetic energy",
+        "lines": [
+          "I = \\frac{mR^2}{2}, \\; \\omega = \\frac{v}{R}",
+          "KE = \\frac{3}{4} m v_0^2"
+        ]
+      },
+      "duration_hint_seconds": 15.51,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s06",
+      "beat_ids": [
+        "b08",
+        "b09"
+      ],
+      "template": "diagram_free_body",
+      "params": {
+        "title": "Start height and angle",
+        "body_label": "Centre",
+        "forces": [
+          {
+            "label": "mg",
+            "angle_deg": 270
+          },
+          {
+            "label": "N",
+            "angle_deg": 90
+          }
+        ]
+      },
+      "duration_hint_seconds": 28.57,
+      "beat_starts": [
+        0.0,
+        14.29
+      ]
+    },
+    {
+      "id": "s07",
+      "beat_ids": [
+        "b10"
+      ],
+      "template": "graph_line",
+      "params": {
+        "title": "Height check",
+        "x_label": "θ",
+        "y_label": "Height / R",
+        "x_range": [
+          0,
+          1
+        ],
+        "y_range": [
+          0,
+          1
+        ],
+        "curves": [
+          {
+            "label": "R cos θ",
+            "points": [
+              [
+                0,
+                1
+              ],
+              [
+                0.2,
+                0.98
+              ],
+              [
+                0.4,
+                0.92
+              ],
+              [
+                0.6,
+                0.83
+              ],
+              [
+                0.8,
+                0.7
+              ],
+              [
+                1,
+                0.54
+              ]
+            ]
+          }
+        ]
+      },
+      "duration_hint_seconds": 12.65,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s08",
+      "beat_ids": [
+        "b11"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Step 3: energy conservation",
+        "lines": [
+          "\\frac{3}{4}v^2 + gR\\cos\\theta = \\frac{3}{4}v_0^2 + gR"
+        ]
+      },
+      "duration_hint_seconds": 15.92,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s09",
+      "beat_ids": [
+        "b12"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Using v0²",
+        "lines": [
+          "v_0^2 = \\frac{gR}{3}",
+          "\\frac{3}{4}v_0^2 = \\frac{gR}{4}",
+          "\\text{RHS} = \\frac{gR}{4} + gR"
+        ]
+      },
+      "duration_hint_seconds": 15.92,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s10",
+      "beat_ids": [
+        "b13"
+      ],
+      "template": "diagram_free_body",
+      "params": {
+        "title": "Step 4: contact lost",
+        "body_label": "Cylinder",
+        "forces": [
+          {
+            "label": "N = 0",
+            "angle_deg": 90
+          },
+          {
+            "label": "mg cos θ",
+            "angle_deg": 270
+          }
+        ]
+      },
+      "duration_hint_seconds": 15.92,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s11",
+      "beat_ids": [
+        "b14"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Circular motion condition",
+        "lines": [
+          "\\frac{m v^2}{R} = m g\\cos\\theta",
+          "v^2 = gR\\cos\\theta"
+        ]
+      },
+      "duration_hint_seconds": 14.69,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s12",
+      "beat_ids": [
+        "b15",
+        "b16"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Solving for cos θ",
+        "lines": [
+          "\\frac{3}{4}\\cos\\theta = \\frac{1}{4} + 1 - \\cos\\theta",
+          "\\frac{7}{4}\\cos\\theta = \\frac{5}{4}",
+          "\\cos\\theta = \\frac{5}{7}"
+        ]
+      },
+      "duration_hint_seconds": 29.39,
+      "beat_starts": [
+        0.0,
+        13.47
+      ]
+    },
+    {
+      "id": "s13",
+      "beat_ids": [
+        "b17"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Step 6: the speed",
+        "lines": [
+          "v^2 = gR\\cdot\\frac{5}{7}",
+          "v = \\sqrt{\\frac{5gR}{7}}"
+        ]
+      },
+      "duration_hint_seconds": 15.51,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s14",
+      "beat_ids": [
+        "b18"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Result: option B",
+        "body": "v = √(5gR/7)\nNot zero"
+      },
+      "duration_hint_seconds": 13.88,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s15",
+      "beat_ids": [
+        "b19"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Why not D or A",
+        "body": "D needs cos θ = 3/7\nWe found 5/7\nA means it stops: wrong"
+      },
+      "duration_hint_seconds": 15.92,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s16",
+      "beat_ids": [
+        "b20",
+        "b21"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Recap and challenge",
+        "body": "Energy + N = 0\ncos θ = 5/7\nTry a hoop: earlier or later?"
+      },
+      "duration_hint_seconds": 29.39,
+      "beat_starts": [
+        0.0,
+        16.33
+      ]
+    }
+  ],
+  "question_id": "physics_Adv7"
+}

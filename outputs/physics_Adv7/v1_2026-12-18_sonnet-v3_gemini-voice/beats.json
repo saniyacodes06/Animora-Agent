@@ -1,0 +1,300 @@
+{
+  "question_id": "physics_Adv7",
+  "max_words_per_beat": 61,
+  "beats": [
+    {
+      "id": "b01",
+      "kind": "hook",
+      "narration": "A cylinder rolls towards an edge. Most students say it leaves the surface the instant it reaches the corner. Is that true? Or does it pivot first, and leave later? Let us find out where it really lets go.",
+      "on_screen": "The trap",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [],
+      "word_count": 39
+    },
+    {
+      "id": "b02",
+      "kind": "setup",
+      "narration": "A solid cylinder of radius R rolls without slipping on a horizontal surface. Its centre moves at speed root of gR over 3. The surface ends at a sharp edge. We want the centre's speed when contact is lost.",
+      "on_screen": "v0 = √(gR/3)",
+      "visual": "diagram_free_body",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [
+        "3 (question)"
+      ],
+      "word_count": 39
+    },
+    {
+      "id": "b03",
+      "kind": "setup",
+      "narration": "Notice the key condition. The cylinder does not fly off at the corner. It turns about the corner, like a wheel pivoting on a point. So the centre follows a circle of radius R around that corner.",
+      "on_screen": "Pivot about the corner",
+      "visual": "diagram_free_body",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [],
+      "word_count": 37
+    },
+    {
+      "id": "b04",
+      "kind": "setup",
+      "narration": "The options are: A, zero. B, root of 5gR over 7. C, root of gR over 15. D, root of 3gR over 7. Zero is tempting if you think it stops.",
+      "on_screen": "A 0, B, C, D",
+      "visual": "grid_table",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [
+        "0 (option A)",
+        "5 (option B)",
+        "7 (option B)",
+        "15 (option C)",
+        "3 (option D)",
+        "4 = four options (counting number)"
+      ],
+      "word_count": 31
+    },
+    {
+      "id": "b05",
+      "kind": "answer",
+      "narration": "Here is the answer early. It is option B, root of 5gR over 7. Now let us see why, one step at a time, so you could have found it yourself.",
+      "on_screen": "Answer: B",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [
+        "5 (option B)",
+        "7 (option B)",
+        "1 (counting number)"
+      ],
+      "word_count": 31
+    },
+    {
+      "id": "b06",
+      "kind": "setup",
+      "narration": "The common mistake is to assume the speed stays the same as it turns. Not this. On the circle the centre drops, so gravity changes the speed. This is an energy problem.",
+      "on_screen": "Speed does not stay v0",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [],
+      "word_count": 32
+    },
+    {
+      "id": "b07",
+      "kind": "step",
+      "narration": "Step 1. The cylinder rolls, so it has translation plus rotation. With I equal to m R squared over 2 and omega equal to v over R, the kinetic energy is 3 over 4 times m v0 squared.",
+      "on_screen": "KE = (3/4)m v0²",
+      "visual": "equation_build",
+      "step_ref": 1,
+      "formula_refs": [],
+      "numbers_used": [
+        "1 (counting number)",
+        "2 (step 1)",
+        "3 (step 1)",
+        "4 (step 1)"
+      ],
+      "word_count": 38
+    },
+    {
+      "id": "b08",
+      "kind": "step",
+      "narration": "Also in step 1, the starting height. The cylinder sits on the flat top, and its centre is a height R above the corner. That gives the starting potential energy, g R per unit mass.",
+      "on_screen": "Start height = R",
+      "visual": "diagram_free_body",
+      "step_ref": 1,
+      "formula_refs": [],
+      "numbers_used": [
+        "1 (counting number)"
+      ],
+      "word_count": 35
+    },
+    {
+      "id": "b09",
+      "kind": "step",
+      "narration": "Step 2. Let theta be the angle of the centre from the vertical through the corner. The centre moves on a circle of radius R about the corner. So its height is R cos theta.",
+      "on_screen": "Height = R cos θ",
+      "visual": "diagram_free_body",
+      "step_ref": 2,
+      "formula_refs": [],
+      "numbers_used": [
+        "2 (counting number)"
+      ],
+      "word_count": 35
+    },
+    {
+      "id": "b10",
+      "kind": "check",
+      "narration": "Quick sanity check. At theta equal to zero, cos theta is 1, and the height is R. That matches the start. As theta grows, cos theta falls, so the centre drops.",
+      "on_screen": "θ = 0 gives height R",
+      "visual": "graph_line",
+      "step_ref": 2,
+      "formula_refs": [],
+      "numbers_used": [
+        "0 (option A)",
+        "1 (counting number)"
+      ],
+      "word_count": 31
+    },
+    {
+      "id": "b11",
+      "kind": "step",
+      "narration": "Step 3. Write energy conservation. Kinetic plus potential now equals kinetic plus potential before. So 3 over 4 v squared plus g R cos theta equals 3 over 4 v0 squared plus g R. Mass cancels from every term.",
+      "on_screen": "Energy conservation",
+      "visual": "equation_build",
+      "step_ref": 3,
+      "formula_refs": [],
+      "numbers_used": [
+        "3 (counting number)",
+        "3 (step 3)",
+        "4 (step 3)"
+      ],
+      "word_count": 39
+    },
+    {
+      "id": "b12",
+      "kind": "step",
+      "narration": "Now use v0 squared equal to g R over 3. Then 3 over 4 of that is g R over 4. So the right side becomes g R over 4 plus g R. Only v and theta remain unknown.",
+      "on_screen": "RHS = gR/4 + gR",
+      "visual": "equation_build",
+      "step_ref": 3,
+      "formula_refs": [],
+      "numbers_used": [
+        "3 (step 3)",
+        "4 (step 3)",
+        "1/4 = 3/4 × 1/3 (step 3)"
+      ],
+      "word_count": 39
+    },
+    {
+      "id": "b13",
+      "kind": "step",
+      "narration": "Step 4. One equation is not enough, so use the moment contact is lost. The normal force is zero. Then gravity's component towards the corner supplies the circular motion: m v squared over R equals m g cos theta.",
+      "on_screen": "N = 0",
+      "visual": "diagram_free_body",
+      "step_ref": 4,
+      "formula_refs": [],
+      "numbers_used": [
+        "4 (counting number)",
+        "1 (counting number)"
+      ],
+      "word_count": 39
+    },
+    {
+      "id": "b14",
+      "kind": "step",
+      "narration": "Cancel m and multiply by R. So v squared equals g R cos theta. Why does this make sense? Before this, the surface pushes up. Now the push is gone, and gravity alone bends the path.",
+      "on_screen": "v² = gR cos θ",
+      "visual": "equation_build",
+      "step_ref": 4,
+      "formula_refs": [],
+      "numbers_used": [],
+      "word_count": 36
+    },
+    {
+      "id": "b15",
+      "kind": "step",
+      "narration": "Step 5. Substitute for v squared. The left side becomes 3 over 4 g R cos theta. The right side is g R over 4 plus g R times 1 minus cos theta.",
+      "on_screen": "Substitute v²",
+      "visual": "equation_build",
+      "step_ref": 5,
+      "formula_refs": [],
+      "numbers_used": [
+        "5 (counting number)",
+        "3 (step 5)",
+        "4 (step 5)",
+        "1 (step 5)"
+      ],
+      "word_count": 33
+    },
+    {
+      "id": "b16",
+      "kind": "step",
+      "narration": "Cancel g R everywhere. Then 3 over 4 cos theta equals 1 over 4 plus 1 minus cos theta. Collect the cos terms: 7 over 4 cos theta equals 5 over 4. So cos theta is 5 over 7.",
+      "on_screen": "cos θ = 5/7",
+      "visual": "equation_build",
+      "step_ref": 5,
+      "formula_refs": [],
+      "numbers_used": [
+        "3 (step 5)",
+        "4 (step 5)",
+        "1 (step 5)",
+        "7/4 = 3/4 + 1 (step 5)",
+        "5/4 = 1/4 + 1 (step 5)",
+        "5/7 (step 5)"
+      ],
+      "word_count": 39
+    },
+    {
+      "id": "b17",
+      "kind": "step",
+      "narration": "Step 6. Now the speed. Since v squared is g R cos theta, it is g R times 5 over 7. Take the square root. v equals root of 5 g R over 7. That is option B.",
+      "on_screen": "v = √(5gR/7)",
+      "visual": "equation_build",
+      "step_ref": 6,
+      "formula_refs": [],
+      "numbers_used": [
+        "6 (counting number)",
+        "5 (step 6)",
+        "7 (step 6)"
+      ],
+      "word_count": 38
+    },
+    {
+      "id": "b18",
+      "kind": "answer",
+      "narration": "So the centre's speed at the moment contact is lost is root of 5 g R over 7. That is option B. Not zero: the cylinder is still moving when it leaves the corner.",
+      "on_screen": "B: √(5gR/7)",
+      "visual": "answer_reveal",
+      "step_ref": 6,
+      "formula_refs": [],
+      "numbers_used": [
+        "5 (step 6)",
+        "7 (step 6)"
+      ],
+      "word_count": 34
+    },
+    {
+      "id": "b19",
+      "kind": "check",
+      "narration": "Why not option D, root of 3 g R over 7? It looks close. But it would need cos theta equal to 3 over 7. Our balance gave 5 over 7. A would mean it stops, which is wrong.",
+      "on_screen": "D needs cos θ = 3/7",
+      "visual": "text_card",
+      "step_ref": 6,
+      "formula_refs": [],
+      "numbers_used": [
+        "3 (option D)",
+        "7 (option D)",
+        "5 (step 5)"
+      ],
+      "word_count": 39
+    },
+    {
+      "id": "b20",
+      "kind": "recap",
+      "narration": "Recap. The cylinder pivots on the corner, so its centre moves on a circle. Energy gives one equation. Zero normal force gives another: v squared equals g R cos theta. Together they give cos theta equal to 5 over 7.",
+      "on_screen": "Energy + N = 0",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [
+        "1 (counting number)",
+        "5 (step 5)",
+        "7 (step 5)"
+      ],
+      "word_count": 40
+    },
+    {
+      "id": "b21",
+      "kind": "recap",
+      "narration": "Your challenge. Suppose the cylinder were a thin hoop instead, rolling at the same speed. Would it leave the corner earlier or later? Try it yourself, starting from the new kinetic energy.",
+      "on_screen": "Try a hoop",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [],
+      "word_count": 32
+    }
+  ]
+}
