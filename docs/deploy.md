@@ -15,18 +15,15 @@ Two separate things:
 
 ```sh
 git clone https://github.com/saniyacodes06/Animora-Agent.git && cd Animora-Agent
-SERVE_ARGS=--demo docker compose up --build     # the first build downloads several GB; later starts are quick
+./start.command     # the first start downloads several GB; later starts are quick
 ```
 
-Open http://localhost:5174. The image holds Manim, LaTeX, FFmpeg, the Inter font, Kokoro with its English and Hindi
+The site opens by itself at http://localhost:5174. From then on, double-click `start.command` in Finder. It runs demo
+mode until `backend/.env` exists. The image holds Manim, LaTeX, FFmpeg, the Inter font, Kokoro with its English and Hindi
 voices, and Node. Demo mode uses a fake LLM: no key and no cost, but the voice and the animation are real.
 
 For real videos: copy `.env.example` to `backend/.env`, put the OpenRouter key in it, set `llm.locked: false` in
-`config/pipeline.yaml` (do not commit that), and start without demo mode:
-
-```sh
-docker compose up
-```
+`config/pipeline.yaml` (do not commit that), and start again.
 
 - Other commands: `docker compose exec -w /app/backend app python -m jee_explainer.cli validate`
 - New Python packages: `docker compose build`. New npm packages: `docker compose up --build -V`.
