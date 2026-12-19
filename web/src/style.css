@@ -224,3 +224,7 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--brand); out
 .door { display: flex; flex-direction: column; gap: 8px; padding: 24px; text-align: left; transition: transform 100ms; }
 .door:hover { transform: translateY(-3px); }
 .door b { color: var(--brand); font-size: 1.35rem; }
+
+/* the library's default view */
+.chip.recent { background: #DFE7FF; color: #2446A8; }
+.chip.recent.on { background: #2F56C9; color: #fff; }

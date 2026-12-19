@@ -30,10 +30,13 @@ const LISTS = {
 type ListId = keyof typeof LISTS;
 const LIST_IDS = (Object.keys(LISTS) as ListId[]).filter((l) => l === "library" || !LIBRARY_ONLY);
 const isList = (s: string): s is ListId => (LIST_IDS as string[]).includes(s);
+/** What the library opens with: its Recent button. Any other filter, All included, leaves it. */
+const RECENT = ["physics_Adv7", "maths_Adv1"];
+const FILTERS = ["subject", "exam", "difficulty", "show"];
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 
 /** Hash routes: #/ , #/<list> , #/<list>/<question id>, where <list> is library or new-learning. The filters
- * (?subject=&exam=&difficulty=) ride along for Prev/Next. */
+ * (?subject=&exam=&difficulty=, or show=all; none of them in the library means Recent) ride along for Prev/Next. */
 function useRoute() {
   const read = () => {
     const [path, query = ""] = location.hash.slice(1).split("?");
@@ -66,10 +69,11 @@ export default function App() {
   const [, first = "", id] = path.split("/");
   const list: ListId = isList(first) ? first : "library";
   const all = useMemo(() => (questions ?? []).filter(LISTS[list].has), [questions, list]);
+  const recent = list === "library" && !FILTERS.some((k) => params.has(k));
   const shown = useMemo(
-    () => all.filter((q) => (subject === "all" || q.subject === subject) && (exam === "all" || q.exam === exam)
+    () => recent ? RECENT.flatMap((id) => all.find((q) => q.id === id) ?? []) : all.filter((q) => (subject === "all" || q.subject === subject) && (exam === "all" || q.exam === exam)
       && (difficulty === "all" || q.difficulty === difficulty)),
-    [all, subject, exam, difficulty],
+    [all, recent, subject, exam, difficulty],
   );
 
   let page;
@@ -81,7 +85,7 @@ export default function App() {
     page = q ? <QuestionPage key={`${list}/${q.id}`} q={q} list={list} prev={shown[i - 1]} next={i < 0 ? undefined : shown[i + 1]}
                              params={params} onMade={load} />
              : <p className="note">No such question.</p>;
-  } else if (isList(first)) page = <Paper list={list} shown={shown} all={all} subject={subject} exam={exam} difficulty={difficulty} params={params} />;
+  } else if (isList(first)) page = <Paper list={list} shown={shown} all={all} recent={recent} subject={subject} exam={exam} difficulty={difficulty} params={params} />;
   else page = <Home questions={questions} />;
 
   return <main className="app">{page}</main>;
@@ -144,12 +148,13 @@ function Level({ q }: { q: Question }) {
   return <span className={`tag level ${q.difficulty}`}>{cap(q.difficulty)}</span>;
 }
 
-function Paper({ list, shown, all, subject, exam, difficulty, params }: {
-  list: ListId; shown: Question[]; all: Question[]; subject: string; exam: string; difficulty: string; params: URLSearchParams;
+function Paper({ list, shown, all, recent, subject, exam, difficulty, params }: {
+  list: ListId; shown: Question[]; all: Question[]; recent: boolean; subject: string; exam: string; difficulty: string; params: URLSearchParams;
 }) {
   const set = (k: string, v: string) => {
     const p = new URLSearchParams(params);
     if (v === "all") p.delete(k); else p.set(k, v);
+    if (list === "library") p.set("show", "all");
     go(`/${list}`, p);
   };
   return (
@@ -157,9 +162,12 @@ function Paper({ list, shown, all, subject, exam, difficulty, params }: {
       <Title small />
       <Tabs list={list} />
       <div className="filters">
-        <Chips values={SUBJECTS} value={subject} onPick={(v) => set("subject", v)} />
-        <Chips values={EXAMS} value={exam} onPick={(v) => set("exam", v)} />
-        <Chips values={LEVELS} value={difficulty} onPick={(v) => set("difficulty", v)} />
+        {list === "library" && (
+          <button className={recent ? "chip recent on" : "chip recent"} aria-pressed={recent} onClick={() => go("/library")}>★ Recent</button>
+        )}
+        <Chips values={SUBJECTS} value={recent ? "" : subject} onPick={(v) => set("subject", v)} />
+        <Chips values={EXAMS} value={recent ? "" : exam} onPick={(v) => set("exam", v)} />
+        <Chips values={LEVELS} value={recent ? "" : difficulty} onPick={(v) => set("difficulty", v)} />
       </div>
       <p className="muted count">{LISTS[list].about} {shown.length} of {all.length} questions.</p>
       <div className="grid">
