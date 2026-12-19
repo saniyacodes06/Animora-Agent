@@ -1,0 +1,20 @@
+{
+  "id": "physics_Adv26_q12",
+  "paper": "JEE Advanced 2026 Paper 1",
+  "question_number": 12,
+  "subject": "physics",
+  "exam": "advanced",
+  "difficulty": "hard",
+  "text": "A hollow, right circular cone of base radius R and height h, with its tip at the origin is rotating about the Z-axis with an angular velocity ω, as shown in the figure. The cone carries a total charge Q uniformly distributed on its curved surface. The magnitude of magnetic field at a point (0, 0, z), where z ≫ R and z ≫ h, is (nμ₀/4π)(QR²ω/z³). The value of n is:",
+  "answer": {
+    "value": 0.5,
+    "tolerance": 0.01
+  },
+  "figure": {
+    "present": true,
+    "path": "data/figs/physics_Adv26_q12.png",
+    "description": null
+  },
+  "text_source": "source_pdf",
+  "notes": "Batch set (2 easy, 2 medium, 1 hard per subject). Difficulty set by Claude Code when picking; answer from the answer printed in the official paper PDF (jeeadv.ac.in/past_qps/2026_1_English.pdf)."
+}

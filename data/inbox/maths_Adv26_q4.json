@@ -1,0 +1,38 @@
+{
+  "id": "maths_Adv26_q4",
+  "paper": "JEE Advanced 2026 Paper 1",
+  "question_number": 4,
+  "subject": "maths",
+  "exam": "advanced",
+  "difficulty": "easy",
+  "text": "Considering only the principal values of the inverse trigonometric functions, the value of\ncot⁻¹(cot(−11)) + 10 sin(2 cos⁻¹(1/√2)) + 10 sin(2 tan⁻¹(2))\nis",
+  "options": [
+    {
+      "label": "A",
+      "text": "3π + 7"
+    },
+    {
+      "label": "B",
+      "text": "7"
+    },
+    {
+      "label": "C",
+      "text": "4π + 7"
+    },
+    {
+      "label": "D",
+      "text": "3π − 5"
+    }
+  ],
+  "answer": {
+    "label": "C",
+    "value": null
+  },
+  "figure": {
+    "present": false,
+    "path": null,
+    "description": null
+  },
+  "text_source": "source_pdf",
+  "notes": "Batch set (2 easy, 2 medium, 1 hard per subject). Difficulty set by Claude Code when picking; answer from the answer printed in the official paper PDF (jeeadv.ac.in/past_qps/2026_1_English.pdf)."
+}

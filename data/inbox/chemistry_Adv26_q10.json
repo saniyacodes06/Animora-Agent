@@ -1,0 +1,19 @@
+{
+  "id": "chemistry_Adv26_q10",
+  "paper": "JEE Advanced 2026 Paper 1",
+  "question_number": 10,
+  "subject": "chemistry",
+  "exam": "advanced",
+  "difficulty": "medium",
+  "text": "The total number of all possible isomers for the square planar complex with formula K[M(NCS)(NO₂)(gly)] is ____.\n(M = metal ion and gly = NH₂CH₂COO⁻)",
+  "answer": {
+    "value": 8
+  },
+  "figure": {
+    "present": false,
+    "path": null,
+    "description": null
+  },
+  "text_source": "source_pdf",
+  "notes": "Batch set (2 easy, 2 medium, 1 hard per subject). Difficulty set by Claude Code when picking; answer from the answer printed in the official paper PDF (jeeadv.ac.in/past_qps/2026_1_English.pdf)."
+}

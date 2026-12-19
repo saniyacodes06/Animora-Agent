@@ -1,0 +1,20 @@
+{
+  "id": "physics_Adv26_q9",
+  "paper": "JEE Advanced 2026 Paper 1",
+  "question_number": 9,
+  "subject": "physics",
+  "exam": "advanced",
+  "difficulty": "easy",
+  "text": "A tank contains two immiscible liquids of densities 6ρ and 2ρ. The higher density liquid is filled up to a height L/2 from the bottom. A thin rod of density ρ and length L is fully immersed and hinged at the bottom so that it can oscillate freely, as shown in the figure. If the rod is slightly disturbed from its equilibrium, the time period of small oscillations is (2π/n)√(L/g), where g is the acceleration due to gravity. The value of n is:",
+  "answer": {
+    "value": 1.725,
+    "tolerance": 0.025
+  },
+  "figure": {
+    "present": true,
+    "path": "data/figs/physics_Adv26_q9.png",
+    "description": null
+  },
+  "text_source": "source_pdf",
+  "notes": "Batch set (2 easy, 2 medium, 1 hard per subject). Difficulty set by Claude Code when picking; answer from the answer printed in the official paper PDF (jeeadv.ac.in/past_qps/2026_1_English.pdf)."
+}

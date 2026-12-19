@@ -1,0 +1,38 @@
+{
+  "id": "chemistry_Adv26_q3",
+  "paper": "JEE Advanced 2026 Paper 1",
+  "question_number": 3,
+  "subject": "chemistry",
+  "exam": "advanced",
+  "difficulty": "easy",
+  "text": "The correct order of dipole moments for the given species is",
+  "options": [
+    {
+      "label": "A",
+      "text": "BF₃ = NH₄⁺ < NF₃ < NH₃"
+    },
+    {
+      "label": "B",
+      "text": "BF₃ < NH₄⁺ < NF₃ < NH₃"
+    },
+    {
+      "label": "C",
+      "text": "NH₄⁺ < BF₃ < NH₃ < NF₃"
+    },
+    {
+      "label": "D",
+      "text": "BF₃ < NH₄⁺ < NH₃ < NF₃"
+    }
+  ],
+  "answer": {
+    "label": "A",
+    "value": null
+  },
+  "figure": {
+    "present": false,
+    "path": null,
+    "description": null
+  },
+  "text_source": "source_pdf",
+  "notes": "Batch set (2 easy, 2 medium, 1 hard per subject). Difficulty set by Claude Code when picking; answer from the answer printed in the official paper PDF (jeeadv.ac.in/past_qps/2026_1_English.pdf)."
+}

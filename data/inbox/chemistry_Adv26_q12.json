@@ -1,0 +1,19 @@
+{
+  "id": "chemistry_Adv26_q12",
+  "paper": "JEE Advanced 2026 Paper 1",
+  "question_number": 12,
+  "subject": "chemistry",
+  "exam": "advanced",
+  "difficulty": "medium",
+  "text": "Treatment of buta-1,3-diyne with NaNH₂ (2 equivalents), followed by reaction with excess of trans-CH₃-CH=CH-CH₂-Br gives X as the major product. The maximum number of carbon atoms that are collinear (in a straight line) in X is ____.",
+  "answer": {
+    "value": 6
+  },
+  "figure": {
+    "present": false,
+    "path": null,
+    "description": null
+  },
+  "text_source": "source_pdf",
+  "notes": "Batch set (2 easy, 2 medium, 1 hard per subject). Difficulty set by Claude Code when picking; answer from the answer printed in the official paper PDF (jeeadv.ac.in/past_qps/2026_1_English.pdf)."
+}

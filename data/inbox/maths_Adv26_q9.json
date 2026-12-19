@@ -1,0 +1,19 @@
+{
+  "id": "maths_Adv26_q9",
+  "paper": "JEE Advanced 2026 Paper 1",
+  "question_number": 9,
+  "subject": "maths",
+  "exam": "advanced",
+  "difficulty": "hard",
+  "text": "Let S = {1, 2, 3, ..., 10}. Consider the set\nX = {R : R is an equivalence relation on the set S such that R has exactly 42 elements}.\nThen the number of elements in X is ____.",
+  "answer": {
+    "value": 2520
+  },
+  "figure": {
+    "present": false,
+    "path": null,
+    "description": null
+  },
+  "text_source": "source_pdf",
+  "notes": "Batch set (2 easy, 2 medium, 1 hard per subject). Difficulty set by Claude Code when picking; answer from the answer printed in the official paper PDF (jeeadv.ac.in/past_qps/2026_1_English.pdf)."
+}
