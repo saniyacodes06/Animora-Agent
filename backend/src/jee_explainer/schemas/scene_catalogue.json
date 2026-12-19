@@ -168,7 +168,7 @@
           "correct": {"type": "string", "minLength": 1}
         }
       },
-      "text_limits": {"title": [36, 1], "options[].text": [44, 1]}
+      "text_limits": {"title": [36, 1], "options[].text": [56, 2]}
     },
     "geometry": {
       "class": "GeometryScene",

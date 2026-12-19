@@ -718,6 +718,24 @@ class GridTable(Template):
         self.play(FadeIn(self.place(table)), run_time=self.anim(1.0))
 
 
+def option_rows(options: list[dict[str, str]]) -> VGroup:
+    """One row per option. Short options are single lines; if any is a long sentence, all go smaller and wrap,
+    with the second line starting under the text, not under the label."""
+    if all(len(o["text"]) <= 44 for o in options):
+        rows = VGroup(*[txt(f"({o['label']})  {o['text']}", 40) for o in options])
+    else:
+        cpl = TEMPLATES["answer_reveal"]["text_limits"]["options[].text"][0]
+        rows = VGroup()
+        for o in options:
+            # an interval such as (0, 1) stays on one line: non-breaking spaces inside short brackets
+            text = re.sub(r"\([^()]{1,12}\)", lambda m: m[0].replace(" ", "\u00a0"), o["text"])
+            lines = VGroup(*[txt(line, 32) for line in wrap_lines(text, cpl)])
+            lines.arrange(DOWN, aligned_edge=LEFT, buff=0.15)
+            tag = txt(f"({o['label']})", 32).next_to(lines[0], LEFT, buff=0.3)
+            rows.add(VGroup(tag, lines))
+    return rows.arrange(DOWN, aligned_edge=LEFT, buff=0.45)
+
+
 class AnswerReveal(Template):
     default_title = "Answer"
 
@@ -736,8 +754,7 @@ class AnswerReveal(Template):
             self.play(Create(SurroundingRectangle(answer, color=ROLE["result"], buff=0.3, corner_radius=0.1)),
                       run_time=self.anim(0.6))
             return
-        rows = VGroup(*[txt(f"({o['label']})  {o['text']}", 40) for o in p["options"]])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.45)
+        rows = option_rows(p["options"])
         self.place(rows)
         reading = self.beat_starts[1] if len(self.beat_starts) > 1 else self.seconds * 0.4
         fallback = [i * reading * 0.8 / len(rows) for i in range(len(rows))]

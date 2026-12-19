@@ -118,3 +118,12 @@ def test_geometry_fits_where_motions_end():
              {"kind": "move", "targets": ["c"], "by": [10, 0]}]
     k, (cx, _) = geometry_layout(items, w=12, h=6)
     assert cx == 3 and k == 1  # x from -3 (start) to 9 (after the move): 12 wide into 12
+
+
+def test_long_option_text_may_wrap_to_two_lines():
+    def reveal(text):
+        return {"id": "s01", "template": "answer_reveal",
+                "params": {"options": [{"label": "D", "text": text}], "correct": "D"}}
+    assert not check_scene(reveal("The function f has NEITHER a point of local maximum NOR a point of local minimum "
+                                  "in the interval (0, ∞)"))
+    assert any("text too long" in i.problem for i in check_scene(reveal("word " * 40)))
