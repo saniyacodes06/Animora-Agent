@@ -86,6 +86,18 @@ class Store:
         return (self.folder / f"{key}.json").is_file()
 
 
+def record_from_live(model: str, result: LLMResult | None, error: str | None = None) -> dict[str, Any]:
+    """A live (OpenRouter) answer -> the same store record a batch answer makes; cost is OpenRouter's own figure."""
+    if result is None:
+        return {"model": model, "error": error or "no answer", "cost_usd": 0.0}
+    record = {"model": model, "raw": result.raw, "cost_usd": result.cost_usd, "live": True,
+              "usage": {"input_tokens": result.tokens_in, "output_tokens": result.tokens_out,
+                        "cache_read_input_tokens": result.cached_tokens}}
+    if error:
+        record["error"] = error
+    return record
+
+
 def record_from_result(line: dict[str, Any], model: str, config: BatchConfig) -> dict[str, Any]:
     """One results-file line -> what the store keeps. Errored, canceled and expired requests are not billed."""
     result = line.get("result") or {}
@@ -124,7 +136,9 @@ class ReplayClient:
         if hit is None:
             self.pending[key] = {"model": model, "stage": self.stage or _stage_of(prompt),
                                  "params": self.config.params(model, prompt, system, max_tokens, temperature,
-                                                              reasoning, images)}
+                                                              reasoning, images),
+                                 "args": {"prompt": prompt, "system": system, "max_tokens": max_tokens,
+                                          "temperature": temperature, "reasoning": reasoning, "images": images}}
             raise Waiting("waiting for the next batch")
         usage = hit.get("usage") or {}
         result = LLMResult({}, hit.get("raw", ""), sha256_text(system, prompt), int(usage.get("input_tokens", 0)),

@@ -12,24 +12,28 @@ from jee_explainer.llm.fake import fake_plan_for, fake_script_for
 from jee_explainer.runs import Project
 
 
-def fake_anthropic(answer: dict, sent: list):
-    """Answers each batch request by its TASK line, like the real model would (shape only)."""
+def reply_to(text: str, answer: dict) -> dict:
+    """What the model would answer to a prompt, by its TASK line (shape only)."""
     phy = load(GOOD / "test_phy_1.json")
+    task = text.split("\n", 1)[0]
+    if task.startswith("TASK: TAG"):
+        return {"topics": ["Laws of Motion", "Newton's second law"], "difficulty": "medium"}
+    if task.startswith("TASK: SOLVE"):
+        return {"steps": phy["steps"], "formulas": ["F = ma"], "answer": answer}
+    if task.startswith("TASK: WRITE_SCRIPT"):
+        return fake_script_for(phy, 750)  # 300 s at 2.5 words a second
+    if task.startswith("TASK: PLAN_SCENES"):
+        beats = json.loads(re.search(r"<beats>\n(.*?)\n</beats>", text, re.S).group(1))
+        return fake_plan_for(beats)
+    raise AssertionError(f"unexpected request {task}")
+
+
+def fake_anthropic(answer: dict, sent: list):
+    """A fake Batches API that answers every request with reply_to."""
     batches: dict[str, list] = {}
 
     def reply(params: dict) -> dict:
-        text = params["messages"][0]["content"][-1]["text"]
-        task = text.split("\n", 1)[0]
-        if task.startswith("TASK: TAG"):
-            return {"topics": ["Laws of Motion", "Newton's second law"], "difficulty": "medium"}
-        if task.startswith("TASK: SOLVE"):
-            return {"steps": phy["steps"], "formulas": ["F = ma"], "answer": answer}
-        if task.startswith("TASK: WRITE_SCRIPT"):
-            return fake_script_for(phy, 750)  # 300 s at 2.5 words a second
-        if task.startswith("TASK: PLAN_SCENES"):
-            beats = json.loads(re.search(r"<beats>\n(.*?)\n</beats>", text, re.S).group(1))
-            return fake_plan_for(beats)
-        raise AssertionError(f"unexpected request {task}")
+        return reply_to(params["messages"][0]["content"][-1]["text"], answer)
 
     def handler(request: httpx.Request) -> httpx.Response:
         assert request.headers["x-api-key"] == "test-key"
@@ -105,3 +109,34 @@ def test_batch_stops_on_wrong_answer_and_when_locked(inbox_project):
     assert row["status"] == "needs_review" and "official key" in row["issues"][0]
     assert [len(b) for b in sent] == [2, 1]  # the solver got one fresh try, then it stopped
     assert not (inbox_project.data_dir / "new_phy.json").exists()
+
+
+def test_batch_live_mode_uses_openrouter_and_stops_at_the_budget(inbox_project, monkeypatch):
+    from jee_explainer.batch.runner import run_job
+    from jee_explainer.llm.base import LLMResult
+
+    class FakeRouter:
+        def __init__(self):
+            self.calls = []
+
+        def complete_json(self, model, prompt, schema, *, temperature, max_tokens, reasoning=None, system="",
+                          images=None):
+            self.calls.append(prompt.split("\n", 1)[0])
+            raw = json.dumps(reply_to(prompt, {"label": "B"}))
+            return LLMResult(json.loads(raw), raw, "h", 1000, 2000, 0.01)
+
+    unlock(inbox_project)
+    monkeypatch.setenv("OPENROUTER_API_KEY", "test-key")
+    router = FakeRouter()
+    result = run_job(inbox_project, ["new_phy"], job="live1", live=True, live_client=router, say=lambda s: None)
+    assert result["rows"][0]["status"] == "ok" and len(router.calls) == 4  # tag, solve, script, plan
+    assert abs(result["total_inr"] - usd_to_inr_4(0.04)) < 0.01  # OpenRouter's own cost is kept
+
+    capped = run_job(inbox_project, ["new_phy"], job="live2", live=True, live_client=FakeRouter(), max_usd=0.0001,
+                     say=lambda s: None)
+    assert capped["sent"] is False and "budget" in capped["reason"]
+
+
+def usd_to_inr_4(usd: float) -> float:
+    from jee_explainer.llm.cost import usd_to_inr
+    return usd_to_inr(usd, 95)

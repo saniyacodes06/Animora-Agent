@@ -18,6 +18,7 @@ import os
 import shutil
 import time
 from collections.abc import Callable
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 from dataclasses import replace
 from datetime import datetime
@@ -27,11 +28,14 @@ from typing import Any
 import httpx
 
 from .. import load_env
+from ..llm.base import LLMError
 from ..llm.cost import usd_to_inr
+from ..llm.openrouter import OpenRouterClient
+from ..route import price_table
 from ..runs import Project, create_run, execute_run, execute_scene_plan, write_json
 from .batch_api import BatchAPI
 from .intake import intake
-from .replay import BatchConfig, ReplayClient, Store, record_from_result
+from .replay import BatchConfig, ReplayClient, Store, record_from_live, record_from_result
 
 log = logging.getLogger(__name__)
 
@@ -128,7 +132,11 @@ def estimate(pending: dict[str, dict[str, Any]], config: BatchConfig) -> tuple[f
 
 def run_job(project: Project, ids: list[str], *, job: str | None = None, attempts: int | None = None,
             dry_run: bool = False, transport: httpx.BaseTransport | None = None,
-            sleep: Callable[[float], None] = time.sleep, say: Callable[[str], None] = print) -> dict[str, Any]:
+            sleep: Callable[[float], None] = time.sleep, say: Callable[[str], None] = print,
+            live: bool = False, max_usd: float | None = None, workers: int = 4,
+            live_client: Any = None) -> dict[str, Any]:
+    """live: each round's calls go to OpenRouter at once (full price, minutes) instead of one Anthropic batch.
+    max_usd: stop before a round that would take the job's spend past it (live only; spend is OpenRouter's)."""
     config = BatchConfig.load(project.root)
     attempts = attempts or int(config.raw.get("attempts", 2))
     job_dir = project.runs_dir / "_batch" / (job or datetime.now().strftime("%Y%m%dT%H%M%S"))
@@ -145,16 +153,28 @@ def run_job(project: Project, ids: list[str], *, job: str | None = None, attempt
         if not pending:
             break
         stages = estimate(pending, config)
+        if live:  # the estimate is at batch prices
+            stages = (stages[0] / config.raw.get("batch_discount", 0.5), stages[1])
         say(f"round {n}: {len(pending)} request(s) {stages[1]}, about Rs {usd_to_inr(stages[0], _rate(project)):.2f}")
         lines = [{"custom_id": k, "params": v["params"]} for k, v in pending.items()]
         job_dir.mkdir(parents=True, exist_ok=True)
         (job_dir / f"round_{n:02d}.jsonl").write_text(
             "".join(json.dumps(line, ensure_ascii=False) + "\n" for line in lines), encoding="utf-8")
-        why = _why_not_send(project, dry_run)
+        why = _why_not_send(project, dry_run, live)
+        spent = sum(json.loads(f.read_text(encoding="utf-8")).get("cost_usd", 0.0)
+                    for f in (job_dir / "answers").glob("*.json"))
+        if not why and live and max_usd is not None and spent + stages[0] > max_usd:
+            why = f"budget: spent ${spent:.3f}, this round about ${stages[0]:.3f}, limit ${max_usd:.2f}"
         if why:
             say(f"not sent: {why}. The requests are in {job_dir / f'round_{n:02d}.jsonl'}")
             return {"job": job_dir.name, "sent": False, "reason": why, "round": n, "pending": len(pending),
                     "estimate_usd": stages[0]}
+        if live:
+            if not _run_live(project, pending, store, live_client, workers, say, n, sleep):
+                why = "no live call got an answer this round (see the errors above)"
+                say(f"stopped: {why}")
+                return {"job": job_dir.name, "sent": False, "reason": why, "round": n, "pending": len(pending)}
+            continue
         api = api or BatchAPI(api_conf["url"], api_conf["version"], transport=transport)
         batch_id = _send_or_resume(api, job_dir, lines)
         say(f"round {n}: batch {batch_id} sent, waiting (usually under an hour)")
@@ -163,7 +183,47 @@ def run_job(project: Project, ids: list[str], *, job: str | None = None, attempt
             key = line.get("custom_id")
             if key in pending:
                 store.put(key, record_from_result(line, pending[key]["model"], config))
-    return finish(project, job_dir, states, say)
+    return finish(project, job_dir, states, say, "OpenRouter, live" if live else "batch prices")
+
+
+def _run_live(project: Project, pending: dict[str, dict[str, Any]], store: Store, client: Any, workers: int,
+              say: Callable[[str], None], n: int, sleep: Callable[[float], None] = time.sleep) -> int:
+    """Send the pending calls to OpenRouter, `workers` at a time. A billed answer (or billed failure) goes to the
+    store. A call that got no answer at all (HTTP error, nothing billed) is not stored, so it goes out again next
+    round instead of counting as a failed try. Returns how many calls got an answer."""
+    if client is None:
+        settings = project.settings()
+        client = OpenRouterClient(price_table(project.models_file), timeout=600, retries=settings.retries,
+                                  response_format=settings.response_format)
+
+    def call(item: tuple[str, dict[str, Any]]) -> tuple[str, dict[str, Any]]:
+        key, p = item
+        a = p["args"]
+        for wait in (30, 60, 120, 0):
+            try:
+                result = client.complete_json(p["model"], a["prompt"], {}, temperature=a["temperature"],
+                                              max_tokens=a["max_tokens"], reasoning=a["reasoning"],
+                                              system=a["system"], images=a["images"] or None)
+                return key, record_from_live(p["model"], result)
+            except LLMError as e:
+                if e.result is not None:  # billed but unusable: stored, the stage fails and retries fresh
+                    return key, record_from_live(p["model"], e.result, str(e))
+                # OpenRouter holds back credit for every call in flight (HTTP 402 in_flight_budget); wait for it
+                if "in_flight" not in str(e) or not wait:
+                    say(f"round {n}: {p['stage']} got no answer: {str(e)[:160]}")
+                    return key, None
+                sleep(wait)
+        return key, None
+
+    t0 = time.monotonic()
+    answered = 0
+    with ThreadPoolExecutor(max(1, workers)) as ex:
+        for key, record in ex.map(call, pending.items()):
+            if record is not None:
+                store.put(key, record)
+                answered += 1
+    say(f"round {n}: {answered} of {len(pending)} live call(s) answered in {time.monotonic() - t0:.0f} s")
+    return answered
 
 
 def _rate(project: Project) -> float:
@@ -171,14 +231,15 @@ def _rate(project: Project) -> float:
     return float(read_models(project.models_file)["rate_inr_per_usd"])
 
 
-def _why_not_send(project: Project, dry_run: bool) -> str | None:
+def _why_not_send(project: Project, dry_run: bool, live: bool = False) -> str | None:
     if dry_run:
         return "dry run"
     if project.settings().locked:
         return "LLM calls are locked (config/pipeline.yaml llm.locked: true)"
     load_env(project.root)
-    if not os.environ.get("ANTHROPIC_API_KEY"):
-        return "ANTHROPIC_API_KEY is not set (add it to backend/.env)"
+    key = "OPENROUTER_API_KEY" if live else "ANTHROPIC_API_KEY"
+    if not os.environ.get(key):
+        return f"{key} is not set (add it to backend/.env)"
     return None
 
 
@@ -196,7 +257,28 @@ def _send_or_resume(api: BatchAPI, job_dir: Path, lines: list[dict[str, Any]]) -
     return batch_id
 
 
-def finish(project: Project, job_dir: Path, states: list[dict[str, Any]], say: Callable[[str], None]) -> dict[str, Any]:
+def sync_set(project: Project) -> None:
+    """data/questions/final.json is what the pipeline loads. Rebuild its records from the per-question files (the
+    ones the batch pipeline and hand edits write) and its config lists from the routing, so `make` finds new
+    questions and `validate` stays consistent."""
+    final = project.data_dir / "final.json"
+    if not final.is_file():
+        return  # no set file: the loader reads the per-question files directly
+    data = json.loads(final.read_text(encoding="utf-8"))
+    records = [json.loads(f.read_text(encoding="utf-8")) for f in sorted(project.data_dir.glob("*.json"))
+               if f.name != "final.json"]
+    configs: dict[str, list[str]] = {}
+    for r in records:
+        configs.setdefault(project.route(r).config_name, []).append(r["id"])
+    count = lambda key: {v: sum(r[key] == v for r in records) for v in sorted({r[key] for r in records})}  # noqa: E731
+    data["questions"] = records
+    data["set"] = {**data.get("set", {}), "configs": configs,
+                   "counts": {"total": len(records), "by_exam": count("exam"), "by_subject": count("subject")}}
+    write_json(final, data)
+
+
+def finish(project: Project, job_dir: Path, states: list[dict[str, Any]], say: Callable[[str], None],
+           priced: str = "batch prices") -> dict[str, Any]:
     """Write new question records, move finished runs to runs/<id>/, write report.md."""
     rate = _rate(project)
     rows = []
@@ -216,13 +298,15 @@ def finish(project: Project, job_dir: Path, states: list[dict[str, Any]], say: C
         rows.append({"id": s["id"], "status": s["status"], "step": s.get("step"), "config": s.get("config", ""),
                      "run": run, "calls": s["calls"], "cost_inr": usd_to_inr(s["cost_usd"], rate),
                      "issues": s.get("issues", [])})
+    if any(s.get("record_changed") for s in states):
+        sync_set(project)
     shutil.rmtree(job_dir / "scratch", ignore_errors=True)
     total = sum(r["cost_inr"] for r in rows)
     lines = [f"# Batch job {job_dir.name}", "", "| question | status | stopped at | config | run | calls | cost Rs |",
              "|---|---|---|---|---|---|---|"]
     lines += [f"| {r['id']} | {r['status']} | {r['step']} | {r['config']} | {r['run']} | {r['calls']} | "
               f"{r['cost_inr']:.2f} |" for r in rows]
-    lines += ["", f"Total: Rs {total:.2f} (batch prices). Render with: python -m jee_explainer.cli make "
+    lines += ["", f"Total: Rs {total:.2f} ({priced}). Render with: python -m jee_explainer.cli make "
               + " ".join(r["id"] for r in rows if r["status"] == "ok"), ""]
     lines += [f"- {r['id']}: {i}" for r in rows for i in r["issues"]]
     job_dir.mkdir(parents=True, exist_ok=True)

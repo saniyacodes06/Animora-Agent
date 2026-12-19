@@ -92,12 +92,16 @@ def main(argv: list[str] | None = None) -> int:
     p_make.add_argument("--workers", type=int, default=6, help="questions scripted and planned at once")
     p_make.add_argument("--quality", choices=["l", "m", "h", "k"], help="manim quality (default: pipeline.yaml)")
     p_make.add_argument("--voice", choices=["kokoro", "chirp", "gemini"], help="tts engine (default: pipeline.yaml)")
-    p_batch = sub.add_parser("batch", help="batch pipeline: raw question(s) to tagged, solved, scripted and planned runs "
-                                           "via Anthropic's Batches API (half price)")
+    p_batch = sub.add_parser("batch", help="batch pipeline: raw question(s) to tagged, solved, scripted and "
+                                           "planned runs via Anthropic's Batches API (half price), or --live")
     p_batch.add_argument("ids", nargs="*", help="ids in data/inbox/ (new) or data/questions/ (script + plan only)")
     p_batch.add_argument("--all", action="store_true", help="every question in data/inbox/")
     p_batch.add_argument("--job", help="job name; give an old one to resume it (default: a new timestamp)")
     p_batch.add_argument("--attempts", type=int, help="tries per step (default: config/batch.yaml)")
+    p_batch.add_argument("--live", action="store_true",
+                         help="send each round to OpenRouter at once (full price, minutes) instead of a batch")
+    p_batch.add_argument("--max-usd", type=float, help="live: stop before a round that would pass this spend")
+    p_batch.add_argument("--workers", type=int, default=4, help="live: calls at once")
     p_batch.add_argument("--dry-run", action="store_true", 
                          help="write round 1's requests and the estimate; send nothing")
     p_pilot.add_argument("ids", nargs="*", default=["maths_Adv1", "physics_Adv7"])
@@ -124,7 +128,8 @@ def main(argv: list[str] | None = None) -> int:
         if not ids:
             print("no questions: give ids, or --all with files in data/inbox/", file=sys.stderr)
             return 1
-        result = run_job(project, ids, job=args.job, attempts=args.attempts, dry_run=args.dry_run)
+        result = run_job(project, ids, job=args.job, attempts=args.attempts, dry_run=args.dry_run, live=args.live,
+                         max_usd=args.max_usd, workers=args.workers)
         return 0 if not result["sent"] or all(r["status"] == "ok" for r in result["rows"]) else 1
 
     try:

@@ -2,9 +2,12 @@
 
 from __future__ import annotations
 
+import base64
 import logging
+import mimetypes
 import os
 import time
+from pathlib import Path
 from typing import Any
 
 import httpx
@@ -36,9 +39,16 @@ class OpenRouterClient:
 
     def complete_json(
         self, model: str, prompt: str, schema: dict[str, Any], *, temperature: float, max_tokens: int,
-        reasoning: dict[str, Any] | None = None, system: str = "",
+        reasoning: dict[str, Any] | None = None, system: str = "", images: list[Path] | None = None,
     ) -> LLMResult:
-        messages: list[dict[str, Any]] = [{"role": "user", "content": prompt}]
+        content: Any = prompt
+        if images:  # pictures first, then the text (OpenAI-style parts, which OpenRouter passes to Claude)
+            def url(p: Path) -> str:
+                kind = mimetypes.guess_type(p.name)[0] or "image/png"
+                return f"data:{kind};base64,{base64.b64encode(p.read_bytes()).decode()}"
+            content = [{"type": "image_url", "image_url": {"url": url(p)}} for p in images]
+            content.append({"type": "text", "text": prompt})
+        messages: list[dict[str, Any]] = [{"role": "user", "content": content}]
         if system:  # static rules first, marked for Anthropic's prompt cache (OpenRouter passes cache_control on)
             messages.insert(0, {"role": "system", "content": [
                 {"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}]})

@@ -39,6 +39,8 @@ def no_network(monkeypatch):
 def project(tmp_path) -> Project:
     """A throwaway repo root: real config files, fixture questions, empty runs/."""
     shutil.copytree(ROOT / "config", tmp_path / "config")
+    cfg = tmp_path / "config" / "pipeline.yaml"  # tests start locked whatever the real config says; unlock() opens
+    cfg.write_text(cfg.read_text(encoding="utf-8").replace("locked: false", "locked: true"), encoding="utf-8")
     return Project.at(tmp_path, GOOD)
 
 
