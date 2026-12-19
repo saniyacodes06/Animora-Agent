@@ -7,6 +7,7 @@
     python -m jee_explainer.cli plan <id>|--all [--run RUN_ID] [--fake]     (Phase 2: scene plan + G2)
     python -m jee_explainer.cli render <id>|--all [--run RUN_ID] [--fake]   (Phase 2: Manim, silent scenes)
     python -m jee_explainer.cli batch <id>... | --all [--job NAME] [--dry-run]  (batch pipeline, docs/batch_pipeline.md)
+    python -m jee_explainer.cli serve [--demo]          (API behind the quiz site's Generate video button)
 
 plan and render work on the newest run of the question whose script passed G1 (or --run).
 """
@@ -27,7 +28,15 @@ from . import ROOT, log_to_file
 from .llm.base import LLMError
 from .load import QuestionValidationError, check_set
 from .pilot import pilot_run, write_pilot
-from .runs import Project, archive, plan_question, prepare_question, render_question, run_question, summary_table
+from .runs import (
+    Project,
+    plan_question,
+    prepare_question,
+    render_and_archive,
+    render_question,
+    run_question,
+    summary_table,
+)
 
 
 def _table(rows: list[list[str]]) -> str:
@@ -104,6 +113,10 @@ def main(argv: list[str] | None = None) -> int:
     p_batch.add_argument("--workers", type=int, default=4, help="live: calls at once")
     p_batch.add_argument("--dry-run", action="store_true", 
                          help="write round 1's requests and the estimate; send nothing")
+    p_serve = sub.add_parser("serve", help="API for the quiz site (web/): the Generate video button")
+    p_serve.add_argument("--port", type=int, default=8000)
+    p_serve.add_argument("--demo", action="store_true",
+                         help="fake LLM answers and a short draft video: the whole flow, no network, no cost")
     p_pilot.add_argument("ids", nargs="*", default=["maths_Adv1", "physics_Adv7"])
     p_pilot.add_argument("--prompts", nargs="+", default=["v2", "v3"], help="prompt sets to compare")
     p_pilot.add_argument("--repeat", type=int, default=3, help="runs per question per prompt set")
@@ -122,6 +135,12 @@ def main(argv: list[str] | None = None) -> int:
         project = replace(project, render_quality=args.quality)
     if getattr(args, "fresh", False):
         project = replace(project, llm_cache=False)
+    if args.cmd == "serve":
+        import uvicorn
+
+        from .api import create_app
+        uvicorn.run(create_app(args.root, args.data, demo=args.demo), host="127.0.0.1", port=args.port)
+        return 0
     if args.cmd == "batch":  # before loading data/questions: new questions are not there yet
         from .batch.runner import inbox_ids, run_job
         ids = inbox_ids(project) if args.all else args.ids
@@ -251,14 +270,13 @@ def _make(project: Project, by_id: dict, ids: list[str], attempts: int, workers:
     for qid, run_dir in ready.items():
         fake = bool((json.loads((run_dir / "run_summary.json").read_text(encoding="utf-8"))).get("fake"))
         try:
-            s = render_question(project, by_id[qid], run_id=run_dir.name, fake=fake)
+            out, s = render_and_archive(project, by_id[qid], run_dir.name, fake=fake)
         except Exception as e:  # noqa: BLE001 - one bad question must not stop the others
             report[qid] = f"render failed: {type(e).__name__}: {e}"
             continue
-        if s["status"] != "ok" or not (run_dir / "renders" / "preview.mp4").is_file():
+        if out is None:
             report[qid] = f"render {s['status']}: " + "; ".join(i["problem"].splitlines()[0][:120] for i in s["issues"])
             continue
-        out = archive(project, run_dir, s)
         layout = [i for i in s["issues"] if i["problem"].startswith("layout")]
         report[qid] = f"ok -> outputs/{out.relative_to(project.root / 'outputs').as_posix()}" + \
             (f" ({len(layout)} layout note(s))" if layout else "")

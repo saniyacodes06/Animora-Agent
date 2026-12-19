@@ -7,9 +7,9 @@ import threading
 from pathlib import Path
 from typing import Any
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, Header, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, PlainTextResponse
 from pydantic import BaseModel
 
 from . import ROOT, load_env, log_to_file
@@ -28,6 +28,7 @@ from .runs import (
     read_run,
     write_json,
 )
+from .webjobs import JobError, VideoJobs
 
 log = logging.getLogger(__name__)
 
@@ -37,8 +38,9 @@ class RunRequest(BaseModel):
     fake: bool = False
 
 
-def create_app(root: Path = ROOT, data_dir: Path | None = None) -> FastAPI:
+def create_app(root: Path = ROOT, data_dir: Path | None = None, demo: bool = False) -> FastAPI:
     project = Project.at(root, data_dir)
+    videos = VideoJobs(project, demo)
     log_to_file(root)
     app = FastAPI(title="JEE explainer, Phase 1")
     app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173"],
@@ -171,6 +173,34 @@ def create_app(root: Path = ROOT, data_dir: Path | None = None) -> FastAPI:
         if detail is None:
             raise HTTPException(404, f"unknown run {question_id}/{run_id}")
         return detail
+
+    # ---- the quiz site: question -> solve -> script -> scene plan -> video, started by a button ----
+
+    def video_call(fn: Any, question_id: str) -> Any:
+        try:
+            return fn(question_id)
+        except JobError as e:
+            raise HTTPException(e.code, str(e)) from e
+
+    @app.get("/api/videos/{question_id}")
+    def video_status(question_id: str) -> dict[str, Any]:
+        return video_call(videos.status, question_id)
+
+    @app.post("/api/videos/{question_id}")
+    def video_start(question_id: str, x_requested_with: str | None = Header(None)) -> dict[str, Any]:
+        # This spends money. A custom header makes the browser ask first (CORS preflight), so another site open in
+        # the same browser cannot press the button.
+        if x_requested_with != "jee-paper":
+            raise HTTPException(403, "missing X-Requested-With header")
+        return video_call(videos.start, question_id)
+
+    @app.get("/api/videos/{question_id}/video.mp4")
+    def video_file(question_id: str) -> FileResponse:
+        return FileResponse(video_call(videos.folder, question_id) / "video.mp4", media_type="video/mp4")
+
+    @app.get("/api/videos/{question_id}/captions.vtt")
+    def video_captions(question_id: str) -> PlainTextResponse:
+        return PlainTextResponse(video_call(videos.captions, question_id), media_type="text/vtt")
 
     return app
 

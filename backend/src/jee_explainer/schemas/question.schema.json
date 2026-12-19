@@ -8,6 +8,7 @@
   "properties": {
     "id": {"type": "string", "pattern": "^[A-Za-z0-9_-]+$"},
     "paper": {"type": "string"},
+    "set": {"type": "string", "description": "new-learning: the quiz site lists it on that page"},
     "question_number": {"type": "integer"},
     "subject": {"enum": ["maths", "physics", "chemistry"]},
     "exam": {"enum": ["main", "advanced"]},

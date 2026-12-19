@@ -714,6 +714,21 @@ def prepare_question(project: Project, question: Question, attempts: int = 3) ->
     return None, f"scene plan failed G2 after {tries} tries: {_first_issue(summary)}"
 
 
+def render_and_archive(project: Project, question: Question, run_id: str,
+                       fake: bool = False) -> tuple[Path | None, dict[str, Any]]:
+    """Render a planned run and copy the video to outputs/. (None, summary) if there is no video. Scenes that are
+    fine but could not be joined (ffmpeg timed out on a busy machine) get one more go: they come from the cache."""
+    preview = project.runs_dir / question["id"] / run_id / "renders" / "preview.mp4"
+    summary: dict[str, Any] = {}
+    for _ in range(2):
+        summary = render_question(project, question, run_id=run_id, fake=fake)
+        if summary["status"] != "ok":
+            return None, summary
+        if preview.is_file():
+            return archive(project, preview.parents[1], summary), summary
+    return None, summary
+
+
 def _first_issue(summary: dict[str, Any]) -> str:
     issues = summary.get("issues") or [{}]
     return str(issues[0].get("problem", "unknown")).splitlines()[0][:200]

@@ -134,9 +134,11 @@ def run_job(project: Project, ids: list[str], *, job: str | None = None, attempt
             dry_run: bool = False, transport: httpx.BaseTransport | None = None,
             sleep: Callable[[float], None] = time.sleep, say: Callable[[str], None] = print,
             live: bool = False, max_usd: float | None = None, workers: int = 4,
-            live_client: Any = None) -> dict[str, Any]:
+            live_client: Any = None, on_stage: Callable[[list[str]], None] | None = None) -> dict[str, Any]:
     """live: each round's calls go to OpenRouter at once (full price, minutes) instead of one Anthropic batch.
-    max_usd: stop before a round that would take the job's spend past it (live only; spend is OpenRouter's)."""
+    max_usd: stop before a round that would take the job's spend past it (live only; spend is OpenRouter's).
+    live_client: answers instead of OpenRouter (tests, the site's demo mode), so the lock and key do not matter.
+    on_stage: told which steps each round is about to run."""
     config = BatchConfig.load(project.root)
     attempts = attempts or int(config.raw.get("attempts", 2))
     job_dir = project.runs_dir / "_batch" / (job or datetime.now().strftime("%Y%m%dT%H%M%S"))
@@ -160,7 +162,7 @@ def run_job(project: Project, ids: list[str], *, job: str | None = None, attempt
         job_dir.mkdir(parents=True, exist_ok=True)
         (job_dir / f"round_{n:02d}.jsonl").write_text(
             "".join(json.dumps(line, ensure_ascii=False) + "\n" for line in lines), encoding="utf-8")
-        why = _why_not_send(project, dry_run, live)
+        why = _why_not_send(project, dry_run, live) if dry_run or live_client is None else None
         spent = sum(json.loads(f.read_text(encoding="utf-8")).get("cost_usd", 0.0)
                     for f in (job_dir / "answers").glob("*.json"))
         if not why and live and max_usd is not None and spent + stages[0] > max_usd:
@@ -169,6 +171,8 @@ def run_job(project: Project, ids: list[str], *, job: str | None = None, attempt
             say(f"not sent: {why}. The requests are in {job_dir / f'round_{n:02d}.jsonl'}")
             return {"job": job_dir.name, "sent": False, "reason": why, "round": n, "pending": len(pending),
                     "estimate_usd": stages[0]}
+        if on_stage:
+            on_stage(sorted(stages[1]))
         if live:
             if not _run_live(project, pending, store, live_client, workers, say, n, sleep):
                 why = "no live call got an answer this round (see the errors above)"

@@ -2,16 +2,16 @@ import { useEffect, useMemo, useState } from "react";
 
 type Question = {
   id: string;
+  set?: string;
   paper: string;
   question_number: string;
   topics: string[];
   subject: "physics" | "chemistry" | "maths";
   exam: "main" | "advanced";
-  difficulty: string;
+  difficulty: "easy" | "medium" | "hard";
   text: string;
   options: { label: string; text: string }[];
   answer: { label: string | null; value: number | null; tolerance?: number };
-  steps: string[];
   figure?: string;
   video?: string;
   captions?: string;
@@ -19,9 +19,18 @@ type Question = {
 
 const SUBJECTS = ["all", "physics", "chemistry", "maths"] as const;
 const EXAMS = ["all", "main", "advanced"] as const;
+const LEVELS = ["all", "easy", "medium", "hard"] as const;
+/** Two lists, same pages: what has a video, and the new questions whose video the student generates. */
+const LISTS = {
+  library: { name: "Library", about: "Videos that are ready to watch.", has: (q: Question) => !!q.video },
+  "new-learning": { name: "New learning", about: "Answer first, then generate the video.", has: (q: Question) => q.set === "new-learning" },
+};
+type ListId = keyof typeof LISTS;
+const isList = (s: string): s is ListId => s in LISTS;
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 
-/** Hash routes: #/ , #/paper?subject=&exam= , #/q/<id>?subject=&exam= (the filter rides along for Prev/Next). */
+/** Hash routes: #/ , #/<list> , #/<list>/<question id>, where <list> is library or new-learning. The filters
+ * (?subject=&exam=&difficulty=) ride along for Prev/Next. */
 function useRoute() {
   const read = () => {
     const [path, query = ""] = location.hash.slice(1).split("?");
@@ -45,27 +54,32 @@ export default function App() {
   const [questions, setQuestions] = useState<Question[] | null>(null);
   const [error, setError] = useState("");
   const { path, params } = useRoute();
-  useEffect(() => {
-    fetch("data.json").then((r) => r.json()).then(setQuestions).catch((e) => setError(String(e)));
-  }, []);
+  const load = () => fetch("data.json").then((r) => r.json()).then(setQuestions).catch((e) => setError(String(e)));
+  useEffect(() => { load(); }, []);
 
   const subject = params.get("subject") ?? "all";
   const exam = params.get("exam") ?? "all";
+  const difficulty = params.get("difficulty") ?? "all";
+  const [, first = "", id] = path.split("/");
+  const list: ListId = isList(first) ? first : "library";
+  const all = useMemo(() => (questions ?? []).filter(LISTS[list].has), [questions, list]);
   const shown = useMemo(
-    () => (questions ?? []).filter((q) => (subject === "all" || q.subject === subject) && (exam === "all" || q.exam === exam)),
-    [questions, subject, exam],
+    () => all.filter((q) => (subject === "all" || q.subject === subject) && (exam === "all" || q.exam === exam)
+      && (difficulty === "all" || q.difficulty === difficulty)),
+    [all, subject, exam, difficulty],
   );
 
   let page;
   if (error) page = <p className="note">Could not load the paper: {error}. Run <code>npm run dev</code> in web/.</p>;
   else if (!questions) page = <p className="note">Loading the paper…</p>;
-  else if (path.startsWith("/q/")) {
-    const i = shown.findIndex((q) => q.id === path.slice(3));
-    const q = shown[i] ?? questions.find((x) => x.id === path.slice(3));
-    page = q ? <QuestionPage key={q.id} q={q} prev={shown[i - 1]} next={shown[i + 1]} params={params} />
+  else if (isList(first) && id) {
+    const i = shown.findIndex((q) => q.id === id);
+    const q = shown[i] ?? questions.find((x) => x.id === id);
+    page = q ? <QuestionPage key={`${list}/${q.id}`} q={q} list={list} prev={shown[i - 1]} next={i < 0 ? undefined : shown[i + 1]}
+                             params={params} onMade={load} />
              : <p className="note">No such question.</p>;
-  } else if (path === "/paper") page = <Paper shown={shown} all={questions} subject={subject} exam={exam} params={params} />;
-  else page = <Home count={questions.length} videos={questions.filter((q) => q.video).length} />;
+  } else if (isList(first)) page = <Paper list={list} shown={shown} all={all} subject={subject} exam={exam} difficulty={difficulty} params={params} />;
+  else page = <Home questions={questions} />;
 
   return <main className="app">{page}</main>;
 }
@@ -78,16 +92,23 @@ function Title({ small }: { small?: boolean }) {
   );
 }
 
-function Home({ count, videos }: { count: number; videos: number }) {
+function Home({ questions }: { questions: Question[] }) {
   return (
     <section className="home">
       <Title />
       <div className="card hero">
         <h2>Study the JEE paper</h2>
         <p>Real 2026 questions. Try each one first, then watch how it is solved.</p>
-        <p className="muted">{count} questions · {videos} with video explanations</p>
       </div>
-      <button className="pill big" onClick={() => go("/paper")}>See paper →</button>
+      <div className="doors">
+        {(Object.keys(LISTS) as ListId[]).map((l) => (
+          <button key={l} className="card door" onClick={() => go(`/${l}`)}>
+            <b>{LISTS[l].name} →</b>
+            <span>{LISTS[l].about}</span>
+            <span className="muted small">{questions.filter(LISTS[l].has).length} questions</span>
+          </button>
+        ))}
+      </div>
     </section>
   );
 }
@@ -104,26 +125,44 @@ function Chips<T extends string>({ values, value, onPick }: { values: readonly T
   );
 }
 
-function Paper({ shown, all, subject, exam, params }: {
-  shown: Question[]; all: Question[]; subject: string; exam: string; params: URLSearchParams;
+/** Library | New learning, on every list page. */
+function Tabs({ list }: { list: ListId }) {
+  return (
+    <nav className="tabs">
+      {(Object.keys(LISTS) as ListId[]).map((l) => (
+        <a key={l} href={`#/${l}`} className={l === list ? "tab on" : "tab"} aria-current={l === list ? "page" : undefined}>{LISTS[l].name}</a>
+      ))}
+    </nav>
+  );
+}
+
+function Level({ q }: { q: Question }) {
+  return <span className={`tag level ${q.difficulty}`}>{cap(q.difficulty)}</span>;
+}
+
+function Paper({ list, shown, all, subject, exam, difficulty, params }: {
+  list: ListId; shown: Question[]; all: Question[]; subject: string; exam: string; difficulty: string; params: URLSearchParams;
 }) {
   const set = (k: string, v: string) => {
     const p = new URLSearchParams(params);
     if (v === "all") p.delete(k); else p.set(k, v);
-    go("/paper", p);
+    go(`/${list}`, p);
   };
   return (
     <section>
       <Title small />
+      <Tabs list={list} />
       <div className="filters">
         <Chips values={SUBJECTS} value={subject} onPick={(v) => set("subject", v)} />
         <Chips values={EXAMS} value={exam} onPick={(v) => set("exam", v)} />
+        <Chips values={LEVELS} value={difficulty} onPick={(v) => set("difficulty", v)} />
       </div>
-      <p className="muted count">{shown.length} of {all.length} questions</p>
+      <p className="muted count">{LISTS[list].about} {shown.length} of {all.length} questions.</p>
       <div className="grid">
         {shown.map((q) => (
-          <button key={q.id} className="card tile" onClick={() => go(`/q/${q.id}`, params)}>
+          <button key={q.id} className={`card tile ${q.difficulty}`} onClick={() => go(`/${list}/${q.id}`, params)}>
             <span className="tags">
+              <Level q={q} />
               <span className={`tag ${q.subject}`}>{cap(q.subject)}</span>
               <span className="tag">{q.exam === "main" ? "Main" : "Advanced"}</span>
               {q.video && <span className="tag has-video">▶ video</span>}
@@ -139,10 +178,15 @@ function Paper({ shown, all, subject, exam, params }: {
 
 type Stage = "ask" | "passed" | "right" | "wrong";
 
-function QuestionPage({ q, prev, next, params }: { q: Question; prev?: Question; next?: Question; params: URLSearchParams }) {
+function QuestionPage({ q: saved, list, prev, next, params, onMade }: {
+  q: Question; list: ListId; prev?: Question; next?: Question; params: URLSearchParams; onMade: () => void;
+}) {
   const [stage, setStage] = useState<Stage>("ask");
   const [picked, setPicked] = useState("");
   const [learn, setLearn] = useState(false);
+  const [made, setMade] = useState<Pick<Question, "video" | "captions">>({});  // a video generated on this page
+  const [demo, setDemo] = useState(false);
+  const q = { ...saved, ...made };
   const numeric = q.options.length === 0;
   const done = stage === "passed" || stage === "right" || stage === "wrong";
 
@@ -165,13 +209,13 @@ function QuestionPage({ q, prev, next, params }: { q: Question; prev?: Question;
     return (
       <section className="learn">
         <div className="topbar">
-          <button className="link" onClick={() => setLearn(false)}>← Back to question</button>
+          <button className="pill back" onClick={() => setLearn(false)}>← Back to question</button>
           <Title small />
           <span className="muted small">{cap(q.subject)} · {q.exam === "main" ? "Main" : "Advanced"}</span>
         </div>
         <div className="learn-split">
-          <aside className="card mini">
-            <p className="muted small">{q.paper} · Q{q.question_number}</p>
+          <aside className={`card mini ${q.difficulty}`}>
+            <p className="muted small"><Level q={q} /> {q.paper} · Q{q.question_number}</p>
             <Topics q={q} />
             <p className="qtext">{q.text}</p>
             {q.figure && <img className="figure" src={q.figure} alt="Figure for this question" />}
@@ -193,15 +237,15 @@ function QuestionPage({ q, prev, next, params }: { q: Question; prev?: Question;
   return (
     <section>
       <div className="topbar">
-        <button className="link" onClick={() => go("/paper", params)}>← Paper</button>
+        <button className="pill back" onClick={() => go(`/${list}`, params)}>← {LISTS[list].name}</button>
         <Title small />
         <span className="muted small">{cap(q.subject)} · {q.exam === "main" ? "Main" : "Advanced"}</span>
       </div>
 
       <div className="split">
-        <div className="card question">
-          <p className="muted small">{q.paper} · Q{q.question_number}</p>
-            <Topics q={q} />
+        <div className={`card question ${q.difficulty}`}>
+          <p className="muted small"><Level q={q} /> {q.paper} · Q{q.question_number}</p>
+          <Topics q={q} />
           <p className="qtext">{q.text}</p>
           {q.figure && <img className="figure" src={q.figure} alt="Figure for this question" />}
         </div>
@@ -238,18 +282,18 @@ function QuestionPage({ q, prev, next, params }: { q: Question; prev?: Question;
           {done && (
             <div className={`card result ${stage}`}>
               <h3>
-                {stage === "right" && "Correct! Cross check: is this how you solved it?"}
+                {stage === "right" && "Correct! Cross check your method with the video."}
                 {stage === "wrong" && "Not quite. Let's understand it with the video."}
                 {stage === "passed" && "Let's understand it with the video explanation."}
               </h3>
               {stage !== "right" && <p>Correct answer: <b>{correct}</b></p>}
               {q.video ? (
-                <button className="pill learn-btn" onClick={startLearning}>▶ Learn with video</button>
+                <>
+                  <button className="pill learn-btn" onClick={startLearning}>▶ Learn with video</button>
+                  {demo && <p className="muted small demo-note">Demo video: placeholder text, not the real solution.</p>}
+                </>
               ) : (
-                <div className="steps">
-                  <p className="muted">Video coming soon. The solution in steps:</p>
-                  <ol>{q.steps.map((s, i) => <li key={i}>{s}</li>)}</ol>
-                </div>
+                <Generate id={q.id} onReady={(job) => { setMade({ video: job.video, captions: job.captions }); setDemo(job.demo); if (!job.demo) onMade(); }} />
               )}
             </div>
           )}
@@ -257,10 +301,87 @@ function QuestionPage({ q, prev, next, params }: { q: Question; prev?: Question;
       </div>
 
       <nav className="prevnext">
-        <button className="pill" disabled={!prev} onClick={() => prev && go(`/q/${prev.id}`, params)}>← Prev</button>
-        <button className="pill" disabled={!next} onClick={() => next && go(`/q/${next.id}`, params)}>Next →</button>
+        <button className="pill" disabled={!prev} onClick={() => prev && go(`/${list}/${prev.id}`, params)}>← Prev</button>
+        <button className="pill" disabled={!next} onClick={() => next && go(`/${list}/${next.id}`, params)}>Next →</button>
       </nav>
     </section>
+  );
+}
+
+type Job = {
+  status: "none" | "queued" | "running" | "done" | "failed";
+  stage: string | null;
+  stages: string[];
+  demo: boolean;
+  error: string | null;
+  blocked: string | null;
+  about_inr: number | null;
+  video?: string;
+  captions?: string;
+};
+
+const STAGE_NAMES: Record<string, string> = {
+  solve: "Solving the question", script: "Writing the script", plan: "Planning the scenes", render: "Voice and animation",
+};
+
+/** The Generate video button and its progress. The server (cli serve) runs solve, script, scene plan and render. */
+function Generate({ id, onReady }: { id: string; onReady: (job: Job) => void }) {
+  const [job, setJob] = useState<Job | null>(null);
+  const [offline, setOffline] = useState(false);
+  const [problem, setProblem] = useState("");
+  const [pressed, setPressed] = useState(false);
+  const busy = job?.status === "queued" || job?.status === "running";
+
+  const call = async (method: "GET" | "POST") => {
+    try {
+      const r = await fetch(`/api/videos/${id}`, { method, headers: { "X-Requested-With": "jee-paper" } });
+      const body = await r.json();  // not JSON: nothing behind /api
+      setOffline(false);
+      if (r.ok) { setJob(body); setProblem(""); if (body.status === "done") onReady(body); }
+      else setProblem(body.detail ?? `Error ${r.status}`);
+    } catch { setOffline(true); }
+  };
+  useEffect(() => { call("GET"); }, [id]);
+  useEffect(() => {
+    if (!busy) return;
+    const t = setInterval(() => call("GET"), 2000);
+    return () => clearInterval(t);
+  }, [busy, id]);
+
+  if (offline) {
+    return (
+      <div className="generate">
+        <button className="pill learn-btn" onClick={() => call("GET")}>{busy ? "Reconnect" : "Try again"}</button>
+        <p className="muted small">The video server is not running. Start it in backend/ with <code>python -m jee_explainer.cli serve</code>.</p>
+      </div>
+    );
+  }
+  if (!job) return <p className="muted small" role="status">{problem || "Checking the video server…"}</p>;
+  if (busy) {
+    const at = job.stages.indexOf(job.stage ?? "");
+    return (
+      <div className="generate" role="status">
+        <p><b>{job.status === "queued" ? "Waiting for another video to finish…" : "Making your video. You can stay on this page."}</b></p>
+        <ol className="progress">
+          {job.stages.map((s, i) => (
+            <li key={s} className={i < at ? "done" : i === at ? "now" : ""}>{STAGE_NAMES[s] ?? s}{i < at && " ✓"}</li>
+          ))}
+        </ol>
+      </div>
+    );
+  }
+  const error = problem || job.error;
+  const start = async () => { setPressed(true); await call("POST"); setPressed(false); };
+  return (
+    <div className="generate">
+      {error && <p className="error small" role="alert">{error}</p>}
+      <button className="pill learn-btn" disabled={pressed || !!job.blocked} onClick={start}>
+        ✨ {error ? "Try again" : "Generate video"}
+      </button>
+      <p className="muted small">
+        {job.blocked ?? (job.demo ? "Demo mode: fake AI answers, no cost." : `Takes about 10 minutes${job.about_inr ? ` and about ₹${job.about_inr}` : ""}.`)}
+      </p>
+    </div>
   );
 }
 

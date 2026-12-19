@@ -98,7 +98,9 @@ def check_solve(out: dict[str, Any], raw: dict[str, Any]) -> list[str]:
 def intake(raw: dict[str, Any], client_for: Callable[[str, int], ReplayClient], config: BatchConfig, root: Path,
            attempts: int) -> dict[str, Any]:
     """{"status": waiting | ok | needs_review | ready, "record", "issues", "changed"}. ready: nothing to ask."""
-    steps = [("tag", TAG_SCHEMA, check_tag, not (raw.get("difficulty") and raw.get("topics"))),
+    fig = raw.get("figure") or {}
+    blind = bool(fig.get("present")) and not fig.get("description")  # the script writer only reads text
+    steps = [("tag", TAG_SCHEMA, check_tag, blind or not (raw.get("difficulty") and raw.get("topics"))),
              ("solve", SOLVE_SCHEMA, check_solve, not raw.get("steps"))]
     outputs: dict[str, dict[str, Any]] = {}
     issues: dict[str, list[str]] = {}
@@ -127,7 +129,8 @@ def intake(raw: dict[str, Any], client_for: Callable[[str, int], ReplayClient], 
 
     record = dict(raw)
     if "tag" in outputs:
-        record["topics"] = [t.strip() for t in outputs["tag"]["topics"]]
+        if not record.get("topics"):  # topics given with the question stay as they are
+            record["topics"] = [t.strip() for t in outputs["tag"]["topics"]]
         if not record.get("difficulty"):  # a human's difficulty wins
             record["difficulty"], record["difficulty_source"] = outputs["tag"]["difficulty"], "tagger"
         fig, desc = record.get("figure"), outputs["tag"].get("figure_description")

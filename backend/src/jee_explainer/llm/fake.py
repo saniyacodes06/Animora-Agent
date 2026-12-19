@@ -46,7 +46,7 @@ def fake_script_for(question: dict[str, Any], target_words: int) -> dict[str, An
     for i, step in enumerate(question["steps"], start=1):
         refs = list(question.get("formulas") or []) if i == 1 else []
         beats.append(_beat("step", step, "equation_build", i, refs))
-    closing = f"So the correct option is {answer['label']}." if answer.get("label") else "That is the answer."
+    closing = f"So the correct option is {answer['label']}." if answer.get("label") else "That is the answer to this question."
     beats.append(_beat("answer", closing, "answer_reveal", None, []))
     filler = "we go back over each step and check the reasoning carefully".split()
     words = sum(len(b["narration"].split()) for b in beats)

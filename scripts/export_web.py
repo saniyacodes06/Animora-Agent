@@ -31,13 +31,17 @@ def main() -> None:
     media = PUBLIC / "media"
     media.mkdir(parents=True, exist_ok=True)
     out = []
-    for f in sorted((ROOT / "data" / "questions").glob("*.json")):
+    # data/inbox holds new questions: only the question, answer, difficulty and topics, no solution and no video yet
+    files = {f.stem: f for folder in ("inbox", "questions") for f in (ROOT / "data" / folder).glob("*.json")}
+    for _, f in sorted(files.items()):
         q = json.loads(f.read_text(encoding="utf-8"))
         if "id" not in q:  # final.json is a list file, not a question
             continue
         row = {k: q[k] for k in ("id", "paper", "question_number", "subject", "exam", "difficulty", "text",
-                                 "options", "answer", "steps")}
-        row["topics"] = q.get("topics", [])
+                                 "answer")}
+        row["options"], row["topics"] = q.get("options") or [], q.get("topics") or []
+        if q.get("set"):
+            row["set"] = q["set"]  # "new-learning": listed on that page, video or not
         fig = (q.get("figure") or {}).get("path")
         if fig and (ROOT / fig).is_file():
             copy(ROOT / fig, media / f"{q['id']}{Path(fig).suffix}")
