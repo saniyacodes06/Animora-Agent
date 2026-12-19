@@ -675,11 +675,25 @@ def prepare_question(project: Project, question: Question, attempts: int = 3) ->
     model call (not the cached answer), up to `attempts` in all."""
     qid = question["id"]
     base = project.runs_dir / qid
+    saved_dir = project.root / "data" / "scripts" / qid
+    saved = [_read(saved_dir / n) or None for n in ("script.json", "scene_plan.json")]
+    fake = saved[0] is not None
     for run_dir in sorted(base.glob("*/"), reverse=True) if base.is_dir() else []:
         gates = _read(run_dir / "gates.json")
-        if last_gate(gates, "G1") == [] and last_gate(gates, "G2") == []:
+        if last_gate(gates, "G1") != [] or last_gate(gates, "G2") != []:
+            continue
+        # A saved script is the source of truth: reuse only the run it was saved from, or a run made from it
+        # after its last edit (an old run of a placeholder script also passes the gates). The pipeline rewrites
+        # a few fields of what it is given, so a run made from the files is matched by time, not content.
+        # With nothing saved, reuse a model run, never a fake one.
+        if fake:
+            edited = max(f.stat().st_mtime for f in saved_dir.glob("*.json"))
+            made_from_files = (_read(run_dir / "run_summary.json") or {}).get("fake") and \
+                (run_dir / "input.json").stat().st_mtime >= edited
+            if made_from_files or [final_script(run_dir), final_plan(run_dir)] == [saved[0], saved[1] or final_plan(run_dir)]:
+                return run_dir, "reused"
+        elif not (_read(run_dir / "run_summary.json") or {}).get("fake"):
             return run_dir, "reused"
-    fake = (project.root / "data" / "scripts" / qid / "script.json").is_file()
     if not fake and project.settings().locked:
         return None, "LLM calls are locked and data/scripts has no saved script for this question"
     tries = 1 if fake else attempts  # saved files give the same answer every time

@@ -6,6 +6,11 @@
   "exam": "main",
   "difficulty": "medium",
   "difficulty_source": "human",
+  "topics": [
+    "Conic Sections",
+    "Ellipse",
+    "Eccentricity and latus rectum"
+  ],
   "text": "Let the ellipse x2/a2 + y2/b2 = 1, a < b, pass through (4, 3) and have eccentricity √5/3. Then the length of its latus rectum is:",
   "text_source": "source_pdf",
   "formulas": [],

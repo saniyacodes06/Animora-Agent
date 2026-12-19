@@ -6,6 +6,11 @@
   "exam": "main",
   "difficulty": "medium",
   "difficulty_source": "human",
+  "topics": [
+    "Electrostatics",
+    "Electric dipole",
+    "Electric field on axis and equator"
+  ],
   "text": "Two short electric dipoles A and B, with dipole moments p1 and p2, are placed with their axes mutually perpendicular, as shown in the figure. The resultant electric field at the point x makes an angle of 60° with the line joining O and x. Find p2/p1.",
   "text_source": "source_pdf",
   "formulas": [],

@@ -6,6 +6,12 @@
   "exam": "main",
   "difficulty": "medium",
   "difficulty_source": "human",
+  "topics": [
+    "Solutions",
+    "Depression in freezing point",
+    "van 't Hoff factor",
+    "Ionic equilibrium"
+  ],
   "text": "19.5 g of fluoroacetic acid (molar mass 78 g/mol) is dissolved in 500 g of water at 298 K. The freezing point of water is depressed by 1 °C. Find Ka of fluoroacetic acid. (Kf of water = 1.86 K kg/mol; assume molarity and molality are equal.)",
   "text_source": "source_pdf",
   "formulas": [],

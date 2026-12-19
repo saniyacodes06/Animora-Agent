@@ -6,6 +6,11 @@
   "exam": "main",
   "difficulty": "medium",
   "difficulty_source": "human",
+  "topics": [
+    "Thermochemistry",
+    "Hess's law",
+    "Enthalpy of formation"
+  ],
   "text": "Consider the following data:\n(i) 2Al(s) + 6HCl(aq) → Al2Cl6(aq) + 3H2(g) + 1200 kJ/mol\n(ii) H2(g) + Cl2(g) → 2HCl(g) + 164 kJ/mol\n(iii) HCl(g) + aq → HCl(aq) + 83 kJ/mol\n(iv) Al2Cl6(s) + aq → Al2Cl6(aq) + 663 kJ/mol\nThe enthalpy of formation of anhydrous solid Al2Cl6 is:",
   "text_source": "source_pdf",
   "formulas": [],

@@ -418,8 +418,8 @@ class FreeBody(Template):
             labels.add(lb.move_to(start + d * (1.8 + 0.2 + reach)))
         group = self.place(VGroup(box, arrows, labels))
         self.play(FadeIn(group[0]), run_time=self.anim(0.6))
-        for arrow, label in zip(group[1], group[2], strict=True):
-            self.play(GrowArrow(arrow), FadeIn(label), run_time=self.anim(0.6))
+        for arrow, name in zip(group[1], group[2], strict=True):
+            self.play(GrowArrow(arrow), FadeIn(name), run_time=self.anim(0.6))
 
 
 class GraphLine(Template):

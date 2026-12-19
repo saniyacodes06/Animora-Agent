@@ -6,6 +6,11 @@
   "exam": "advanced",
   "difficulty": "hard",
   "difficulty_source": "human",
+  "topics": [
+    "Rotational Mechanics",
+    "Rolling without slipping",
+    "Energy conservation"
+  ],
   "text": "A solid cylinder of radius R rolls without slipping with centre-of-mass speed v0 = √(gR/3) on a horizontal surface with a vertical edge (see figure). The speed of its centre of mass at the moment it loses contact with the surface due to rotation about the corner is:",
   "text_source": "source_pdf",
   "formulas": [],

@@ -6,6 +6,11 @@
   "exam": "advanced",
   "difficulty": "medium",
   "difficulty_source": "human",
+  "topics": [
+    "Chemical Kinetics",
+    "Reversible first-order reactions",
+    "Equilibrium"
+  ],
   "text": "For a reversible reaction R ⇌ P, both steps are first-order elementary reactions with kf and kb. At t = 0, [R] = [R]0 and [P] = 0. If kb = 4kf, which graph correctly shows [R]/[R]0 and [P]/[R]0 against time?",
   "text_source": "source_pdf",
   "formulas": [],

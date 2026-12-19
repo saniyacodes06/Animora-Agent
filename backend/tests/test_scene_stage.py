@@ -330,3 +330,27 @@ def test_prepare_question_uses_saved_script_then_reuses_the_run(project, phy):
     run_dir, how = prepare_question(project, phy)
     assert how == "written" and (run_dir / "scene_plan.json").is_file()
     assert prepare_question(project, phy) == (run_dir, "reused")  # nothing is made twice
+    script["beats"][0]["on_screen"] = "Edited"  # a changed saved script must not reuse the old run
+    (saved / "script.json").write_text(json.dumps(script), encoding="utf-8")
+    new_dir, how = prepare_question(project, phy)
+    assert how == "written" and new_dir != run_dir
+
+
+def test_free_body_and_geometry_render(tmp_path):
+    from manim import tempconfig
+
+    from jee_explainer.templates.scenes import FreeBody, GeometryScene
+
+    class Body(FreeBody):
+        params = {"title": "Forces", "body_label": "m", "forces": [{"label": "mg", "angle_deg": -90},
+                                                                    {"label": "F_{net}", "angle_deg": 30}]}
+        seconds = 4.0
+
+    class Shape(GeometryScene):
+        params = {"title": "Plates", "items": [{"kind": "line", "id": "a", "from": [-2, 0], "to": [2, 0], "label": "E_A"},
+                                               {"kind": "arrow", "id": "b", "from": [0, 0], "to": [0, 2], "label": "d/2"}]}
+        seconds = 4.0
+
+    for cls in (Body, Shape):
+        with tempconfig({"media_dir": str(tmp_path), "dry_run": True}):
+            cls().render()

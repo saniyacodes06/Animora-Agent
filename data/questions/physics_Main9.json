@@ -6,6 +6,11 @@
   "exam": "main",
   "difficulty": "medium",
   "difficulty_source": "human",
+  "topics": [
+    "Magnetic Effects of Current",
+    "Biot-Savart law",
+    "Field of arc and straight wire"
+  ],
   "text": "Two identical long current-carrying wires are bent into the shapes shown in figures (I) and (II). Each has a semicircular arc of radius r. The magnitudes of the magnetic fields at the centres P and Q of the semicircular arcs are B1 and B2. Find B1/B2.",
   "text_source": "source_pdf",
   "formulas": [],

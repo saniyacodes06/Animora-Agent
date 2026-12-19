@@ -6,6 +6,11 @@
   "exam": "main",
   "difficulty": "easy",
   "difficulty_source": "human",
+  "topics": [
+    "Electrostatics",
+    "Capacitors",
+    "Dielectrics"
+  ],
   "text": "A parallel-plate air capacitor has capacitance C. It is half-filled with a dielectric of constant K = 5, as shown in the figure. The percentage increase in capacitance is ____.",
   "text_source": "source_pdf",
   "formulas": [],

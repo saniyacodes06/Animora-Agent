@@ -6,6 +6,11 @@
   "exam": "main",
   "difficulty": "medium",
   "difficulty_source": "human",
+  "topics": [
+    "Vector Algebra",
+    "Magnitude of vectors",
+    "Maximum value (Cauchy-Schwarz)"
+  ],
   "text": "If a and b are vectors with |a| = 2 and |b| = 3, then the maximum value of 3|3a + 2b| + 4|3a − 2b| is:",
   "text_source": "source_pdf",
   "formulas": [],

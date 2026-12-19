@@ -6,6 +6,11 @@
   "exam": "advanced",
   "difficulty": "medium",
   "difficulty_source": "human",
+  "topics": [
+    "States of Matter",
+    "Kinetic theory of gases",
+    "Molar heat capacity"
+  ],
   "text": "Two cylinders, both fitted with frictionless pistons, are filled with mixtures of He and Ar gases. In the first cylinder, the masses of He and Ar are m1 and m2, respectively. In the second cylinder, the masses of He and Ar are m2 and m1, respectively. The molar mass of Ar is 10 times the molar mass of He. The external pressure applied by the piston on the first cylinder needs to be 5 times that on the second cylinder so that the volume of the gas mixtures in both the cylinders are equal at the same temperature. Assuming He and Ar behave like ideal gases, the value of (m1/m2) is ____.",
   "text_source": "source_pdf",
   "formulas": [],

@@ -171,7 +171,8 @@
     {
       "id": "s08",
       "beat_ids": [
-        "b08"
+        "b08a",
+        "b08b"
       ],
       "template": "equation_build",
       "params": {
@@ -194,7 +195,8 @@
         "lines": [
           "C' = \\frac{\\varepsilon_0 A}{\\frac{d/2}{1} + \\frac{d/2}{5}}",
           "C' = \\frac{\\varepsilon_0 A}{3d/5}",
-          "C' = \\frac{5}{3}\\cdot\\frac{\\varepsilon_0 A}{d} = \\frac{5}{3}\\,C"
+          "C' = \\frac{5}{3}\\cdot\\frac{\\varepsilon_0 A}{d}",
+          "C' = \\frac{5}{3}\\,C"
         ]
       }
     },
