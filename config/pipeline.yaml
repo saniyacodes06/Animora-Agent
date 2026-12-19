@@ -12,8 +12,8 @@ llm:
   max_tokens: 12000        # Haiku with reasoning effort low used ~5900 of 6000
   timeout_seconds: 120
   retries: 3
-  # Locked (owner, 2026-12-18): no request goes to OpenRouter. We work only from the scripts and scene plans
-  # the LLM already wrote (data/scripts/<id>/). Set false to call the model again.
+  # Locked 2026-12-18 to work only from saved outputs; unlocked by the owner 2026-12-19 for the 15 JEE Advanced
+  # 2026 questions (batch --live on OpenRouter, budget $2.92). Locked again the same day, all 15 done. Set false to allow paid calls.
   locked: true
   prompts: v3              # prompt set: v2 (one file per step) or v3 (system + user, LLM plan 03)
   # json_object, or json_schema (structured output; check OpenRouter supports it for the model first)
