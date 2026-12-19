@@ -13,7 +13,8 @@ llm:
   timeout_seconds: 120
   retries: 3
   # Locked 2026-12-18 to work only from saved outputs; unlocked by the owner 2026-12-19 for the 15 JEE Advanced
-  # 2026 questions (batch --live on OpenRouter, budget $2.92). Locked again the same day, all 15 done. Set false to allow paid calls.
+  # 2026 questions (batch --live on OpenRouter, budget $2.92). Locked again the same day. Unlocked by the owner
+  # 2026-12-20 for the site's Generate video button. Set true to block every paid call.
   locked: true
   prompts: v3              # prompt set: v2 (one file per step) or v3 (system + user, LLM plan 03)
   # json_object, or json_schema (structured output; check OpenRouter supports it for the model first)
@@ -61,3 +62,8 @@ tts:                       # Stage 4. Remove this block to render silent scenes.
     recap: 0.95
   by_language:             # a script's "language" picks these over the settings above
     hi: {engine: kokoro, lang: h, voice: hm_omega, speed: 0.9}   # Kokoro Hindi needs espeak-ng (espeakng_loader)
+web:                       # the quiz site's Generate video button (cli serve); needs llm.locked: false
+  max_usd_per_question: 0.5   # stops before a step that would take one question past this, all its tries included
+  voice: kokoro            # offline and free
+  quality: h
+  about_inr: {easy: 3, medium: 3, hard: 23}   # shown on the button; from the 15 question run, 2026-12-19
