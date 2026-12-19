@@ -1,0 +1,44 @@
+{
+  "id": "physics_Adv26p2_q4",
+  "set": "new-learning",
+  "paper": "JEE Advanced 2026 Paper 2",
+  "question_number": 4,
+  "subject": "physics",
+  "exam": "advanced",
+  "difficulty": "hard",
+  "topics": [
+    "Central Forces",
+    "Small oscillations",
+    "Angular momentum"
+  ],
+  "text": "A particle of mass m, and angular momentum ℓ is moving in a circular orbit of radius r₀ under the influence of an attractive force F(r) = −(k/r²) r̂. Keeping its angular momentum unchanged, the particle is displaced radially by a small distance δr ≪ r₀, due to which its radial distance varies periodically. The corresponding time period is:",
+  "options": [
+    {
+      "label": "A",
+      "text": "2πℓ³/(mk²)"
+    },
+    {
+      "label": "B",
+      "text": "2π√(m/k)"
+    },
+    {
+      "label": "C",
+      "text": "2πℓ³/(3mk²)"
+    },
+    {
+      "label": "D",
+      "text": "2πℓ³/(5mk²)"
+    }
+  ],
+  "answer": {
+    "label": "A",
+    "value": null
+  },
+  "figure": {
+    "present": false,
+    "path": null,
+    "description": null
+  },
+  "text_source": "source_pdf",
+  "notes": "Official paper PDF with its printed answer (jeeadv.ac.in/past_qps/2026_2_English.pdf). Topics and difficulty set by Claude Code when picking."
+}

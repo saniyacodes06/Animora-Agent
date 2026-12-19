@@ -1,0 +1,44 @@
+{
+  "id": "chemistry_Adv26p2_q2",
+  "set": "new-learning",
+  "paper": "JEE Advanced 2026 Paper 2",
+  "question_number": 2,
+  "subject": "chemistry",
+  "exam": "advanced",
+  "difficulty": "easy",
+  "topics": [
+    "Chemical Bonding",
+    "Bond angle",
+    "VSEPR theory"
+  ],
+  "text": "The correct order of ONO bond angle in the given species is:",
+  "options": [
+    {
+      "label": "A",
+      "text": "NO₂⁺ < NO₂ < NO₃⁻ < NO₂⁻"
+    },
+    {
+      "label": "B",
+      "text": "NO₂⁻ < NO₃⁻ < NO₂ < NO₂⁺"
+    },
+    {
+      "label": "C",
+      "text": "NO₃⁻ < NO₂⁻ < NO₂ < NO₂⁺"
+    },
+    {
+      "label": "D",
+      "text": "NO₂⁻ < NO₃⁻ < NO₂⁺ < NO₂"
+    }
+  ],
+  "answer": {
+    "label": "B",
+    "value": null
+  },
+  "figure": {
+    "present": false,
+    "path": null,
+    "description": null
+  },
+  "text_source": "source_pdf",
+  "notes": "Official paper PDF with its printed answer (jeeadv.ac.in/past_qps/2026_2_English.pdf). Topics and difficulty set by Claude Code when picking."
+}

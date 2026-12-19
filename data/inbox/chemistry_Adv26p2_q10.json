@@ -1,0 +1,27 @@
+{
+  "id": "chemistry_Adv26p2_q10",
+  "set": "new-learning",
+  "paper": "JEE Advanced 2026 Paper 2",
+  "question_number": 10,
+  "subject": "chemistry",
+  "exam": "advanced",
+  "difficulty": "easy",
+  "topics": [
+    "Atomic Structure",
+    "Hydrogen-like species",
+    "Rydberg formula"
+  ],
+  "text": "Xᵃ⁺ and Yᵇ⁺ are hydrogen-like species. The wavelength of light absorbed during the transition between the states with principal quantum numbers n = 1 and n = 2 of Xᵃ⁺ is λ. The wavelength of light absorbed during the transition between the states with principal quantum numbers n = 2 and n = 4 of Yᵇ⁺ is 9λ. The lowest possible value of (a + b) is:",
+  "options": [],
+  "answer": {
+    "label": null,
+    "value": 3
+  },
+  "figure": {
+    "present": false,
+    "path": null,
+    "description": null
+  },
+  "text_source": "source_pdf",
+  "notes": "Official paper PDF with its printed answer (jeeadv.ac.in/past_qps/2026_2_English.pdf). Topics and difficulty set by Claude Code when picking."
+}

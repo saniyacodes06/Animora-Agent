@@ -1,0 +1,44 @@
+{
+  "id": "maths_Adv26p2_q4",
+  "set": "new-learning",
+  "paper": "JEE Advanced 2026 Paper 2",
+  "question_number": 4,
+  "subject": "maths",
+  "exam": "advanced",
+  "difficulty": "easy",
+  "topics": [
+    "Definite Integration",
+    "King's property",
+    "Exponential functions"
+  ],
+  "text": "The value of the definite integral\n\n∫₀² 1/(3ˣ + 3) dx\n\nis:",
+  "options": [
+    {
+      "label": "A",
+      "text": "1/2"
+    },
+    {
+      "label": "B",
+      "text": "1/3"
+    },
+    {
+      "label": "C",
+      "text": "(logₑ 3)/3"
+    },
+    {
+      "label": "D",
+      "text": "(logₑ 3)/2"
+    }
+  ],
+  "answer": {
+    "label": "B",
+    "value": null
+  },
+  "figure": {
+    "present": false,
+    "path": null,
+    "description": null
+  },
+  "text_source": "source_pdf",
+  "notes": "Official paper PDF with its printed answer (jeeadv.ac.in/past_qps/2026_2_English.pdf). Topics and difficulty set by Claude Code when picking."
+}

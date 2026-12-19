@@ -1,0 +1,27 @@
+{
+  "id": "maths_Adv26p2_q14",
+  "set": "new-learning",
+  "paper": "JEE Advanced 2026 Paper 2",
+  "question_number": 14,
+  "subject": "maths",
+  "exam": "advanced",
+  "difficulty": "hard",
+  "topics": [
+    "Continuity and Differentiability",
+    "Greatest integer function",
+    "Counting discontinuities"
+  ],
+  "text": "For a real number α, let [α] denote the greatest integer less than or equal to α. For a finite set S, let |S| denote the number of elements in the set S.\n\nConsider the functions f : (−3, 3) → (−∞, ∞) and g : (−3, 3) → (−∞, ∞) defined by\n\nf(x) = [x³] logₑ(1 + sin²(π(x − [x])))\n\nand\n\ng(x) = x³ sin²(π logₑ(1 + x − [x])).\n\nLet A = {x ∈ (−3, 3) : f is discontinuous at x} and B = {x ∈ (−3, 3) : g is discontinuous at x}.\n\nThen the value of |A| + 2|B| − |A ∩ B| is:",
+  "options": [],
+  "answer": {
+    "label": null,
+    "value": 56
+  },
+  "figure": {
+    "present": false,
+    "path": null,
+    "description": null
+  },
+  "text_source": "source_pdf",
+  "notes": "Official paper PDF with its printed answer (jeeadv.ac.in/past_qps/2026_2_English.pdf). Topics and difficulty set by Claude Code when picking."
+}

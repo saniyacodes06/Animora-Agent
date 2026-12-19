@@ -1,0 +1,44 @@
+{
+  "id": "physics_Adv26p2_q1",
+  "set": "new-learning",
+  "paper": "JEE Advanced 2026 Paper 2",
+  "question_number": 1,
+  "subject": "physics",
+  "exam": "advanced",
+  "difficulty": "easy",
+  "topics": [
+    "Current Electricity",
+    "Drift velocity",
+    "Ohm's law"
+  ],
+  "text": "A metal wire of cross-sectional area 0.5 mm² and length 100 m is connected across a battery of e.m.f. 2 V and internal resistance 1 Ω. The density, atomic mass and electrical conductivity of the metal are 6.35 × 10³ kg m⁻³, 63.5 gm/mole and 2 × 10⁸ mho m⁻¹, respectively. Assuming one conduction electron per atom of the metal, the drift velocity (in mm s⁻¹) of the electrons in the wire is:\n[Take Avogadro's number as 6 × 10²³ and charge of the electron as 1.6 × 10⁻¹⁹ C.]",
+  "options": [
+    {
+      "label": "A",
+      "text": "0.052"
+    },
+    {
+      "label": "B",
+      "text": "0.104"
+    },
+    {
+      "label": "C",
+      "text": "0.208"
+    },
+    {
+      "label": "D",
+      "text": "0.156"
+    }
+  ],
+  "answer": {
+    "label": "C",
+    "value": null
+  },
+  "figure": {
+    "present": false,
+    "path": null,
+    "description": null
+  },
+  "text_source": "source_pdf",
+  "notes": "Official paper PDF with its printed answer (jeeadv.ac.in/past_qps/2026_2_English.pdf). Topics and difficulty set by Claude Code when picking."
+}

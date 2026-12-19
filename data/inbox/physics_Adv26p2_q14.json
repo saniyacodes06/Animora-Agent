@@ -1,0 +1,27 @@
+{
+  "id": "physics_Adv26p2_q14",
+  "set": "new-learning",
+  "paper": "JEE Advanced 2026 Paper 2",
+  "question_number": 14,
+  "subject": "physics",
+  "exam": "advanced",
+  "difficulty": "easy",
+  "topics": [
+    "Units and Dimensions",
+    "Change of units",
+    "Impedance of free space"
+  ],
+  "text": "In a new system of units, the units of mass, length, time and current are 5 kg, 5 m, 5 s and 5 A, respectively. If μ₀ and ε₀ are the permeability and permittivity of free space, respectively, then in this new system of units, the magnitude of one SI unit of √(μ₀/ε₀) is:",
+  "options": [],
+  "answer": {
+    "label": null,
+    "value": 25
+  },
+  "figure": {
+    "present": false,
+    "path": null,
+    "description": null
+  },
+  "text_source": "source_pdf",
+  "notes": "Official paper PDF with its printed answer (jeeadv.ac.in/past_qps/2026_2_English.pdf). Topics and difficulty set by Claude Code when picking."
+}

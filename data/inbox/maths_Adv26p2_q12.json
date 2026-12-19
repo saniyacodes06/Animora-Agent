@@ -1,0 +1,27 @@
+{
+  "id": "maths_Adv26p2_q12",
+  "set": "new-learning",
+  "paper": "JEE Advanced 2026 Paper 2",
+  "question_number": 12,
+  "subject": "maths",
+  "exam": "advanced",
+  "difficulty": "easy",
+  "topics": [
+    "Statistics",
+    "Mean",
+    "Variance"
+  ],
+  "text": "Consider a data consisting of 10 observations x₁, x₂, …, x₁₀, whose mean is 5 and variance is 7. If the mean and the variance of the first 8 observations x₁, x₂, …, x₈ are 4 and 3.5, respectively, and x₉ < x₁₀, then the value of 3x₉ + 2x₁₀ is:",
+  "options": [],
+  "answer": {
+    "label": null,
+    "value": 44
+  },
+  "figure": {
+    "present": false,
+    "path": null,
+    "description": null
+  },
+  "text_source": "source_pdf",
+  "notes": "Official paper PDF with its printed answer (jeeadv.ac.in/past_qps/2026_2_English.pdf). Topics and difficulty set by Claude Code when picking."
+}
