@@ -1,0 +1,343 @@
+1
+00:00:00,325 --> 00:00:02,612
+Two coils, one inside the other,
+
+2
+00:00:02,612 --> 00:00:04,175
+and a capacitor.
+
+3
+00:00:04,175 --> 00:00:08,938
+Most students forget that the small coil feeds back into the large one.
+
+4
+00:00:08,938 --> 00:00:11,713
+Can you spot that effect before I show you?
+
+5
+00:00:11,713 --> 00:00:17,700
+Pause here and think about what a shorted loop does when a changing field passes through it.
+
+6
+00:00:17,700 --> 00:00:20,900
+Many people miss this detail on the first read.
+
+7
+00:00:22,108 --> 00:00:23,708
+Here is the setup.
+
+8
+00:00:23,708 --> 00:00:28,633
+A large solenoid has length d, N turns per unit length and area S.
+
+9
+00:00:28,633 --> 00:00:30,320
+Its self-inductance is L.
+
+10
+00:00:30,320 --> 00:00:33,208
+A smaller coil sits fully inside it,
+
+11
+00:00:33,208 --> 00:00:38,170
+with half the length, twice the turns per unit length and half the area.
+
+12
+00:00:38,170 --> 00:00:40,971
+Its two ends are joined by a plain wire,
+
+13
+00:00:40,971 --> 00:00:42,458
+so it is shorted.
+
+14
+00:00:42,903 --> 00:00:47,603
+Read the symbols carefully, because each one matters later in the working.
+
+15
+00:00:48,599 --> 00:00:51,675
+The question asks for the resonant frequency.
+
+16
+00:00:51,675 --> 00:00:54,912
+We neglect resistance and edge effects.
+
+17
+00:00:54,912 --> 00:00:57,988
+The capacitor and the coil together will oscillate,
+
+18
+00:00:57,988 --> 00:01:02,800
+so we need one effective inductance to plug into the standard formula.
+
+19
+00:01:02,800 --> 00:01:08,000
+Think of the capacitor as storing energy that swings back and forth with the coil,
+
+20
+00:01:08,000 --> 00:01:10,750
+like a pendulum trading height for speed.
+
+21
+00:01:11,750 --> 00:01:16,413
+The answer is option C, two over the square root of 3 L C.
+
+22
+00:01:16,413 --> 00:01:21,987
+Stay with me, because the steps will show why this is not the simple answer.
+
+23
+00:01:21,987 --> 00:01:28,075
+Notice that the answer is not the textbook value you might expect from a single coil alone.
+
+24
+00:01:29,692 --> 00:01:35,867
+A tempting wrong approach is to use only the large coil's inductance L with the capacitor.
+
+25
+00:01:35,867 --> 00:01:40,504
+That ignores the shorted small coil, which changes the answer.
+
+26
+00:01:40,504 --> 00:01:42,742
+We need to see how it changes it.
+
+27
+00:01:42,742 --> 00:01:46,092
+Many students make this mistake under exam pressure,
+
+28
+00:01:46,092 --> 00:01:49,417
+so slow down and check each assumption.
+
+29
+00:01:50,842 --> 00:01:52,104
+Step 1.
+
+30
+00:01:52,104 --> 00:01:57,354
+The large coil has self-inductance L, which equals mu naught N squared S d.
+
+31
+00:01:57,354 --> 00:02:02,417
+Keep this value in mind, because the small coil will be compared against it.
+
+32
+00:02:02,842 --> 00:02:03,917
+Step 2.
+
+33
+00:02:03,917 --> 00:02:07,417
+For the small coil, the turns per unit length is 2N,
+
+34
+00:02:07,417 --> 00:02:11,567
+the area is S over 2 and the length is d over 2.
+
+35
+00:02:11,567 --> 00:02:13,279
+Multiply these out.
+
+36
+00:02:13,279 --> 00:02:16,091
+Does the self-inductance come out equal to L?
+
+37
+00:02:16,091 --> 00:02:17,192
+It does.
+
+38
+00:02:18,107 --> 00:02:19,295
+Step 3.
+
+39
+00:02:19,295 --> 00:02:22,857
+The small coil lies fully inside the large one.
+
+40
+00:02:22,857 --> 00:02:25,070
+So the two coils are coupled.
+
+41
+00:02:25,070 --> 00:02:31,396
+Because the coupling is complete, every bit of flux from the large coil passes through the small one.
+
+42
+00:02:31,396 --> 00:02:36,095
+The mutual inductance is mu naught times the two turns per unit length,
+
+43
+00:02:36,095 --> 00:02:39,058
+times the small coil's area and length.
+
+44
+00:02:39,512 --> 00:02:42,037
+Work it out and you get L over 2.
+
+45
+00:02:42,966 --> 00:02:45,341
+Why does the mutual inductance matter?
+
+46
+00:02:45,341 --> 00:02:48,017
+Because the small coil is shorted.
+
+47
+00:02:48,017 --> 00:02:50,167
+Its current is not free.
+
+48
+00:02:50,167 --> 00:02:53,316
+It is set by the flux from the large coil.
+
+49
+00:02:53,316 --> 00:03:00,605
+Think of the shorted loop as a path with no resistance that the induced voltage can drive around freely.
+
+50
+00:03:00,605 --> 00:03:04,191
+Can you see why that matters for the effective inductance?
+
+51
+00:03:05,607 --> 00:03:06,646
+Step 4.
+
+52
+00:03:06,646 --> 00:03:11,408
+A shorted coil with no resistance keeps its total flux at zero.
+
+53
+00:03:11,408 --> 00:03:16,632
+So L2 times I2 plus M times I1 equals zero.
+
+54
+00:03:16,632 --> 00:03:20,470
+This gives I2 equal to minus one half of I1.
+
+55
+00:03:20,470 --> 00:03:24,257
+The small coil's current is opposite and half as big.
+
+56
+00:03:24,678 --> 00:03:25,827
+Step 5.
+
+57
+00:03:25,827 --> 00:03:29,116
+The large coil's flux is L times I1,
+
+58
+00:03:29,116 --> 00:03:31,415
+plus M times I2.
+
+59
+00:03:31,415 --> 00:03:34,140
+Substitute the current from the last step.
+
+60
+00:03:34,140 --> 00:03:37,840
+The result is L minus M squared over L2,
+
+61
+00:03:37,840 --> 00:03:39,665
+times I1.
+
+62
+00:03:39,665 --> 00:03:43,653
+Now the effective inductance is L times three quarters.
+
+63
+00:03:44,575 --> 00:03:45,850
+Step 6.
+
+64
+00:03:45,850 --> 00:03:49,713
+Now treat the circuit as a plain LC circuit with L_eff.
+
+65
+00:03:49,713 --> 00:03:53,838
+The angular frequency is one over the square root of L_eff times C.
+
+66
+00:03:53,838 --> 00:03:56,363
+Put in three L over four.
+
+67
+00:03:56,363 --> 00:04:00,225
+Simplify, and you get two over the square root of 3 L C.
+
+68
+00:04:01,492 --> 00:04:06,130
+Is this smaller than the simple answer one over the square root of L C?
+
+69
+00:04:06,130 --> 00:04:07,130
+Yes.
+
+70
+00:04:07,130 --> 00:04:11,692
+The effective inductance is lower, so the frequency is higher.
+
+71
+00:04:11,692 --> 00:04:14,542
+That matches what the shorted coil does.
+
+72
+00:04:16,008 --> 00:04:17,071
+Look at option A.
+
+73
+00:04:17,071 --> 00:04:20,271
+Four over the square root of 15 L C.
+
+74
+00:04:20,271 --> 00:04:23,608
+The number 15 never appears in our working.
+
+75
+00:04:23,608 --> 00:04:27,633
+That is a sign it comes from a different effective inductance.
+
+76
+00:04:27,633 --> 00:04:32,908
+Option D has the same problem, since it has no 3 in the right place.
+
+77
+00:04:34,300 --> 00:04:35,413
+To recap.
+
+78
+00:04:35,413 --> 00:04:37,425
+The large coil's inductance is L.
+
+79
+00:04:37,425 --> 00:04:40,025
+The small coil's inductance is also L.
+
+80
+00:04:40,025 --> 00:04:43,113
+Their mutual inductance is L over 2.
+
+81
+00:04:43,113 --> 00:04:48,262
+The shorted small coil reduces the effective inductance to three L over four.
+
+82
+00:04:48,262 --> 00:04:50,650
+Then the resonance gives option C.
+
+83
+00:04:51,592 --> 00:04:53,242
+Here is your challenge.
+
+84
+00:04:53,242 --> 00:04:56,192
+If the small coil were open instead of shorted,
+
+85
+00:04:56,192 --> 00:04:58,667
+what would the effective inductance be?
+
+86
+00:04:58,667 --> 00:05:02,092
+Try it, and compare your result with option C.

@@ -1,0 +1,256 @@
+{
+  "question_id": "physics_Adv26_q2",
+  "scenes": [
+    {
+      "id": "s01",
+      "beat_ids": [
+        "b01"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "The hidden coupling",
+        "body": "Large coil + shorted small coil\nWhat does the small coil do?"
+      },
+      "duration_hint_seconds": 23.27,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s02",
+      "beat_ids": [
+        "b02a",
+        "b02b"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "The setup",
+        "body": "Large coil: length d, N per unit length, area S, L\nSmall coil: length d/2, 2N per unit length, area S/2\nSmall coil ends joined: shorted, no resistance"
+      },
+      "duration_hint_seconds": 27.76,
+      "beat_starts": [
+        0.0,
+        22.86
+      ]
+    },
+    {
+      "id": "s03",
+      "beat_ids": [
+        "b03"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Find the frequency",
+        "body": "Capacitor C with one effective inductance\nNo resistance, no edge effects"
+      },
+      "duration_hint_seconds": 22.45,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s04",
+      "beat_ids": [
+        "b04"
+      ],
+      "template": "answer_reveal",
+      "params": {
+        "title": "Answer",
+        "options": [
+          {
+            "label": "A",
+            "text": "4/√(15LC)"
+          },
+          {
+            "label": "B",
+            "text": "6/√(5LC)"
+          },
+          {
+            "label": "C",
+            "text": "2/√(3LC)"
+          },
+          {
+            "label": "D",
+            "text": "√(2/(3LC))"
+          }
+        ],
+        "correct": "C"
+      },
+      "duration_hint_seconds": 18.78,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s05",
+      "beat_ids": [
+        "b05"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "The common trap",
+        "body": "Using L alone ignores the shorted coil\nCheck each assumption"
+      },
+      "duration_hint_seconds": 20.0,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s06",
+      "beat_ids": [
+        "b06",
+        "b07"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Self-inductances",
+        "lines": [
+          "L = \\mu_0 N^2 S d",
+          "L_2 = \\mu_0 (2N)^2 \\frac{S}{2} \\frac{d}{2} = L"
+        ]
+      },
+      "duration_hint_seconds": 28.16,
+      "beat_starts": [
+        0.0,
+        12.24
+      ]
+    },
+    {
+      "id": "s07",
+      "beat_ids": [
+        "b08a",
+        "b08b"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Step 3: mutual inductance",
+        "lines": [
+          "M = \\mu_0 n_1 n_2 A_2 l_2",
+          "M = \\mu_0 N (2N) \\frac{S}{2} \\frac{d}{2} = \\frac{L}{2}"
+        ]
+      },
+      "duration_hint_seconds": 26.12,
+      "beat_starts": [
+        0.0,
+        22.45
+      ]
+    },
+    {
+      "id": "s08",
+      "beat_ids": [
+        "b09"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Why coupling matters",
+        "body": "Small coil current set by large coil flux\nShorted loop: no free voltage drop"
+      },
+      "duration_hint_seconds": 22.86,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s09",
+      "beat_ids": [
+        "b10",
+        "b11"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Zero flux and effective L",
+        "lines": [
+          "L_2 I_2 + M I_1 = 0",
+          "I_2 = -\\frac{1}{2} I_1",
+          "\\Phi_1 = L I_1 + M I_2",
+          "L_{eff} = L_1 - \\frac{M^2}{L_2}",
+          "L_{eff} = \\frac{3}{4} L"
+        ]
+      },
+      "duration_hint_seconds": 34.69,
+      "beat_starts": [
+        0.0,
+        17.96
+      ]
+    },
+    {
+      "id": "s10",
+      "beat_ids": [
+        "b12"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Step 6: frequency",
+        "lines": [
+          "\\omega = \\frac{1}{\\sqrt{L_{eff} C}}",
+          "\\omega = \\frac{1}{\\sqrt{\\frac{3}{4} L C}} = \\frac{2}{\\sqrt{3 L C}}"
+        ]
+      },
+      "duration_hint_seconds": 18.37,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s11",
+      "beat_ids": [
+        "b13"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Sanity check",
+        "body": "Smaller L_eff gives higher frequency\nShorted coil lowers the inductance"
+      },
+      "duration_hint_seconds": 13.47,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s12",
+      "beat_ids": [
+        "b14"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Wrong options",
+        "body": "The factor 15 never appears in working\nA different L_eff would be needed"
+      },
+      "duration_hint_seconds": 19.18,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s13",
+      "beat_ids": [
+        "b15"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Key results",
+        "body": "L_1 = L,  L_2 = L,  M = L/2\nL_eff = 3L/4\nResonance gives the answer"
+      },
+      "duration_hint_seconds": 16.73,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s14",
+      "beat_ids": [
+        "b16"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Your challenge",
+        "body": "If the small coil were open\nWhat is L_eff?"
+      },
+      "duration_hint_seconds": 11.43,
+      "beat_starts": [
+        0.0
+      ]
+    }
+  ]
+}

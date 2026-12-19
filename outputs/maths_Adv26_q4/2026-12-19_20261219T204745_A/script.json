@@ -1,0 +1,226 @@
+{
+  "question_id": "maths_Adv26_q4",
+  "config": "A",
+  "target_seconds": 300,
+  "language": "en",
+  "final_answer": {
+    "label": "C",
+    "value": null
+  },
+  "beats": [
+    {
+      "id": "b01",
+      "kind": "hook",
+      "narration": "This question looks like a long sum of trig values. The trap is the first term, because cot inverse of cot does not always give back the same angle. Can you see why before I show you?",
+      "on_screen": "The trap",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [],
+      "word_count": 37
+    },
+    {
+      "id": "b02",
+      "kind": "setup",
+      "narration": "Here is the question. We want the principal value of cot inverse of cot of minus 11, plus 10 sine of 2 cos inverse of 1 over root 2, plus 10 sine of 2 tan inverse of 2.",
+      "on_screen": "The expression",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [
+        "11 (question)",
+        "10 (question)",
+        "2 (question)",
+        "2 (question)"
+      ],
+      "word_count": 38
+    },
+    {
+      "id": "b03",
+      "kind": "answer",
+      "narration": "The answer is option C, 4 pi plus 7. Let us see how we get there, one term at a time.",
+      "on_screen": "Answer: C",
+      "visual": "answer_reveal",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [
+        "4 (step 6)",
+        "7 (step 6)"
+      ],
+      "word_count": 21
+    },
+    {
+      "id": "b04",
+      "kind": "formula",
+      "narration": "Cot inverse has principal range zero to pi. So cot inverse of cot theta equals theta only when theta lies in that open range. For other angles we first shift by a multiple of pi, because cot repeats every pi.",
+      "on_screen": "Range of cot inverse",
+      "visual": "number_line",
+      "step_ref": 1,
+      "formula_refs": [
+        "Principal value range of cot⁻¹ x is (0, π)",
+        "cot(θ + nπ) = cot θ"
+      ],
+      "numbers_used": [
+        "0 (step 1)",
+        "π (step 1)"
+      ],
+      "word_count": 40
+    },
+    {
+      "id": "b05",
+      "kind": "step",
+      "narration": "Step 2. Minus 11 is outside the range. Since cot repeats every pi, we add 4 pi to get minus 11 plus 4 pi. That is about 1.566, which sits inside zero to pi. Notice the shift was needed.",
+      "on_screen": "Shift by 4π",
+      "visual": "number_line",
+      "step_ref": 2,
+      "formula_refs": [
+        "cot(θ + nπ) = cot θ"
+      ],
+      "numbers_used": [
+        "11 (question)",
+        "4 (step 2)",
+        "1.566 (step 2)"
+      ],
+      "word_count": 39
+    },
+    {
+      "id": "b06",
+      "kind": "step",
+      "narration": "Step 3. Because the shifted angle is now in range, cot inverse of cot of minus 11 equals 4 pi minus 11. This is the first term, and it is the only one that needed care.",
+      "on_screen": "First term: 4π − 11",
+      "visual": "equation_build",
+      "step_ref": 3,
+      "formula_refs": [
+        "Principal value range of cot⁻¹ x is (0, π)"
+      ],
+      "numbers_used": [
+        "4 (step 3)",
+        "11 (step 3)"
+      ],
+      "word_count": 36
+    },
+    {
+      "id": "b07",
+      "kind": "step",
+      "narration": "Step 4. Now the second term. Cos inverse of 1 over root 2 is pi over 4. Twice that is pi over 2, and sine of pi over 2 is 1. Multiply by 10 and we get 10.",
+      "on_screen": "Second term = 10",
+      "visual": "equation_build",
+      "step_ref": 4,
+      "formula_refs": [
+        "cos⁻¹(1/√2) = π/4"
+      ],
+      "numbers_used": [
+        "2 (question)",
+        "10 (question)",
+        "10 (step 4)"
+      ],
+      "word_count": 38
+    },
+    {
+      "id": "b08",
+      "kind": "step",
+      "narration": "Step 5. The third term needs a trick. Let alpha be tan inverse of 2, so tan alpha is 2. Then sine of 2 alpha equals 2 tan alpha over 1 plus tan squared alpha. That gives 4 over 5.",
+      "on_screen": "sin 2α from tan α",
+      "visual": "equation_build",
+      "step_ref": 5,
+      "formula_refs": [
+        "sin 2α = 2 tan α / (1 + tan² α)"
+      ],
+      "numbers_used": [
+        "2 (question)",
+        "4 (step 5)",
+        "5 (step 5)"
+      ],
+      "word_count": 40
+    },
+    {
+      "id": "b09",
+      "kind": "step",
+      "narration": "Multiply 4 over 5 by 10 and the third term is 8. Notice we never needed the angle itself, only the ratio. That is why the formula made this quick.",
+      "on_screen": "Third term = 8",
+      "visual": "equation_build",
+      "step_ref": 5,
+      "formula_refs": [
+        "sin 2α = 2 tan α / (1 + tan² α)"
+      ],
+      "numbers_used": [
+        "10 (question)",
+        "8 (step 5)"
+      ],
+      "word_count": 30
+    },
+    {
+      "id": "b10",
+      "kind": "step",
+      "narration": "Step 6. Add the three terms. We have 4 pi minus 11, plus 10, plus 8. The minus 11 and the 10 and the 8 combine to 7, so the total is 4 pi plus 7.",
+      "on_screen": "Sum = 4π + 7",
+      "visual": "equation_build",
+      "step_ref": 6,
+      "formula_refs": [],
+      "numbers_used": [
+        "4 (step 6)",
+        "7 (step 6)"
+      ],
+      "word_count": 36
+    },
+    {
+      "id": "b11",
+      "kind": "check",
+      "narration": "A quick check. Four pi minus 11 is about 1.566, which lies inside zero to pi. So the shift was correct, and the first term is right.",
+      "on_screen": "Check the range",
+      "visual": "number_line",
+      "step_ref": 6,
+      "formula_refs": [
+        "Principal value range of cot⁻¹ x is (0, π)"
+      ],
+      "numbers_used": [
+        "1.566 (step 2)",
+        "0 (step 1)"
+      ],
+      "word_count": 27
+    },
+    {
+      "id": "b12",
+      "kind": "recap",
+      "narration": "Recap. The first term needed a shift by 4 pi. The second term is 10, and the third is 8. Together they give 4 pi plus 7, which is option C.",
+      "on_screen": "4π + 7 = C",
+      "visual": "text_card",
+      "step_ref": 6,
+      "formula_refs": [],
+      "numbers_used": [
+        "4 (step 6)",
+        "7 (step 6)"
+      ],
+      "word_count": 31
+    },
+    {
+      "id": "b13",
+      "kind": "answer",
+      "narration": "Option A has 3 pi plus 7, which would follow if you shifted by 3 pi instead of 4 pi. Option B drops the pi entirely. Did you catch the shift?",
+      "on_screen": "Not A or B",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [
+        "3 (question)",
+        "7 (question)"
+      ],
+      "word_count": 31
+    },
+    {
+      "id": "b14",
+      "kind": "recap",
+      "narration": "Try this at home. Find the principal value of cot inverse of cot of 7. Is 7 inside the principal range, or does it need a shift first?",
+      "on_screen": "Your turn",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [
+        "cot(θ + nπ) = cot θ"
+      ],
+      "numbers_used": [
+        "7 (question)"
+      ],
+      "word_count": 28
+    }
+  ]
+}

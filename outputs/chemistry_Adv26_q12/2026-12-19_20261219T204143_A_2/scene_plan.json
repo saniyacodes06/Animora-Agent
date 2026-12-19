@@ -1,0 +1,527 @@
+{
+  "question_id": "chemistry_Adv26_q12",
+  "scenes": [
+    {
+      "id": "s01",
+      "beat_ids": [
+        "b01"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Where the line stops?",
+        "body": "Count only the straight run of carbons."
+      },
+      "duration_hint_seconds": 18.78,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s02",
+      "beat_ids": [
+        "b02a",
+        "b02b"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Diyne and the two alkylations",
+        "body": "H-C≡C-C≡C-H + 2 NaNH₂\nthen excess CH₃-CH=CH-CH₂-Br"
+      },
+      "duration_hint_seconds": 28.16,
+      "beat_starts": [
+        0.0,
+        24.49
+      ]
+    },
+    {
+      "id": "s03",
+      "beat_ids": [
+        "b03"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Preview: the answer",
+        "body": "Answer: 6"
+      },
+      "duration_hint_seconds": 20.41,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s04",
+      "beat_ids": [
+        "b04a",
+        "b04b"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Step 1: deprotonate",
+        "lines": [
+          "R-C\\equiv C-H + NaNH_2 \\rightarrow R-C\\equiv C^{-}Na^{+} + NH_3"
+        ]
+      },
+      "duration_hint_seconds": 26.94,
+      "beat_starts": [
+        0.0,
+        23.67
+      ]
+    },
+    {
+      "id": "s05",
+      "beat_ids": [
+        "b05a",
+        "b05b"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Step 2: SN2 at both ends",
+        "lines": [
+          "R-C\\equiv C^{-} + R'-CH_2-Br \\rightarrow R-C\\equiv C-CH_2-R' + Br^{-}",
+          "\\mathrm{(SN2)}"
+        ]
+      },
+      "duration_hint_seconds": 25.31,
+      "beat_starts": [
+        0.0,
+        17.96
+      ]
+    },
+    {
+      "id": "s06",
+      "beat_ids": [
+        "b06"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Step 3: X is built",
+        "body": "CH₃-CH=CH-CH₂-C≡C-C≡C-CH₂-CH=CH-CH₃"
+      },
+      "duration_hint_seconds": 24.08,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s07",
+      "beat_ids": [
+        "b07"
+      ],
+      "template": "grid_table",
+      "params": {
+        "title": "Step 4: sp carbons C5–C8",
+        "header": [
+          "Carbon",
+          "Hybridisation"
+        ],
+        "rows": [
+          [
+            "C5",
+            "sp"
+          ],
+          [
+            "C6",
+            "sp"
+          ],
+          [
+            "C7",
+            "sp"
+          ],
+          [
+            "C8",
+            "sp"
+          ]
+        ]
+      },
+      "duration_hint_seconds": 20.41,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s08",
+      "beat_ids": [
+        "b08a",
+        "b08b"
+      ],
+      "template": "geometry",
+      "params": {
+        "title": "Step 5: extend the line",
+        "items": [
+          {
+            "kind": "line",
+            "id": "axis",
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                7,
+                0
+              ]
+            ],
+            "role": "given"
+          },
+          {
+            "kind": "dot",
+            "id": "c4",
+            "at": [
+              1,
+              0
+            ],
+            "label": "C4",
+            "at_beat": 0
+          },
+          {
+            "kind": "dot",
+            "id": "c5",
+            "at": [
+              2,
+              0
+            ],
+            "label": "C5",
+            "at_beat": 0
+          },
+          {
+            "kind": "dot",
+            "id": "c6",
+            "at": [
+              3,
+              0
+            ],
+            "label": "C6",
+            "at_beat": 0
+          },
+          {
+            "kind": "dot",
+            "id": "c7",
+            "at": [
+              4,
+              0
+            ],
+            "label": "C7",
+            "at_beat": 0
+          },
+          {
+            "kind": "dot",
+            "id": "c8",
+            "at": [
+              5,
+              0
+            ],
+            "label": "C8",
+            "at_beat": 0
+          },
+          {
+            "kind": "dot",
+            "id": "c9",
+            "at": [
+              6,
+              0
+            ],
+            "label": "C9",
+            "at_beat": 0
+          }
+        ]
+      },
+      "duration_hint_seconds": 25.71,
+      "beat_starts": [
+        0.0,
+        18.78
+      ]
+    },
+    {
+      "id": "s09",
+      "beat_ids": [
+        "b09"
+      ],
+      "template": "geometry",
+      "params": {
+        "title": "Step 6: sp3 breaks the line",
+        "items": [
+          {
+            "kind": "line",
+            "id": "axis",
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                7,
+                0
+              ]
+            ],
+            "role": "given"
+          },
+          {
+            "kind": "dot",
+            "id": "c4",
+            "at": [
+              1,
+              0
+            ],
+            "label": "C4"
+          },
+          {
+            "kind": "dot",
+            "id": "c9",
+            "at": [
+              6,
+              0
+            ],
+            "label": "C9"
+          },
+          {
+            "kind": "line",
+            "id": "bond3",
+            "points": [
+              [
+                1,
+                0
+              ],
+              [
+                0.35,
+                0.9
+              ]
+            ],
+            "role": "unknown"
+          },
+          {
+            "kind": "dot",
+            "id": "c3",
+            "at": [
+              0.35,
+              0.9
+            ],
+            "label": "C3",
+            "role": "unknown"
+          },
+          {
+            "kind": "line",
+            "id": "bond10",
+            "points": [
+              [
+                6,
+                0
+              ],
+              [
+                6.65,
+                0.9
+              ]
+            ],
+            "role": "unknown"
+          },
+          {
+            "kind": "dot",
+            "id": "c10",
+            "at": [
+              6.65,
+              0.9
+            ],
+            "label": "C10",
+            "role": "unknown"
+          }
+        ]
+      },
+      "duration_hint_seconds": 20.82,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s10",
+      "beat_ids": [
+        "b10"
+      ],
+      "template": "grid_table",
+      "params": {
+        "title": "Step 7: count C4 to C9",
+        "header": [
+          "Carbon",
+          "On the line?"
+        ],
+        "rows": [
+          [
+            "C4",
+            "yes"
+          ],
+          [
+            "C5",
+            "yes"
+          ],
+          [
+            "C6",
+            "yes"
+          ],
+          [
+            "C7",
+            "yes"
+          ],
+          [
+            "C8",
+            "yes"
+          ],
+          [
+            "C9",
+            "yes"
+          ]
+        ]
+      },
+      "duration_hint_seconds": 11.84,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s11",
+      "beat_ids": [
+        "b11"
+      ],
+      "template": "geometry",
+      "params": {
+        "title": "Check: C3 and C10 excluded",
+        "items": [
+          {
+            "kind": "line",
+            "id": "axis",
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                7,
+                0
+              ]
+            ],
+            "role": "given"
+          },
+          {
+            "kind": "dot",
+            "id": "c4",
+            "at": [
+              1,
+              0
+            ],
+            "label": "C4",
+            "role": "result"
+          },
+          {
+            "kind": "dot",
+            "id": "c9",
+            "at": [
+              6,
+              0
+            ],
+            "label": "C9",
+            "role": "result"
+          },
+          {
+            "kind": "line",
+            "id": "bond3",
+            "points": [
+              [
+                1,
+                0
+              ],
+              [
+                0.35,
+                0.9
+              ]
+            ],
+            "role": "wrong"
+          },
+          {
+            "kind": "dot",
+            "id": "c3",
+            "at": [
+              0.35,
+              0.9
+            ],
+            "label": "C3",
+            "role": "wrong"
+          },
+          {
+            "kind": "line",
+            "id": "bond10",
+            "points": [
+              [
+                6,
+                0
+              ],
+              [
+                6.65,
+                0.9
+              ]
+            ],
+            "role": "wrong"
+          },
+          {
+            "kind": "dot",
+            "id": "c10",
+            "at": [
+              6.65,
+              0.9
+            ],
+            "label": "C10",
+            "role": "wrong"
+          }
+        ]
+      },
+      "duration_hint_seconds": 15.1,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s12",
+      "beat_ids": [
+        "b12"
+      ],
+      "template": "answer_reveal",
+      "params": {
+        "title": "Final answer",
+        "options": [],
+        "correct": "6"
+      },
+      "duration_hint_seconds": 16.33,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s13",
+      "beat_ids": [
+        "b13a",
+        "b13b"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Recap: sp line stops at sp3",
+        "body": "1. Two equivalents of base give the dianion\n2. SN2 attaches the allyl group at both ends\n3. The line stops at the first sp3 carbon"
+      },
+      "duration_hint_seconds": 26.12,
+      "beat_starts": [
+        0.0,
+        17.55
+      ]
+    },
+    {
+      "id": "s14",
+      "beat_ids": [
+        "b14"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Your turn",
+        "body": "Secondary bromide: does the line still reach C9?"
+      },
+      "duration_hint_seconds": 17.55,
+      "beat_starts": [
+        0.0
+      ]
+    }
+  ]
+}

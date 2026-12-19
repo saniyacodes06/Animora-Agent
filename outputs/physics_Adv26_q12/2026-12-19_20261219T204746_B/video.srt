@@ -1,0 +1,419 @@
+1
+00:00:00,325 --> 00:00:02,525
+A spinning charged cone.
+
+2
+00:00:02,525 --> 00:00:06,463
+Most students panic about the slant, the height and the integral.
+
+3
+00:00:06,463 --> 00:00:08,512
+What if the height never matters?
+
+4
+00:00:08,512 --> 00:00:11,625
+Keep that in mind, because it is the whole trick.
+
+5
+00:00:12,841 --> 00:00:14,417
+Here is the question.
+
+6
+00:00:14,417 --> 00:00:17,304
+A hollow cone, base radius R,
+
+7
+00:00:17,304 --> 00:00:19,692
+height h, tip at the origin,
+
+8
+00:00:19,692 --> 00:00:24,255
+spins about the Z axis with angular velocity omega.
+
+9
+00:00:24,255 --> 00:00:27,866
+Charge Q sits uniformly on its curved surface.
+
+10
+00:00:28,366 --> 00:00:30,929
+Notice the easy-to-miss condition.
+
+11
+00:00:30,929 --> 00:00:35,042
+The point is very far away, z much larger than R and h.
+
+12
+00:00:35,042 --> 00:00:37,905
+The field is n mu naught over 4 pi,
+
+13
+00:00:37,905 --> 00:00:41,467
+times Q R squared omega over z cubed.
+
+14
+00:00:41,467 --> 00:00:42,867
+We must find n.
+
+15
+00:00:44,042 --> 00:00:47,579
+There are no options, so let me give the answer early.
+
+16
+00:00:47,579 --> 00:00:50,117
+The value of n is one half.
+
+17
+00:00:50,117 --> 00:00:53,430
+Now let us see why the height and slant length vanish,
+
+18
+00:00:53,430 --> 00:00:55,467
+and why it is not one quarter.
+
+19
+00:00:55,891 --> 00:00:57,867
+Here is the common trap.
+
+20
+00:00:57,867 --> 00:01:03,930
+Many students write the dipole field as mu naught over 4 pi times m over z cubed,
+
+21
+00:01:03,930 --> 00:01:05,892
+forgetting the factor 2.
+
+22
+00:01:05,892 --> 00:01:07,704
+That gives one quarter.
+
+23
+00:01:07,704 --> 00:01:11,342
+On the axis, that factor 2 is essential.
+
+24
+00:01:12,558 --> 00:01:13,771
+Step 1.
+
+25
+00:01:13,771 --> 00:01:18,220
+Far away, the whole spinning cone looks like a tiny point magnet,
+
+26
+00:01:18,220 --> 00:01:19,583
+a dipole of moment m.
+
+27
+00:01:19,583 --> 00:01:20,696
+Why?
+
+28
+00:01:20,696 --> 00:01:23,308
+Because its size is negligible next to z.
+
+29
+00:01:23,308 --> 00:01:29,558
+On the axis the field is mu naught over 4 pi times 2 m over z cubed.
+
+30
+00:01:30,475 --> 00:01:31,475
+Step 2.
+
+31
+00:01:31,475 --> 00:01:32,462
+Now we must find m.
+
+32
+00:01:32,462 --> 00:01:37,812
+First, the slant length L is the square root of R squared plus h squared.
+
+33
+00:01:37,812 --> 00:01:40,263
+The curved area is pi R L.
+
+34
+00:01:40,263 --> 00:01:42,787
+So the charge per unit area, sigma,
+
+35
+00:01:42,787 --> 00:01:45,275
+is Q over pi R L.
+
+36
+00:01:46,258 --> 00:01:47,358
+Step 3.
+
+37
+00:01:47,358 --> 00:01:49,933
+Slice the cone into thin rings.
+
+38
+00:01:49,933 --> 00:01:53,371
+Take one at slant distance s from the tip.
+
+39
+00:01:53,371 --> 00:01:57,171
+By similar triangles its radius is s R over L.
+
+40
+00:01:57,171 --> 00:01:59,771
+Its width along the slant is ds,
+
+41
+00:01:59,771 --> 00:02:04,383
+so its charge is sigma times 2 pi r times ds.
+
+42
+00:02:05,292 --> 00:02:06,417
+Step 4.
+
+43
+00:02:06,417 --> 00:02:12,466
+A ring of charge dq spinning at omega carries current dq omega over 2 pi.
+
+44
+00:02:12,466 --> 00:02:15,805
+Multiply by the area, pi r squared.
+
+45
+00:02:15,805 --> 00:02:19,042
+The moment is half dq omega r squared,
+
+46
+00:02:19,042 --> 00:02:23,466
+which simplifies to pi sigma omega r cubed ds.
+
+47
+00:02:23,867 --> 00:02:25,466
+Quick sanity check.
+
+48
+00:02:25,466 --> 00:02:28,667
+Is a ring's moment really current times area?
+
+49
+00:02:28,667 --> 00:02:31,667
+Yes, that is the definition for a loop.
+
+50
+00:02:31,667 --> 00:02:35,992
+And r cubed makes sense: one r comes from the ring's charge,
+
+51
+00:02:35,992 --> 00:02:38,442
+and r squared comes from its area.
+
+52
+00:02:39,857 --> 00:02:40,946
+Step 5.
+
+53
+00:02:40,946 --> 00:02:42,796
+Add up all the rings.
+
+54
+00:02:42,796 --> 00:02:44,921
+Write r as s R over L,
+
+55
+00:02:44,921 --> 00:02:49,646
+so r cubed carries R cubed over L cubed times s cubed.
+
+56
+00:02:49,646 --> 00:02:51,982
+Integrate s cubed from 0 to L.
+
+57
+00:02:51,982 --> 00:02:54,833
+That gives L to the fourth, over 4.
+
+58
+00:02:55,257 --> 00:02:57,019
+Pause on that result.
+
+59
+00:02:57,019 --> 00:03:01,732
+The moment is pi sigma omega R cubed L over 4.
+
+60
+00:03:01,732 --> 00:03:07,046
+It still contains sigma and L, which we do not want in the final answer.
+
+61
+00:03:07,046 --> 00:03:10,283
+So next, replace sigma with its value.
+
+62
+00:03:11,233 --> 00:03:12,458
+Step 6.
+
+63
+00:03:12,458 --> 00:03:15,608
+Substitute sigma equals Q over pi R L.
+
+64
+00:03:15,608 --> 00:03:17,408
+Watch the cancellations.
+
+65
+00:03:17,408 --> 00:03:18,908
+The pi cancels.
+
+66
+00:03:18,908 --> 00:03:20,683
+One R cancels.
+
+67
+00:03:20,683 --> 00:03:22,621
+L cancels completely.
+
+68
+00:03:22,621 --> 00:03:24,083
+What survives?
+
+69
+00:03:24,083 --> 00:03:27,758
+m equals Q omega R squared over 4.
+
+70
+00:03:27,758 --> 00:03:30,608
+Notice that the height h has disappeared.
+
+71
+00:03:31,053 --> 00:03:32,478
+Check the units.
+
+72
+00:03:32,478 --> 00:03:35,453
+Q times omega is charge per second,
+
+73
+00:03:35,453 --> 00:03:37,053
+which is a current.
+
+74
+00:03:37,053 --> 00:03:40,715
+Current times R squared is current times an area.
+
+75
+00:03:40,715 --> 00:03:43,928
+That is exactly what a magnetic moment should be.
+
+76
+00:03:43,928 --> 00:03:46,828
+So the result is dimensionally sound.
+
+77
+00:03:48,242 --> 00:03:49,304
+Step 7.
+
+78
+00:03:49,304 --> 00:03:51,417
+Put m into the dipole field.
+
+79
+00:03:51,417 --> 00:03:57,255
+B is mu naught over 4 pi times 2 times Q omega R squared over 4,
+
+80
+00:03:57,255 --> 00:03:59,105
+all over z cubed.
+
+81
+00:03:59,105 --> 00:04:02,267
+The 2 over 4 simplifies to one half.
+
+82
+00:04:03,191 --> 00:04:04,004
+Step 8.
+
+83
+00:04:04,004 --> 00:04:09,978
+Compare with n mu naught over 4 pi times Q R squared omega over z cubed.
+
+84
+00:04:09,978 --> 00:04:13,079
+Everything matches except the number in front.
+
+85
+00:04:13,079 --> 00:04:15,329
+So n equals one half.
+
+86
+00:04:15,329 --> 00:04:18,267
+That is 0.5, our answer.
+
+87
+00:04:19,217 --> 00:04:20,530
+One more check.
+
+88
+00:04:20,530 --> 00:04:25,342
+A uniformly charged spinning disc of the same radius has the same moment,
+
+89
+00:04:25,342 --> 00:04:28,429
+Q omega R squared over 4.
+
+90
+00:04:28,429 --> 00:04:31,929
+The cone agrees with the disc, which is consistent.
+
+91
+00:04:31,929 --> 00:04:34,192
+So one half is trustworthy.
+
+92
+00:04:34,647 --> 00:04:36,335
+Now the wrong answers.
+
+93
+00:04:36,335 --> 00:04:40,010
+Forget the 2 in the dipole field and you land on one quarter.
+
+94
+00:04:40,010 --> 00:04:44,022
+Keep h or L in your moment and you never reach a clean number.
+
+95
+00:04:44,022 --> 00:04:47,172
+Both are traps, and you now know how to avoid them.
+
+96
+00:04:47,991 --> 00:04:48,842
+Recap.
+
+97
+00:04:48,842 --> 00:04:51,342
+Far away, the cone is a dipole.
+
+98
+00:04:51,342 --> 00:04:56,104
+Rings give dm equal to pi sigma omega r cubed ds.
+
+99
+00:04:56,104 --> 00:04:59,979
+Integrating gives m equal to Q omega R squared over 4.
+
+100
+00:04:59,979 --> 00:05:03,116
+The dipole field then gives n equal to one half.
+
+101
+00:05:03,875 --> 00:05:05,062
+Your challenge.
+
+102
+00:05:05,062 --> 00:05:08,512
+Replace the cone with a hollow cylinder of radius R,
+
+103
+00:05:08,512 --> 00:05:13,963
+carrying the same charge Q on its curved surface and spinning at the same omega.
+
+104
+00:05:13,963 --> 00:05:15,412
+What is its moment m now?
+
+105
+00:05:15,412 --> 00:05:16,675
+Try it yourself.

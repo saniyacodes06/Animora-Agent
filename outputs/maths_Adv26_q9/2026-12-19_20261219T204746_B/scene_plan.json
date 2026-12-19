@@ -1,0 +1,253 @@
+{
+  "scenes": [
+    {
+      "id": "s01",
+      "beat_ids": [
+        "b01",
+        "b02"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "The trap",
+        "body": "S = {1,...,10}\n42 ordered pairs\nCount relations as partitions"
+      },
+      "duration_hint_seconds": 32.24,
+      "beat_starts": [
+        0.0,
+        16.33
+      ]
+    },
+    {
+      "id": "s02",
+      "beat_ids": [
+        "b03",
+        "b04"
+      ],
+      "template": "answer_reveal",
+      "params": {
+        "title": "Answer: 2520",
+        "options": [],
+        "correct": "2520"
+      },
+      "duration_hint_seconds": 27.76,
+      "beat_starts": [
+        0.0,
+        13.88
+      ]
+    },
+    {
+      "id": "s03",
+      "beat_ids": [
+        "b05",
+        "b06"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Pairs from blocks",
+        "lines": [
+          "\\text{Pairs} = \\sum (\\text{block size})^2",
+          "10^2 = 100",
+          "10 \\le 42 \\le 100"
+        ]
+      },
+      "duration_hint_seconds": 29.39,
+      "beat_starts": [
+        0.0,
+        15.92
+      ]
+    },
+    {
+      "id": "s04",
+      "beat_ids": [
+        "b07"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Step 2: numbers only",
+        "lines": [
+          "a_1 + a_2 + \\dots = 10",
+          "a_1^2 + a_2^2 + \\dots = 42"
+        ]
+      },
+      "duration_hint_seconds": 13.47,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s05",
+      "beat_ids": [
+        "b08",
+        "b09"
+      ],
+      "template": "number_line",
+      "params": {
+        "title": "Largest block size",
+        "x_range": [
+          0,
+          8
+        ],
+        "marks": [
+          {
+            "value": 4,
+            "label": "4"
+          },
+          {
+            "value": 5,
+            "label": "5"
+          },
+          {
+            "value": 6,
+            "label": "6"
+          },
+          {
+            "value": 7,
+            "label": "7"
+          }
+        ],
+        "intervals": [
+          {
+            "from": 5,
+            "to": 6,
+            "include_from": true,
+            "include_to": true,
+            "label": "possible: 5 or 6"
+          }
+        ]
+      },
+      "duration_hint_seconds": 29.8,
+      "beat_starts": [
+        0.0,
+        12.24
+      ]
+    },
+    {
+      "id": "s06",
+      "beat_ids": [
+        "b10",
+        "b11"
+      ],
+      "template": "grid_table",
+      "params": {
+        "title": "Largest block is 5",
+        "header": [
+          "Rest split",
+          "Squares"
+        ],
+        "rows": [
+          [
+            "4, 1",
+            "17 works"
+          ],
+          [
+            "3, 2",
+            "13"
+          ]
+        ]
+      },
+      "duration_hint_seconds": 28.98,
+      "beat_starts": [
+        0.0,
+        14.69
+      ]
+    },
+    {
+      "id": "s07",
+      "beat_ids": [
+        "b12",
+        "b13"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Largest block is 6",
+        "lines": [
+          "42 - 36 = 6",
+          "2^2 + 1^2 + 1^2 = 6",
+          "6+2+1+1 = 10"
+        ]
+      },
+      "duration_hint_seconds": 32.65,
+      "beat_starts": [
+        0.0,
+        14.69
+      ]
+    },
+    {
+      "id": "s08",
+      "beat_ids": [
+        "b14",
+        "b15"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Counting sizes 5, 4, 1",
+        "lines": [
+          "\\frac{10!}{5!\\,4!\\,1!}",
+          "= 1260"
+        ]
+      },
+      "duration_hint_seconds": 28.98,
+      "beat_starts": [
+        0.0,
+        14.69
+      ]
+    },
+    {
+      "id": "s09",
+      "beat_ids": [
+        "b16",
+        "b17"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Sizes 6, 2, 1, 1: repeats",
+        "lines": [
+          "\\frac{10!}{6!\\,2!\\,1!\\,1!} = 2520",
+          "\\frac{2520}{2!} = 1260"
+        ]
+      },
+      "duration_hint_seconds": 29.8,
+      "beat_starts": [
+        0.0,
+        14.29
+      ]
+    },
+    {
+      "id": "s10",
+      "beat_ids": [
+        "b18",
+        "b19"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Adding the two cases",
+        "lines": [
+          "1260 + 1260 = 2520"
+        ]
+      },
+      "duration_hint_seconds": 30.61,
+      "beat_starts": [
+        0.0,
+        13.88
+      ]
+    },
+    {
+      "id": "s11",
+      "beat_ids": [
+        "b20",
+        "b21"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Watch repeated sizes",
+        "body": "Wrong: 3780 = 1260 + 2520\nTry: 36 elements on ten elements"
+      },
+      "duration_hint_seconds": 30.2,
+      "beat_starts": [
+        0.0,
+        14.69
+      ]
+    }
+  ],
+  "question_id": "maths_Adv26_q9"
+}

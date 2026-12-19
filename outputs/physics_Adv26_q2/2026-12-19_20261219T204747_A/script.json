@@ -1,0 +1,232 @@
+{
+  "question_id": "physics_Adv26_q2",
+  "config": "A",
+  "target_seconds": 300,
+  "language": "en",
+  "final_answer": {
+    "label": "C",
+    "value": null
+  },
+  "beats": [
+    {
+      "id": "b01",
+      "kind": "hook",
+      "narration": "Two coils, one inside the other, and a capacitor. Most students forget that the small coil feeds back into the large one. Can you spot that effect before I show you?",
+      "on_screen": "The hidden coupling",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [],
+      "word_count": 31
+    },
+    {
+      "id": "b02",
+      "kind": "setup",
+      "narration": "Here is the setup. A large solenoid has length d, N turns per unit length and area S. Its self-inductance is L. A smaller coil sits fully inside it, with half the length, twice the turns per unit length and half the area. Its two ends are joined by a plain wire, so it is shorted.",
+      "on_screen": "The setup",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [
+        "d (question)",
+        "N (question)",
+        "S (question)",
+        "L (question)",
+        "2N (question)"
+      ],
+      "word_count": 56
+    },
+    {
+      "id": "b03",
+      "kind": "setup",
+      "narration": "The question asks for the resonant frequency. We neglect resistance and edge effects. The capacitor and the coil together will oscillate, so we need one effective inductance to plug into the standard formula.",
+      "on_screen": "Find the frequency",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [],
+      "word_count": 33
+    },
+    {
+      "id": "b04",
+      "kind": "answer",
+      "narration": "The answer is option C, two over the square root of 3 L C. Stay with me, because the steps will show why this is not the simple answer.",
+      "on_screen": "Answer: C",
+      "visual": "answer_reveal",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [
+        "2 (step 6)",
+        "3 (step 6)"
+      ],
+      "word_count": 29
+    },
+    {
+      "id": "b05",
+      "kind": "check",
+      "narration": "A tempting wrong approach is to use only the large coil's inductance L with the capacitor. That ignores the shorted small coil, which changes the answer. We need to see how it changes it.",
+      "on_screen": "The common trap",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [],
+      "word_count": 34
+    },
+    {
+      "id": "b06",
+      "kind": "step",
+      "narration": "Step 1. The large coil has self-inductance L, which equals mu naught N squared S d. Keep this value in mind, because the small coil will be compared against it.",
+      "on_screen": "Step 1: large coil",
+      "visual": "equation_build",
+      "step_ref": 1,
+      "formula_refs": [
+        "Self-inductance of a long solenoid: L = μ0 n² A l"
+      ],
+      "numbers_used": [
+        "L (step 1)"
+      ],
+      "word_count": 30
+    },
+    {
+      "id": "b07",
+      "kind": "step",
+      "narration": "Step 2. For the small coil, the turns per unit length is 2N, the area is S over 2 and the length is d over 2. Multiply these out. Does the self-inductance come out equal to L? It does.",
+      "on_screen": "Step 2: small coil",
+      "visual": "equation_build",
+      "step_ref": 2,
+      "formula_refs": [
+        "Self-inductance of a long solenoid: L = μ0 n² A l"
+      ],
+      "numbers_used": [
+        "2N (step 2)",
+        "S/2 (step 2)",
+        "d/2 (step 2)",
+        "L2 = L (step 2)"
+      ],
+      "word_count": 39
+    },
+    {
+      "id": "b08",
+      "kind": "step",
+      "narration": "Step 3. The small coil lies fully inside the large one. So the two coils are coupled. The mutual inductance is mu naught times the two turns per unit length, times the small coil's area and length. Work it out and you get L over 2.",
+      "on_screen": "Step 3: mutual inductance",
+      "visual": "equation_build",
+      "step_ref": 3,
+      "formula_refs": [
+        "Mutual inductance of a coil inside another: M = μ0 n1 n2 A_inner l_inner"
+      ],
+      "numbers_used": [
+        "M = L/2 (step 3)"
+      ],
+      "word_count": 46
+    },
+    {
+      "id": "b09",
+      "kind": "check",
+      "narration": "Why does the mutual inductance matter? Because the small coil is shorted. Its current is not free. It is set by the flux from the large coil. Can you see why that matters for the effective inductance?",
+      "on_screen": "Why coupling matters",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [],
+      "word_count": 37
+    },
+    {
+      "id": "b10",
+      "kind": "step",
+      "narration": "Step 4. A shorted coil with no resistance keeps its total flux at zero. So L2 times I2 plus M times I1 equals zero. This gives I2 equal to minus one half of I1. The small coil's current is opposite and half as big.",
+      "on_screen": "Step 4: zero flux",
+      "visual": "equation_build",
+      "step_ref": 4,
+      "formula_refs": [
+        "Shorted lossless coil: flux = 0, so L2 I2 + M I1 = 0"
+      ],
+      "numbers_used": [
+        "I2 = −I1/2 (step 4)"
+      ],
+      "word_count": 44
+    },
+    {
+      "id": "b11",
+      "kind": "step",
+      "narration": "Step 5. The large coil's flux is L times I1, plus M times I2. Substitute the current from the last step. The result is L minus M squared over L2, times I1. Now the effective inductance is L times three quarters.",
+      "on_screen": "Step 5: effective L",
+      "visual": "equation_build",
+      "step_ref": 5,
+      "formula_refs": [
+        "L_eff = L1 − M²/L2"
+      ],
+      "numbers_used": [
+        "3L/4 (step 5)"
+      ],
+      "word_count": 41
+    },
+    {
+      "id": "b12",
+      "kind": "step",
+      "narration": "Step 6. Now treat the circuit as a plain LC circuit with L_eff. The angular frequency is one over the square root of L_eff times C. Put in three L over four. Simplify, and you get two over the square root of 3 L C.",
+      "on_screen": "Step 6: frequency",
+      "visual": "equation_build",
+      "step_ref": 6,
+      "formula_refs": [
+        "ω = 1/√(L_eff C)"
+      ],
+      "numbers_used": [
+        "2 (step 6)",
+        "3 (step 6)"
+      ],
+      "word_count": 45
+    },
+    {
+      "id": "b13",
+      "kind": "check",
+      "narration": "Is this smaller than the simple answer one over the square root of L C? Yes. The effective inductance is lower, so the frequency is higher. That matches what the shorted coil does.",
+      "on_screen": "Sanity check",
+      "visual": "graph_line",
+      "step_ref": 6,
+      "formula_refs": [],
+      "numbers_used": [],
+      "word_count": 33
+    },
+    {
+      "id": "b14",
+      "kind": "check",
+      "narration": "Look at option A. Four over the square root of 15 L C. The number 15 never appears in our working. That is a sign it comes from a different effective inductance. Option D has the same problem, since it has no 3 in the right place.",
+      "on_screen": "Wrong options",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [
+        "4 (option A)",
+        "15 (option A)"
+      ],
+      "word_count": 47
+    },
+    {
+      "id": "b15",
+      "kind": "recap",
+      "narration": "To recap. The large coil's inductance is L. The small coil's inductance is also L. Their mutual inductance is L over 2. The shorted small coil reduces the effective inductance to three L over four. Then the resonance gives option C.",
+      "on_screen": "Key results",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [
+        "L (step 1)",
+        "3L/4 (step 5)"
+      ],
+      "word_count": 41
+    },
+    {
+      "id": "b16",
+      "kind": "answer",
+      "narration": "Here is your challenge. If the small coil were open instead of shorted, what would the effective inductance be? Try it, and compare your result with option C.",
+      "on_screen": "Your challenge",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [],
+      "word_count": 28
+    }
+  ],
+  "word_count": 0
+}

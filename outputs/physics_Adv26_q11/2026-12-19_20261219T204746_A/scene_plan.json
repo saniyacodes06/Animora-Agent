@@ -1,0 +1,229 @@
+{
+  "scenes": [
+    {
+      "id": "s01",
+      "beat_ids": [
+        "b01"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Different heat capacities",
+        "body": "Two gases, one wall, one free piston"
+      },
+      "duration_hint_seconds": 21.22,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s02",
+      "beat_ids": [
+        "b02a",
+        "b02b"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "The setup",
+        "body": "P1: conducting, fixed, width x, area A\nP2: free piston, S2 at atm. pressure\nEach section: 1 mol monoatomic gas"
+      },
+      "duration_hint_seconds": 25.31,
+      "beat_starts": [
+        0.0,
+        20.82
+      ]
+    },
+    {
+      "id": "s03",
+      "beat_ids": [
+        "b03"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Find n",
+        "body": "Time for ΔT to halve: t = n·xR/KA"
+      },
+      "duration_hint_seconds": 24.08,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s04",
+      "beat_ids": [
+        "b04"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Step 1: heat capacities",
+        "lines": [
+          "C_{V} = \\frac{3R}{2} \\quad \\text{(S1, constant volume)}",
+          "C_{P} = \\frac{5R}{2} \\quad \\text{(S2, constant pressure)}"
+        ]
+      },
+      "duration_hint_seconds": 24.9,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s05",
+      "beat_ids": [
+        "b05"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Step 2: heat flow",
+        "lines": [
+          "H = \\frac{KA\\,\\Delta T}{x}",
+          "\\Delta T = T_1 - T_2"
+        ]
+      },
+      "duration_hint_seconds": 24.9,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s06",
+      "beat_ids": [
+        "b06"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Step 3: two balances",
+        "lines": [
+          "C_{1}\\frac{dT_1}{dt} = -H",
+          "C_{2}\\frac{dT_2}{dt} = +H"
+        ]
+      },
+      "duration_hint_seconds": 24.08,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s07",
+      "beat_ids": [
+        "b07"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Step 4: subtract",
+        "lines": [
+          "\\frac{d(\\Delta T)}{dt} = -\\frac{KA}{x}\\left(\\frac{1}{C_1}+\\frac{1}{C_2}\\right)\\Delta T",
+          "\\frac{d(\\Delta T)}{dt} = -\\frac{16KA}{15Rx}\\,\\Delta T"
+        ]
+      },
+      "duration_hint_seconds": 22.04,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s08",
+      "beat_ids": [
+        "b08"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Step 5: integrate",
+        "lines": [
+          "\\Delta T = \\Delta T_0\\, e^{-t/\\tau}"
+        ]
+      },
+      "duration_hint_seconds": 17.96,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s09",
+      "beat_ids": [
+        "b09"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Solving for the half time",
+        "lines": [
+          "\\frac{\\Delta T_0}{2} = \\Delta T_0\\, e^{-t/\\tau}",
+          "t = \\frac{15Rx}{16KA}\\,\\ln 2"
+        ]
+      },
+      "duration_hint_seconds": 24.08,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s10",
+      "beat_ids": [
+        "b10"
+      ],
+      "template": "number_line",
+      "params": {
+        "title": "Step 7: plug in ln 2",
+        "x_range": [
+          0,
+          1
+        ],
+        "marks": [
+          {
+            "value": 0.66,
+            "label": "n ≈ 0.66"
+          }
+        ]
+      },
+      "duration_hint_seconds": 22.86,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s11",
+      "beat_ids": [
+        "b11"
+      ],
+      "template": "answer_reveal",
+      "params": {
+        "title": "The answer",
+        "options": [],
+        "correct": "0.665"
+      },
+      "duration_hint_seconds": 16.73,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s12",
+      "beat_ids": [
+        "b12"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Recap",
+        "body": "S1: constant volume, C = 3R/2\nS2: constant pressure, C = 5R/2\nSubtract balances, integrate, halve\nt = 15Rx·ln2 / 16KA"
+      },
+      "duration_hint_seconds": 22.86,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s13",
+      "beat_ids": [
+        "b13"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Your challenge",
+        "body": "Fixed piston: both sides constant volume\nWhat changes in the decay rate?"
+      },
+      "duration_hint_seconds": 21.63,
+      "beat_starts": [
+        0.0
+      ]
+    }
+  ],
+  "question_id": "physics_Adv26_q11"
+}

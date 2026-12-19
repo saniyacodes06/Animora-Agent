@@ -1,0 +1,326 @@
+{
+  "question_id": "chemistry_Adv26_q1",
+  "config": "B",
+  "target_seconds": 300,
+  "language": "en",
+  "final_answer": {
+    "label": "B",
+    "value": null
+  },
+  "beats": [
+    {
+      "id": "b01",
+      "kind": "hook",
+      "narration": "Here is a compression problem with a hidden choice. You get to pick the middle pressure. Pick badly and you do far more work. So which middle pressure wastes the least? Think about it before we start.",
+      "on_screen": "The hidden choice",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [],
+      "word_count": 37
+    },
+    {
+      "id": "b02",
+      "kind": "setup",
+      "narration": "The question. Half a mole of ideal gas sits at 2 bar and 600 kelvin. We compress it at constant temperature, first against a constant pressure P between 2 and 8 bar, then against 8 bar.",
+      "on_screen": "0.5 mol, 600 K, 2 to 8 bar",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [
+        "0.5 (question)",
+        "2 (question)",
+        "600 (question)",
+        "8 (question)"
+      ],
+      "word_count": 36
+    },
+    {
+      "id": "b03",
+      "kind": "setup",
+      "narration": "Notice the easy-to-miss condition. Each compression stops only when the gas pressure equals the external pressure. So the final pressure of step one is exactly P, and the gas then sits at P before the second push.",
+      "on_screen": "Stop when pressures equal",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [],
+      "word_count": 37
+    },
+    {
+      "id": "b04",
+      "kind": "setup",
+      "narration": "The options are 207R, 600R, 630R and 900R. Notice they all carry R, so we keep nRT symbolic for now. We are asked for the smallest possible magnitude of the work, over every allowed P.",
+      "on_screen": "207R, 600R, 630R, 900R",
+      "visual": "grid_table",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [
+        "207 (options)",
+        "600 (options)",
+        "630 (options)",
+        "900 (options)"
+      ],
+      "word_count": 35
+    },
+    {
+      "id": "b05",
+      "kind": "answer",
+      "narration": "Let me give the answer early. The minimum work is 600R, which is option B. Now let us see why, and why the tempting values are wrong.",
+      "on_screen": "Answer: B, 600R",
+      "visual": "answer_reveal",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [
+        "600 (options)"
+      ],
+      "word_count": 27
+    },
+    {
+      "id": "b06",
+      "kind": "setup",
+      "narration": "A common wrong move is to treat this like a reversible isothermal compression and use nRT ln of the pressure ratio. But the gas is pushed against fixed external pressures, so each step is irreversible. That formula does not apply.",
+      "on_screen": "Not reversible work",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [],
+      "word_count": 40
+    },
+    {
+      "id": "b07",
+      "kind": "step",
+      "narration": "First, collect the constants. Half a mole at 600 kelvin gives nRT equal to 0.5 times 600 times R, which is 300R joules. The starting volume is V1 equals nRT over 2, since the gas starts at 2 bar.",
+      "on_screen": "nRT = 300R",
+      "visual": "equation_build",
+      "step_ref": 1,
+      "formula_refs": [
+        "Ideal gas at constant T: V = nRT/P"
+      ],
+      "numbers_used": [
+        "0.5 (question)",
+        "600 (question)",
+        "300 = 0.5 × 600 (step 1)",
+        "2 (question)"
+      ],
+      "word_count": 39
+    },
+    {
+      "id": "b08",
+      "kind": "formula",
+      "narration": "Our work tool is simple. Work done on the gas against a constant external pressure is that pressure times the initial volume minus the final volume. Compression means final volume is smaller, so the work comes out positive.",
+      "on_screen": "W = P_ext (Vi − Vf)",
+      "visual": "equation_build",
+      "step_ref": 1,
+      "formula_refs": [
+        "Work done on gas against constant external pressure: W = P_ext (V_initial − V_final)"
+      ],
+      "numbers_used": [],
+      "word_count": 38
+    },
+    {
+      "id": "b09",
+      "kind": "step",
+      "narration": "Now the first compression. The gas stops when its pressure is P, so the final volume is nRT over P. The work is P times nRT over 2 minus nRT over P. Expanding gives nRT times P over 2 minus 1.",
+      "on_screen": "W1 = nRT(P/2 − 1)",
+      "visual": "equation_build",
+      "step_ref": 2,
+      "formula_refs": [
+        "Work done on gas against constant external pressure: W = P_ext (V_initial − V_final)",
+        "Ideal gas at constant T: V = nRT/P"
+      ],
+      "numbers_used": [
+        "2 (step 2)",
+        "1 (step 2)"
+      ],
+      "word_count": 41
+    },
+    {
+      "id": "b10",
+      "kind": "step",
+      "narration": "Second compression. The gas starts at pressure P and is pushed against a constant 8 bar. Volume falls from nRT over P to nRT over 8. The work is 8 times that difference, which gives nRT times 8 over P minus 1.",
+      "on_screen": "W2 = nRT(8/P − 1)",
+      "visual": "equation_build",
+      "step_ref": 3,
+      "formula_refs": [
+        "Work done on gas against constant external pressure: W = P_ext (V_initial − V_final)"
+      ],
+      "numbers_used": [
+        "8 (step 3)",
+        "1 (step 3)"
+      ],
+      "word_count": 42
+    },
+    {
+      "id": "b11",
+      "kind": "step",
+      "narration": "Add the two works. The total is nRT times P over 2 plus 8 over P minus 2. In this range the total is positive, so the absolute value is just W. Now we just minimise W.",
+      "on_screen": "W = nRT(P/2 + 8/P − 2)",
+      "visual": "equation_build",
+      "step_ref": 4,
+      "formula_refs": [],
+      "numbers_used": [
+        "2 (step 4)",
+        "8 (step 4)"
+      ],
+      "word_count": 37
+    },
+    {
+      "id": "b12",
+      "kind": "step",
+      "narration": "Think about the extremes. If P is close to 2, the first step barely does anything and the second is one big push against 8 bar. Big pushes waste work, so the best P sits in between.",
+      "on_screen": "Extremes waste work",
+      "visual": "graph_line",
+      "step_ref": 4,
+      "formula_refs": [],
+      "numbers_used": [
+        "2 (question)",
+        "8 (question)"
+      ],
+      "word_count": 37
+    },
+    {
+      "id": "b13",
+      "kind": "step",
+      "narration": "Now minimise. Differentiate and set dW by dP to zero. Half minus 8 over P squared equals zero, so P squared is 16 and P is 4 bar. Does 4 lie between 2 and 8? Yes.",
+      "on_screen": "P² = 16, P = 4",
+      "visual": "equation_build",
+      "step_ref": 5,
+      "formula_refs": [
+        "Minimum of a function: dW/dP = 0"
+      ],
+      "numbers_used": [
+        "8 (step 5)",
+        "16 (step 5)",
+        "4 (step 5)",
+        "2 (question)"
+      ],
+      "word_count": 36
+    },
+    {
+      "id": "b14",
+      "kind": "step",
+      "narration": "Here is the intuition. The term P over 2 grows as P rises, while 8 over P shrinks. One pushes up, the other pulls down. They balance where the two slopes match, and that happens at 4 bar.",
+      "on_screen": "One rises, one falls",
+      "visual": "graph_line",
+      "step_ref": 5,
+      "formula_refs": [],
+      "numbers_used": [
+        "2 (step 5)",
+        "8 (step 5)",
+        "4 (step 5)"
+      ],
+      "word_count": 38
+    },
+    {
+      "id": "b15",
+      "kind": "step",
+      "narration": "Is it a minimum or a maximum? Check the second derivative. It is 16 over P cubed, which is positive for every P in range. A positive second derivative means the curve bends upward, so 4 bar is a minimum.",
+      "on_screen": "Second derivative > 0",
+      "visual": "graph_line",
+      "step_ref": 5,
+      "formula_refs": [
+        "Minimum of a function: dW/dP = 0"
+      ],
+      "numbers_used": [
+        "16 (step 5)",
+        "4 (step 5)"
+      ],
+      "word_count": 40
+    },
+    {
+      "id": "b16",
+      "kind": "step",
+      "narration": "Substitute P equals 4. P over 2 is 2, and 8 over P is 2, so the bracket is 2 plus 2 minus 2, which is 2. So the work is 2 times 300R. That is 600R.",
+      "on_screen": "|W|min = 600R",
+      "visual": "equation_build",
+      "step_ref": 6,
+      "formula_refs": [],
+      "numbers_used": [
+        "4 (step 6)",
+        "2 (step 6)",
+        "8 (step 6)",
+        "300 (step 1)",
+        "600 = 2 × 300 (step 6)"
+      ],
+      "word_count": 37
+    },
+    {
+      "id": "b17",
+      "kind": "check",
+      "narration": "Sanity check. The reversible isothermal work is nRT ln 4, about 300R times 1.386, which is roughly 416R. Our 600R is bigger. That makes sense, because irreversible compression always needs more work than reversible.",
+      "on_screen": "416R < 600R",
+      "visual": "number_line",
+      "step_ref": 7,
+      "formula_refs": [],
+      "numbers_used": [
+        "4 (step 7)",
+        "300 (step 1)",
+        "1.386 (step 7)",
+        "416 (step 7)",
+        "600 (step 6)"
+      ],
+      "word_count": 34
+    },
+    {
+      "id": "b18",
+      "kind": "check",
+      "narration": "Why not 207R? It is below the reversible work of about 416R, and no compression can beat that. As for 630R and 900R, they are larger than 600R, so they are not the minimum.",
+      "on_screen": "Why not A, C, D?",
+      "visual": "number_line",
+      "step_ref": 7,
+      "formula_refs": [],
+      "numbers_used": [
+        "207 (options)",
+        "416 (step 7)",
+        "630 (options)",
+        "900 (options)",
+        "600 (step 6)"
+      ],
+      "word_count": 34
+    },
+    {
+      "id": "b19",
+      "kind": "recap",
+      "narration": "Recap. nRT is 300R. The two works add up to nRT times P over 2 plus 8 over P minus 2. Setting its derivative to zero gives P equal to 4 bar, and the minimum work is 600R.",
+      "on_screen": "P = 4 bar, W = 600R",
+      "visual": "text_card",
+      "step_ref": 7,
+      "formula_refs": [],
+      "numbers_used": [
+        "300 (step 1)",
+        "2 (step 4)",
+        "8 (step 4)",
+        "4 (step 5)",
+        "600 (step 6)"
+      ],
+      "word_count": 38
+    },
+    {
+      "id": "b20",
+      "kind": "answer",
+      "narration": "So the answer is option B, 600R. Notice the pattern: split the compression at 4 bar, not near either end, and you waste the least work. Did you see why?",
+      "on_screen": "Option B: 600R",
+      "visual": "answer_reveal",
+      "step_ref": 7,
+      "formula_refs": [],
+      "numbers_used": [
+        "600 (step 6)",
+        "4 (step 5)"
+      ],
+      "word_count": 30
+    },
+    {
+      "id": "b21",
+      "kind": "recap",
+      "narration": "Your turn. Suppose the final external pressure were a general value Pf instead of 8 bar. Find the middle pressure P that minimises the work. Can you guess the pattern?",
+      "on_screen": "Challenge: general Pf",
+      "visual": "text_card",
+      "step_ref": 7,
+      "formula_refs": [],
+      "numbers_used": [
+        "8 (question)"
+      ],
+      "word_count": 30
+    }
+  ]
+}

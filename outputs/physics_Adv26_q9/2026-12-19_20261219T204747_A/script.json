@@ -1,0 +1,214 @@
+{
+  "question_id": "physics_Adv26_q9",
+  "config": "A",
+  "target_seconds": 300,
+  "language": "en",
+  "final_answer": {
+    "label": "n",
+    "value": 1.725
+  },
+  "beats": [
+    {
+      "id": "b01",
+      "kind": "hook",
+      "narration": "A rod hangs in two liquids and swings like a pendulum. Most students forget that the buoyant force pushes back in each liquid separately. Can you spot where it acts?",
+      "on_screen": "Two liquids, one rod",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [],
+      "word_count": 30
+    },
+    {
+      "id": "b02",
+      "kind": "setup",
+      "narration": "Here is the setup. A tank holds two immiscible liquids, with densities six rho and two rho. The denser liquid fills to height L by two. A thin rod of length L is hinged at the bottom and fully immersed.",
+      "on_screen": "The setup",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [
+        "6 (question)",
+        "2 (question)",
+        "L/2 (question)"
+      ],
+      "word_count": 40
+    },
+    {
+      "id": "b03",
+      "kind": "setup",
+      "narration": "The rod is tilted by a small angle theta. We will take torques about the hinge. Notice that the rod is in two different liquids, so we must treat its halves separately.",
+      "on_screen": "Torques about the hinge",
+      "visual": "diagram_free_body",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [],
+      "word_count": 32
+    },
+    {
+      "id": "b04",
+      "kind": "step",
+      "narration": "Step 1. The rod's mass is rho A L, so its weight is rho A L g. Gravity acts at the centre, which is L by two from the hinge. It tends to increase theta, so it is destabilising.",
+      "on_screen": "Step 1: gravity",
+      "visual": "equation_build",
+      "step_ref": 1,
+      "formula_refs": [],
+      "numbers_used": [
+        "L/2 (step 1)"
+      ],
+      "word_count": 39
+    },
+    {
+      "id": "b05",
+      "kind": "step",
+      "narration": "Step 2. Gravity's torque is rho A g L squared theta over two. Why does it matter? Because it pushes the rod further from vertical, which works against the restoring effect we want.",
+      "on_screen": "Step 2: gravity torque",
+      "visual": "equation_build",
+      "step_ref": 2,
+      "formula_refs": [],
+      "numbers_used": [
+        "2 (step 2)"
+      ],
+      "word_count": 33
+    },
+    {
+      "id": "b06",
+      "kind": "step",
+      "narration": "Step 3. The lower half sits in the six rho liquid. Its buoyant force is three rho A L g, acting at L by four from the hinge. That gives a restoring torque of three quarters rho A g L squared theta.",
+      "on_screen": "Step 3: lower half",
+      "visual": "diagram_free_body",
+      "step_ref": 3,
+      "formula_refs": [
+        "Buoyant force = ρ_liquid · V_submerged · g, acting at the centre of the submerged part"
+      ],
+      "numbers_used": [
+        "6 (question)",
+        "3 (step 3)",
+        "4 (step 3)",
+        "3/4 (step 3)"
+      ],
+      "word_count": 42
+    },
+    {
+      "id": "b07",
+      "kind": "step",
+      "narration": "Step 4. The upper half sits in the two rho liquid. Its buoyant force is rho A L g, acting at three L by four. Notice the lever arm is larger, and the restoring torque is also three quarters.",
+      "on_screen": "Step 4: upper half",
+      "visual": "diagram_free_body",
+      "step_ref": 4,
+      "formula_refs": [
+        "Buoyant force = ρ_liquid · V_submerged · g, acting at the centre of the submerged part"
+      ],
+      "numbers_used": [
+        "2 (question)",
+        "3/4 (step 4)"
+      ],
+      "word_count": 39
+    },
+    {
+      "id": "b08",
+      "kind": "step",
+      "narration": "Step 5. Add the restoring parts and subtract gravity. Three quarters plus three quarters minus one half leaves one. So the net restoring torque is rho A g L squared theta.",
+      "on_screen": "Step 5: net torque",
+      "visual": "equation_build",
+      "step_ref": 5,
+      "formula_refs": [
+        "Torque equation: I·α = −τ_restoring"
+      ],
+      "numbers_used": [
+        "3/4 (step 5)",
+        "1/2 (step 5)",
+        "1 (step 5)"
+      ],
+      "word_count": 31
+    },
+    {
+      "id": "b09",
+      "kind": "step",
+      "narration": "Step 6. The moment of inertia about the hinge is m L squared over three. With mass rho A L, that is rho A L cubed over three.",
+      "on_screen": "Step 6: inertia",
+      "visual": "equation_build",
+      "step_ref": 6,
+      "formula_refs": [
+        "Moment of inertia of a rod about its end: I = mL²/3"
+      ],
+      "numbers_used": [
+        "3 (step 6)"
+      ],
+      "word_count": 28
+    },
+    {
+      "id": "b10",
+      "kind": "step",
+      "narration": "Step 7. The equation of motion is I alpha equals minus tau. Divide out the common factors and you get theta double dot equals minus three g over L times theta. That is simple harmonic motion, with omega squared equal to three g over L.",
+      "on_screen": "Step 7: equation of motion",
+      "visual": "equation_build",
+      "step_ref": 7,
+      "formula_refs": [
+        "Torque equation: I·α = −τ_restoring",
+        "SHM: ω² = (restoring torque per unit angle)/I, T = 2π/ω"
+      ],
+      "numbers_used": [
+        "3 (step 7)"
+      ],
+      "word_count": 45
+    },
+    {
+      "id": "b11",
+      "kind": "step",
+      "narration": "Step 8. The period is two pi over omega, which is two pi root L over three g. Compare this with two pi over n times root L over g. So n is root three, about one point seven three.",
+      "on_screen": "Step 8: period",
+      "visual": "equation_build",
+      "step_ref": 8,
+      "formula_refs": [
+        "SHM: ω² = (restoring torque per unit angle)/I, T = 2π/ω"
+      ],
+      "numbers_used": [
+        "3 (step 8)",
+        "√3 (step 8)",
+        "1.73 (step 8)"
+      ],
+      "word_count": 40
+    },
+    {
+      "id": "b12",
+      "kind": "answer",
+      "narration": "So n is root three, which is about one point seven two five within the tolerance. Did you catch the buoyancy in both halves?",
+      "on_screen": "n = √3 ≈ 1.73",
+      "visual": "answer_reveal",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [
+        "√3 (step 8)",
+        "1.73 (step 8)"
+      ],
+      "word_count": 24
+    },
+    {
+      "id": "b13",
+      "kind": "recap",
+      "narration": "Recap. Split the rod at the liquid boundary. Find each buoyant force and its lever arm. Add the restoring torques, then use the rod's moment of inertia about the hinge.",
+      "on_screen": "Key results",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [
+        "Moment of inertia of a rod about its end: I = mL²/3"
+      ],
+      "numbers_used": [],
+      "word_count": 30
+    },
+    {
+      "id": "b14",
+      "kind": "check",
+      "narration": "Challenge for you. Keep the densities but move the boundary to height L by three. Can you find the new period before I tell you? Pause here and try it.",
+      "on_screen": "Your turn",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [
+        "3 (question)"
+      ],
+      "word_count": 30
+    }
+  ]
+}

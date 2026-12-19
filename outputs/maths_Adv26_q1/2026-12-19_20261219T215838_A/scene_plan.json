@@ -1,0 +1,279 @@
+{
+  "scenes": [
+    {
+      "id": "s01",
+      "beat_ids": [
+        "b01"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "A hidden turning point?",
+        "body": "Does this curve ever change direction?"
+      },
+      "duration_hint_seconds": 18.37,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s02",
+      "beat_ids": [
+        "b02a",
+        "b02b"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "The function on its domain",
+        "body": "f(x) = √x · ln x − x + 1\nDomain: x > 0"
+      },
+      "duration_hint_seconds": 26.12,
+      "beat_starts": [
+        0.0,
+        18.37
+      ]
+    },
+    {
+      "id": "s03",
+      "beat_ids": [
+        "b03"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Three possible claims",
+        "body": "Max? Min? Neither?"
+      },
+      "duration_hint_seconds": 23.27,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s04",
+      "beat_ids": [
+        "b04"
+      ],
+      "template": "answer_reveal",
+      "params": {
+        "title": "Answer revealed",
+        "options": [
+          {
+            "label": "A",
+            "text": "The derivative of the function f is decreasing in the interval (0, 1)"
+          },
+          {
+            "label": "B",
+            "text": "The function f has a local maximum at some point a ∈ (0, ∞)"
+          },
+          {
+            "label": "C",
+            "text": "The function f has a local minimum at some point b ∈ (0, ∞)"
+          },
+          {
+            "label": "D",
+            "text": "The function f has NEITHER a point of local maximum NOR a point of local minimum in the interval (0, ∞)"
+          }
+        ],
+        "correct": "D"
+      },
+      "duration_hint_seconds": 23.67,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s05",
+      "beat_ids": [
+        "b05a",
+        "b05b"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Step 1: differentiate",
+        "lines": [
+          "(uv)' = u'v + uv'",
+          "f'(x) = \\frac{\\ln x + 2 - 2\\sqrt{x}}{2\\sqrt{x}}"
+        ]
+      },
+      "duration_hint_seconds": 26.12,
+      "beat_starts": [
+        0.0,
+        20.41
+      ]
+    },
+    {
+      "id": "s06",
+      "beat_ids": [
+        "b06"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Step 2: isolate the sign",
+        "lines": [
+          "g(x) = \\ln x + 2 - 2\\sqrt{x}"
+        ]
+      },
+      "duration_hint_seconds": 15.92,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s07",
+      "beat_ids": [
+        "b07"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Step 3: where g peaks",
+        "lines": [
+          "g'(x) = \\frac{1 - \\sqrt{x}}{x}",
+          "g'(x) > 0 \\text{ for } 0 < x < 1,\\quad g'(x) < 0 \\text{ for } x > 1"
+        ]
+      },
+      "duration_hint_seconds": 18.78,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s08",
+      "beat_ids": [
+        "b08"
+      ],
+      "template": "number_line",
+      "params": {
+        "title": "Step 4: value at the peak",
+        "x_range": [
+          -1,
+          1
+        ],
+        "marks": [
+          {
+            "value": 0,
+            "label": "g(1)=0"
+          }
+        ]
+      },
+      "duration_hint_seconds": 15.51,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s09",
+      "beat_ids": [
+        "b09a",
+        "b09b"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Step 5: f' never changes sign",
+        "lines": [
+          "g(x) \\le 0",
+          "f'(x) = \\frac{g(x)}{2\\sqrt{x}} \\le 0,\\quad f'(x) = 0 \\text{ only at } x = 1"
+        ]
+      },
+      "duration_hint_seconds": 27.35,
+      "beat_starts": [
+        0.0,
+        22.04
+      ]
+    },
+    {
+      "id": "s10",
+      "beat_ids": [
+        "b10"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Step 6: no turning point",
+        "body": "Slope never changes sign\nNo local maximum or minimum"
+      },
+      "duration_hint_seconds": 22.45,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s11",
+      "beat_ids": [
+        "b11a",
+        "b11b"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Check A: second derivative",
+        "lines": [
+          "f''(x) = -\\frac{\\ln x}{4x^{3/2}}",
+          "\\ln x < 0 \\text{ on } (0,1) \\Rightarrow f''(x) > 0"
+        ]
+      },
+      "duration_hint_seconds": 34.29,
+      "beat_starts": [
+        0.0,
+        22.45
+      ]
+    },
+    {
+      "id": "s12",
+      "beat_ids": [
+        "b12"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Why the wrong options fail",
+        "body": "A: fails on the second derivative\nB and C: fail on the sign argument"
+      },
+      "duration_hint_seconds": 13.47,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s13",
+      "beat_ids": [
+        "b13"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Step 8: only D survives",
+        "body": "No local maximum or minimum\nThe curve only goes down"
+      },
+      "duration_hint_seconds": 15.1,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s14",
+      "beat_ids": [
+        "b14"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Recap of key moves",
+        "body": "Find f'\nStudy the sign of g\nNo sign change, no turning point"
+      },
+      "duration_hint_seconds": 15.1,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s15",
+      "beat_ids": [
+        "b15"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Try it yourself",
+        "body": "Does x³ − x have a turning point?"
+      },
+      "duration_hint_seconds": 15.1,
+      "beat_starts": [
+        0.0
+      ]
+    }
+  ],
+  "question_id": "maths_Adv26_q1"
+}

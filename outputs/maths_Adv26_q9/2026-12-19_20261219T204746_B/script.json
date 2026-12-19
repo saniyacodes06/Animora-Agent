@@ -1,0 +1,332 @@
+{
+  "final_answer": {
+    "label": null,
+    "value": 2520
+  },
+  "beats": [
+    {
+      "id": "b01",
+      "kind": "hook",
+      "narration": "You need equivalence relations with exactly 42 pairs on ten elements. Most students try to count relations directly, and they drown in cases. There is a much smarter view of the problem. Can you guess it before I show you?",
+      "on_screen": "The trap",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [
+        "42 (question)",
+        "ten = 10 (question)"
+      ],
+      "word_count": 40
+    },
+    {
+      "id": "b02",
+      "kind": "setup",
+      "narration": "Here is the question. S is the set of numbers from 1 to 10. We want the number of equivalence relations on S that have exactly 42 elements. Notice that elements here means ordered pairs, not numbers from S.",
+      "on_screen": "S = {1,...,10}, 42 pairs",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [
+        "1 (question)",
+        "10 (question)",
+        "42 (question)"
+      ],
+      "word_count": 39
+    },
+    {
+      "id": "b03",
+      "kind": "answer",
+      "narration": "Let me give you the answer early. The number of such relations is 2520. Now let us see how it appears, one step at a time, so that you could have found it yourself.",
+      "on_screen": "Answer: 2520",
+      "visual": "answer_reveal",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [
+        "2520 (answer)"
+      ],
+      "word_count": 34
+    },
+    {
+      "id": "b04",
+      "kind": "setup",
+      "narration": "The common wrong approach is to list pairs and build a relation one pair at a time. Reflexive, symmetric and transitive rules then fight you at every turn. Not this. Think in blocks instead.",
+      "on_screen": "Wrong: list pairs",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [],
+      "word_count": 34
+    },
+    {
+      "id": "b05",
+      "kind": "step",
+      "narration": "Step 1. An equivalence relation is the same as a partition of S into blocks. A block of size a gives a times a ordered pairs. So the relation has a1 squared plus a2 squared, and so on, pairs.",
+      "on_screen": "Pairs = sum of squares",
+      "visual": "equation_build",
+      "step_ref": 1,
+      "formula_refs": [
+        "Number of elements in the equivalence relation = sum of (block size)^2"
+      ],
+      "numbers_used": [],
+      "word_count": 39
+    },
+    {
+      "id": "b06",
+      "kind": "check",
+      "narration": "Quick check. One block holding all ten elements gives 10 squared, which is 100 pairs. Ten singleton blocks give just 10 pairs. So 42 sits between those two extremes. Good, it is possible.",
+      "on_screen": "10 ≤ pairs ≤ 100",
+      "visual": "number_line",
+      "step_ref": 1,
+      "formula_refs": [],
+      "numbers_used": [
+        "10 (question)",
+        "100 = 10 × 10 (step 1)",
+        "42 (question)"
+      ],
+      "word_count": 33
+    },
+    {
+      "id": "b07",
+      "kind": "step",
+      "narration": "Step 2. Now the problem is only about numbers. The block sizes must add up to 10, because every element lies in exactly one block. And their squares must add up to 42.",
+      "on_screen": "Sum = 10, squares = 42",
+      "visual": "equation_build",
+      "step_ref": 2,
+      "formula_refs": [],
+      "numbers_used": [
+        "10 (step 2)",
+        "42 (step 2)"
+      ],
+      "word_count": 33
+    },
+    {
+      "id": "b08",
+      "kind": "step",
+      "narration": "Step 3. How big can the largest block be? Seven or more is impossible, because 7 squared is 49, already above 42. So the largest block is at most 6.",
+      "on_screen": "7² = 49 > 42",
+      "visual": "number_line",
+      "step_ref": 3,
+      "formula_refs": [],
+      "numbers_used": [
+        "7 (step 3)",
+        "49 (step 3)",
+        "42 (step 2)",
+        "6 (counting)"
+      ],
+      "word_count": 30
+    },
+    {
+      "id": "b09",
+      "kind": "step",
+      "narration": "Now the other side. If the largest block is 4 or less, the best sum of squares comes from sizes 4, 4 and 2. That gives 16 plus 16 plus 4, only 36. Too small. So the largest block is 5 or 6.",
+      "on_screen": "4,4,2 gives only 36",
+      "visual": "number_line",
+      "step_ref": 3,
+      "formula_refs": [],
+      "numbers_used": [
+        "4 (step 3)",
+        "2 (step 3)",
+        "16 = 4^2 (step 3)",
+        "36 (step 3)",
+        "5 (step 4)",
+        "6 (step 5)"
+      ],
+      "word_count": 43
+    },
+    {
+      "id": "b10",
+      "kind": "step",
+      "narration": "Step 4. Suppose the largest block is 5. The rest must add up to 5, and their squares must add up to 17, since 42 minus 25 is 17. Which splits of 5 can do that?",
+      "on_screen": "Largest 5: need 17",
+      "visual": "equation_build",
+      "step_ref": 4,
+      "formula_refs": [],
+      "numbers_used": [
+        "5 (step 4)",
+        "17 (step 4)",
+        "42 (question)",
+        "25 (step 4)"
+      ],
+      "word_count": 36
+    },
+    {
+      "id": "b11",
+      "kind": "step",
+      "narration": "Try 4 and 1. That gives 16 plus 1, which is 17. It works. Sizes 3 and 2 give only 13, and the other splits give even less. So the sizes are 5, 4, 1.",
+      "on_screen": "Sizes (5,4,1)",
+      "visual": "grid_table",
+      "step_ref": 4,
+      "formula_refs": [],
+      "numbers_used": [
+        "4 (step 4)",
+        "1 (step 4)",
+        "16 (step 4)",
+        "17 (step 4)",
+        "3 (step 4)",
+        "2 (step 4)",
+        "13 (step 4)"
+      ],
+      "word_count": 35
+    },
+    {
+      "id": "b12",
+      "kind": "step",
+      "narration": "Step 5. Now the largest block is 6. The rest must add up to 4, and their squares must add up to 6, since 42 minus 36 is 6. Which splits of 4 can manage that?",
+      "on_screen": "Largest 6: need 6",
+      "visual": "equation_build",
+      "step_ref": 5,
+      "formula_refs": [],
+      "numbers_used": [
+        "6 (step 5)",
+        "4 (step 5)",
+        "42 (question)",
+        "36 (step 5)"
+      ],
+      "word_count": 36
+    },
+    {
+      "id": "b13",
+      "kind": "step",
+      "narration": "Try 2, 1, 1. The squares give 4 plus 1 plus 1, which is 6. It works. Check the sum too: 6 plus 2 plus 1 plus 1 is 10. So the sizes are 6, 2, 1, 1. That makes two cases in total.",
+      "on_screen": "Sizes (6,2,1,1)",
+      "visual": "grid_table",
+      "step_ref": 5,
+      "formula_refs": [],
+      "numbers_used": [
+        "2 (step 5)",
+        "1 (step 5)",
+        "4 (step 5)",
+        "6 (step 5)",
+        "10 (question)"
+      ],
+      "word_count": 44
+    },
+    {
+      "id": "b14",
+      "kind": "step",
+      "narration": "Step 6. Now we count partitions. For sizes 5, 4, 1, all sizes are different, so the groups are automatically distinguishable. Notice what that means. We use ten factorial over 5 factorial, 4 factorial, 1 factorial.",
+      "on_screen": "10!/(5!·4!·1!)",
+      "visual": "equation_build",
+      "step_ref": 6,
+      "formula_refs": [
+        "Number of ways to split n objects into labelled groups of sizes a_i = n!/(a_1! a_2! ... a_k!)"
+      ],
+      "numbers_used": [
+        "10 (question)",
+        "5 (step 6)",
+        "4 (step 6)",
+        "1 (step 6)"
+      ],
+      "word_count": 36
+    },
+    {
+      "id": "b15",
+      "kind": "step",
+      "narration": "Work it out. That comes to 1260. Does it feel right? Choose the five elements first, then four of the remaining five, and the last one is forced. Nothing is double counted in this case.",
+      "on_screen": "= 1260",
+      "visual": "equation_build",
+      "step_ref": 6,
+      "formula_refs": [],
+      "numbers_used": [
+        "1260 (step 6)",
+        "5 (counting)",
+        "four = 4 (counting)"
+      ],
+      "word_count": 35
+    },
+    {
+      "id": "b16",
+      "kind": "step",
+      "narration": "Step 7. Now sizes 6, 2, 1, 1. Here is the trap. The two singleton blocks have the same size, so swapping them gives the very same partition. The labelled count counts every partition twice.",
+      "on_screen": "Two equal singletons",
+      "visual": "text_card",
+      "step_ref": 7,
+      "formula_refs": [
+        "Divide by m! for each set of m blocks of equal size"
+      ],
+      "numbers_used": [
+        "6 (step 7)",
+        "2 (step 7)",
+        "1 (step 7)"
+      ],
+      "word_count": 35
+    },
+    {
+      "id": "b17",
+      "kind": "step",
+      "narration": "So we divide by 2 factorial. The labelled count is 2520, and half of that is 1260. Remember the rule: divide by m factorial for each set of m blocks of equal size. Not 2520 here. Just 1260.",
+      "on_screen": "2520 ÷ 2 = 1260",
+      "visual": "equation_build",
+      "step_ref": 7,
+      "formula_refs": [],
+      "numbers_used": [
+        "2520 (step 7)",
+        "2 (step 7)",
+        "1260 = 2520 ÷ 2 (step 7)"
+      ],
+      "word_count": 38
+    },
+    {
+      "id": "b18",
+      "kind": "step",
+      "narration": "Step 8. Add the two cases. 1260 plus 1260 is 2520. So the answer is 2520. Both cases contribute equally, which is a pleasant coincidence, and a good reason to double check each one.",
+      "on_screen": "1260 + 1260 = 2520",
+      "visual": "equation_build",
+      "step_ref": 8,
+      "formula_refs": [],
+      "numbers_used": [
+        "1260 (step 8)",
+        "2520 = 1260 + 1260 (step 8)"
+      ],
+      "word_count": 34
+    },
+    {
+      "id": "b19",
+      "kind": "recap",
+      "narration": "Recap. Relations become partitions. Sizes must add up to 10, and squares must add up to 42. Only 5, 4, 1 and 6, 2, 1, 1 work. Each gives 1260 partitions after dividing by 2 for the repeated singletons. Total 2520.",
+      "on_screen": "1260 + 1260 = 2520",
+      "visual": "text_card",
+      "step_ref": 8,
+      "formula_refs": [],
+      "numbers_used": [
+        "10 (question)",
+        "42 (question)",
+        "1260 (step 8)",
+        "2520 (step 8)"
+      ],
+      "word_count": 41
+    },
+    {
+      "id": "b20",
+      "kind": "check",
+      "narration": "A tempting wrong answer is 3780. It comes from adding 1260 and 2520, which means forgetting to divide the second case by 2 factorial. Always look for repeated block sizes before you trust a factorial count.",
+      "on_screen": "Wrong: 3780",
+      "visual": "text_card",
+      "step_ref": 8,
+      "formula_refs": [],
+      "numbers_used": [
+        "3780 = 1260 + 2520 (step 6, step 7)",
+        "2 (step 7)"
+      ],
+      "word_count": 36
+    },
+    {
+      "id": "b21",
+      "kind": "recap",
+      "narration": "Your turn. Suppose the relation had exactly 36 elements instead of 42, still on ten elements. Which block sizes add up to 10 and have squares adding up to 36? Try it, and do not forget repeated sizes.",
+      "on_screen": "Try: 36 elements",
+      "visual": "text_card",
+      "step_ref": 8,
+      "formula_refs": [],
+      "numbers_used": [
+        "36 (step 3)",
+        "10 (question)",
+        "42 (question)"
+      ],
+      "word_count": 38
+    }
+  ],
+  "question_id": "maths_Adv26_q9",
+  "config": "B",
+  "target_seconds": 300
+}

@@ -1,0 +1,355 @@
+1
+00:00:00,325 --> 00:00:04,162
+Two reactions, two products, one total to count.
+
+2
+00:00:04,162 --> 00:00:07,075
+The trap is that both acids look alike,
+
+3
+00:00:07,075 --> 00:00:11,025
+but only one of them loses carbon dioxide easily.
+
+4
+00:00:11,025 --> 00:00:14,787
+Watch closely as we work through each product in turn.
+
+5
+00:00:14,787 --> 00:00:16,650
+Can you spot which one?
+
+6
+00:00:17,875 --> 00:00:19,463
+Here is the setup.
+
+7
+00:00:19,463 --> 00:00:23,575
+Reaction one heats a diacid with a ketone in the middle.
+
+8
+00:00:23,575 --> 00:00:30,325
+Reaction two heats a cyclopentanone whose two acid groups sit on adjacent ring carbons.
+
+9
+00:00:30,325 --> 00:00:33,700
+We need the carbonyl groups in both products together.
+
+10
+00:00:34,125 --> 00:00:37,325
+Keep track of every C=O you see,
+
+11
+00:00:37,325 --> 00:00:44,325
+because the final answer depends on counting each one carefully in both products before we add them up.
+
+12
+00:00:45,342 --> 00:00:46,342
+Step 1.
+
+13
+00:00:46,342 --> 00:00:48,217
+Look at reaction one.
+
+14
+00:00:48,217 --> 00:00:52,417
+Each acid group sits on a carbon directly next to the ketone.
+
+15
+00:00:52,417 --> 00:00:55,442
+Chemists call that a beta keto acid.
+
+16
+00:00:55,442 --> 00:00:57,130
+That is the key clue.
+
+17
+00:00:57,130 --> 00:01:02,005
+Take your time with this structure, since the whole problem turns on that arrangement.
+
+18
+00:01:02,005 --> 00:01:04,766
+Sketch the chain in your notebook if it helps.
+
+19
+00:01:05,717 --> 00:01:09,792
+A beta keto acid loses carbon dioxide on heating.
+
+20
+00:01:09,792 --> 00:01:12,217
+It passes through a six membered ring,
+
+21
+00:01:12,217 --> 00:01:15,055
+then the enol turns into a ketone.
+
+22
+00:01:15,055 --> 00:01:18,017
+Notice that both acid groups leave.
+
+23
+00:01:18,017 --> 00:01:22,117
+In practice, the carbon dioxide leaves as a gas,
+
+24
+00:01:22,117 --> 00:01:25,742
+which is why the reaction is driven forward by heat.
+
+25
+00:01:25,742 --> 00:01:30,042
+Each acid group is lost as CO2 from its own carbon.
+
+26
+00:01:31,058 --> 00:01:32,058
+Step 2.
+
+27
+00:01:32,058 --> 00:01:36,183
+Losing both carbon dioxide groups leaves pentan three one.
+
+28
+00:01:36,183 --> 00:01:42,558
+That is a simple ketone, CH3 CH2 CO CH2 CH3.
+
+29
+00:01:42,558 --> 00:01:45,645
+Its product X has one carbonyl group.
+
+30
+00:01:45,645 --> 00:01:49,070
+Each loss removes one carbon and two oxygens,
+
+31
+00:01:49,070 --> 00:01:53,421
+and what remains is the simple five carbon ketone shown here.
+
+32
+00:01:53,421 --> 00:01:55,708
+Check the chain length carefully.
+
+33
+00:01:56,649 --> 00:01:59,325
+So X has one carbonyl group.
+
+34
+00:01:59,325 --> 00:02:01,325
+Why is this one a ketone?
+
+35
+00:02:01,325 --> 00:02:04,762
+Because the carbonyl sits between two carbon chains,
+
+36
+00:02:04,762 --> 00:02:06,850
+not beside an oxygen.
+
+37
+00:02:06,850 --> 00:02:09,812
+Ketones are the most common carbonyl type,
+
+38
+00:02:09,812 --> 00:02:12,325
+so this result should feel familiar.
+
+39
+00:02:12,325 --> 00:02:14,925
+Keep this count in mind for later.
+
+40
+00:02:16,341 --> 00:02:17,404
+Step 4.
+
+41
+00:02:17,404 --> 00:02:19,228
+Now reaction two.
+
+42
+00:02:19,228 --> 00:02:24,591
+Each acid group sits on a ring carbon that is one carbon away from the ring ketone.
+
+43
+00:02:24,591 --> 00:02:27,029
+That is not a beta keto acid,
+
+44
+00:02:27,029 --> 00:02:30,591
+so it will not lose carbon dioxide easily.
+
+45
+00:02:30,591 --> 00:02:34,966
+Count the carbons from the ketone outward so the spacing is clear.
+
+46
+00:02:35,867 --> 00:02:41,242
+But two acid groups that are cis on adjacent carbons behave differently.
+
+47
+00:02:41,242 --> 00:02:48,167
+Heating a diacid like this loses water and closes into a five membered anhydride ring.
+
+48
+00:02:48,167 --> 00:02:53,829
+This is a different reaction type, and it does not involve carbon dioxide at all.
+
+49
+00:02:53,829 --> 00:02:58,367
+The ring closes around the oxygen that bridges the two carbonyls.
+
+50
+00:02:59,392 --> 00:03:00,542
+Step 5.
+
+51
+00:03:00,542 --> 00:03:04,417
+So Y is a cis fused bicyclic anhydride.
+
+52
+00:03:04,417 --> 00:03:08,229
+It still keeps the ring ketone, which was never touched.
+
+53
+00:03:08,229 --> 00:03:11,729
+The ketone stays, and the anhydride is new.
+
+54
+00:03:11,729 --> 00:03:19,692
+The anhydride ring is five membered, and it is fused to the original cyclopentanone ring along the shared carbon bond.
+
+55
+00:03:20,632 --> 00:03:21,869
+Step 6.
+
+56
+00:03:21,869 --> 00:03:23,183
+Count the carbonyls in Y.
+
+57
+00:03:23,183 --> 00:03:26,644
+There is one ketone C=O from the ring.
+
+58
+00:03:26,644 --> 00:03:30,308
+Then there are two anhydride C=O groups.
+
+59
+00:03:30,308 --> 00:03:32,558
+That gives three in total.
+
+60
+00:03:32,558 --> 00:03:36,170
+Each anhydride group has its own C=O,
+
+61
+00:03:36,170 --> 00:03:39,757
+so the two anhydride groups add two carbonyls.
+
+62
+00:03:40,674 --> 00:03:43,174
+Did you count the anhydride carbonyls?
+
+63
+00:03:43,174 --> 00:03:46,012
+Many students forget them and stop at one.
+
+64
+00:03:46,012 --> 00:03:50,075
+Each anhydride contributes two, so Y has three.
+
+65
+00:03:50,075 --> 00:03:54,762
+Think of the anhydride as two acyl groups joined through one oxygen,
+
+66
+00:03:54,762 --> 00:03:58,325
+each carrying its own double bond to oxygen.
+
+67
+00:03:58,325 --> 00:04:01,549
+Counting them one by one prevents mistakes.
+
+68
+00:04:02,975 --> 00:04:04,125
+Step 7.
+
+69
+00:04:04,125 --> 00:04:06,150
+Add the two products together.
+
+70
+00:04:06,150 --> 00:04:09,575
+X gives one carbonyl, and Y gives three.
+
+71
+00:04:09,575 --> 00:04:12,113
+One plus three equals four.
+
+72
+00:04:12,113 --> 00:04:14,937
+Keep the two totals separate until the last step,
+
+73
+00:04:14,937 --> 00:04:18,100
+so each product stays clear in your working.
+
+74
+00:04:18,100 --> 00:04:22,525
+Then check that the sum matches the carbonyls you counted earlier.
+
+75
+00:04:23,467 --> 00:04:26,317
+So the sum of carbonyl groups is 4.
+
+76
+00:04:26,317 --> 00:04:28,492
+Did the anhydride catch you out?
+
+77
+00:04:28,492 --> 00:04:32,092
+Many students lose marks here by skipping the anhydride.
+
+78
+00:04:33,707 --> 00:04:34,621
+Recap.
+
+79
+00:04:34,621 --> 00:04:38,707
+Beta keto acids lose carbon dioxide and leave a ketone.
+
+80
+00:04:38,707 --> 00:04:42,695
+Adjacent cis diacids lose water and form an anhydride.
+
+81
+00:04:42,695 --> 00:04:46,032
+Count the carbonyls in each product, then add them.
+
+82
+00:04:46,032 --> 00:04:49,108
+Use these two rules together with careful counting,
+
+83
+00:04:49,108 --> 00:04:51,371
+and the problem becomes manageable.
+
+84
+00:04:51,371 --> 00:04:53,907
+Remember which reaction gives which product.
+
+85
+00:04:54,700 --> 00:04:56,025
+Challenge for you.
+
+86
+00:04:56,025 --> 00:05:00,674
+If the cyclopentanone were heated with its acid groups trans instead of cis,
+
+87
+00:05:00,674 --> 00:05:03,061
+would an anhydride still form?
+
+88
+00:05:03,061 --> 00:05:10,250
+Think about the geometry of the trans arrangement and whether the two groups can reach each other to close a five membered ring.
+
+89
+00:05:10,250 --> 00:05:12,424
+Work it out before the next video.

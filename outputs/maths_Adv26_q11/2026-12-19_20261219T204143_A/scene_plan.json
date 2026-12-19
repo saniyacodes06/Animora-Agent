@@ -1,0 +1,243 @@
+{
+  "scenes": [
+    {
+      "id": "s01",
+      "beat_ids": [
+        "b01"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Count the right thing",
+        "body": "Pause and find the shortcut"
+      },
+      "duration_hint_seconds": 24.9,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s02",
+      "beat_ids": [
+        "b02"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "The setup",
+        "body": "10 red, 14 blue, 4 people, 6 pens each"
+      },
+      "duration_hint_seconds": 22.86,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s03",
+      "beat_ids": [
+        "b03a",
+        "b03b"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Step 1: name the red count",
+        "lines": [
+          "r_i + b_i = 6",
+          "b_i = 6 - r_i",
+          "0 \\le r_i \\le 6"
+        ]
+      },
+      "duration_hint_seconds": 25.71,
+      "beat_starts": [
+        0.0,
+        21.22
+      ]
+    },
+    {
+      "id": "s04",
+      "beat_ids": [
+        "b04a",
+        "b04b"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Step 2: red total",
+        "lines": [
+          "r_1 + r_2 + r_3 + r_4 = 10"
+        ]
+      },
+      "duration_hint_seconds": 25.31,
+      "beat_starts": [
+        0.0,
+        19.18
+      ]
+    },
+    {
+      "id": "s05",
+      "beat_ids": [
+        "b05a",
+        "b05b"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Blues fit automatically",
+        "lines": [
+          "4 \\times 6 = 24",
+          "24 - 10 = 14"
+        ]
+      },
+      "duration_hint_seconds": 25.71,
+      "beat_starts": [
+        0.0,
+        21.63
+      ]
+    },
+    {
+      "id": "s06",
+      "beat_ids": [
+        "b06"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Step 3: reduce the problem",
+        "body": "Count red solutions with 0 ≤ r_i ≤ 6"
+      },
+      "duration_hint_seconds": 21.22,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s07",
+      "beat_ids": [
+        "b07"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Stars and bars",
+        "lines": [
+          "\\binom{n+k-1}{k-1}",
+          "\\binom{13}{3} = 286"
+        ]
+      },
+      "duration_hint_seconds": 24.49,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s08",
+      "beat_ids": [
+        "b08"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Step 4: remove the bad cases",
+        "lines": [
+          "r_i = 7 + s",
+          "s \\ge 0"
+        ]
+      },
+      "duration_hint_seconds": 24.08,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s09",
+      "beat_ids": [
+        "b09a",
+        "b09b"
+      ],
+      "template": "grid_table",
+      "params": {
+        "title": "Step 5: count bad solutions",
+        "header": [
+          "Item",
+          "Count"
+        ],
+        "rows": [
+          [
+            "Choice of bad person",
+            "4"
+          ],
+          [
+            "Stars and bars for 3",
+            "\\binom{6}{3} = 20"
+          ],
+          [
+            "Total bad solutions",
+            "4 × 20 = 80"
+          ]
+        ]
+      },
+      "duration_hint_seconds": 25.31,
+      "beat_starts": [
+        0.0,
+        22.04
+      ]
+    },
+    {
+      "id": "s10",
+      "beat_ids": [
+        "b10"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Step 6: no overlap",
+        "body": "Two bad people need 14 red pens; only 10"
+      },
+      "duration_hint_seconds": 22.45,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s11",
+      "beat_ids": [
+        "b11"
+      ],
+      "template": "answer_reveal",
+      "params": {
+        "title": "Step 7: valid count",
+        "options": [],
+        "correct": "206"
+      },
+      "duration_hint_seconds": 17.14,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s12",
+      "beat_ids": [
+        "b12a",
+        "b12b"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Recap",
+        "body": "Name reds, fix blues, count, subtract, check overlap"
+      },
+      "duration_hint_seconds": 26.53,
+      "beat_starts": [
+        0.0,
+        22.45
+      ]
+    },
+    {
+      "id": "s13",
+      "beat_ids": [
+        "b13"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Your turn",
+        "body": "Blue pens: 12, everything else the same"
+      },
+      "duration_hint_seconds": 19.59,
+      "beat_starts": [
+        0.0
+      ]
+    }
+  ],
+  "question_id": "maths_Adv26_q11"
+}

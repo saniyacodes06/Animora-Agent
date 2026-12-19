@@ -1,0 +1,305 @@
+{
+  "scenes": [
+    {
+      "id": "s01",
+      "beat_ids": [
+        "b01"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "The trap",
+        "body": "cot⁻¹(cot θ) = θ only for θ in (0, π)"
+      },
+      "duration_hint_seconds": 23.27,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s02",
+      "beat_ids": [
+        "b02"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "The expression",
+        "body": "Term 1: cot⁻¹(cot(−11))\nTerm 2: 10 sin(2cos⁻¹(1/√2))\nTerm 3: 10 sin(2tan⁻¹2)"
+      },
+      "duration_hint_seconds": 23.27,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s03",
+      "beat_ids": [
+        "b03"
+      ],
+      "template": "answer_reveal",
+      "params": {
+        "title": "The answer",
+        "options": [
+          {
+            "label": "A",
+            "text": "3π + 7"
+          },
+          {
+            "label": "B",
+            "text": "7"
+          },
+          {
+            "label": "C",
+            "text": "4π + 7"
+          },
+          {
+            "label": "D",
+            "text": "3π − 5"
+          }
+        ],
+        "correct": "C"
+      },
+      "duration_hint_seconds": 19.18,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s04",
+      "beat_ids": [
+        "b04"
+      ],
+      "template": "number_line",
+      "params": {
+        "title": "Principal range of cot⁻¹",
+        "x_range": [
+          -1,
+          4
+        ],
+        "marks": [
+          {
+            "value": 0,
+            "label": "0"
+          },
+          {
+            "value": 3.14,
+            "label": "π"
+          }
+        ],
+        "intervals": [
+          {
+            "from": 0,
+            "to": 3.14,
+            "include_from": false,
+            "include_to": false,
+            "label": "(0, π)"
+          }
+        ]
+      },
+      "duration_hint_seconds": 24.9,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s05",
+      "beat_ids": [
+        "b05"
+      ],
+      "template": "number_line",
+      "params": {
+        "title": "Shifting −11 by 4π",
+        "x_range": [
+          -12,
+          4
+        ],
+        "marks": [
+          {
+            "value": -11,
+            "label": "−11"
+          },
+          {
+            "value": 1.566,
+            "label": "−11+4π"
+          }
+        ],
+        "intervals": [
+          {
+            "from": 0,
+            "to": 3.14,
+            "include_from": false,
+            "include_to": false,
+            "label": "(0, π)"
+          }
+        ]
+      },
+      "duration_hint_seconds": 24.9,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s06",
+      "beat_ids": [
+        "b06"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "First term: 4π − 11",
+        "lines": [
+          "\\cot^{-1}(\\cot(-11)) = \\cot^{-1}(\\cot(4\\pi-11))",
+          "= 4\\pi - 11"
+        ]
+      },
+      "duration_hint_seconds": 20.0,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s07",
+      "beat_ids": [
+        "b07"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Second term = 10",
+        "lines": [
+          "\\cos^{-1}(1/\\sqrt{2}) = \\pi/4",
+          "2\\cdot\\pi/4 = \\pi/2",
+          "10\\sin(\\pi/2) = 10"
+        ]
+      },
+      "duration_hint_seconds": 22.45,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s08",
+      "beat_ids": [
+        "b08",
+        "b09"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Third term via sin 2α",
+        "lines": [
+          "\\alpha = \\tan^{-1}2, \\quad \\tan\\alpha = 2",
+          "\\sin 2\\alpha = \\frac{2\\tan\\alpha}{1+\\tan^2\\alpha}",
+          "= \\frac{4}{5}",
+          "10\\cdot\\frac{4}{5} = 8"
+        ]
+      },
+      "duration_hint_seconds": 44.9,
+      "beat_starts": [
+        0.0,
+        22.86
+      ]
+    },
+    {
+      "id": "s09",
+      "beat_ids": [
+        "b10"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Adding the three terms",
+        "lines": [
+          "(4\\pi-11)+10+8",
+          "= 4\\pi + 7"
+        ]
+      },
+      "duration_hint_seconds": 20.0,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s10",
+      "beat_ids": [
+        "b11"
+      ],
+      "template": "number_line",
+      "params": {
+        "title": "Checking the range",
+        "x_range": [
+          -0.5,
+          3.5
+        ],
+        "marks": [
+          {
+            "value": 0,
+            "label": "0"
+          },
+          {
+            "value": 1.566,
+            "label": "4π−11"
+          },
+          {
+            "value": 3.14,
+            "label": "π"
+          }
+        ],
+        "intervals": [
+          {
+            "from": 0,
+            "to": 3.14,
+            "include_from": false,
+            "include_to": false,
+            "label": "(0, π)"
+          }
+        ]
+      },
+      "duration_hint_seconds": 23.27,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s11",
+      "beat_ids": [
+        "b12"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Recap: 4π + 7",
+        "body": "Term 1: 4π − 11 (shift by 4π)\nTerm 2: 10\nTerm 3: 8\nSum: 4π + 7"
+      },
+      "duration_hint_seconds": 19.59,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s12",
+      "beat_ids": [
+        "b13"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Why the other options fail",
+        "body": "A: shift by 3π instead of 4π\nB: drops the π term"
+      },
+      "duration_hint_seconds": 19.59,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s13",
+      "beat_ids": [
+        "b14"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Try it: cot⁻¹(cot 7)",
+        "body": "Is 7 in (0, π)?\nIf not, shift first, then decide."
+      },
+      "duration_hint_seconds": 20.82,
+      "beat_starts": [
+        0.0
+      ]
+    }
+  ],
+  "question_id": "maths_Adv26_q4"
+}

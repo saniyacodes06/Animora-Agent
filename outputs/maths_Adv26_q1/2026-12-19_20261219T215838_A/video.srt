@@ -1,0 +1,419 @@
+1
+00:00:00,350 --> 00:00:03,775
+This function looks gentle, but it hides a trap.
+
+2
+00:00:03,775 --> 00:00:06,688
+Many students expect a turning point somewhere,
+
+3
+00:00:06,688 --> 00:00:10,762
+a peak or a valley where the curve changes its direction.
+
+4
+00:00:10,762 --> 00:00:15,713
+Before we check, ask yourself: does this curve ever change direction,
+
+5
+00:00:15,713 --> 00:00:17,850
+or does it keep going one way?
+
+6
+00:00:19,058 --> 00:00:24,071
+The function is f of x equals root x times natural log of x,
+
+7
+00:00:24,071 --> 00:00:26,308
+minus x, plus 1.
+
+8
+00:00:26,308 --> 00:00:29,395
+It is defined for x greater than zero.
+
+9
+00:00:29,395 --> 00:00:33,033
+We want to know which statement about its turning points is true.
+
+10
+00:00:33,033 --> 00:00:36,507
+Read it slowly, because every symbol matters.
+
+11
+00:00:36,963 --> 00:00:40,450
+Only values with x greater than zero are allowed,
+
+12
+00:00:40,450 --> 00:00:43,963
+so the logarithm and the square root both make sense.
+
+13
+00:00:45,000 --> 00:00:46,525
+Look at the options.
+
+14
+00:00:46,525 --> 00:00:49,199
+One asks about a local maximum.
+
+15
+00:00:49,199 --> 00:00:51,887
+Another asks about a local minimum.
+
+16
+00:00:51,887 --> 00:00:53,988
+The last says there are neither.
+
+17
+00:00:53,988 --> 00:00:57,099
+Keep that last option in mind as we work.
+
+18
+00:00:57,099 --> 00:01:00,575
+Read each one carefully, because the wording matters.
+
+19
+00:01:00,575 --> 00:01:03,013
+Two of them are about extreme points,
+
+20
+00:01:03,013 --> 00:01:06,475
+and only one describes a shape with no turns at all.
+
+21
+00:01:07,517 --> 00:01:09,629
+Here is the answer early.
+
+22
+00:01:09,629 --> 00:01:11,229
+The correct option is D.
+
+23
+00:01:11,229 --> 00:01:16,929
+The function has neither a local maximum nor a local minimum on the whole interval.
+
+24
+00:01:16,929 --> 00:01:18,605
+Now let us see why.
+
+25
+00:01:18,605 --> 00:01:21,617
+Take a moment to hold that answer in mind.
+
+26
+00:01:21,617 --> 00:01:24,267
+We will test every option against the math,
+
+27
+00:01:24,267 --> 00:01:27,442
+so you can see the proof rather than just trust me.
+
+28
+00:01:29,058 --> 00:01:30,108
+Step 1.
+
+29
+00:01:30,108 --> 00:01:32,121
+Differentiate the function.
+
+30
+00:01:32,121 --> 00:01:40,020
+Combining the terms over a common denominator gives f prime of x equals ln x plus 2 minus 2 root x,
+
+31
+00:01:40,020 --> 00:01:42,196
+all over 2 root x.
+
+32
+00:01:42,196 --> 00:01:45,471
+The sign of this derivative decides everything.
+
+33
+00:01:45,471 --> 00:01:50,158
+Keep the product rule in view, since it drives the whole calculation.
+
+34
+00:01:50,603 --> 00:01:52,853
+Each piece is simple on its own,
+
+35
+00:01:52,853 --> 00:01:55,628
+and together they give one clean fraction.
+
+36
+00:01:56,542 --> 00:01:57,554
+Step 2.
+
+37
+00:01:57,554 --> 00:02:01,417
+The denominator, 2 root x, is always positive.
+
+38
+00:02:01,417 --> 00:02:05,067
+So the sign of f prime is just the sign of g of x,
+
+39
+00:02:05,067 --> 00:02:08,216
+which is ln x plus 2 minus 2 root x.
+
+40
+00:02:08,216 --> 00:02:10,142
+We can study g alone.
+
+41
+00:02:11,058 --> 00:02:12,221
+Step 3.
+
+42
+00:02:12,221 --> 00:02:13,470
+Differentiate g.
+
+43
+00:02:13,470 --> 00:02:16,783
+We get one over x minus one over root x,
+
+44
+00:02:16,783 --> 00:02:19,620
+which simplifies to one minus root x,
+
+45
+00:02:19,620 --> 00:02:20,370
+over x.
+
+46
+00:02:20,370 --> 00:02:23,745
+This is positive for x between zero and one,
+
+47
+00:02:23,745 --> 00:02:26,645
+and negative for x greater than one.
+
+48
+00:02:26,645 --> 00:02:29,383
+So g peaks at x equals one.
+
+49
+00:02:30,292 --> 00:02:31,242
+Step 4.
+
+50
+00:02:31,242 --> 00:02:33,329
+Now evaluate that peak.
+
+51
+00:02:33,329 --> 00:02:36,079
+At x equals one, the log is zero,
+
+52
+00:02:36,079 --> 00:02:38,792
+so g of one is zero plus two minus two,
+
+53
+00:02:38,792 --> 00:02:40,142
+which is zero.
+
+54
+00:02:40,142 --> 00:02:44,292
+Since the peak is exactly zero, g is never above zero.
+
+55
+00:02:45,208 --> 00:02:46,258
+Step 5.
+
+56
+00:02:46,258 --> 00:02:48,108
+Here is the key result.
+
+57
+00:02:48,108 --> 00:02:52,245
+Since g is never positive, f prime is never positive either.
+
+58
+00:02:52,245 --> 00:02:55,483
+It touches zero only at x equals one.
+
+59
+00:02:55,483 --> 00:02:58,583
+So f is strictly decreasing everywhere.
+
+60
+00:02:58,583 --> 00:03:01,020
+Its slope never changes sign.
+
+61
+00:03:01,020 --> 00:03:02,583
+Did you notice that?
+
+62
+00:03:02,583 --> 00:03:04,996
+This is the turning point of the whole problem,
+
+63
+00:03:04,996 --> 00:03:07,083
+so pay close attention.
+
+64
+00:03:07,508 --> 00:03:12,233
+A slope that stays at or below zero means the graph never climbs.
+
+65
+00:03:13,158 --> 00:03:14,458
+Step 6.
+
+66
+00:03:14,458 --> 00:03:18,846
+If the slope never changes sign, the function cannot turn around.
+
+67
+00:03:18,846 --> 00:03:22,483
+So there is no local maximum and no local minimum.
+
+68
+00:03:22,483 --> 00:03:25,083
+That rules out options B and C.
+
+69
+00:03:25,083 --> 00:03:27,933
+This is where the trap gets exposed.
+
+70
+00:03:27,933 --> 00:03:30,420
+A turn needs the slope to switch sign,
+
+71
+00:03:30,420 --> 00:03:34,283
+and ours never does, so the curve just keeps falling.
+
+72
+00:03:35,708 --> 00:03:36,908
+Step 7.
+
+73
+00:03:36,908 --> 00:03:42,370
+Now check option A, which claims the derivative is decreasing on zero to one.
+
+74
+00:03:42,370 --> 00:03:44,283
+Take the second derivative.
+
+75
+00:03:44,283 --> 00:03:48,795
+It equals minus ln x over four x to the three halves.
+
+76
+00:03:48,795 --> 00:03:51,408
+On zero to one, the log is negative,
+
+77
+00:03:51,408 --> 00:03:53,133
+so this is positive.
+
+78
+00:03:53,133 --> 00:03:56,908
+So the derivative is increasing there, not decreasing.
+
+79
+00:03:56,908 --> 00:03:58,183
+A is false.
+
+80
+00:03:58,583 --> 00:04:01,083
+Be careful with the signs in this step,
+
+81
+00:04:01,083 --> 00:04:04,283
+since a single error flips the conclusion.
+
+82
+00:04:04,283 --> 00:04:07,208
+Once you trust the sign of the second derivative,
+
+83
+00:04:07,208 --> 00:04:09,458
+the verdict on A follows.
+
+84
+00:04:10,950 --> 00:04:12,525
+Notice the pattern.
+
+85
+00:04:12,525 --> 00:04:15,250
+Option A failed on a second derivative,
+
+86
+00:04:15,250 --> 00:04:18,650
+while B and C failed on a sign argument.
+
+87
+00:04:18,650 --> 00:04:21,575
+Each wrong option broke at a different place,
+
+88
+00:04:21,575 --> 00:04:24,200
+which is why checking carefully matters.
+
+89
+00:04:25,625 --> 00:04:26,362
+Step 8.
+
+90
+00:04:26,362 --> 00:04:28,313
+Only D survives.
+
+91
+00:04:28,313 --> 00:04:33,462
+The function has neither a local maximum nor a local minimum in the interval.
+
+92
+00:04:33,462 --> 00:04:36,112
+Compare that with the trap we started with.
+
+93
+00:04:36,112 --> 00:04:40,125
+The curve only ever goes down, so it never turns.
+
+94
+00:04:41,017 --> 00:04:42,866
+Let us recap the key moves.
+
+95
+00:04:42,866 --> 00:04:44,392
+Find f prime.
+
+96
+00:04:44,392 --> 00:04:45,667
+Study the sign of g.
+
+97
+00:04:45,667 --> 00:04:47,366
+Find the peak of g at one,
+
+98
+00:04:47,366 --> 00:04:48,616
+which is zero.
+
+99
+00:04:48,616 --> 00:04:50,930
+So f prime never changes sign.
+
+100
+00:04:50,930 --> 00:04:53,717
+A monotone function has no turning points.
+
+101
+00:04:54,500 --> 00:04:56,425
+So the true statement is option D.
+
+102
+00:04:56,425 --> 00:04:59,800
+Remember this idea: if the derivative keeps one sign,
+
+103
+00:04:59,800 --> 00:05:01,575
+there is no turning point.
+
+104
+00:05:01,575 --> 00:05:05,611
+Try it yourself: does x cubed minus x have a turning point?
+
+105
+00:05:05,611 --> 00:05:07,075
+Think before you check.

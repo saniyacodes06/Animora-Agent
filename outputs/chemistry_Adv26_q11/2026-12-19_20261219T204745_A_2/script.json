@@ -1,0 +1,198 @@
+{
+  "question_id": "chemistry_Adv26_q11",
+  "config": "A",
+  "target_seconds": 300,
+  "language": "en",
+  "final_answer": {
+    "label": "Sum of carbonyl groups",
+    "value": 4
+  },
+  "beats": [
+    {
+      "id": "b01",
+      "kind": "hook",
+      "narration": "Two reactions, two products, one total to count. The trap is that both acids look alike, but only one of them loses carbon dioxide easily. Can you spot which one?",
+      "on_screen": "Spot the difference",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [],
+      "word_count": 30
+    },
+    {
+      "id": "b02",
+      "kind": "setup",
+      "narration": "Here is the setup. Reaction one heats a diacid with a ketone in the middle. Reaction two heats a cyclopentanone whose two acid groups sit on adjacent ring carbons. We need the carbonyl groups in both products together.",
+      "on_screen": "Two reactions",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [],
+      "word_count": 38
+    },
+    {
+      "id": "b03",
+      "kind": "step",
+      "narration": "Step 1. Look at reaction one. Each acid group sits on a carbon directly next to the ketone. Chemists call that a beta keto acid. That is the key clue.",
+      "on_screen": "Step 1: beta keto acids",
+      "visual": "text_card",
+      "step_ref": 1,
+      "formula_refs": [],
+      "numbers_used": [],
+      "word_count": 30
+    },
+    {
+      "id": "b04",
+      "kind": "formula",
+      "narration": "A beta keto acid loses carbon dioxide on heating. It passes through a six membered ring, then the enol turns into a ketone. Notice that both acid groups leave.",
+      "on_screen": "Beta keto acid rule",
+      "visual": "equation_build",
+      "step_ref": 2,
+      "formula_refs": [
+        "β-Keto acid → ketone + CO2 (on heating)"
+      ],
+      "numbers_used": [],
+      "word_count": 29
+    },
+    {
+      "id": "b05",
+      "kind": "step",
+      "narration": "Step 2. Losing both carbon dioxide groups leaves pentan three one. That is a simple ketone, CH3 CH2 CO CH2 CH3. Its product X has one carbonyl group.",
+      "on_screen": "X = pentan-3-one",
+      "visual": "equation_build",
+      "step_ref": 2,
+      "formula_refs": [],
+      "numbers_used": [
+        "1 (step 3)"
+      ],
+      "word_count": 28
+    },
+    {
+      "id": "b06",
+      "kind": "check",
+      "narration": "So X has one carbonyl group. Why is this one a ketone? Because the carbonyl sits between two carbon chains, not beside an oxygen.",
+      "on_screen": "X: 1 carbonyl",
+      "visual": "text_card",
+      "step_ref": 3,
+      "formula_refs": [],
+      "numbers_used": [
+        "1 (step 3)"
+      ],
+      "word_count": 24
+    },
+    {
+      "id": "b07",
+      "kind": "step",
+      "narration": "Step 4. Now reaction two. Each acid group sits on a ring carbon that is one carbon away from the ring ketone. That is not a beta keto acid, so it will not lose carbon dioxide easily.",
+      "on_screen": "Step 4: not beta keto",
+      "visual": "geometry",
+      "step_ref": 4,
+      "formula_refs": [],
+      "numbers_used": [],
+      "word_count": 37
+    },
+    {
+      "id": "b08",
+      "kind": "formula",
+      "narration": "But two acid groups that are cis on adjacent carbons behave differently. Heating a diacid like this loses water and closes into a five membered anhydride ring.",
+      "on_screen": "cis diacid rule",
+      "visual": "equation_build",
+      "step_ref": 5,
+      "formula_refs": [
+        "cis-1,2-Dicarboxylic acid → cyclic anhydride + H2O (on heating)"
+      ],
+      "numbers_used": [],
+      "word_count": 27
+    },
+    {
+      "id": "b09",
+      "kind": "step",
+      "narration": "Step 5. So Y is a cis fused bicyclic anhydride. It still keeps the ring ketone, which was never touched. The ketone stays, and the anhydride is new.",
+      "on_screen": "Step 5: Y forms",
+      "visual": "geometry",
+      "step_ref": 5,
+      "formula_refs": [],
+      "numbers_used": [],
+      "word_count": 28
+    },
+    {
+      "id": "b10",
+      "kind": "step",
+      "narration": "Step 6. Count the carbonyls in Y. There is one ketone C=O from the ring. Then there are two anhydride C=O groups. That gives three in total.",
+      "on_screen": "Y: 1 + 2 = 3",
+      "visual": "text_card",
+      "step_ref": 6,
+      "formula_refs": [],
+      "numbers_used": [
+        "3 (step 6)",
+        "2 (step 6)",
+        "1 (step 6)"
+      ],
+      "word_count": 27
+    },
+    {
+      "id": "b11",
+      "kind": "check",
+      "narration": "Did you count the anhydride carbonyls? Many students forget them and stop at one. Each anhydride contributes two, so Y has three.",
+      "on_screen": "Count all C=O",
+      "visual": "text_card",
+      "step_ref": 6,
+      "formula_refs": [],
+      "numbers_used": [
+        "2 (step 6)",
+        "3 (step 6)"
+      ],
+      "word_count": 22
+    },
+    {
+      "id": "b12",
+      "kind": "step",
+      "narration": "Step 7. Add the two products together. X gives one carbonyl, and Y gives three. One plus three equals four.",
+      "on_screen": "1 + 3 = 4",
+      "visual": "equation_build",
+      "step_ref": 7,
+      "formula_refs": [],
+      "numbers_used": [
+        "1 (step 3)",
+        "3 (step 6)",
+        "4 (step 7)"
+      ],
+      "word_count": 20
+    },
+    {
+      "id": "b13",
+      "kind": "answer",
+      "narration": "So the sum of carbonyl groups is 4. Did the anhydride catch you out?",
+      "on_screen": "Answer: 4",
+      "visual": "answer_reveal",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [
+        "4 (step 7)"
+      ],
+      "word_count": 14
+    },
+    {
+      "id": "b14",
+      "kind": "recap",
+      "narration": "Recap. Beta keto acids lose carbon dioxide and leave a ketone. Adjacent cis diacids lose water and form an anhydride. Count the carbonyls in each product, then add them.",
+      "on_screen": "Recap: two rules",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [],
+      "word_count": 29
+    },
+    {
+      "id": "b15",
+      "kind": "recap",
+      "narration": "Challenge for you. If the cyclopentanone were heated with its acid groups trans instead of cis, would an anhydride still form? Work it out before the next video.",
+      "on_screen": "Your challenge",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [],
+      "word_count": 28
+    }
+  ]
+}

@@ -1,0 +1,201 @@
+{
+  "question_id": "chemistry_Adv26_q10",
+  "config": "A",
+  "target_seconds": 300,
+  "language": "en",
+  "final_answer": {
+    "label": "Total number of isomers",
+    "value": 8
+  },
+  "beats": [
+    {
+      "id": "b01",
+      "kind": "hook",
+      "narration": "Counting isomers of a complex looks simple. Most students forget that a ligand can attach through two different atoms. Can you spot where the extra isomers come from before I show you?",
+      "on_screen": "The hidden trap",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [],
+      "word_count": 32
+    },
+    {
+      "id": "b02",
+      "kind": "setup",
+      "narration": "Here is the complex. It is a metal ion with thiocyanate, nitrite and glycinate, all bonded in a square planar shape. Glycinate is written as NH2CH2COO minus. We want the total number of all possible isomers.",
+      "on_screen": "Square planar complex",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [],
+      "word_count": 36
+    },
+    {
+      "id": "b03",
+      "kind": "setup",
+      "narration": "Notice the answer is a whole number. The answer is 8, so let us see how we get there. We will count geometrical isomers first, then linkage isomers.",
+      "on_screen": "Answer: 8",
+      "visual": "answer_reveal",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [
+        "8 (question)"
+      ],
+      "word_count": 28
+    },
+    {
+      "id": "b04",
+      "kind": "step",
+      "narration": "Step 1. Glycinate is an unsymmetrical bidentate ligand. It binds through N and O, so it takes two cis positions. The other two positions go to the two monodentate ligands, NCS and NO2.",
+      "on_screen": "Step 1: place ligands",
+      "visual": "geometry",
+      "step_ref": 1,
+      "formula_refs": [
+        "M(AB)(c)(d) square planar: 2 geometrical isomers, no optical isomers"
+      ],
+      "numbers_used": [],
+      "word_count": 33
+    },
+    {
+      "id": "b05",
+      "kind": "step",
+      "narration": "Step 2. Now ask which ligand sits opposite which. Can NCS be trans to the N of glycinate? Yes, and then NO2 is trans to the O. Or the reverse. Those are two different arrangements.",
+      "on_screen": "Step 2: trans arrangements",
+      "visual": "geometry",
+      "step_ref": 2,
+      "formula_refs": [
+        "M(AB)(c)(d) square planar: 2 geometrical isomers, no optical isomers"
+      ],
+      "numbers_used": [
+        "2 (step 2)"
+      ],
+      "word_count": 35
+    },
+    {
+      "id": "b06",
+      "kind": "step",
+      "narration": "So there are 2 geometrical isomers. Not 1 and not 4. Keep that number in mind, because we will multiply by it at the end.",
+      "on_screen": "Geometrical isomers = 2",
+      "visual": "text_card",
+      "step_ref": 2,
+      "formula_refs": [
+        "Total isomers = (geometrical isomers) × (linkage isomer combinations)"
+      ],
+      "numbers_used": [
+        "2 (step 2)"
+      ],
+      "word_count": 25
+    },
+    {
+      "id": "b07",
+      "kind": "step",
+      "narration": "Step 3. Does this complex show optical isomers? No. A square planar complex has its molecular plane as a mirror plane. So each geometrical isomer is achiral, and there is nothing to add here.",
+      "on_screen": "Step 3: no optical isomers",
+      "visual": "text_card",
+      "step_ref": 3,
+      "formula_refs": [
+        "M(AB)(c)(d) square planar: 2 geometrical isomers, no optical isomers"
+      ],
+      "numbers_used": [],
+      "word_count": 34
+    },
+    {
+      "id": "b08",
+      "kind": "step",
+      "narration": "Step 4. Thiocyanate is ambidentate. It can bind through N as NCS, or through S as SCN. That gives 2 possibilities for this ligand alone.",
+      "on_screen": "Step 4: NCS or SCN",
+      "visual": "text_card",
+      "step_ref": 4,
+      "formula_refs": [],
+      "numbers_used": [
+        "2 (step 4)"
+      ],
+      "word_count": 25
+    },
+    {
+      "id": "b09",
+      "kind": "step",
+      "narration": "Step 5. Nitrite is ambidentate too. It can bind through N as NO2, or through O as ONO. Again that gives 2 possibilities. So each ambidentate ligand doubles the count.",
+      "on_screen": "Step 5: NO2 or ONO",
+      "visual": "text_card",
+      "step_ref": 5,
+      "formula_refs": [],
+      "numbers_used": [
+        "2 (step 5)"
+      ],
+      "word_count": 30
+    },
+    {
+      "id": "b10",
+      "kind": "check",
+      "narration": "Here is a check. Two ambidentate ligands, each with 2 choices, give 2 times 2. That is 4 linkage combinations. Each of those 4 combinations can still have 2 geometrical arrangements.",
+      "on_screen": "2 × 2 = 4 combinations",
+      "visual": "grid_table",
+      "step_ref": 6,
+      "formula_refs": [
+        "Total isomers = (geometrical isomers) × (linkage isomer combinations)"
+      ],
+      "numbers_used": [
+        "2 (step 5)",
+        "4 (step 6)"
+      ],
+      "word_count": 31
+    },
+    {
+      "id": "b11",
+      "kind": "step",
+      "narration": "Step 6. Multiply everything together. Total isomers is 2 times 2 times 2, which is 8. Notice how the trap was the linkage choices, not the geometry.",
+      "on_screen": "Step 6: 2 × 2 × 2 = 8",
+      "visual": "equation_build",
+      "step_ref": 6,
+      "formula_refs": [
+        "Total isomers = (geometrical isomers) × (linkage isomer combinations)"
+      ],
+      "numbers_used": [
+        "8 (step 6)"
+      ],
+      "word_count": 27
+    },
+    {
+      "id": "b12",
+      "kind": "answer",
+      "narration": "So the total number of all possible isomers is 8. Did you spot the two ambidentate ligands before I did?",
+      "on_screen": "Total isomers = 8",
+      "visual": "answer_reveal",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [
+        "8 (step 6)"
+      ],
+      "word_count": 20
+    },
+    {
+      "id": "b13",
+      "kind": "recap",
+      "narration": "Recap. The glycinate gives 2 geometrical isomers. There is no optical isomerism. Thiocyanate gives 2 linkage forms and nitrite gives 2 more. Multiply 2 by 2 by 2 to get 8.",
+      "on_screen": "2 × 2 × 2 = 8",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [
+        "Total isomers = (geometrical isomers) × (linkage isomer combinations)",
+        "M(AB)(c)(d) square planar: 2 geometrical isomers, no optical isomers"
+      ],
+      "numbers_used": [
+        "2 (step 2)",
+        "8 (step 6)"
+      ],
+      "word_count": 31
+    },
+    {
+      "id": "b14",
+      "kind": "recap",
+      "narration": "Try this for yourself. Take a square planar complex with a bidentate ligand and one ambidentate ligand. How many isomers would you expect? Work it out before you check the notes.",
+      "on_screen": "Your turn",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [],
+      "word_count": 31
+    }
+  ]
+}

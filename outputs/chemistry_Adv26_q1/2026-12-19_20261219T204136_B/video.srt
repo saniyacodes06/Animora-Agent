@@ -1,0 +1,383 @@
+1
+00:00:00,325 --> 00:00:03,462
+Here is a compression problem with a hidden choice.
+
+2
+00:00:03,462 --> 00:00:05,513
+You get to pick the middle pressure.
+
+3
+00:00:05,513 --> 00:00:08,350
+Pick badly and you do far more work.
+
+4
+00:00:08,350 --> 00:00:10,863
+So which middle pressure wastes the least?
+
+5
+00:00:10,863 --> 00:00:13,025
+Think about it before we start.
+
+6
+00:00:13,420 --> 00:00:14,670
+The question.
+
+7
+00:00:14,670 --> 00:00:19,633
+Half a mole of ideal gas sits at 2 bar and 600 kelvin.
+
+8
+00:00:19,633 --> 00:00:26,470
+We compress it at constant temperature, first against a constant pressure P between 2 and 8 bar,
+
+9
+00:00:26,470 --> 00:00:28,320
+then against 8 bar.
+
+10
+00:00:29,416 --> 00:00:32,128
+Notice the easy-to-miss condition.
+
+11
+00:00:32,128 --> 00:00:37,592
+Each compression stops only when the gas pressure equals the external pressure.
+
+12
+00:00:37,592 --> 00:00:41,279
+So the final pressure of step one is exactly P,
+
+13
+00:00:41,279 --> 00:00:44,992
+and the gas then sits at P before the second push.
+
+14
+00:00:45,387 --> 00:00:51,724
+The options are 207R, 600R, 630R and 900R.
+
+15
+00:00:51,724 --> 00:00:56,849
+Notice they all carry R, so we keep nRT symbolic for now.
+
+16
+00:00:56,849 --> 00:01:00,575
+We are asked for the smallest possible magnitude of the work,
+
+17
+00:01:00,575 --> 00:01:02,762
+over every allowed P.
+
+18
+00:01:03,292 --> 00:01:05,429
+Let me give the answer early.
+
+19
+00:01:05,429 --> 00:01:08,867
+The minimum work is 600R, which is option B.
+
+20
+00:01:08,867 --> 00:01:12,967
+Now let us see why, and why the tempting values are wrong.
+
+21
+00:01:14,592 --> 00:01:23,505
+A common wrong move is to treat this like a reversible isothermal compression and use nRT ln of the pressure ratio.
+
+22
+00:01:23,505 --> 00:01:27,179
+But the gas is pushed against fixed external pressures,
+
+23
+00:01:27,179 --> 00:01:29,917
+so each step is irreversible.
+
+24
+00:01:29,917 --> 00:01:32,342
+That formula does not apply.
+
+25
+00:01:33,383 --> 00:01:35,733
+First, collect the constants.
+
+26
+00:01:35,733 --> 00:01:42,883
+Half a mole at 600 kelvin gives nRT equal to 0.5 times 600 times R,
+
+27
+00:01:42,883 --> 00:01:45,621
+which is 300R joules.
+
+28
+00:01:45,621 --> 00:01:49,745
+The starting volume is V1 equals nRT over 2,
+
+29
+00:01:49,745 --> 00:01:52,083
+since the gas starts at 2 bar.
+
+30
+00:01:52,508 --> 00:01:54,633
+Our work tool is simple.
+
+31
+00:01:54,633 --> 00:02:03,296
+Work done on the gas against a constant external pressure is that pressure times the initial volume minus the final volume.
+
+32
+00:02:03,296 --> 00:02:08,908
+Compression means final volume is smaller, so the work comes out positive.
+
+33
+00:02:09,975 --> 00:02:11,912
+Now the first compression.
+
+34
+00:02:11,912 --> 00:02:14,537
+The gas stops when its pressure is P,
+
+35
+00:02:14,537 --> 00:02:17,975
+so the final volume is nRT over P.
+
+36
+00:02:17,975 --> 00:02:22,688
+The work is P times nRT over 2 minus nRT over P.
+
+37
+00:02:22,688 --> 00:02:27,424
+Expanding gives nRT times P over 2 minus 1.
+
+38
+00:02:28,367 --> 00:02:29,880
+Second compression.
+
+39
+00:02:29,880 --> 00:02:35,054
+The gas starts at pressure P and is pushed against a constant 8 bar.
+
+40
+00:02:35,054 --> 00:02:39,929
+Volume falls from nRT over P to nRT over 8.
+
+41
+00:02:39,929 --> 00:02:42,466
+The work is 8 times that difference,
+
+42
+00:02:42,466 --> 00:02:46,216
+which gives nRT times 8 over P minus 1.
+
+43
+00:02:47,167 --> 00:02:48,704
+Add the two works.
+
+44
+00:02:48,704 --> 00:02:54,017
+The total is nRT times P over 2 plus 8 over P minus 2.
+
+45
+00:02:54,017 --> 00:02:56,604
+In this range the total is positive,
+
+46
+00:02:56,604 --> 00:02:58,942
+so the absolute value is just W.
+
+47
+00:02:58,942 --> 00:03:01,367
+Now we just minimise W.
+
+48
+00:03:02,433 --> 00:03:04,308
+Think about the extremes.
+
+49
+00:03:04,308 --> 00:03:11,833
+If P is close to 2, the first step barely does anything and the second is one big push against 8 bar.
+
+50
+00:03:11,833 --> 00:03:16,108
+Big pushes waste work, so the best P sits in between.
+
+51
+00:03:17,100 --> 00:03:18,450
+Now minimise.
+
+52
+00:03:18,450 --> 00:03:22,225
+Differentiate and set dW by dP to zero.
+
+53
+00:03:22,225 --> 00:03:24,975
+Half minus 8 over P squared equals zero,
+
+54
+00:03:24,975 --> 00:03:28,563
+so P squared is 16 and P is 4 bar.
+
+55
+00:03:28,563 --> 00:03:30,950
+Does 4 lie between 2 and 8?
+
+56
+00:03:30,950 --> 00:03:31,950
+Yes.
+
+57
+00:03:32,857 --> 00:03:34,683
+Here is the intuition.
+
+58
+00:03:34,683 --> 00:03:37,708
+The term P over 2 grows as P rises,
+
+59
+00:03:37,708 --> 00:03:39,833
+while 8 over P shrinks.
+
+60
+00:03:39,833 --> 00:03:42,570
+One pushes up, the other pulls down.
+
+61
+00:03:42,570 --> 00:03:44,857
+They balance where the two slopes match,
+
+62
+00:03:44,857 --> 00:03:46,982
+and that happens at 4 bar.
+
+63
+00:03:47,883 --> 00:03:50,433
+Is it a minimum or a maximum?
+
+64
+00:03:50,433 --> 00:03:52,283
+Check the second derivative.
+
+65
+00:03:52,283 --> 00:03:57,808
+It is 16 over P cubed, which is positive for every P in range.
+
+66
+00:03:57,808 --> 00:04:01,495
+A positive second derivative means the curve bends upward,
+
+67
+00:04:01,495 --> 00:04:03,733
+so 4 bar is a minimum.
+
+68
+00:04:04,683 --> 00:04:06,871
+Substitute P equals 4.
+
+69
+00:04:06,871 --> 00:04:10,421
+P over 2 is 2, and 8 over P is 2,
+
+70
+00:04:10,421 --> 00:04:13,183
+so the bracket is 2 plus 2 minus 2,
+
+71
+00:04:13,183 --> 00:04:14,608
+which is 2.
+
+72
+00:04:14,608 --> 00:04:17,132
+So the work is 2 times 300R.
+
+73
+00:04:17,132 --> 00:04:18,757
+That is 600R.
+
+74
+00:04:19,875 --> 00:04:21,337
+Sanity check.
+
+75
+00:04:21,337 --> 00:04:25,612
+The reversible isothermal work is nRT ln 4,
+
+76
+00:04:25,612 --> 00:04:31,950
+about 300R times 1.386, which is roughly 416R.
+
+77
+00:04:31,950 --> 00:04:34,475
+Our 600R is bigger.
+
+78
+00:04:34,475 --> 00:04:40,550
+That makes sense, because irreversible compression always needs more work than reversible.
+
+79
+00:04:41,000 --> 00:04:43,225
+Why not 207R?
+
+80
+00:04:43,225 --> 00:04:47,538
+It is below the reversible work of about 416R,
+
+81
+00:04:47,538 --> 00:04:50,013
+and no compression can beat that.
+
+82
+00:04:50,013 --> 00:04:55,863
+As for 630R and 900R, they are larger than 600R,
+
+83
+00:04:55,863 --> 00:04:57,725
+so they are not the minimum.
+
+84
+00:04:59,142 --> 00:05:00,092
+Recap.
+
+85
+00:05:00,092 --> 00:05:02,080
+nRT is 300R.
+
+86
+00:05:02,080 --> 00:05:07,629
+The two works add up to nRT times P over 2 plus 8 over P minus 2.
+
+87
+00:05:07,629 --> 00:05:11,467
+Setting its derivative to zero gives P equal to 4 bar,
+
+88
+00:05:11,467 --> 00:05:13,767
+and the minimum work is 600R.
+
+89
+00:05:14,733 --> 00:05:17,683
+So the answer is option B, 600R.
+
+90
+00:05:17,683 --> 00:05:21,221
+Notice the pattern: split the compression at 4 bar,
+
+91
+00:05:21,221 --> 00:05:24,596
+not near either end, and you waste the least work.
+
+92
+00:05:24,596 --> 00:05:26,008
+Did you see why?
+
+93
+00:05:27,600 --> 00:05:28,588
+Your turn.
+
+94
+00:05:28,588 --> 00:05:34,050
+Suppose the final external pressure were a general value Pf instead of 8 bar.
+
+95
+00:05:34,050 --> 00:05:37,288
+Find the middle pressure P that minimises the work.
+
+96
+00:05:37,288 --> 00:05:38,825
+Can you guess the pattern?

@@ -1,0 +1,367 @@
+1
+00:00:00,350 --> 00:00:01,938
+Here is the trap.
+
+2
+00:00:01,938 --> 00:00:06,900
+Students hunt for a matrix that looks like it came from row operations.
+
+3
+00:00:06,900 --> 00:00:10,562
+Many spend minutes trying to reduce each option by hand,
+
+4
+00:00:10,562 --> 00:00:12,438
+and it gets messy fast.
+
+5
+00:00:12,438 --> 00:00:15,012
+But there is a much faster test.
+
+6
+00:00:15,012 --> 00:00:18,300
+Can you guess what it is before the answer appears?
+
+7
+00:00:19,483 --> 00:00:28,570
+The question asks which of four three by three matrices can be obtained from the identity matrix by elementary row operations.
+
+8
+00:00:28,570 --> 00:00:30,658
+Watch for the word elementary.
+
+9
+00:00:30,658 --> 00:00:33,483
+It limits the moves you are allowed to make.
+
+10
+00:00:33,933 --> 00:00:39,158
+Elementary means only a short list of moves is allowed: swapping rows,
+
+11
+00:00:39,158 --> 00:00:41,858
+scaling a row by a nonzero number,
+
+12
+00:00:41,858 --> 00:00:45,095
+and adding a multiple of one row to another.
+
+13
+00:00:45,095 --> 00:00:46,708
+Nothing else counts.
+
+14
+00:00:47,725 --> 00:00:50,461
+Here are the four options, labelled A to D.
+
+15
+00:00:50,461 --> 00:00:53,225
+Each one is a three by three grid.
+
+16
+00:00:53,225 --> 00:00:58,338
+Read them carefully, because two of them hide the same problem in a different place.
+
+17
+00:00:58,338 --> 00:01:00,500
+Take your time with each grid.
+
+18
+00:01:00,500 --> 00:01:04,263
+Write down the rows of each option before deciding anything,
+
+19
+00:01:04,263 --> 00:01:06,800
+and notice which entries repeat.
+
+20
+00:01:06,800 --> 00:01:10,225
+Careful reading saves time later in the problem.
+
+21
+00:01:11,217 --> 00:01:12,592
+The answer is B.
+
+22
+00:01:12,592 --> 00:01:17,892
+It is the only matrix that can be reached from the identity by row operations.
+
+23
+00:01:17,892 --> 00:01:19,405
+Let us see why.
+
+24
+00:01:19,405 --> 00:01:22,217
+We will test each option one at a time,
+
+25
+00:01:22,217 --> 00:01:26,755
+starting with the rule that row operations preserve invertibility,
+
+26
+00:01:26,755 --> 00:01:32,217
+and then checking the determinant of every option carefully so nothing is missed.
+
+27
+00:01:33,842 --> 00:01:35,005
+Step 1.
+
+28
+00:01:35,005 --> 00:01:40,780
+Every elementary row operation is multiplication by an invertible matrix.
+
+29
+00:01:40,780 --> 00:01:45,054
+Swapping rows, scaling a row by a nonzero number,
+
+30
+00:01:45,054 --> 00:01:50,292
+or adding a multiple of one row to another all keep the matrix invertible.
+
+31
+00:01:50,292 --> 00:01:53,304
+So the determinant must stay nonzero.
+
+32
+00:01:53,304 --> 00:01:56,817
+This is the key idea behind the whole question.
+
+33
+00:01:57,267 --> 00:02:05,417
+Think of each row operation as a small machine that transforms the matrix while keeping its invertibility intact.
+
+34
+00:02:06,342 --> 00:02:07,429
+Step 2.
+
+35
+00:02:07,429 --> 00:02:12,442
+Every invertible three by three matrix can be reached from the identity this way.
+
+36
+00:02:12,442 --> 00:02:15,042
+So the whole task is now simple.
+
+37
+00:02:15,042 --> 00:02:18,517
+Find the option whose determinant is not zero.
+
+38
+00:02:18,517 --> 00:02:23,555
+This turns a hard question about reachability into a simple computation.
+
+39
+00:02:23,555 --> 00:02:29,267
+You only need to compute determinants, not perform row reduction on every option.
+
+40
+00:02:30,191 --> 00:02:31,267
+Step 3.
+
+41
+00:02:31,267 --> 00:02:32,405
+Look at option A.
+
+42
+00:02:32,405 --> 00:02:36,566
+All three rows are the same, so the determinant is zero.
+
+43
+00:02:36,566 --> 00:02:39,917
+Two identical rows is an immediate giveaway.
+
+44
+00:02:39,917 --> 00:02:42,429
+Option A cannot be reached.
+
+45
+00:02:42,429 --> 00:02:47,679
+Checking this takes only a glance, so it is a good place to start with the options.
+
+46
+00:02:47,679 --> 00:02:50,591
+No cofactor work is needed here at all.
+
+47
+00:02:51,533 --> 00:02:52,507
+Step 4.
+
+48
+00:02:52,507 --> 00:02:53,458
+Now option C.
+
+49
+00:02:53,458 --> 00:02:56,808
+Expand along the first row using cofactors.
+
+50
+00:02:56,808 --> 00:02:58,858
+The pieces are four, minus eight,
+
+51
+00:02:58,858 --> 00:02:59,945
+plus four.
+
+52
+00:02:59,945 --> 00:03:01,558
+That totals zero.
+
+53
+00:03:01,558 --> 00:03:05,783
+So option C is singular too, and it cannot be reached.
+
+54
+00:03:05,783 --> 00:03:10,983
+Work through each product slowly and write every intermediate result on paper.
+
+55
+00:03:10,983 --> 00:03:16,833
+Small sign mistakes are common here, so double check the signs before trusting the total.
+
+56
+00:03:17,742 --> 00:03:18,879
+Step 5.
+
+57
+00:03:18,879 --> 00:03:22,579
+Option D needs the same cofactor expansion.
+
+58
+00:03:22,579 --> 00:03:26,355
+Negative one, plus three, minus two gives zero.
+
+59
+00:03:26,355 --> 00:03:27,942
+Did you expect that?
+
+60
+00:03:27,942 --> 00:03:31,392
+Another zero means option D is also out.
+
+61
+00:03:31,392 --> 00:03:36,405
+Expanding along the first row again gives the same kind of work as before.
+
+62
+00:03:36,405 --> 00:03:41,217
+Check each minor carefully, because a single slip changes the result.
+
+63
+00:03:42,150 --> 00:03:43,413
+Step 6.
+
+64
+00:03:43,413 --> 00:03:45,525
+Option B is different.
+
+65
+00:03:45,525 --> 00:03:48,525
+Expanding along the first row gives negative five,
+
+66
+00:03:48,525 --> 00:03:50,600
+plus two, plus one.
+
+67
+00:03:50,600 --> 00:03:52,425
+That is negative two.
+
+68
+00:03:52,425 --> 00:03:55,962
+It is not zero, so the matrix is invertible.
+
+69
+00:03:55,962 --> 00:03:59,400
+This is the one option that survives the test.
+
+70
+00:03:59,400 --> 00:04:05,050
+Recheck the arithmetic once more, since everything depends on this value being nonzero.
+
+71
+00:04:05,958 --> 00:04:07,808
+A quick sanity check.
+
+72
+00:04:07,808 --> 00:04:12,195
+Option B is the only matrix with a nonzero determinant.
+
+73
+00:04:12,195 --> 00:04:16,195
+Three options collapse to zero, so B must be the one.
+
+74
+00:04:16,195 --> 00:04:20,133
+The other three fail for the same underlying reason.
+
+75
+00:04:20,133 --> 00:04:22,845
+This tally is a helpful final check,
+
+76
+00:04:22,845 --> 00:04:26,583
+not a substitute for the determinant calculations above.
+
+77
+00:04:26,583 --> 00:04:30,883
+Each zero result was already confirmed in the earlier steps.
+
+78
+00:04:32,267 --> 00:04:33,317
+To recap.
+
+79
+00:04:33,317 --> 00:04:36,104
+Row operations keep a matrix invertible.
+
+80
+00:04:36,104 --> 00:04:38,854
+Invertible means a nonzero determinant.
+
+81
+00:04:38,854 --> 00:04:42,680
+Options A, C and D all have determinant zero.
+
+82
+00:04:42,680 --> 00:04:45,354
+Option B has determinant negative two.
+
+83
+00:04:45,354 --> 00:04:47,330
+Option B is the answer.
+
+84
+00:04:47,330 --> 00:04:51,366
+Keep this chain of reasoning in mind when you meet similar questions.
+
+85
+00:04:51,366 --> 00:04:57,991
+Reachability from the identity by row operations depends only on whether the determinant is nonzero.
+
+86
+00:04:58,783 --> 00:05:00,195
+Here is your challenge.
+
+87
+00:05:00,195 --> 00:05:04,045
+Take option B and try row reducing it to the identity.
+
+88
+00:05:04,045 --> 00:05:05,108
+Can you do it?
+
+89
+00:05:05,108 --> 00:05:08,083
+If you can, you have confirmed the whole idea.
+
+90
+00:05:08,083 --> 00:05:12,233
+Write each row operation you use, and keep track of what changes.
+
+91
+00:05:12,233 --> 00:05:15,633
+If you reach the identity, option B is confirmed.
+
+92
+00:05:15,633 --> 00:05:18,758
+If not, review your arithmetic and try again.

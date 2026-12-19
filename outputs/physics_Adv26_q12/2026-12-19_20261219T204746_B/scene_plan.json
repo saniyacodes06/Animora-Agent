@@ -1,0 +1,366 @@
+{
+  "scenes": [
+    {
+      "id": "s01",
+      "beat_ids": [
+        "b01"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "The trap",
+        "body": "Does the height h matter?"
+      },
+      "duration_hint_seconds": 12.65,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s02",
+      "beat_ids": [
+        "b02",
+        "b03"
+      ],
+      "template": "geometry",
+      "params": {
+        "title": "Spinning charged cone",
+        "items": [
+          {
+            "kind": "surface",
+            "id": "cone",
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                -1,
+                2
+              ]
+            ],
+            "label": "Cone",
+            "role": "given"
+          },
+          {
+            "kind": "line",
+            "from": [
+              0,
+              0
+            ],
+            "to": [
+              0,
+              3
+            ],
+            "label": "Z axis",
+            "at_beat": 0
+          },
+          {
+            "kind": "dot",
+            "at": [
+              0,
+              3
+            ],
+            "label": "(0, 0, z)",
+            "at_beat": 1
+          },
+          {
+            "kind": "arc",
+            "center": [
+              0,
+              2
+            ],
+            "radius": 1,
+            "start_deg": 0,
+            "end_deg": 270,
+            "label": "ω",
+            "at_beat": 0
+          }
+        ]
+      },
+      "duration_hint_seconds": 28.98,
+      "beat_starts": [
+        0.0,
+        13.47
+      ]
+    },
+    {
+      "id": "s03",
+      "beat_ids": [
+        "b04",
+        "b05"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Don't forget the 2",
+        "body": "n = 1/2\n1/4 comes from dropping the 2"
+      },
+      "duration_hint_seconds": 30.2,
+      "beat_starts": [
+        0.0,
+        14.69
+      ]
+    },
+    {
+      "id": "s04",
+      "beat_ids": [
+        "b06"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Step 1: far-field dipole",
+        "lines": [
+          "B = \\frac{\\mu_0}{4\\pi}\\frac{2m}{z^3}"
+        ]
+      },
+      "duration_hint_seconds": 18.37,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s05",
+      "beat_ids": [
+        "b07"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Step 2: charge density",
+        "lines": [
+          "L = \\sqrt{R^2 + h^2}",
+          "\\sigma = \\frac{Q}{\\pi R L}"
+        ]
+      },
+      "duration_hint_seconds": 17.14,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s06",
+      "beat_ids": [
+        "b08"
+      ],
+      "template": "geometry",
+      "params": {
+        "title": "Step 3: thin rings",
+        "items": [
+          {
+            "kind": "surface",
+            "id": "cone",
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                -1,
+                2
+              ]
+            ],
+            "label": "Cone",
+            "role": "given"
+          },
+          {
+            "kind": "line",
+            "from": [
+              -0.5,
+              1
+            ],
+            "to": [
+              0.5,
+              1
+            ],
+            "label": "ring r",
+            "at_beat": 0
+          },
+          {
+            "kind": "arrow",
+            "from": [
+              0,
+              0
+            ],
+            "to": [
+              0.5,
+              1
+            ],
+            "label": "s",
+            "at_beat": 0
+          },
+          {
+            "kind": "arrow",
+            "from": [
+              0.5,
+              1
+            ],
+            "to": [
+              0.6,
+              1.2
+            ],
+            "label": "ds",
+            "at_beat": 0
+          }
+        ]
+      },
+      "duration_hint_seconds": 18.37,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s07",
+      "beat_ids": [
+        "b09",
+        "b10"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Step 4: moment of a ring",
+        "lines": [
+          "dm = I\\,A",
+          "dm = \\frac{1}{2}\\,dq\\,\\omega r^2",
+          "dm = \\pi\\sigma\\omega r^3\\,ds"
+        ]
+      },
+      "duration_hint_seconds": 32.24,
+      "beat_starts": [
+        0.0,
+        16.73
+      ]
+    },
+    {
+      "id": "s08",
+      "beat_ids": [
+        "b11",
+        "b12"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Step 5: add up the rings",
+        "lines": [
+          "r = \\frac{sR}{L}",
+          "\\int_0^L s^3\\,ds = \\frac{L^4}{4}",
+          "m = \\frac{\\pi\\sigma\\omega R^3 L}{4}"
+        ]
+      },
+      "duration_hint_seconds": 31.84,
+      "beat_starts": [
+        0.0,
+        16.73
+      ]
+    },
+    {
+      "id": "s09",
+      "beat_ids": [
+        "b13",
+        "b14"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Step 6: substitute sigma",
+        "lines": [
+          "\\sigma = \\frac{Q}{\\pi R L}",
+          "m = \\frac{Q\\omega R^2}{4}"
+        ]
+      },
+      "duration_hint_seconds": 31.43,
+      "beat_starts": [
+        0.0,
+        15.92
+      ]
+    },
+    {
+      "id": "s10",
+      "beat_ids": [
+        "b15"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Step 7: field on the axis",
+        "lines": [
+          "B = \\frac{\\mu_0}{4\\pi}\\frac{2}{z^3}\\frac{Q\\omega R^2}{4}",
+          "B = \\frac{\\mu_0}{4\\pi}\\cdot\\frac{1}{2}\\frac{QR^2\\omega}{z^3}"
+        ]
+      },
+      "duration_hint_seconds": 14.69,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s11",
+      "beat_ids": [
+        "b16"
+      ],
+      "template": "answer_reveal",
+      "params": {
+        "title": "Step 8: compare to find n",
+        "options": [],
+        "correct": "0.5"
+      },
+      "duration_hint_seconds": 14.29,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s12",
+      "beat_ids": [
+        "b17",
+        "b18"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Checks and wrong answers",
+        "body": "Disc: same m\n1/4 is wrong\nKeep h or L: no clean number"
+      },
+      "duration_hint_seconds": 31.84,
+      "beat_starts": [
+        0.0,
+        14.69
+      ]
+    },
+    {
+      "id": "s13",
+      "beat_ids": [
+        "b19"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Recap",
+        "lines": [
+          "dm = \\pi\\sigma\\omega r^3\\,ds",
+          "m = \\frac{Q\\omega R^2}{4}",
+          "n = \\frac{1}{2}"
+        ]
+      },
+      "duration_hint_seconds": 16.33,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s14",
+      "beat_ids": [
+        "b20"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Try a cylinder",
+        "body": "Hollow cylinder, radius R\nSame Q, same ω\nFind m"
+      },
+      "duration_hint_seconds": 14.69,
+      "beat_starts": [
+        0.0
+      ]
+    }
+  ],
+  "question_id": "physics_Adv26_q12"
+}

@@ -1,0 +1,204 @@
+{
+  "question_id": "chemistry_Adv26_q12",
+  "config": "A",
+  "target_seconds": 300,
+  "language": "en",
+  "final_answer": {
+    "label": "Maximum collinear carbons in X",
+    "value": 6
+  },
+  "beats": [
+    {
+      "id": "b01",
+      "kind": "hook",
+      "narration": "Two alkylations, one long chain, and one question about straight lines. Most students count the carbons that look aligned and get it wrong. Can you spot where the line actually stops?",
+      "on_screen": "Where does the line stop?",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [],
+      "word_count": 31
+    },
+    {
+      "id": "b02",
+      "kind": "setup",
+      "narration": "Buta-1,3-diyne is H C triple bond C, then C triple bond C, then H. Treat it with two equivalents of sodium amide. Then add excess of trans crotyl bromide, which is CH3-CH=CH-CH2-Br. Question: what is the maximum number of collinear carbons in the product X?",
+      "on_screen": "Diyne + 2 NaNH2",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [
+        "2 (question)"
+      ],
+      "word_count": 45
+    },
+    {
+      "id": "b03",
+      "kind": "setup",
+      "narration": "Here is the answer first. It is 6. Now let us see how we get there, one step at a time.",
+      "on_screen": "Answer: 6",
+      "visual": "answer_reveal",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [
+        "6 (answer)"
+      ],
+      "word_count": 21
+    },
+    {
+      "id": "b04",
+      "kind": "step",
+      "narration": "Step 1. Sodium amide is a strong base. Two equivalents remove both terminal acetylenic protons. You get the dianion, minus C triple bond C minus C triple bond C minus.",
+      "on_screen": "Step 1: deprotonate",
+      "visual": "equation_build",
+      "step_ref": 1,
+      "formula_refs": [
+        "R–C≡C–H + NaNH2 → R–C≡C⁻Na⁺ + NH3"
+      ],
+      "numbers_used": [
+        "2 (question)"
+      ],
+      "word_count": 30
+    },
+    {
+      "id": "b05",
+      "kind": "step",
+      "narration": "Step 2. Each acetylide attacks the primary allylic bromide by SN2, and bromide leaves. Excess bromide means both ends react, so the product is symmetric.",
+      "on_screen": "Step 2: SN2 at both ends",
+      "visual": "equation_build",
+      "step_ref": 2,
+      "formula_refs": [
+        "R–C≡C⁻ + R'–CH2–Br → R–C≡C–CH2–R' + Br⁻ (SN2)"
+      ],
+      "numbers_used": [],
+      "word_count": 25
+    },
+    {
+      "id": "b06",
+      "kind": "step",
+      "narration": "Step 3. So X is CH3, CH, CH, CH2, then the diyne, then CH2, CH, CH, CH3. Both double bonds are trans. That is twelve carbons in a row.",
+      "on_screen": "Step 3: X is built",
+      "visual": "text_card",
+      "step_ref": 3,
+      "formula_refs": [],
+      "numbers_used": [
+        "12 (step 3)"
+      ],
+      "word_count": 29
+    },
+    {
+      "id": "b07",
+      "kind": "step",
+      "narration": "Step 4. Number the carbons one to twelve. The four sp carbons, C5 to C8, form the straight diyne unit. Every one of them is on the same axis.",
+      "on_screen": "Step 4: sp carbons C5–C8",
+      "visual": "grid_table",
+      "step_ref": 4,
+      "formula_refs": [
+        "sp hybridisation gives a bond angle of 180°"
+      ],
+      "numbers_used": [
+        "5 (step 4)",
+        "8 (step 4)"
+      ],
+      "word_count": 29
+    },
+    {
+      "id": "b08",
+      "kind": "step",
+      "narration": "Step 5. Now look at the ends. C4 sits on C5, and C9 sits on C8. An sp carbon's substituents lie along its axis, so C4 and C9 are on the same line too.",
+      "on_screen": "Step 5: extend the line",
+      "visual": "geometry",
+      "step_ref": 5,
+      "formula_refs": [
+        "sp hybridisation gives a bond angle of 180°"
+      ],
+      "numbers_used": [
+        "4 (step 5)",
+        "9 (step 5)"
+      ],
+      "word_count": 34
+    },
+    {
+      "id": "b09",
+      "kind": "step",
+      "narration": "Step 6. Here is where the line stops. C4 and C9 are sp3 carbons. So C3 and C10 are bonded at about 109.5 degrees, and they fall off the line.",
+      "on_screen": "Step 6: sp3 breaks the line",
+      "visual": "geometry",
+      "step_ref": 6,
+      "formula_refs": [],
+      "numbers_used": [
+        "109.5 (step 6)",
+        "3 (step 6)",
+        "10 (step 6)"
+      ],
+      "word_count": 30
+    },
+    {
+      "id": "b10",
+      "kind": "step",
+      "narration": "Step 7. So the collinear carbons are C4, C5, C6, C7, C8 and C9. Count them. That is six.",
+      "on_screen": "Step 7: count C4 to C9",
+      "visual": "grid_table",
+      "step_ref": 7,
+      "formula_refs": [],
+      "numbers_used": [
+        "6 (step 7)"
+      ],
+      "word_count": 19
+    },
+    {
+      "id": "b11",
+      "kind": "check",
+      "narration": "Did you count C3 or C10? Not these. The bend at an sp3 carbon takes them off the axis, so they do not count.",
+      "on_screen": "Not C3, not C10",
+      "visual": "geometry",
+      "step_ref": 6,
+      "formula_refs": [],
+      "numbers_used": [
+        "3 (step 6)",
+        "10 (step 6)"
+      ],
+      "word_count": 24
+    },
+    {
+      "id": "b12",
+      "kind": "answer",
+      "narration": "So the answer is 6. Six carbons, C4 through C9, lie on one straight line in X.",
+      "on_screen": "Answer = 6",
+      "visual": "answer_reveal",
+      "step_ref": 7,
+      "formula_refs": [],
+      "numbers_used": [
+        "6 (step 7)"
+      ],
+      "word_count": 17
+    },
+    {
+      "id": "b13",
+      "kind": "recap",
+      "narration": "Quick recap. Two equivalents of base give the dianion. SN2 attaches the allyl group at both ends. Sp carbons are linear, and the line stops at the first sp3 carbon on each side.",
+      "on_screen": "Recap: sp line stops at sp3",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [
+        "R–C≡C⁻ + R'–CH2–Br → R–C≡C–CH2–R' + Br⁻ (SN2)",
+        "sp hybridisation gives a bond angle of 180°"
+      ],
+      "numbers_used": [
+        "2 (question)"
+      ],
+      "word_count": 33
+    },
+    {
+      "id": "b14",
+      "kind": "recap",
+      "narration": "Try this one yourself. If the bromide were a secondary bromide, what would change in your count? Think about the bond angle at the new sp3 carbon.",
+      "on_screen": "Your turn",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [],
+      "word_count": 27
+    }
+  ]
+}

@@ -1,0 +1,286 @@
+{
+  "scenes": [
+    {
+      "id": "s01",
+      "beat_ids": [
+        "b01"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Dipole moments trap",
+        "body": "The shape decides"
+      },
+      "duration_hint_seconds": 20.41,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s02",
+      "beat_ids": [
+        "b02"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Order the dipoles",
+        "body": "BF3, NH4+, NH3, NF3\nsmallest to largest"
+      },
+      "duration_hint_seconds": 23.67,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s03",
+      "beat_ids": [
+        "b03"
+      ],
+      "template": "answer_reveal",
+      "params": {
+        "title": "Answer",
+        "options": [
+          {
+            "label": "A",
+            "text": "BF₃ = NH₄⁺ < NF₃ < NH₃"
+          },
+          {
+            "label": "B",
+            "text": "BF₃ < NH₄⁺ < NF₃ < NH₃"
+          },
+          {
+            "label": "C",
+            "text": "NH₄⁺ < BF₃ < NH₃ < NF₃"
+          },
+          {
+            "label": "D",
+            "text": "BF₃ < NH₄⁺ < NH₃ < NF₃"
+          }
+        ],
+        "correct": "A"
+      },
+      "duration_hint_seconds": 22.86,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s04",
+      "beat_ids": [
+        "b04"
+      ],
+      "template": "diagram_free_body",
+      "params": {
+        "title": "Step 1: BF3",
+        "body_label": "BF3",
+        "forces": [
+          {
+            "label": "B-F dipole",
+            "angle_deg": 90
+          },
+          {
+            "label": "B-F dipole",
+            "angle_deg": 330
+          },
+          {
+            "label": "B-F dipole",
+            "angle_deg": 210
+          }
+        ]
+      },
+      "duration_hint_seconds": 24.9,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s05",
+      "beat_ids": [
+        "b05a",
+        "b05b"
+      ],
+      "template": "diagram_free_body",
+      "params": {
+        "title": "Step 2: NH4 plus",
+        "body_label": "NH4+",
+        "forces": [
+          {
+            "label": "N-H dipole",
+            "angle_deg": 90
+          },
+          {
+            "label": "N-H dipole",
+            "angle_deg": 0
+          },
+          {
+            "label": "N-H dipole",
+            "angle_deg": 180
+          },
+          {
+            "label": "N-H dipole",
+            "angle_deg": 270
+          }
+        ]
+      },
+      "duration_hint_seconds": 26.53,
+      "beat_starts": [
+        0.0,
+        21.22
+      ]
+    },
+    {
+      "id": "s06",
+      "beat_ids": [
+        "b06"
+      ],
+      "template": "number_line",
+      "params": {
+        "title": "Both are zero",
+        "x_range": [
+          0,
+          2
+        ],
+        "marks": [
+          {
+            "value": 0,
+            "label": "BF3, NH4+"
+          }
+        ]
+      },
+      "duration_hint_seconds": 23.67,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s07",
+      "beat_ids": [
+        "b07a",
+        "b07b"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Step 4: NH3",
+        "lines": [
+          "\\mu = q \\times d",
+          "\\mu_{NH_3} \\approx 1.47\\ \\text{D}"
+        ]
+      },
+      "duration_hint_seconds": 25.71,
+      "beat_starts": [
+        0.0,
+        18.78
+      ]
+    },
+    {
+      "id": "s08",
+      "beat_ids": [
+        "b08a",
+        "b08b"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Step 5: NF3",
+        "lines": [
+          "\\mu = q \\times d",
+          "\\mu_{NF_3} \\approx 0.23\\ \\text{D}"
+        ]
+      },
+      "duration_hint_seconds": 25.71,
+      "beat_starts": [
+        0.0,
+        19.59
+      ]
+    },
+    {
+      "id": "s09",
+      "beat_ids": [
+        "b09"
+      ],
+      "template": "number_line",
+      "params": {
+        "title": "NF3 vs NH3",
+        "x_range": [
+          0,
+          1.6
+        ],
+        "marks": [
+          {
+            "value": 0.23,
+            "label": "NF3"
+          },
+          {
+            "value": 1.47,
+            "label": "NH3"
+          }
+        ]
+      },
+      "duration_hint_seconds": 21.22,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s10",
+      "beat_ids": [
+        "b10"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Final order",
+        "body": "BF3 = NH4+ < NF3 < NH3"
+      },
+      "duration_hint_seconds": 24.08,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s11",
+      "beat_ids": [
+        "b11"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Option D fails",
+        "body": "NH3 below NF3 contradicts\n0.23 < 1.47"
+      },
+      "duration_hint_seconds": 22.86,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s12",
+      "beat_ids": [
+        "b12a",
+        "b12b"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Symmetry first",
+        "body": "1. Do bond dipoles cancel? Then zero.\n2. If not, do lone pairs add or oppose?"
+      },
+      "duration_hint_seconds": 25.71,
+      "beat_starts": [
+        0.0,
+        18.78
+      ]
+    },
+    {
+      "id": "s13",
+      "beat_ids": [
+        "b13"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Your turn",
+        "body": "Compare ClF3 and BCl3 dipole moments"
+      },
+      "duration_hint_seconds": 19.59,
+      "beat_starts": [
+        0.0
+      ]
+    }
+  ],
+  "question_id": "chemistry_Adv26_q3"
+}

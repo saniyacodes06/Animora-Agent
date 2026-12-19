@@ -1,0 +1,351 @@
+1
+00:00:00,325 --> 00:00:03,288
+Two gas sections, one wall between them,
+
+2
+00:00:03,288 --> 00:00:06,125
+and one piston that moves freely.
+
+3
+00:00:06,125 --> 00:00:10,650
+Most students forget that the two sides have different heat capacities.
+
+4
+00:00:10,650 --> 00:00:15,963
+Think about what happens to the temperature on each side as heat crosses the wall.
+
+5
+00:00:15,963 --> 00:00:20,200
+Can you spot why that matters before I show you the full solution?
+
+6
+00:00:21,433 --> 00:00:22,982
+Here is the setup.
+
+7
+00:00:22,982 --> 00:00:28,921
+A thermally conducting partition P1 of width x and area A separates two sections,
+
+8
+00:00:28,921 --> 00:00:31,058
+S1 and S2.
+
+9
+00:00:31,058 --> 00:00:34,370
+Each holds one mole of a monoatomic gas.
+
+10
+00:00:34,370 --> 00:00:40,183
+The piston P2 moves freely, so S2 stays at atmospheric pressure.
+
+11
+00:00:40,183 --> 00:00:44,908
+Heat can pass through P1, but no gas leaves either section.
+
+12
+00:00:45,337 --> 00:00:48,913
+Keep this picture in mind as we work through the problem.
+
+13
+00:00:49,950 --> 00:00:53,562
+Initially the temperatures differ by delta T zero.
+
+14
+00:00:53,562 --> 00:00:58,162
+The question asks when that difference drops to half its starting value.
+
+15
+00:00:58,162 --> 00:01:01,887
+The time is n times x R over K A,
+
+16
+00:01:01,887 --> 00:01:02,600
+and we need n.
+
+17
+00:01:02,600 --> 00:01:09,025
+Read that carefully, because the answer depends on how fast the two sides exchange heat.
+
+18
+00:01:09,025 --> 00:01:12,725
+Think about what controls that exchange rate as we go.
+
+19
+00:01:13,767 --> 00:01:14,767
+Step 1.
+
+20
+00:01:14,767 --> 00:01:16,404
+Look at the two sides.
+
+21
+00:01:16,404 --> 00:01:20,842
+S1 cannot change volume, so it is at constant volume.
+
+22
+00:01:20,842 --> 00:01:24,229
+Its heat capacity is 3R over 2.
+
+23
+00:01:24,229 --> 00:01:29,905
+S2 is at constant pressure, so its heat capacity is 5R over 2.
+
+24
+00:01:29,905 --> 00:01:31,655
+Notice the difference.
+
+25
+00:01:31,655 --> 00:01:36,017
+The side held at constant pressure must also do work as it expands,
+
+26
+00:01:36,017 --> 00:01:38,917
+which is why its heat capacity is larger.
+
+27
+00:01:39,825 --> 00:01:40,938
+Step 2.
+
+28
+00:01:40,938 --> 00:01:45,500
+Heat flows through the partition at a rate K A times the temperature difference,
+
+29
+00:01:45,500 --> 00:01:46,638
+divided by x.
+
+30
+00:01:46,638 --> 00:01:52,800
+Let T1 be the larger temperature, so delta T is T1 minus T2.
+
+31
+00:01:52,800 --> 00:01:55,438
+Heat always flows from hot to cold,
+
+32
+00:01:55,438 --> 00:01:59,738
+so the flow runs from S1 to S2 in this setup.
+
+33
+00:01:59,738 --> 00:02:03,725
+Keep the sign convention fixed for the rest of the derivation.
+
+34
+00:02:04,642 --> 00:02:05,592
+Step 3.
+
+35
+00:02:05,592 --> 00:02:08,304
+Write the energy balance for each side.
+
+36
+00:02:08,304 --> 00:02:11,817
+S1 loses heat, so its temperature falls.
+
+37
+00:02:11,817 --> 00:02:15,867
+S2 gains the same heat, so its temperature rises.
+
+38
+00:02:15,867 --> 00:02:17,341
+Why the same heat?
+
+39
+00:02:17,341 --> 00:02:20,216
+Because the partition is the only path.
+
+40
+00:02:20,216 --> 00:02:23,055
+Nothing else carries energy between the sections,
+
+41
+00:02:23,055 --> 00:02:26,567
+so whatever leaves one side must enter the other.
+
+42
+00:02:26,567 --> 00:02:29,767
+Each balance uses its own heat capacity.
+
+43
+00:02:30,674 --> 00:02:31,662
+Step 4.
+
+44
+00:02:31,662 --> 00:02:33,863
+Subtract the two equations.
+
+45
+00:02:33,863 --> 00:02:39,299
+The rate of change of delta T now depends only on delta T itself.
+
+46
+00:02:39,299 --> 00:02:42,037
+Add the two inverse heat capacities.
+
+47
+00:02:42,037 --> 00:02:45,750
+You get 16 K A over 15 R x.
+
+48
+00:02:45,750 --> 00:02:49,463
+The subtraction removes the unknown heat flow term,
+
+49
+00:02:49,463 --> 00:02:53,850
+leaving a single first order equation that we can solve directly.
+
+50
+00:02:54,757 --> 00:02:55,882
+Step 5.
+
+51
+00:02:55,882 --> 00:02:58,745
+This is a simple decay equation.
+
+52
+00:02:58,745 --> 00:03:05,695
+Integrating gives delta T equal to delta T zero times an exponential that falls with time.
+
+53
+00:03:05,695 --> 00:03:10,382
+The temperature difference shrinks quickly at first and then more slowly,
+
+54
+00:03:10,382 --> 00:03:14,757
+which is the familiar shape of relaxation toward equilibrium.
+
+55
+00:03:15,700 --> 00:03:17,000
+Step 6.
+
+56
+00:03:17,000 --> 00:03:20,863
+Now set delta T equal to half of delta T zero.
+
+57
+00:03:20,863 --> 00:03:27,137
+The exponential must equal one half, so t is 15 R x over 16 K A,
+
+58
+00:03:27,137 --> 00:03:29,137
+times ln 2.
+
+59
+00:03:29,137 --> 00:03:31,575
+Did you expect the ln 2 here?
+
+60
+00:03:31,575 --> 00:03:35,049
+It comes from taking the natural logarithm of one half,
+
+61
+00:03:35,049 --> 00:03:38,775
+which is the natural way to undo an exponential decay.
+
+62
+00:03:39,691 --> 00:03:40,804
+Step 7.
+
+63
+00:03:40,804 --> 00:03:43,966
+Put ln 2 equal to 0.7.
+
+64
+00:03:43,966 --> 00:03:48,091
+Then t is 15 times 0.7 over 16,
+
+65
+00:03:48,091 --> 00:03:51,117
+which is 10.5 over 16.
+
+66
+00:03:51,117 --> 00:03:55,566
+That gives about 0.66 times x R over K A.
+
+67
+00:03:55,566 --> 00:03:59,405
+So n is about 0.66.
+
+68
+00:03:59,405 --> 00:04:03,879
+Notice that the heat capacities enter only through the combined factor,
+
+69
+00:04:03,879 --> 00:04:07,341
+so the final value depends on both sides together.
+
+70
+00:04:08,308 --> 00:04:14,208
+So n is 0.665, within the tolerance of the answer key.
+
+71
+00:04:14,208 --> 00:04:17,070
+Remember the two different heat capacities.
+
+72
+00:04:17,070 --> 00:04:21,896
+They are the reason the combined coefficient differs from a simpler value,
+
+73
+00:04:21,896 --> 00:04:25,558
+and they are the key idea to take away from this problem.
+
+74
+00:04:27,175 --> 00:04:28,038
+Recap.
+
+75
+00:04:28,038 --> 00:04:32,238
+S1 is at constant volume, S2 at constant pressure.
+
+76
+00:04:32,238 --> 00:04:34,262
+Heat flows through the partition.
+
+77
+00:04:34,262 --> 00:04:36,288
+Subtract the two balances.
+
+78
+00:04:36,288 --> 00:04:38,987
+Integrate, then set the difference to half.
+
+79
+00:04:38,987 --> 00:04:41,463
+Each step follows from the one before.
+
+80
+00:04:41,463 --> 00:04:45,650
+Review the chain of reasoning from the heat capacities through to the final time,
+
+81
+00:04:45,650 --> 00:04:48,225
+and make sure each link makes sense to you.
+
+82
+00:04:49,017 --> 00:04:49,741
+Challenge.
+
+83
+00:04:49,741 --> 00:04:51,892
+What would change if the piston were fixed,
+
+84
+00:04:51,892 --> 00:04:54,717
+so both sections were at constant volume?
+
+85
+00:04:54,717 --> 00:04:57,330
+Try it and see if the answer changes.
+
+86
+00:04:57,330 --> 00:05:00,667
+Think about which heat capacity each side would then use,
+
+87
+00:05:00,667 --> 00:05:04,555
+and whether the subtraction step still gives a single decay rate.
+
+88
+00:05:04,555 --> 00:05:07,342
+Share your result and reasoning when you finish.

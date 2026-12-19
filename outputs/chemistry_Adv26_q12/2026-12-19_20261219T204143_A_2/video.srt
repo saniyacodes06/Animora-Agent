@@ -1,0 +1,355 @@
+1
+00:00:00,325 --> 00:00:05,662
+Two alkylations, one long chain, and one question about straight lines.
+
+2
+00:00:05,662 --> 00:00:09,450
+Most students count the carbons that look aligned and get it wrong,
+
+3
+00:00:09,450 --> 00:00:12,688
+because the drawing makes a bent chain look straight.
+
+4
+00:00:12,688 --> 00:00:14,588
+Take your time with this one.
+
+5
+00:00:14,588 --> 00:00:17,425
+Can you spot where the line actually stops?
+
+6
+00:00:18,692 --> 00:00:22,242
+Buta-1,3-diyne is H C triple bond C,
+
+7
+00:00:22,242 --> 00:00:24,629
+then C triple bond C, then H.
+
+8
+00:00:24,629 --> 00:00:27,742
+Treat it with two equivalents of sodium amide.
+
+9
+00:00:27,742 --> 00:00:30,992
+Then add excess of trans crotyl bromide,
+
+10
+00:00:30,992 --> 00:00:35,367
+which is CH3-CH=CH-CH2-Br.
+
+11
+00:00:35,367 --> 00:00:40,692
+This is a two-stage alkylation, so both ends of the diyne get a new chain.
+
+12
+00:00:40,692 --> 00:00:45,842
+Question: what is the maximum number of collinear carbons in the product X?
+
+13
+00:00:46,287 --> 00:00:50,187
+Read the question carefully before you start counting anything.
+
+14
+00:00:51,233 --> 00:00:53,033
+Here is the answer first.
+
+15
+00:00:53,033 --> 00:00:54,483
+It is 6.
+
+16
+00:00:54,483 --> 00:01:00,283
+Many students expect a larger number, since the molecule is long and has many carbons.
+
+17
+00:01:00,283 --> 00:01:03,758
+Only a straight run counts, so keep that in mind.
+
+18
+00:01:03,758 --> 00:01:05,471
+Now let us see how we get there,
+
+19
+00:01:05,471 --> 00:01:08,458
+one step at a time, starting with the base.
+
+20
+00:01:09,475 --> 00:01:10,500
+Step 1.
+
+21
+00:01:10,500 --> 00:01:13,100
+Sodium amide is a strong base.
+
+22
+00:01:13,100 --> 00:01:17,388
+Two equivalents remove both terminal acetylenic protons.
+
+23
+00:01:17,388 --> 00:01:22,650
+Sodium amide is strong enough to pull off the acidic hydrogens on both ends.
+
+24
+00:01:22,650 --> 00:01:28,438
+Each proton is removed in turn, and the ammonia that forms leaves the flask.
+
+25
+00:01:28,438 --> 00:01:34,500
+You get the dianion, minus C triple bond C minus C triple bond C minus.
+
+26
+00:01:34,925 --> 00:01:38,100
+It can then attack electrophiles at both ends.
+
+27
+00:01:39,025 --> 00:01:40,162
+Step 2.
+
+28
+00:01:40,162 --> 00:01:44,663
+Each acetylide attacks the primary allylic bromide by SN2,
+
+29
+00:01:44,663 --> 00:01:46,463
+and bromide leaves.
+
+30
+00:01:46,463 --> 00:01:54,050
+The allylic bromide is primary, so SN2 works well here and there is little competing elimination.
+
+31
+00:01:54,050 --> 00:01:58,850
+Each negative carbon pushes out bromide from the far end of the allyl group.
+
+32
+00:01:59,300 --> 00:02:06,575
+Excess bromide means both ends react, so the product is symmetric and the chain grows on both sides.
+
+33
+00:02:07,492 --> 00:02:08,517
+Step 3.
+
+34
+00:02:08,517 --> 00:02:11,555
+So X is CH3, CH, CH,
+
+35
+00:02:11,555 --> 00:02:14,404
+CH2, then the diyne, then CH2,
+
+36
+00:02:14,404 --> 00:02:17,117
+CH, CH, CH3.
+
+37
+00:02:17,117 --> 00:02:23,367
+Both double bonds are trans, so the chain stays extended and does not fold back on itself.
+
+38
+00:02:23,367 --> 00:02:25,717
+Count the backbone from one end to the other,
+
+39
+00:02:25,717 --> 00:02:29,304
+including the two new CH2 groups from the bromide.
+
+40
+00:02:29,304 --> 00:02:31,617
+That is twelve carbons in a row.
+
+41
+00:02:32,524 --> 00:02:33,536
+Step 4.
+
+42
+00:02:33,536 --> 00:02:37,561
+Number the carbons one to twelve, starting at the methyl end.
+
+43
+00:02:37,561 --> 00:02:40,762
+The four sp carbons, C5 to C8,
+
+44
+00:02:40,762 --> 00:02:42,950
+form the straight diyne unit.
+
+45
+00:02:42,950 --> 00:02:45,500
+Every one of them is on the same axis,
+
+46
+00:02:45,500 --> 00:02:49,125
+because each sp carbon has two linear bonds.
+
+47
+00:02:49,125 --> 00:02:51,600
+This is the core of the whole problem.
+
+48
+00:02:52,524 --> 00:02:53,625
+Step 5.
+
+49
+00:02:53,625 --> 00:02:55,225
+Now look at the ends.
+
+50
+00:02:55,225 --> 00:02:59,686
+C4 sits on C5, and C9 sits on C8.
+
+51
+00:02:59,686 --> 00:03:03,362
+An sp carbon's substituents lie along its axis,
+
+52
+00:03:03,362 --> 00:03:07,450
+so C4 and C9 are on the same line too.
+
+53
+00:03:07,450 --> 00:03:11,674
+This means the straight run is longer than the diyne unit alone.
+
+54
+00:03:12,120 --> 00:03:14,519
+Check each bond angle as you go,
+
+55
+00:03:14,519 --> 00:03:18,519
+because the line only continues while the carbons are sp.
+
+56
+00:03:19,441 --> 00:03:20,642
+Step 6.
+
+57
+00:03:20,642 --> 00:03:22,867
+Here is where the line stops.
+
+58
+00:03:22,867 --> 00:03:28,355
+C4 and C9 are sp3 carbons, with tetrahedral geometry.
+
+59
+00:03:28,355 --> 00:03:33,691
+So C3 and C10 are bonded at about 109.5 degrees,
+
+60
+00:03:33,691 --> 00:03:35,780
+and they fall off the line.
+
+61
+00:03:35,780 --> 00:03:41,767
+The chain still continues past them, but it bends away from the axis at each of these points.
+
+62
+00:03:42,674 --> 00:03:43,787
+Step 7.
+
+63
+00:03:43,787 --> 00:03:46,825
+So the collinear carbons are C4, C5,
+
+64
+00:03:46,825 --> 00:03:50,350
+C6, C7, C8 and C9.
+
+65
+00:03:50,350 --> 00:03:52,400
+Count them carefully, one at a time,
+
+66
+00:03:52,400 --> 00:03:55,063
+from C4 to C9 inclusive.
+
+67
+00:03:55,063 --> 00:03:56,325
+That is six.
+
+68
+00:03:57,242 --> 00:03:59,617
+Did you count C3 or C10?
+
+69
+00:03:59,617 --> 00:04:01,005
+Not these.
+
+70
+00:04:01,005 --> 00:04:04,704
+The bend at an sp3 carbon takes them off the axis,
+
+71
+00:04:04,704 --> 00:04:06,605
+so they do not count.
+
+72
+00:04:06,605 --> 00:04:11,342
+Stop the count at C4 and C9 each time you check the line.
+
+73
+00:04:12,783 --> 00:04:14,846
+So the answer is 6.
+
+74
+00:04:14,846 --> 00:04:19,719
+Six carbons, C4 through C9, lie on one straight line in X.
+
+75
+00:04:19,719 --> 00:04:22,245
+The two chain ends beyond them are bent,
+
+76
+00:04:22,245 --> 00:04:24,707
+so they are excluded from the count.
+
+77
+00:04:24,707 --> 00:04:27,758
+That gives the final result for this question.
+
+78
+00:04:29,325 --> 00:04:30,450
+Quick recap.
+
+79
+00:04:30,450 --> 00:04:33,212
+Two equivalents of base give the dianion.
+
+80
+00:04:33,212 --> 00:04:36,462
+SN2 attaches the allyl group at both ends.
+
+81
+00:04:36,462 --> 00:04:42,263
+Sp carbons are linear, and the line stops at the first sp3 carbon on each side.
+
+82
+00:04:42,263 --> 00:04:46,000
+Keep these three rules in mind for any similar molecule.
+
+83
+00:04:46,400 --> 00:04:50,700
+Check the hybridisation of each carbon, follow the straight line outward,
+
+84
+00:04:50,700 --> 00:04:53,600
+and stop at the first carbon that is not sp.
+
+85
+00:04:54,358 --> 00:04:56,083
+Try this one yourself.
+
+86
+00:04:56,083 --> 00:04:58,633
+If the bromide were a secondary bromide,
+
+87
+00:04:58,633 --> 00:05:00,445
+what would change in your count?
+
+88
+00:05:00,445 --> 00:05:03,970
+Think about the bond angle at the new sp3 carbon.
+
+89
+00:05:03,970 --> 00:05:09,233
+Work through the steps again and see whether the line still reaches C9 on each side.

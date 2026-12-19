@@ -1,0 +1,200 @@
+{
+  "question_id": "maths_Adv26_q11",
+  "config": "A",
+  "target_seconds": 300,
+  "language": "en",
+  "final_answer": {
+    "label": "number of ways",
+    "value": 206
+  },
+  "beats": [
+    {
+      "id": "b01",
+      "kind": "hook",
+      "narration": "Four people, two kinds of pens, and one rule that each person gets exactly six. Most students count the wrong thing here. Can you spot the shortcut before I show it?",
+      "on_screen": "Count the right thing",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [
+        "4 (question)",
+        "6 (question)"
+      ],
+      "word_count": 31
+    },
+    {
+      "id": "b02",
+      "kind": "setup",
+      "narration": "Here is the problem. We have 10 identical red pens and 14 identical blue pens. We give them to four persons so that each person gets 6 pens in total. How many ways can this happen?",
+      "on_screen": "The setup",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [
+        "10 (question)",
+        "14 (question)",
+        "4 (question)",
+        "6 (question)"
+      ],
+      "word_count": 36
+    },
+    {
+      "id": "b03",
+      "kind": "step",
+      "narration": "Step 1. Let person i get r_i red pens. Then they must get 6 minus r_i blue pens. So each r_i can only be between 0 and 6.",
+      "on_screen": "Step 1: name the red count",
+      "visual": "equation_build",
+      "step_ref": 1,
+      "formula_refs": [],
+      "numbers_used": [
+        "6 (question)"
+      ],
+      "word_count": 28
+    },
+    {
+      "id": "b04",
+      "kind": "step",
+      "narration": "Step 2. The red pens must total 10. So r_1 plus r_2 plus r_3 plus r_4 equals 10. That single equation is the heart of the problem.",
+      "on_screen": "Step 2: red total",
+      "visual": "equation_build",
+      "step_ref": 2,
+      "formula_refs": [],
+      "numbers_used": [
+        "10 (question)"
+      ],
+      "word_count": 27
+    },
+    {
+      "id": "b05",
+      "kind": "check",
+      "narration": "Does the blue count fit? Four people get 6 each, that is 24 pens, and 24 minus 10 leaves 14 blue. It matches. So once we choose the reds, the blues are fixed.",
+      "on_screen": "Blues fit automatically",
+      "visual": "equation_build",
+      "step_ref": 3,
+      "formula_refs": [],
+      "numbers_used": [
+        "24 = 4 × 6 (step 3)",
+        "14 = 24 - 10 (step 3)"
+      ],
+      "word_count": 33
+    },
+    {
+      "id": "b06",
+      "kind": "step",
+      "narration": "Step 3. So the whole problem reduces to one task. Count the solutions of that sum equal to 10, with each r_i between 0 and 6. Every such solution fixes the blue distribution uniquely.",
+      "on_screen": "Step 3: reduce the problem",
+      "visual": "text_card",
+      "step_ref": 3,
+      "formula_refs": [],
+      "numbers_used": [
+        "10 (question)",
+        "6 (question)"
+      ],
+      "word_count": 34
+    },
+    {
+      "id": "b07",
+      "kind": "formula",
+      "narration": "First, ignore the upper limit of 6. The number of non-negative solutions of four variables summing to 10 is C of 13 choose 3. That gives 286.",
+      "on_screen": "Stars and bars",
+      "visual": "equation_build",
+      "step_ref": 4,
+      "formula_refs": [
+        "Number of non-negative integer solutions of x_1+...+x_k = n is C(n+k-1, k-1)"
+      ],
+      "numbers_used": [
+        "13 = 10 + 3 (step 4)",
+        "286 (step 4)"
+      ],
+      "word_count": 27
+    },
+    {
+      "id": "b08",
+      "kind": "step",
+      "narration": "Step 4. Now we must remove the bad cases. A bad case is one where some r_i is 7 or more. Put r_i equal to 7 plus s, with s non-negative. The remaining total becomes 3.",
+      "on_screen": "Step 4: remove the bad cases",
+      "visual": "equation_build",
+      "step_ref": 5,
+      "formula_refs": [],
+      "numbers_used": [
+        "7 (question)",
+        "3 (step 5)"
+      ],
+      "word_count": 36
+    },
+    {
+      "id": "b09",
+      "kind": "step",
+      "narration": "Step 5. Counting those gives C of 6 choose 3, which is 20. There are 4 choices for which person is bad. So 4 times 20 gives 80 bad solutions.",
+      "on_screen": "Step 5: 4 × 20 = 80",
+      "visual": "grid_table",
+      "step_ref": 5,
+      "formula_refs": [
+        "Inclusion-exclusion: valid = total - (solutions violating a bound)"
+      ],
+      "numbers_used": [
+        "20 (step 5)",
+        "4 (question)",
+        "80 (step 5)"
+      ],
+      "word_count": 30
+    },
+    {
+      "id": "b10",
+      "kind": "step",
+      "narration": "Step 6. Can two people both be bad at once? That would need at least 14 red pens, and we only have 10. So no solution is counted twice, and there is nothing to add back.",
+      "on_screen": "Step 6: no overlap",
+      "visual": "text_card",
+      "step_ref": 6,
+      "formula_refs": [],
+      "numbers_used": [
+        "14 (step 6)",
+        "10 (question)"
+      ],
+      "word_count": 36
+    },
+    {
+      "id": "b11",
+      "kind": "answer",
+      "narration": "Step 7. So the valid count is 286 minus 80, which is 206. Did you spot the overlap check before I did?",
+      "on_screen": "206 ways",
+      "visual": "answer_reveal",
+      "step_ref": 7,
+      "formula_refs": [
+        "Inclusion-exclusion: valid = total - (solutions violating a bound)"
+      ],
+      "numbers_used": [
+        "286 (step 4)",
+        "80 (step 5)",
+        "206 (step 7)"
+      ],
+      "word_count": 22
+    },
+    {
+      "id": "b12",
+      "kind": "recap",
+      "narration": "Recap. Name the red pens, fix the blue pens by subtraction, count with stars and bars, then remove the cases where a person gets too many. Check for overlap before you subtract.",
+      "on_screen": "Recap",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [
+        "Number of non-negative integer solutions of x_1+...+x_k = n is C(n+k-1, k-1)"
+      ],
+      "numbers_used": [],
+      "word_count": 32
+    },
+    {
+      "id": "b13",
+      "kind": "recap",
+      "narration": "Try this at home. Change the blue pens to 12 and keep everything else the same. Does the overlap check still hold? Work it out yourself.",
+      "on_screen": "Your turn",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [
+        "12 (challenge)"
+      ],
+      "word_count": 26
+    }
+  ]
+}

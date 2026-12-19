@@ -1,0 +1,186 @@
+{
+  "question_id": "physics_Adv26_q11",
+  "config": "A",
+  "target_seconds": 300,
+  "language": "en",
+  "final_answer": {
+    "label": "n",
+    "value": 0.665
+  },
+  "beats": [
+    {
+      "id": "b01",
+      "kind": "hook",
+      "narration": "Two gas sections, one wall between them, and one piston that moves freely. Most students forget that the two sides have different heat capacities. Can you spot why that matters before I show you?",
+      "on_screen": "Different heat capacities",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [],
+      "word_count": 34
+    },
+    {
+      "id": "b02",
+      "kind": "setup",
+      "narration": "Here is the setup. A thermally conducting partition P1 of width x and area A separates two sections, S1 and S2. Each holds one mole of a monoatomic gas. The piston P2 moves freely, so S2 stays at atmospheric pressure.",
+      "on_screen": "The setup",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [
+        "1 (question)"
+      ],
+      "word_count": 40
+    },
+    {
+      "id": "b03",
+      "kind": "setup",
+      "narration": "Initially the temperatures differ by delta T zero. The question asks when that difference drops to half its starting value. The time is n times x R over K A, and we need n.",
+      "on_screen": "Find n",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [],
+      "word_count": 34
+    },
+    {
+      "id": "b04",
+      "kind": "step",
+      "narration": "Step 1. Look at the two sides. S1 cannot change volume, so it is at constant volume. Its heat capacity is 3R over 2. S2 is at constant pressure, so its heat capacity is 5R over 2. Notice the difference.",
+      "on_screen": "Step 1: heat capacities",
+      "visual": "equation_build",
+      "step_ref": 1,
+      "formula_refs": [
+        "Cv = 3R/2 and Cp = 5R/2 for a monoatomic ideal gas"
+      ],
+      "numbers_used": [
+        "3 (step 1)",
+        "2 (step 1)",
+        "5 (step 1)"
+      ],
+      "word_count": 40
+    },
+    {
+      "id": "b05",
+      "kind": "step",
+      "narration": "Step 2. Heat flows through the partition at a rate K A times the temperature difference, divided by x. Let T1 be the larger temperature, so delta T is T1 minus T2.",
+      "on_screen": "Step 2: heat flow",
+      "visual": "equation_build",
+      "step_ref": 2,
+      "formula_refs": [
+        "Heat conduction rate: H = KA ΔT / x"
+      ],
+      "numbers_used": [],
+      "word_count": 32
+    },
+    {
+      "id": "b06",
+      "kind": "step",
+      "narration": "Step 3. Write the energy balance for each side. S1 loses heat, so its temperature falls. S2 gains the same heat, so its temperature rises. Why the same heat? Because the partition is the only path.",
+      "on_screen": "Step 3: two balances",
+      "visual": "equation_build",
+      "step_ref": 3,
+      "formula_refs": [],
+      "numbers_used": [],
+      "word_count": 36
+    },
+    {
+      "id": "b07",
+      "kind": "step",
+      "narration": "Step 4. Subtract the two equations. The rate of change of delta T now depends only on delta T itself. Add the two inverse heat capacities. You get 16 K A over 15 R x.",
+      "on_screen": "Step 4: subtract",
+      "visual": "equation_build",
+      "step_ref": 4,
+      "formula_refs": [
+        "d(ΔT)/dt = -(KA/x)(1/C1 + 1/C2) ΔT"
+      ],
+      "numbers_used": [
+        "16 (step 4)",
+        "15 (step 4)"
+      ],
+      "word_count": 35
+    },
+    {
+      "id": "b08",
+      "kind": "step",
+      "narration": "Step 5. This is a simple decay equation. Integrating gives delta T equal to delta T zero times an exponential that falls with time.",
+      "on_screen": "Step 5: integrate",
+      "visual": "graph_line",
+      "step_ref": 5,
+      "formula_refs": [
+        "ΔT = ΔT0 exp(-t/τ)"
+      ],
+      "numbers_used": [],
+      "word_count": 24
+    },
+    {
+      "id": "b09",
+      "kind": "step",
+      "narration": "Step 6. Now set delta T equal to half of delta T zero. The exponential must equal one half, so t is 15 R x over 16 K A, times ln 2. Did you expect the ln 2 here?",
+      "on_screen": "Step 6: half the difference",
+      "visual": "equation_build",
+      "step_ref": 6,
+      "formula_refs": [],
+      "numbers_used": [
+        "2 (question)",
+        "15 (step 6)",
+        "16 (step 6)"
+      ],
+      "word_count": 39
+    },
+    {
+      "id": "b10",
+      "kind": "step",
+      "narration": "Step 7. Put ln 2 equal to 0.7. Then t is 15 times 0.7 over 16, which is 10.5 over 16. That gives about 0.66 times x R over K A. So n is about 0.66.",
+      "on_screen": "Step 7: plug in ln 2",
+      "visual": "number_line",
+      "step_ref": 7,
+      "formula_refs": [],
+      "numbers_used": [
+        "0.7 (question)",
+        "15 (step 6)",
+        "10.5 (step 7)",
+        "16 (step 6)",
+        "0.66 (step 7)"
+      ],
+      "word_count": 36
+    },
+    {
+      "id": "b11",
+      "kind": "answer",
+      "narration": "So n is 0.665, within the tolerance of the answer key. Remember the two different heat capacities.",
+      "on_screen": "n = 0.665",
+      "visual": "answer_reveal",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [
+        "0.665 (final answer)"
+      ],
+      "word_count": 17
+    },
+    {
+      "id": "b12",
+      "kind": "recap",
+      "narration": "Recap. S1 is at constant volume, S2 at constant pressure. Heat flows through the partition. Subtract the two balances. Integrate, then set the difference to half. Each step follows from the one before.",
+      "on_screen": "Recap",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [
+        "ΔT = ΔT0 exp(-t/τ)"
+      ],
+      "numbers_used": [],
+      "word_count": 33
+    },
+    {
+      "id": "b13",
+      "kind": "recap",
+      "narration": "Challenge. What would change if the piston were fixed, so both sections were at constant volume? Try it and see if the answer changes.",
+      "on_screen": "Your challenge",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [],
+      "word_count": 24
+    }
+  ]
+}

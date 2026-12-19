@@ -1,0 +1,233 @@
+{
+  "question_id": "maths_Adv26_q3",
+  "scenes": [
+    {
+      "id": "s01",
+      "beat_ids": [
+        "b01"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "The fast test",
+        "body": "Test each option by its determinant.\nGuess the answer before it appears."
+      },
+      "duration_hint_seconds": 20.0,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s02",
+      "beat_ids": [
+        "b02a",
+        "b02b"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Elementary row operations",
+        "body": "Swap two rows\nScale a row by a nonzero number\nAdd a multiple of one row to another"
+      },
+      "duration_hint_seconds": 26.94,
+      "beat_starts": [
+        0.0,
+        14.29
+      ]
+    },
+    {
+      "id": "s03",
+      "beat_ids": [
+        "b03"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Four options A to D",
+        "body": "Each option is a 3×3 matrix.\nWrite down the rows and note repeats."
+      },
+      "duration_hint_seconds": 24.9,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s04",
+      "beat_ids": [
+        "b04"
+      ],
+      "template": "answer_reveal",
+      "params": {
+        "title": "Answer",
+        "options": [
+          {
+            "label": "A",
+            "text": "rows (1, 1, 1), (1, 1, 1), (1, 1, 1)"
+          },
+          {
+            "label": "B",
+            "text": "rows (1, 1, 1), (2, 3, 4), (1, 2, 1)"
+          },
+          {
+            "label": "C",
+            "text": "rows (1, 1, 1), (2, 3, 4), (2, 5, 8)"
+          },
+          {
+            "label": "D",
+            "text": "rows (1, 1, 1), (−1, 1, 2), (0, 2, 3)"
+          }
+        ],
+        "correct": "B"
+      },
+      "duration_hint_seconds": 22.04,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s05",
+      "beat_ids": [
+        "b05a",
+        "b05b"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Step 1: invertible",
+        "body": "Each row operation keeps the matrix invertible.\nSo det ≠ 0 is preserved."
+      },
+      "duration_hint_seconds": 27.76,
+      "beat_starts": [
+        0.0,
+        20.41
+      ]
+    },
+    {
+      "id": "s06",
+      "beat_ids": [
+        "b06"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Step 2: find det not zero",
+        "body": "Reachable from I  iff  det ≠ 0\nOnly determinants need computing."
+      },
+      "duration_hint_seconds": 22.45,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s07",
+      "beat_ids": [
+        "b07"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Option A: det = 0",
+        "lines": [
+          "\\det A = 0 \\quad (\\text{two identical rows})"
+        ]
+      },
+      "duration_hint_seconds": 22.04,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s08",
+      "beat_ids": [
+        "b08"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Option C: det = 0",
+        "lines": [
+          "\\det C = 4 - 8 + 4",
+          "\\det C = 0"
+        ]
+      },
+      "duration_hint_seconds": 24.9,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s09",
+      "beat_ids": [
+        "b09"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Option D: det = 0",
+        "lines": [
+          "\\det D = -1 + 3 - 2",
+          "\\det D = 0"
+        ]
+      },
+      "duration_hint_seconds": 22.04,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s10",
+      "beat_ids": [
+        "b10"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Option B: det = -2",
+        "lines": [
+          "\\det B = -5 + 2 + 1",
+          "\\det B = -2"
+        ]
+      },
+      "duration_hint_seconds": 21.63,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s11",
+      "beat_ids": [
+        "b11"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Only B survives",
+        "body": "A: det = 0\nC: det = 0\nD: det = 0\nB: det = -2"
+      },
+      "duration_hint_seconds": 24.08,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s12",
+      "beat_ids": [
+        "b12"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Recap",
+        "body": "Row operations keep det ≠ 0\nA, C, D: det = 0\nB: det = -2, so B is the answer"
+      },
+      "duration_hint_seconds": 24.49,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s13",
+      "beat_ids": [
+        "b13"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Your challenge",
+        "body": "Row reduce option B to the identity.\nWrite each row operation you use."
+      },
+      "duration_hint_seconds": 23.27,
+      "beat_starts": [
+        0.0
+      ]
+    }
+  ]
+}

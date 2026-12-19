@@ -1,0 +1,264 @@
+{
+  "question_id": "physics_Adv26_q9",
+  "scenes": [
+    {
+      "id": "s01",
+      "beat_ids": [
+        "b01"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Two liquids, one rod",
+        "body": "Buoyancy acts on each part of the rod\nin its own liquid."
+      },
+      "duration_hint_seconds": 17.14,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s02",
+      "beat_ids": [
+        "b02"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "The setup",
+        "body": "Liquids: 6ρ below, 2ρ above\nDense liquid height: L/2\nRod: density ρ, length L, hinged at bottom"
+      },
+      "duration_hint_seconds": 21.63,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s03",
+      "beat_ids": [
+        "b03"
+      ],
+      "template": "diagram_free_body",
+      "params": {
+        "title": "Torques about the hinge",
+        "body_label": "Rod",
+        "forces": [
+          {
+            "label": "Weight",
+            "angle_deg": 270
+          },
+          {
+            "label": "Buoyancy low",
+            "angle_deg": 90
+          },
+          {
+            "label": "Buoyancy up",
+            "angle_deg": 90
+          }
+        ]
+      },
+      "duration_hint_seconds": 19.59,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s04",
+      "beat_ids": [
+        "b04"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Step 1: gravity",
+        "lines": [
+          "W = \\rho A L g",
+          "\\text{lever arm} = \\frac{L}{2}"
+        ]
+      },
+      "duration_hint_seconds": 22.04,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s05",
+      "beat_ids": [
+        "b05"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Step 2: gravity torque",
+        "lines": [
+          "\\tau_g = \\frac{\\rho A g L^2 \\theta}{2}"
+        ]
+      },
+      "duration_hint_seconds": 18.37,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s06",
+      "beat_ids": [
+        "b06a",
+        "b06b"
+      ],
+      "template": "diagram_free_body",
+      "params": {
+        "title": "Step 3: lower half",
+        "body_label": "Lower half",
+        "forces": [
+          {
+            "label": "Buoyancy 3ρALg",
+            "angle_deg": 90
+          }
+        ]
+      },
+      "duration_hint_seconds": 27.76,
+      "beat_starts": [
+        0.0,
+        24.9
+      ]
+    },
+    {
+      "id": "s07",
+      "beat_ids": [
+        "b07"
+      ],
+      "template": "diagram_free_body",
+      "params": {
+        "title": "Step 4: upper half",
+        "body_label": "Upper half",
+        "forces": [
+          {
+            "label": "Buoyancy ρALg",
+            "angle_deg": 90
+          }
+        ]
+      },
+      "duration_hint_seconds": 22.04,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s08",
+      "beat_ids": [
+        "b08"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Step 5: net torque",
+        "lines": [
+          "\\frac{3}{4} + \\frac{3}{4} - \\frac{1}{2} = 1",
+          "\\tau_{net} = \\rho A g L^2 \\theta"
+        ]
+      },
+      "duration_hint_seconds": 21.63,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s09",
+      "beat_ids": [
+        "b09"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Step 6: inertia",
+        "lines": [
+          "I = \\frac{mL^2}{3}",
+          "m = \\rho A L",
+          "I = \\frac{\\rho A L^3}{3}"
+        ]
+      },
+      "duration_hint_seconds": 21.22,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s10",
+      "beat_ids": [
+        "b10"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Step 7: equation of motion",
+        "lines": [
+          "I\\ddot{\\theta} = -\\tau",
+          "\\ddot{\\theta} = -\\frac{3g}{L}\\theta",
+          "\\omega^2 = \\frac{3g}{L}"
+        ]
+      },
+      "duration_hint_seconds": 24.9,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s11",
+      "beat_ids": [
+        "b11"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Step 8: period",
+        "lines": [
+          "T = \\frac{2\\pi}{\\omega}",
+          "T = \\frac{2\\pi}{\\sqrt{3}}\\sqrt{\\frac{L}{g}}",
+          "n = \\sqrt{3}"
+        ]
+      },
+      "duration_hint_seconds": 21.22,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s12",
+      "beat_ids": [
+        "b12"
+      ],
+      "template": "answer_reveal",
+      "params": {
+        "title": "Answer",
+        "options": [],
+        "correct": "1.725"
+      },
+      "duration_hint_seconds": 17.14,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s13",
+      "beat_ids": [
+        "b13"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Key results",
+        "body": "Split the rod at the liquid boundary\nBuoyancy and lever arm for each part\nSum restoring torques, then use I = mL²/3"
+      },
+      "duration_hint_seconds": 18.78,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s14",
+      "beat_ids": [
+        "b14"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Your turn",
+        "body": "Same densities, boundary at L/3\nFind the new period\nCheck whether the lower half stays in the denser liquid"
+      },
+      "duration_hint_seconds": 19.18,
+      "beat_starts": [
+        0.0
+      ]
+    }
+  ]
+}

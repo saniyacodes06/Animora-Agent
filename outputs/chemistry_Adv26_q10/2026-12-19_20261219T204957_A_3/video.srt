@@ -1,0 +1,375 @@
+1
+00:00:00,325 --> 00:00:04,700
+Counting isomers of a complex looks simple at first glance.
+
+2
+00:00:04,700 --> 00:00:09,500
+Most students forget that a ligand can attach through two different atoms.
+
+3
+00:00:09,500 --> 00:00:13,463
+That hidden choice multiplies the possibilities quickly.
+
+4
+00:00:13,463 --> 00:00:17,625
+Can you spot where the extra isomers come from before I show you?
+
+5
+00:00:18,867 --> 00:00:20,492
+Here is the complex.
+
+6
+00:00:20,492 --> 00:00:23,217
+It is a metal ion with thiocyanate,
+
+7
+00:00:23,217 --> 00:00:27,741
+nitrite and glycinate, all bonded in a square planar shape.
+
+8
+00:00:27,741 --> 00:00:31,779
+Glycinate is written as NH2CH2COO minus,
+
+9
+00:00:31,779 --> 00:00:36,504
+and it is a small molecule with an amine end and a carboxylate end.
+
+10
+00:00:36,504 --> 00:00:38,879
+Both ends can grab the metal.
+
+11
+00:00:38,879 --> 00:00:42,617
+The thiocyanate and nitrite are the other two ligands.
+
+12
+00:00:43,042 --> 00:00:46,429
+We want the total number of all possible isomers,
+
+13
+00:00:46,429 --> 00:00:49,592
+counting every distinct arrangement we can make.
+
+14
+00:00:50,708 --> 00:00:53,058
+Notice the answer is a whole number.
+
+15
+00:00:53,058 --> 00:00:56,183
+The answer is 8, so let us see how we get there.
+
+16
+00:00:56,183 --> 00:01:01,208
+We will count geometrical isomers first, then linkage isomers.
+
+17
+00:01:01,208 --> 00:01:07,833
+Each count is a separate choice, and the final answer comes from multiplying those choices together.
+
+18
+00:01:07,833 --> 00:01:12,358
+Watch how each step narrows the list until nothing is left to count.
+
+19
+00:01:13,399 --> 00:01:14,575
+Step 1.
+
+20
+00:01:14,575 --> 00:01:18,250
+Glycinate is an unsymmetrical bidentate ligand.
+
+21
+00:01:18,250 --> 00:01:24,462
+It binds through N and O, so it takes two cis positions next to each other on the square.
+
+22
+00:01:24,462 --> 00:01:28,163
+The other two positions go to the two monodentate ligands,
+
+23
+00:01:28,163 --> 00:01:30,525
+NCS and NO2.
+
+24
+00:01:30,525 --> 00:01:33,025
+Think of the square as four corners.
+
+25
+00:01:33,470 --> 00:01:41,595
+Once glycinate occupies two adjacent corners, only the remaining two corners are left for the single-atom ligands.
+
+26
+00:01:42,525 --> 00:01:43,525
+Step 2.
+
+27
+00:01:43,525 --> 00:01:46,687
+Now ask which ligand sits opposite which.
+
+28
+00:01:46,687 --> 00:01:50,112
+Can NCS be trans to the N of glycinate?
+
+29
+00:01:50,112 --> 00:01:53,163
+Yes, and then NO2 is trans to the O.
+
+30
+00:01:53,163 --> 00:01:54,650
+Or the reverse.
+
+31
+00:01:54,650 --> 00:01:57,075
+Those are two different arrangements.
+
+32
+00:01:57,075 --> 00:02:00,650
+Trans means directly across the square from each other.
+
+33
+00:02:01,100 --> 00:02:06,713
+Swapping the two monodentate ligands changes which donor atom faces them,
+
+34
+00:02:06,713 --> 00:02:10,125
+so the two layouts cannot be turned into one another.
+
+35
+00:02:11,067 --> 00:02:14,092
+So there are 2 geometrical isomers.
+
+36
+00:02:14,092 --> 00:02:16,279
+Not 1 and not 4.
+
+37
+00:02:16,279 --> 00:02:21,117
+Keep that number in mind, because we will multiply by it at the end.
+
+38
+00:02:21,117 --> 00:02:25,779
+Each of these two layouts is a separate compound that could be made in the lab,
+
+39
+00:02:25,779 --> 00:02:27,967
+so both must be counted.
+
+40
+00:02:28,875 --> 00:02:29,913
+Step 3.
+
+41
+00:02:29,913 --> 00:02:32,975
+Does this complex show optical isomers?
+
+42
+00:02:32,975 --> 00:02:33,763
+No.
+
+43
+00:02:33,763 --> 00:02:38,325
+A square planar complex has its molecular plane as a mirror plane.
+
+44
+00:02:38,325 --> 00:02:43,575
+So each geometrical isomer is achiral, and there is nothing to add here.
+
+45
+00:02:43,575 --> 00:02:47,088
+Its mirror image can be superimposed on the original,
+
+46
+00:02:47,088 --> 00:02:50,975
+so no pair of non-superimposable forms exists.
+
+47
+00:02:50,975 --> 00:02:53,625
+We can skip this check and move on.
+
+48
+00:02:54,567 --> 00:02:55,542
+Step 4.
+
+49
+00:02:55,542 --> 00:02:58,117
+Thiocyanate is ambidentate.
+
+50
+00:02:58,117 --> 00:03:00,779
+It can bind through N as NCS,
+
+51
+00:03:00,779 --> 00:03:03,292
+or through S as SCN.
+
+52
+00:03:03,292 --> 00:03:06,830
+That gives 2 possibilities for this ligand alone.
+
+53
+00:03:06,830 --> 00:03:10,867
+The metal prefers one donor or the other depending on its hardness,
+
+54
+00:03:10,867 --> 00:03:15,042
+but both linkage forms are real, separate isomers.
+
+55
+00:03:15,042 --> 00:03:19,742
+Each choice is counted once, and we keep it separate from the geometry.
+
+56
+00:03:20,658 --> 00:03:21,808
+Step 5.
+
+57
+00:03:21,808 --> 00:03:24,083
+Nitrite is ambidentate too.
+
+58
+00:03:24,083 --> 00:03:26,471
+It can bind through N as NO2,
+
+59
+00:03:26,471 --> 00:03:28,908
+or through O as ONO.
+
+60
+00:03:28,908 --> 00:03:31,533
+Again that gives 2 possibilities.
+
+61
+00:03:31,533 --> 00:03:34,946
+So each ambidentate ligand doubles the count.
+
+62
+00:03:34,946 --> 00:03:39,996
+The two choices for nitrite are independent of the two choices for thiocyanate,
+
+63
+00:03:39,996 --> 00:03:42,608
+so we combine them rather than add them.
+
+64
+00:03:43,524 --> 00:03:45,024
+Here is a check.
+
+65
+00:03:45,024 --> 00:03:48,600
+Two ambidentate ligands, each with 2 choices,
+
+66
+00:03:48,600 --> 00:03:50,399
+give 2 times 2.
+
+67
+00:03:50,399 --> 00:03:53,250
+That is 4 linkage combinations.
+
+68
+00:03:53,250 --> 00:03:58,475
+Each of those 4 combinations can still have 2 geometrical arrangements.
+
+69
+00:03:58,475 --> 00:04:03,375
+Think of a table with rows for linkage choices and columns for geometry.
+
+70
+00:04:03,820 --> 00:04:11,420
+Every cell is a valid isomer, and filling the table gives the same total we will reach by multiplication.
+
+71
+00:04:12,867 --> 00:04:14,042
+Step 6.
+
+72
+00:04:14,042 --> 00:04:16,267
+Multiply everything together.
+
+73
+00:04:16,267 --> 00:04:19,492
+Total isomers is 2 times 2 times 2,
+
+74
+00:04:19,492 --> 00:04:20,742
+which is 8.
+
+75
+00:04:20,742 --> 00:04:23,579
+Notice how the trap was the linkage choices,
+
+76
+00:04:23,579 --> 00:04:25,355
+not the geometry.
+
+77
+00:04:25,355 --> 00:04:32,217
+Students often count the geometry carefully and then forget the two ambidentate ligands entirely.
+
+78
+00:04:32,217 --> 00:04:37,167
+Multiplying each independent count keeps every isomer accounted for.
+
+79
+00:04:38,100 --> 00:04:42,138
+So the total number of all possible isomers is 8.
+
+80
+00:04:42,138 --> 00:04:45,875
+Did you spot the two ambidentate ligands before I did?
+
+81
+00:04:47,491 --> 00:04:48,342
+Recap.
+
+82
+00:04:48,342 --> 00:04:51,517
+The glycinate gives 2 geometrical isomers.
+
+83
+00:04:51,517 --> 00:04:56,717
+There is no optical isomerism, because the molecular plane acts as a mirror.
+
+84
+00:04:56,717 --> 00:05:01,280
+Thiocyanate gives 2 linkage forms and nitrite gives 2 more.
+
+85
+00:05:01,280 --> 00:05:03,929
+Each of these counts is independent of the others,
+
+86
+00:05:03,929 --> 00:05:06,116
+so we multiply them together.
+
+87
+00:05:06,116 --> 00:05:09,142
+Multiply 2 by 2 by 2 to get 8.
+
+88
+00:05:09,907 --> 00:05:11,469
+Try this for yourself.
+
+89
+00:05:11,469 --> 00:05:16,419
+Take a square planar complex with a bidentate ligand and one ambidentate ligand.
+
+90
+00:05:16,419 --> 00:05:18,669
+How many isomers would you expect?
+
+91
+00:05:18,669 --> 00:05:22,746
+Start by placing the bidentate ligand on two adjacent corners.
+
+92
+00:05:22,746 --> 00:05:27,383
+Then ask which monodentate ligand sits trans to which donor atom.
+
+93
+00:05:27,383 --> 00:05:31,907
+Finally, check how many linkage forms the ambidentate ligand allows.
+
+94
+00:05:32,337 --> 00:05:34,413
+Work it out before you check the notes.

@@ -1,0 +1,201 @@
+{
+  "question_id": "maths_Adv26_q1",
+  "config": "A",
+  "target_seconds": 300,
+  "language": "en",
+  "final_answer": {
+    "label": "D",
+    "value": null
+  },
+  "beats": [
+    {
+      "id": "b01",
+      "kind": "hook",
+      "narration": "This function looks gentle, but it hides a trap. Many students expect a turning point somewhere. Before we check, ask yourself: does this curve ever change direction?",
+      "on_screen": "Is there a turning point?",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [],
+      "word_count": 27
+    },
+    {
+      "id": "b02",
+      "kind": "setup",
+      "narration": "The function is f of x equals root x times natural log of x, minus x, plus 1. It is defined for x greater than zero. We want to know which statement about its turning points is true.",
+      "on_screen": "f(x) = √x ln x − x + 1",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [],
+      "word_count": 38
+    },
+    {
+      "id": "b03",
+      "kind": "setup",
+      "narration": "Look at the options. One asks about a local maximum. Another asks about a local minimum. The last says there are neither. Keep that last option in mind as we work.",
+      "on_screen": "Max? Min? Neither?",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [],
+      "word_count": 31
+    },
+    {
+      "id": "b04",
+      "kind": "answer",
+      "narration": "Here is the answer early. The correct option is D. The function has neither a local maximum nor a local minimum on the whole interval. Now let us see why.",
+      "on_screen": "Answer: D",
+      "visual": "answer_reveal",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [],
+      "word_count": 30
+    },
+    {
+      "id": "b05",
+      "kind": "step",
+      "narration": "Step 1. Differentiate the function. Combining the terms over a common denominator gives f prime of x equals ln x plus 2 minus 2 root x, all over 2 root x. The sign of this derivative decides everything.",
+      "on_screen": "Step 1: differentiate",
+      "visual": "equation_build",
+      "step_ref": 1,
+      "formula_refs": [
+        "f'(x) = (ln x + 2 − 2√x)/(2√x)",
+        "Product rule: (uv)' = u'v + uv'"
+      ],
+      "numbers_used": [
+        "2 (question)"
+      ],
+      "word_count": 38
+    },
+    {
+      "id": "b06",
+      "kind": "step",
+      "narration": "Step 2. The denominator, 2 root x, is always positive. So the sign of f prime is just the sign of g of x, which is ln x plus 2 minus 2 root x. We can study g alone.",
+      "on_screen": "Step 2: isolate the sign",
+      "visual": "equation_build",
+      "step_ref": 2,
+      "formula_refs": [
+        "g(x) = ln x + 2 − 2√x"
+      ],
+      "numbers_used": [
+        "2 (question)"
+      ],
+      "word_count": 39
+    },
+    {
+      "id": "b07",
+      "kind": "step",
+      "narration": "Step 3. Differentiate g. We get one over x minus one over root x, which simplifies to one minus root x, over x. This is positive for x between zero and one, and negative for x greater than one. So g peaks at x equals one.",
+      "on_screen": "Step 3: where g peaks",
+      "visual": "graph_line",
+      "step_ref": 3,
+      "formula_refs": [
+        "g(x) = ln x + 2 − 2√x, g'(x) = (1 − √x)/x"
+      ],
+      "numbers_used": [
+        "1 (question)"
+      ],
+      "word_count": 46
+    },
+    {
+      "id": "b08",
+      "kind": "step",
+      "narration": "Step 4. Now evaluate that peak. At x equals one, the log is zero, so g of one is zero plus two minus two, which is zero. Since the peak is exactly zero, g is never above zero.",
+      "on_screen": "g(1) = 0",
+      "visual": "number_line",
+      "step_ref": 4,
+      "formula_refs": [],
+      "numbers_used": [
+        "0 (step 4)",
+        "2 (question)"
+      ],
+      "word_count": 38
+    },
+    {
+      "id": "b09",
+      "kind": "step",
+      "narration": "Step 5. Here is the key result. Since g is never positive, f prime is never positive either. It touches zero only at x equals one. So f is strictly decreasing everywhere. Its slope never changes sign. Did you notice that?",
+      "on_screen": "f' never changes sign",
+      "visual": "graph_line",
+      "step_ref": 5,
+      "formula_refs": [],
+      "numbers_used": [
+        "1 (question)"
+      ],
+      "word_count": 41
+    },
+    {
+      "id": "b10",
+      "kind": "check",
+      "narration": "Step 6. If the slope never changes sign, the function cannot turn around. So there is no local maximum and no local minimum. That rules out options B and C.",
+      "on_screen": "No turn, no peak",
+      "visual": "text_card",
+      "step_ref": 6,
+      "formula_refs": [],
+      "numbers_used": [],
+      "word_count": 30
+    },
+    {
+      "id": "b11",
+      "kind": "check",
+      "narration": "Step 7. Now check option A, which claims the derivative is decreasing on zero to one. Take the second derivative. It equals minus ln x over four x to the three halves. On zero to one, the log is negative, so this is positive. So the derivative is increasing there, not decreasing. A is false.",
+      "on_screen": "Check A: f'' > 0",
+      "visual": "graph_line",
+      "step_ref": 7,
+      "formula_refs": [
+        "f''(x) = −ln x/(4x^{3/2})"
+      ],
+      "numbers_used": [
+        "4 (step 7)"
+      ],
+      "word_count": 55
+    },
+    {
+      "id": "b12",
+      "kind": "check",
+      "narration": "Notice the pattern. Option A failed on a second derivative, while B and C failed on a sign argument. Each wrong option broke at a different place, which is why checking carefully matters.",
+      "on_screen": "Each wrong option, one flaw",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [],
+      "word_count": 33
+    },
+    {
+      "id": "b13",
+      "kind": "step",
+      "narration": "Step 8. Only D survives. The function has neither a local maximum nor a local minimum in the interval. Compare that with the trap we started with. The curve only ever goes down, so it never turns.",
+      "on_screen": "Step 8: only D",
+      "visual": "text_card",
+      "step_ref": 8,
+      "formula_refs": [],
+      "numbers_used": [],
+      "word_count": 37
+    },
+    {
+      "id": "b14",
+      "kind": "recap",
+      "narration": "Let us recap the key moves. Find f prime. Study the sign of g. Find the peak of g at one, which is zero. So f prime never changes sign. A monotone function has no turning points.",
+      "on_screen": "Sign of f' decides",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [
+        "1 (question)"
+      ],
+      "word_count": 37
+    },
+    {
+      "id": "b15",
+      "kind": "recap",
+      "narration": "So the true statement is option D. Remember this idea: if the derivative keeps one sign, there is no turning point. Try it yourself: does x cubed minus x have a turning point? Think before you check.",
+      "on_screen": "Challenge: x³ − x",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [],
+      "word_count": 37
+    }
+  ]
+}

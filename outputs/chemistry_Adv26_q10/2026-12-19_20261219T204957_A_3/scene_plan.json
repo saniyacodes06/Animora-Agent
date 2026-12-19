@@ -1,0 +1,454 @@
+{
+  "question_id": "chemistry_Adv26_q10",
+  "scenes": [
+    {
+      "id": "s01",
+      "beat_ids": [
+        "b01"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "The hidden trap",
+        "body": "Ambidentate ligands multiply isomers"
+      },
+      "duration_hint_seconds": 17.14,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s02",
+      "beat_ids": [
+        "b02a",
+        "b02b"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Square planar complex",
+        "body": "M with NCS, NO2 and gly\ngly = NH2CH2COO-, N and O donors\nCount every distinct arrangement"
+      },
+      "duration_hint_seconds": 29.39,
+      "beat_starts": [
+        0.0,
+        22.86
+      ]
+    },
+    {
+      "id": "s03",
+      "beat_ids": [
+        "b03"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Plan: geometry, then linkage",
+        "body": "Geometrical isomers\nOptical isomers\nLinkage isomers\nMultiply the independent counts"
+      },
+      "duration_hint_seconds": 23.27,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s04",
+      "beat_ids": [
+        "b04a",
+        "b04b"
+      ],
+      "template": "geometry",
+      "params": {
+        "title": "Step 1: place ligands",
+        "items": [
+          {
+            "kind": "line",
+            "id": "e1",
+            "from": [
+              0,
+              0
+            ],
+            "to": [
+              1,
+              0
+            ]
+          },
+          {
+            "kind": "line",
+            "id": "e2",
+            "from": [
+              1,
+              0
+            ],
+            "to": [
+              1,
+              1
+            ]
+          },
+          {
+            "kind": "line",
+            "id": "e3",
+            "from": [
+              1,
+              1
+            ],
+            "to": [
+              0,
+              1
+            ]
+          },
+          {
+            "kind": "line",
+            "id": "e4",
+            "from": [
+              0,
+              1
+            ],
+            "to": [
+              0,
+              0
+            ]
+          },
+          {
+            "kind": "dot",
+            "id": "d1",
+            "at": [
+              0,
+              0
+            ],
+            "label": "gly N",
+            "role": "given"
+          },
+          {
+            "kind": "dot",
+            "id": "d2",
+            "at": [
+              1,
+              0
+            ],
+            "label": "gly O",
+            "role": "given"
+          },
+          {
+            "kind": "dot",
+            "id": "d3",
+            "at": [
+              1,
+              1
+            ],
+            "label": "NCS",
+            "role": "unknown"
+          },
+          {
+            "kind": "dot",
+            "id": "d4",
+            "at": [
+              0,
+              1
+            ],
+            "label": "NO2",
+            "role": "unknown"
+          }
+        ]
+      },
+      "duration_hint_seconds": 26.12,
+      "beat_starts": [
+        0.0,
+        19.18
+      ]
+    },
+    {
+      "id": "s05",
+      "beat_ids": [
+        "b05a",
+        "b05b"
+      ],
+      "template": "geometry",
+      "params": {
+        "title": "Step 2: trans arrangements",
+        "items": [
+          {
+            "kind": "line",
+            "id": "e1",
+            "from": [
+              0,
+              0
+            ],
+            "to": [
+              1,
+              0
+            ]
+          },
+          {
+            "kind": "line",
+            "id": "e2",
+            "from": [
+              1,
+              0
+            ],
+            "to": [
+              1,
+              1
+            ]
+          },
+          {
+            "kind": "line",
+            "id": "e3",
+            "from": [
+              1,
+              1
+            ],
+            "to": [
+              0,
+              1
+            ]
+          },
+          {
+            "kind": "line",
+            "id": "e4",
+            "from": [
+              0,
+              1
+            ],
+            "to": [
+              0,
+              0
+            ]
+          },
+          {
+            "kind": "line",
+            "id": "t1",
+            "from": [
+              0,
+              0
+            ],
+            "to": [
+              1,
+              1
+            ],
+            "dashed": true,
+            "label": "trans",
+            "role": "given"
+          },
+          {
+            "kind": "line",
+            "id": "t2",
+            "from": [
+              1,
+              0
+            ],
+            "to": [
+              0,
+              1
+            ],
+            "dashed": true,
+            "label": "trans",
+            "role": "unknown"
+          },
+          {
+            "kind": "dot",
+            "id": "d1",
+            "at": [
+              0,
+              0
+            ],
+            "label": "gly N",
+            "role": "given"
+          },
+          {
+            "kind": "dot",
+            "id": "d2",
+            "at": [
+              1,
+              0
+            ],
+            "label": "gly O",
+            "role": "given"
+          },
+          {
+            "kind": "dot",
+            "id": "d3",
+            "at": [
+              1,
+              1
+            ],
+            "label": "NCS",
+            "role": "unknown"
+          },
+          {
+            "kind": "dot",
+            "id": "d4",
+            "at": [
+              0,
+              1
+            ],
+            "label": "NO2",
+            "role": "unknown"
+          }
+        ]
+      },
+      "duration_hint_seconds": 26.53,
+      "beat_starts": [
+        0.0,
+        17.96
+      ]
+    },
+    {
+      "id": "s06",
+      "beat_ids": [
+        "b06"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Geometrical isomers = 2",
+        "body": "Total = geometry × linkage combinations\nBoth layouts are separate compounds"
+      },
+      "duration_hint_seconds": 18.78,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s07",
+      "beat_ids": [
+        "b07"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Step 3: no optical isomers",
+        "body": "Molecular plane is a mirror plane\nEach geometrical isomer is achiral"
+      },
+      "duration_hint_seconds": 23.67,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s08",
+      "beat_ids": [
+        "b08"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Step 4: NCS or SCN",
+        "body": "Thiocyanate is ambidentate\nN-bonded NCS or S-bonded SCN\n2 linkage forms"
+      },
+      "duration_hint_seconds": 23.67,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s09",
+      "beat_ids": [
+        "b09"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Step 5: NO2 or ONO",
+        "body": "Nitrite is ambidentate\nN-bonded NO2 or O-bonded ONO\n2 linkage forms"
+      },
+      "duration_hint_seconds": 20.82,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s10",
+      "beat_ids": [
+        "b10a",
+        "b10b"
+      ],
+      "template": "grid_table",
+      "params": {
+        "title": "Check: linkage table",
+        "header": [
+          "Ambidentate ligand",
+          "Linkage forms"
+        ],
+        "rows": [
+          [
+            "NCS / SCN",
+            "2"
+          ],
+          [
+            "NO2 / ONO",
+            "2"
+          ],
+          [
+            "Combinations",
+            "2 × 2 = 4"
+          ]
+        ]
+      },
+      "duration_hint_seconds": 25.71,
+      "beat_starts": [
+        0.0,
+        17.96
+      ]
+    },
+    {
+      "id": "s11",
+      "beat_ids": [
+        "b11"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Step 6: multiply the counts",
+        "lines": [
+          "\\text{Total isomers} = 2 \\times 2 \\times 2",
+          "\\text{Total isomers} = 8"
+        ]
+      },
+      "duration_hint_seconds": 20.41,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s12",
+      "beat_ids": [
+        "b12"
+      ],
+      "template": "answer_reveal",
+      "params": {
+        "title": "Final answer",
+        "options": [],
+        "correct": "8"
+      },
+      "duration_hint_seconds": 8.16,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s13",
+      "beat_ids": [
+        "b13"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Recap: the count",
+        "body": "Geometry: 2 isomers, no optical\nThiocyanate: 2 linkage forms\nNitrite: 2 linkage forms\n2 × 2 × 2 = 8"
+      },
+      "duration_hint_seconds": 21.63,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s14",
+      "beat_ids": [
+        "b14a",
+        "b14b"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Try it yourself",
+        "body": "Bidentate ligand on adjacent corners\nAsk which donor sits trans to which\nCount linkage forms of the ambidentate"
+      },
+      "duration_hint_seconds": 25.31,
+      "beat_starts": [
+        0.0,
+        22.04
+      ]
+    }
+  ]
+}

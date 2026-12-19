@@ -1,0 +1,343 @@
+1
+00:00:00,375 --> 00:00:04,638
+Dipole moments look simple, but one ion is a trap.
+
+2
+00:00:04,638 --> 00:00:09,075
+Can you tell which species have zero dipole moment before I show you?
+
+3
+00:00:09,075 --> 00:00:11,125
+Think about the shape first.
+
+4
+00:00:11,125 --> 00:00:15,312
+Shape is the fastest way to see whether the bond pulls cancel out,
+
+5
+00:00:15,312 --> 00:00:18,375
+so keep that idea in mind as we go.
+
+6
+00:00:19,617 --> 00:00:21,067
+Here is the question.
+
+7
+00:00:21,067 --> 00:00:24,116
+We must order the dipole moments of BF3,
+
+8
+00:00:24,116 --> 00:00:29,642
+NH4 plus, NH3 and NF3 from smallest to largest.
+
+9
+00:00:29,642 --> 00:00:34,004
+Each option gives a different order, so every species matters.
+
+10
+00:00:34,004 --> 00:00:39,516
+Read each choice carefully, because a single swapped pair changes the answer.
+
+11
+00:00:39,516 --> 00:00:45,567
+Take your time and compare the options against what you know about geometry and electronegativity.
+
+12
+00:00:46,550 --> 00:00:48,087
+The answer is option A.
+
+13
+00:00:48,087 --> 00:00:52,950
+BF3 and NH4 plus come first, both at zero.
+
+14
+00:00:52,950 --> 00:00:56,188
+Then NF3, then NH3.
+
+15
+00:00:56,188 --> 00:00:58,637
+Let's see why this order is right.
+
+16
+00:00:58,637 --> 00:01:01,200
+We will go through the species one at a time,
+
+17
+00:01:01,200 --> 00:01:08,575
+starting with the two symmetric ones, and then the two pyramidal molecules that need a closer look at their lone pairs.
+
+18
+00:01:10,192 --> 00:01:11,267
+Step 1.
+
+19
+00:01:11,267 --> 00:01:17,842
+BF3 is trigonal planar, with three identical B-F bonds at 120 degrees.
+
+20
+00:01:17,842 --> 00:01:21,867
+Each bond dipole points out, and they cancel perfectly.
+
+21
+00:01:21,867 --> 00:01:24,504
+So the net dipole moment is zero.
+
+22
+00:01:24,504 --> 00:01:30,017
+Because all three bonds are the same size and spaced evenly around the boron atom,
+
+23
+00:01:30,017 --> 00:01:32,055
+no direction is favored.
+
+24
+00:01:32,055 --> 00:01:34,480
+Nothing is left over to point anywhere,
+
+25
+00:01:34,480 --> 00:01:36,817
+so the molecule is nonpolar.
+
+26
+00:01:37,742 --> 00:01:38,729
+Step 2.
+
+27
+00:01:38,729 --> 00:01:44,105
+NH4 plus is tetrahedral, with four identical N-H bonds.
+
+28
+00:01:44,105 --> 00:01:48,517
+The bond dipoles cancel, so its net moment is zero.
+
+29
+00:01:48,517 --> 00:01:52,729
+Ions this symmetric are not normally assigned a dipole moment.
+
+30
+00:01:52,729 --> 00:01:55,929
+The same logic as BF3 applies here,
+
+31
+00:01:55,929 --> 00:02:01,517
+since the four bonds are identical and point symmetrically away from the central nitrogen.
+
+32
+00:02:01,992 --> 00:02:07,717
+Symmetry alone settles the result, so we do not need any extra calculation.
+
+33
+00:02:08,667 --> 00:02:13,104
+So BF3 and NH4 plus both sit at zero.
+
+34
+00:02:13,104 --> 00:02:15,354
+They are the lowest in the order.
+
+35
+00:02:15,354 --> 00:02:18,704
+Did you notice that the ion does not break the pattern?
+
+36
+00:02:18,704 --> 00:02:25,142
+Even though it carries a charge, its symmetric shape still cancels every bond dipole.
+
+37
+00:02:25,142 --> 00:02:30,817
+That is why it lands in the same place as the neutral BF3 molecule in our ranking.
+
+38
+00:02:32,242 --> 00:02:33,205
+Step 4.
+
+39
+00:02:33,205 --> 00:02:35,529
+NH3 is pyramidal.
+
+40
+00:02:35,529 --> 00:02:41,405
+The N-H dipoles point toward nitrogen, and the lone pair also points away from it.
+
+41
+00:02:41,405 --> 00:02:43,829
+These add up to a large net moment,
+
+42
+00:02:43,829 --> 00:02:46,579
+about 1.47 debye.
+
+43
+00:02:46,579 --> 00:02:50,729
+Notice that here the bonds and the lone pair reinforce each other,
+
+44
+00:02:50,729 --> 00:02:52,517
+so nothing cancels.
+
+45
+00:02:52,942 --> 00:02:59,767
+That reinforcement is the reason ammonia ends up far more polar than the species we just saw.
+
+46
+00:03:00,691 --> 00:03:01,879
+Step 5.
+
+47
+00:03:01,879 --> 00:03:07,617
+NF3 is also pyramidal, but the N-F dipoles point away from nitrogen.
+
+48
+00:03:07,617 --> 00:03:09,980
+That is opposite to the lone pair.
+
+49
+00:03:09,980 --> 00:03:14,879
+So they largely cancel, leaving about 0.23 debye.
+
+50
+00:03:14,879 --> 00:03:18,328
+The fluorine atoms pull electron density strongly,
+
+51
+00:03:18,328 --> 00:03:22,591
+so the bond dipoles are large, yet they fight the lone pair.
+
+52
+00:03:23,012 --> 00:03:26,499
+The result is a much smaller net moment than ammonia,
+
+53
+00:03:26,499 --> 00:03:28,411
+even with a similar shape.
+
+54
+00:03:29,392 --> 00:03:30,654
+Now compare them.
+
+55
+00:03:30,654 --> 00:03:31,579
+Not this.
+
+56
+00:03:31,579 --> 00:03:32,530
+This.
+
+57
+00:03:32,530 --> 00:03:38,892
+NF3 is 0.23 debye, and NH3 is 1.47 debye.
+
+58
+00:03:38,892 --> 00:03:42,192
+So NF3 is smaller than NH3.
+
+59
+00:03:42,192 --> 00:03:45,005
+Both numbers come from the two pyramidal steps,
+
+60
+00:03:45,005 --> 00:03:49,692
+so this comparison is the key link between the shape and the final order.
+
+61
+00:03:49,692 --> 00:03:52,841
+Keep both values in mind for the last part.
+
+62
+00:03:54,208 --> 00:03:58,083
+Putting it together, we get BF3 equals NH4 plus,
+
+63
+00:03:58,083 --> 00:04:00,933
+then NF3, then NH3.
+
+64
+00:04:00,933 --> 00:04:02,433
+Look at the first two.
+
+65
+00:04:02,433 --> 00:04:04,796
+Both are zero because of symmetry.
+
+66
+00:04:04,796 --> 00:04:08,320
+The last two differ only in the direction of the lone pair.
+
+67
+00:04:08,320 --> 00:04:12,394
+That single difference is what separates option A from the other choices,
+
+68
+00:04:12,394 --> 00:04:15,608
+so it is worth remembering when you check your own answer.
+
+69
+00:04:16,450 --> 00:04:21,000
+Now check option D, the one that places NH3 below NF3.
+
+70
+00:04:21,000 --> 00:04:23,313
+Its order contradicts the numbers.
+
+71
+00:04:23,313 --> 00:04:28,662
+NF3 at 0.23 is smaller than NH3 at 1.47,
+
+72
+00:04:28,662 --> 00:04:30,387
+so D is wrong.
+
+73
+00:04:30,387 --> 00:04:35,375
+Putting NH3 under NF3 would reverse the only real difference in the ranking,
+
+74
+00:04:35,375 --> 00:04:37,687
+so the option cannot be correct.
+
+75
+00:04:37,687 --> 00:04:40,900
+Only option A matches the values we found.
+
+76
+00:04:41,700 --> 00:04:43,587
+Here is the key idea.
+
+77
+00:04:43,587 --> 00:04:48,150
+Symmetry kills the dipole, and the lone pair can add or cancel it.
+
+78
+00:04:48,150 --> 00:04:53,775
+Ask yourself, for each species, whether the bond dipoles cancel before you add anything.
+
+79
+00:04:53,775 --> 00:04:57,875
+If they cancel, the net moment is zero no matter what else is there.
+
+80
+00:04:58,245 --> 00:05:03,520
+If they do not, then you must check whether the lone pair reinforces them or fights them.
+
+81
+00:05:04,292 --> 00:05:05,680
+Try this at home.
+
+82
+00:05:05,680 --> 00:05:09,992
+Compare the dipole moments of ClF3 and BCl3.
+
+83
+00:05:09,992 --> 00:05:11,905
+Which one is zero, and why?
+
+84
+00:05:11,905 --> 00:05:14,242
+Work it out before you check your answer.
+
+85
+00:05:14,242 --> 00:05:18,992
+Start by sketching each shape, then ask whether the bond dipoles cancel.
+
+86
+00:05:18,992 --> 00:05:22,367
+Explain your reasoning in one sentence before you move on.

@@ -1,0 +1,190 @@
+{
+  "question_id": "maths_Adv26_q3",
+  "config": "A",
+  "target_seconds": 300,
+  "language": "en",
+  "final_answer": {
+    "label": "B",
+    "value": null
+  },
+  "beats": [
+    {
+      "id": "b01",
+      "kind": "hook",
+      "narration": "Here is the trap. Students hunt for a matrix that looks like it came from row operations. But there is a much faster test. Can you guess what it is?",
+      "on_screen": "The fast test",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [],
+      "word_count": 30
+    },
+    {
+      "id": "b02",
+      "kind": "setup",
+      "narration": "The question asks which of four three by three matrices can be obtained from the identity matrix by elementary row operations. Watch for the word elementary. It limits the moves you are allowed to make.",
+      "on_screen": "Elementary row operations",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [
+        "3 (question)"
+      ],
+      "word_count": 35
+    },
+    {
+      "id": "b03",
+      "kind": "setup",
+      "narration": "Here are the four options, labelled A to D. Each one is a three by three grid. Read them carefully, because two of them hide the same problem in a different place.",
+      "on_screen": "Four options",
+      "visual": "grid_table",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [
+        "3 (question)",
+        "4 (question)"
+      ],
+      "word_count": 32
+    },
+    {
+      "id": "b04",
+      "kind": "answer",
+      "narration": "The answer is B. It is the only matrix that can be reached from the identity by row operations. Let us see why.",
+      "on_screen": "Answer: B",
+      "visual": "answer_reveal",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [],
+      "word_count": 23
+    },
+    {
+      "id": "b05",
+      "kind": "step",
+      "narration": "Step 1. Every elementary row operation is multiplication by an invertible matrix. Swapping rows, scaling a row by a nonzero number, or adding a multiple of one row to another all keep the matrix invertible. So the determinant must stay nonzero.",
+      "on_screen": "Step 1: invertible",
+      "visual": "text_card",
+      "step_ref": 1,
+      "formula_refs": [
+        "Elementary row operations preserve invertibility (determinant stays nonzero)"
+      ],
+      "numbers_used": [],
+      "word_count": 41
+    },
+    {
+      "id": "b06",
+      "kind": "step",
+      "narration": "Step 2. Every invertible three by three matrix can be reached from the identity this way. So the whole task is now simple. Find the option whose determinant is not zero.",
+      "on_screen": "Step 2: find det not zero",
+      "visual": "text_card",
+      "step_ref": 2,
+      "formula_refs": [
+        "A matrix is a product of elementary matrices iff det ≠ 0"
+      ],
+      "numbers_used": [],
+      "word_count": 31
+    },
+    {
+      "id": "b07",
+      "kind": "step",
+      "narration": "Step 3. Look at option A. All three rows are the same, so the determinant is zero. Two identical rows is an immediate giveaway. Option A cannot be reached.",
+      "on_screen": "Option A: det = 0",
+      "visual": "equation_build",
+      "step_ref": 3,
+      "formula_refs": [],
+      "numbers_used": [
+        "0 (step 3)"
+      ],
+      "word_count": 29
+    },
+    {
+      "id": "b08",
+      "kind": "step",
+      "narration": "Step 4. Now option C. Expand along the first row using cofactors. The pieces are four, minus eight, plus four. That totals zero. So option C is singular too, and it cannot be reached.",
+      "on_screen": "Option C: det = 0",
+      "visual": "equation_build",
+      "step_ref": 4,
+      "formula_refs": [
+        "det of 3×3 by cofactor expansion along row 1: a(ei − fh) − b(di − fg) + c(dh − eg)"
+      ],
+      "numbers_used": [
+        "4 (step 4)",
+        "8 (step 4)",
+        "4 (step 4)",
+        "0 (step 4)"
+      ],
+      "word_count": 34
+    },
+    {
+      "id": "b09",
+      "kind": "step",
+      "narration": "Step 5. Option D needs the same cofactor expansion. Negative one, plus three, minus two gives zero. Did you expect that? Another zero means option D is also out.",
+      "on_screen": "Option D: det = 0",
+      "visual": "equation_build",
+      "step_ref": 5,
+      "formula_refs": [
+        "det of 3×3 by cofactor expansion along row 1: a(ei − fh) − b(di − fg) + c(dh − eg)"
+      ],
+      "numbers_used": [
+        "3 (step 5)",
+        "2 (step 5)",
+        "0 (step 5)"
+      ],
+      "word_count": 29
+    },
+    {
+      "id": "b10",
+      "kind": "step",
+      "narration": "Step 6. Option B is different. Expanding along the first row gives negative five, plus two, plus one. That is negative two. It is not zero, so the matrix is invertible.",
+      "on_screen": "Option B: det = −2",
+      "visual": "equation_build",
+      "step_ref": 6,
+      "formula_refs": [
+        "det of 3×3 by cofactor expansion along row 1: a(ei − fh) − b(di − fg) + c(dh − eg)"
+      ],
+      "numbers_used": [
+        "5 (step 6)",
+        "2 (step 6)",
+        "1 (step 6)",
+        "2 (step 6)"
+      ],
+      "word_count": 31
+    },
+    {
+      "id": "b11",
+      "kind": "check",
+      "narration": "A quick sanity check. Option B is the only matrix with a nonzero determinant. Three options collapse to zero, so B must be the one. The other three fail for the same underlying reason.",
+      "on_screen": "Only B survives",
+      "visual": "grid_table",
+      "step_ref": 6,
+      "formula_refs": [],
+      "numbers_used": [
+        "3 (question)"
+      ],
+      "word_count": 34
+    },
+    {
+      "id": "b12",
+      "kind": "recap",
+      "narration": "To recap. Row operations keep a matrix invertible. Invertible means a nonzero determinant. Options A, C and D all have determinant zero. Option B has determinant negative two. Option B is the answer.",
+      "on_screen": "Recap",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [
+        "Elementary row operations preserve invertibility (determinant stays nonzero)"
+      ],
+      "numbers_used": [],
+      "word_count": 33
+    },
+    {
+      "id": "b13",
+      "kind": "recap",
+      "narration": "Here is your challenge. Take option B and try row reducing it to the identity. Can you do it? If you can, you have confirmed the whole idea.",
+      "on_screen": "Your challenge",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [],
+      "word_count": 28
+    }
+  ]
+}

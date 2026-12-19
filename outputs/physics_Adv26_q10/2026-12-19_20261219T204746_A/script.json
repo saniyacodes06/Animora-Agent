@@ -1,0 +1,201 @@
+{
+  "question_id": "physics_Adv26_q10",
+  "config": "A",
+  "target_seconds": 300,
+  "language": "en",
+  "final_answer": {
+    "label": "η",
+    "value": 0.33
+  },
+  "beats": [
+    {
+      "id": "b01",
+      "kind": "hook",
+      "narration": "Five engines are chained together, and the heat from each one feeds the next. Most students try to add up the works one by one. There is a much shorter route. Can you see it before I show you?",
+      "on_screen": "Chained engines",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [
+        "5 (question)"
+      ],
+      "word_count": 39
+    },
+    {
+      "id": "b02",
+      "kind": "setup",
+      "narration": "Here is the setup. Five Carnot engines share the same efficiency eta. Each one absorbs heat, does work, and passes the rest on. The net efficiency of the whole system is given as 211 over 243.",
+      "on_screen": "Given: η_net = 211/243",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [
+        "5 (question)",
+        "211/243 (question)"
+      ],
+      "word_count": 36
+    },
+    {
+      "id": "b03",
+      "kind": "answer",
+      "narration": "The value of eta turns out to be one third. Let us see why. Watch what the heat does at each stage.",
+      "on_screen": "η = 1/3",
+      "visual": "answer_reveal",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [
+        "1/3 (step 6)"
+      ],
+      "word_count": 22
+    },
+    {
+      "id": "b04",
+      "kind": "step",
+      "narration": "Step 1. An engine turns a fraction eta of its heat into work. So it rejects the fraction one minus eta as heat. That rejected heat is what the next engine receives.",
+      "on_screen": "Step 1: reject 1−η",
+      "visual": "diagram_free_body",
+      "step_ref": 1,
+      "formula_refs": [
+        "Heat rejected by an engine = (1−η) × heat absorbed"
+      ],
+      "numbers_used": [
+        "1 (counting)"
+      ],
+      "word_count": 32
+    },
+    {
+      "id": "b05",
+      "kind": "step",
+      "narration": "Step 2. Each stage multiplies the heat by one minus eta. So Q1 is one minus eta times Q0, and Q2 is one minus eta squared times Q0. The pattern continues down to Q5.",
+      "on_screen": "Step 2: Q_n = (1−η)^n Q_0",
+      "visual": "equation_build",
+      "step_ref": 2,
+      "formula_refs": [
+        "Q_n = (1−η)^n Q_0"
+      ],
+      "numbers_used": [
+        "5 (counting)"
+      ],
+      "word_count": 34
+    },
+    {
+      "id": "b06",
+      "kind": "step",
+      "narration": "Step 3. Now add the work from all five engines. Each engine's work is the heat it absorbs minus the heat it rejects. Notice what happens in the middle. Every intermediate heat appears once with a plus and once with a minus, so it cancels.",
+      "on_screen": "Step 3: middle heats cancel",
+      "visual": "equation_build",
+      "step_ref": 3,
+      "formula_refs": [
+        "W_total = Q_0 − Q_5"
+      ],
+      "numbers_used": [],
+      "word_count": 45
+    },
+    {
+      "id": "b07",
+      "kind": "formula",
+      "narration": "Only the first and last heats survive. So the total work is Q0 minus Q5. That is a very clean result. Five engines collapse into just two terms.",
+      "on_screen": "W = Q_0 − Q_5",
+      "visual": "equation_build",
+      "step_ref": 3,
+      "formula_refs": [
+        "W_total = Q_0 − Q_5"
+      ],
+      "numbers_used": [],
+      "word_count": 28
+    },
+    {
+      "id": "b08",
+      "kind": "step",
+      "narration": "Step 4. Divide the total work by Q0 to get the net efficiency. This gives one minus one minus eta, all to the power of five. Can you see why we wanted that form?",
+      "on_screen": "Step 4: η_net = 1 − (1−η)^5",
+      "visual": "equation_build",
+      "step_ref": 4,
+      "formula_refs": [
+        "η_net = 1 − (1−η)^5"
+      ],
+      "numbers_used": [
+        "5 (counting)"
+      ],
+      "word_count": 34
+    },
+    {
+      "id": "b09",
+      "kind": "step",
+      "narration": "Step 5. Set this equal to the given value, 211 over 243. Subtract from one. That leaves one minus eta, all to the power of five, equal to 32 over 243. Notice that 32 over 243 is two thirds to the power of five.",
+      "on_screen": "Step 5: (1−η)^5 = 32/243",
+      "visual": "equation_build",
+      "step_ref": 5,
+      "formula_refs": [
+        "η_net = 1 − (1−η)^5"
+      ],
+      "numbers_used": [
+        "211/243 (question)",
+        "32/243 (step 5)",
+        "2/3 (step 5)"
+      ],
+      "word_count": 44
+    },
+    {
+      "id": "b10",
+      "kind": "step",
+      "narration": "Step 6. Now take the fifth root on both sides. One minus eta equals two thirds. So eta equals one third. Did you spot the two thirds hiding in the fraction?",
+      "on_screen": "Step 6: η = 1/3",
+      "visual": "equation_build",
+      "step_ref": 6,
+      "formula_refs": [],
+      "numbers_used": [
+        "2/3 (step 5)",
+        "1/3 (step 6)"
+      ],
+      "word_count": 31
+    },
+    {
+      "id": "b11",
+      "kind": "check",
+      "narration": "Let us check the answer. Two thirds to the power of five gives 32 over 243. One minus that is 211 over 243. That is exactly the value in the question, so the answer holds.",
+      "on_screen": "Check: 211/243 ✓",
+      "visual": "grid_table",
+      "step_ref": 7,
+      "formula_refs": [
+        "η_net = 1 − (1−η)^5"
+      ],
+      "numbers_used": [
+        "32/243 (step 7)",
+        "211/243 (step 7)"
+      ],
+      "word_count": 35
+    },
+    {
+      "id": "b12",
+      "kind": "recap",
+      "narration": "To recap. Each engine rejects one minus eta of its heat. The heats form a chain of powers. The middle terms cancel in the total work. That leaves the net efficiency as one minus one minus eta to the fifth.",
+      "on_screen": "Key: telescoping sum",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [
+        "Q_n = (1−η)^n Q_0",
+        "W_total = Q_0 − Q_5",
+        "η_net = 1 − (1−η)^5"
+      ],
+      "numbers_used": [
+        "5 (counting)"
+      ],
+      "word_count": 40
+    },
+    {
+      "id": "b13",
+      "kind": "recap",
+      "narration": "Here is a challenge for you. Try the same method with three engines and net efficiency 19 over 27. Do you get a clean value for eta? Pause the video and find out.",
+      "on_screen": "Try: three engines",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [
+        "3 (counting)",
+        "19/27 (new)"
+      ],
+      "word_count": 33
+    }
+  ]
+}
