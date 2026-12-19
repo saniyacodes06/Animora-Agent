@@ -1,0 +1,5 @@
+node_modules/
+dist/
+# made by scripts/export_web.py from data/ and outputs/
+public/media/
+public/data.json

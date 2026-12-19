@@ -1,0 +1,196 @@
+/* Colours from animora/frontend/src/app/animora.css; look from the "quiz time" card. */
+:root {
+  --brand: #B3191F;
+  --brand-dark: #7A0C10;
+  --on-brand: #FFF7EE;
+  --paper: #F7F1EA;
+  --card: #FFFBF6;
+  --line: #EADFD3;
+  --blush: #F3D9D2;
+  --blush-pale: #FBEDE8;
+  --ink: #2A0A0B;
+  --muted: #6E5250;
+  --right: #2F7D4F;
+  --right-pale: #E3F1E7;
+  font-family: Poppins, system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--ink);
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--paper);
+  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+button { font: inherit; color: inherit; cursor: pointer; }
+button:disabled { cursor: default; }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; }
+
+.app { max-width: 1280px; margin: 0 auto; padding: 24px 32px 48px; }
+.muted { color: var(--muted); }
+.small { font-size: 0.85rem; }
+.note { text-align: center; margin-top: 30vh; }
+
+/* chunky outlined title */
+.title {
+  margin: 12px 0 28px;
+  text-align: center;
+  font-size: clamp(3rem, 9vw, 6rem);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: var(--blush-pale);
+  -webkit-text-stroke: 3px var(--ink);
+  text-shadow: 5px 5px 0 var(--brand);
+  transform: rotate(-3deg);
+  cursor: pointer;
+  user-select: none;
+}
+.title.small { font-size: 2rem; margin: 0; -webkit-text-stroke-width: 1.5px; text-shadow: 3px 3px 0 var(--brand); }
+.qmark {
+  display: inline-grid;
+  place-items: center;
+  width: 0.85em;
+  height: 0.85em;
+  margin: 0 0.06em;
+  border-radius: 50%;
+  background: var(--brand);
+  color: var(--on-brand);
+  -webkit-text-stroke: 0;
+  text-shadow: none;
+  font-size: 0.8em;
+  vertical-align: 0.06em;
+  border: 3px solid var(--ink);
+}
+.title.small .qmark { border-width: 2px; }
+
+/* cards and pills */
+.card {
+  background: var(--card);
+  border: 2.5px solid var(--ink);
+  border-radius: 22px;
+  box-shadow: 0 8px 0 var(--blush), 0 8px 0 2.5px var(--ink);
+}
+.pill {
+  border: 2.5px solid var(--ink);
+  border-radius: 999px;
+  background: var(--blush);
+  padding: 12px 22px;
+  font-weight: 600;
+  box-shadow: 0 5px 0 var(--ink);
+  transition: transform 80ms, box-shadow 80ms, background 120ms;
+}
+.pill:not(:disabled):hover { transform: translateY(-2px); box-shadow: 0 7px 0 var(--ink); }
+.pill:not(:disabled):active { transform: translateY(3px); box-shadow: 0 2px 0 var(--ink); }
+.pill:disabled { opacity: 0.55; }
+.pill.big { font-size: 1.3rem; padding: 16px 44px; background: var(--brand); color: var(--on-brand); }
+
+/* home */
+.home { display: flex; flex-direction: column; align-items: center; gap: 32px; padding-top: 6vh; }
+.hero { max-width: 560px; padding: 36px 40px; text-align: center; }
+.hero h2 { margin: 0 0 8px; font-size: 1.9rem; }
+.hero p { margin: 6px 0; font-size: 1.05rem; }
+
+/* paper */
+.filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 28px; margin: 26px 0 8px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--card);
+  padding: 7px 18px;
+  font-weight: 600;
+  box-shadow: 0 3px 0 var(--ink);
+}
+.chip.on { background: var(--ink); color: var(--on-brand); }
+.count { text-align: center; margin: 10px 0 22px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 26px 22px; }
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px 20px;
+  text-align: left;
+  transition: transform 100ms;
+}
+.tile:hover { transform: translateY(-3px); }
+.tile-text { flex: 1; line-height: 1.45; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { border: 1.5px solid var(--ink); border-radius: 999px; padding: 2px 10px; font-size: 0.78rem; font-weight: 600; background: var(--card); }
+.tag.physics { background: #F3D9D2; }
+.tag.chemistry { background: #F7E7C6; }
+.tag.maths { background: #DDE7F3; }
+.tag.has-video { background: var(--brand); color: var(--on-brand); }
+
+/* question */
+.topbar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; margin-bottom: 26px; }
+.topbar > :last-child { justify-self: end; }
+.link { background: none; border: 0; font-weight: 600; justify-self: start; padding: 6px 0; }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 32px; align-items: start; }
+.question { padding: 26px 28px; }
+.qtext { font-size: 1.12rem; line-height: 1.6; white-space: pre-line; margin: 8px 0 0; }
+.figure { display: block; max-width: 100%; max-height: 300px; margin: 18px auto 0; border-radius: 12px; background: white; }
+.side { display: flex; flex-direction: column; gap: 20px; }
+.options { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.opt { text-align: left; white-space: pre-line; }
+.opt.picked { background: var(--ink); color: var(--on-brand); }
+.opt.right { background: var(--right); color: white; opacity: 1; }
+.opt.wrong { background: var(--brand); color: var(--on-brand); opacity: 1; }
+.pill.opt:disabled { opacity: 1; }
+.opt.faded, .pill.opt.faded:disabled { opacity: 0.45; }
+.hint { text-align: center; margin: -6px 0 0; }
+.input { width: 100%; background: var(--card); text-align: center; }
+.actions { display: flex; gap: 14px; justify-content: center; }
+.action { min-width: 150px; background: var(--brand); color: var(--on-brand); font-size: 1.1rem; }
+.action.ghost { background: var(--card); color: var(--ink); }
+.result { padding: 18px 20px; }
+.result h3 { margin: 0 0 6px; font-size: 1.15rem; }
+.result.right { box-shadow: 0 8px 0 var(--right-pale), 0 8px 0 2.5px var(--ink); }
+.result p { margin: 0 0 12px; }
+.video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 14px; border: 2px solid var(--ink); background: var(--ink); }
+.steps ol { margin: 4px 0 0; padding-left: 22px; line-height: 1.55; }
+.prevnext { display: flex; justify-content: space-between; margin-top: 36px; }
+
+/* phone: one column, like the quiz card */
+@media (max-width: 820px) {
+  .app { padding: 16px 16px 36px; }
+  .split { grid-template-columns: 1fr; gap: 24px; }
+  .options { grid-template-columns: 1fr; }
+  .opt { text-align: center; }
+  .question { padding: 20px; }
+  .qtext { font-size: 1.02rem; }
+  .topbar { grid-template-columns: auto 1fr; gap: 10px; }
+  .topbar .title { justify-self: end; font-size: 1.5rem; }
+  .topbar > :last-child { display: none; }
+  .hero { padding: 28px 22px; }
+  .action { min-width: 0; flex: 1; }
+}
+
+/* learn with video: question 20 %, video 80 %, wider than the normal page */
+.learn-btn { align-self: center; background: var(--ink); color: var(--on-brand); font-size: 1.05rem; padding: 12px 30px; }
+.result .learn-btn { display: block; margin: 6px auto 4px; }
+.learn { width: min(100vw - 48px, 1800px); position: relative; left: 50%; transform: translateX(-50%); }
+.learn-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 4fr); gap: 24px; align-items: start; }
+.mini { padding: 16px; max-height: calc(100vh - 120px); overflow-y: auto; }
+.mini .qtext { font-size: 0.88rem; line-height: 1.5; }
+.mini .figure { max-height: 140px; margin-top: 10px; }
+.mini-options { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+.mini-options .pill { padding: 6px 12px; font-size: 0.85rem; box-shadow: 0 3px 0 var(--ink); }
+.mini-options .pill.faded { opacity: 0.45; }
+.verdict { margin: 14px 0 0; font-size: 0.9rem; font-weight: 600; }
+.verdict.right { color: var(--right); }
+.verdict.wrong { color: var(--brand); }
+.learn-split .video { max-height: calc(100vh - 120px); }
+
+@media (max-width: 820px) {
+  .learn { width: auto; left: 0; transform: none; }
+  .learn-split { grid-template-columns: 1fr; }
+  .learn-split .video { order: -1; }
+  .mini { max-height: none; }
+}
+
+.topics { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; }
+.topic { background: var(--blush); color: var(--brand); border: 1.5px solid var(--brand); border-radius: 999px; padding: 2px 10px; font-size: 0.8rem; font-weight: 600; }
+.topic.main { background: var(--brand); color: #fff; }
