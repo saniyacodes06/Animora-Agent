@@ -1,0 +1,79 @@
+1
+00:00:00,000 --> 00:00:10,710
+एक capacitor, जो आधा dielectric से भरा हुआ है। ज़्यादातर students यहाँ बिना सोचे 200 percent बोल देते हैं, और यहीं गलती हो जाती है। क्यों?
+
+2
+00:00:10,710 --> 00:00:21,833
+क्योंकि वो figure को ध्यान से नहीं देखते। आज हम देखेंगे कि dielectric को कहाँ और कैसे रखा गया है, क्योंकि पूरे सवाल की चाबी यही है।
+
+3
+00:00:22,433 --> 00:00:43,233
+पहले सवाल ध्यान से पढ़ते हैं। एक parallel plate air capacitor है, जिसकी capacitance C है। इसके plates के बीच का gap आधा भर दिया गया है एक dielectric से, जिसका dielectric constant K बराबर 5 है। हमें निकालना है कि capacitance कितने percent बढ़ जाती है।
+
+4
+00:00:43,833 --> 00:01:04,550
+अब figure देखो। दो plates हैं, एक ऊपर और एक नीचे, और उनके बीच की दूरी d है। Dielectric की slab पूरी plate को cover करती है, लेकिन उसकी मोटाई सिर्फ़ d by 2 है। यानी नीचे वाला आधा gap dielectric से भरा है, और ऊपर वाला आधा gap अभी भी हवा है।
+
+5
+00:01:05,150 --> 00:01:25,500
+Options देखते हैं। A, तैंतीस दशमलव तीन चार। B, छियासठ दशमलव छह सात। C, 200। D, 400। सही जवाब है B, यानी छियासठ दशमलव छह सात percent। अब समझते हैं कि यह कैसे आता है, और option C इतना tempting क्यों लगता है।
+
+6
+00:01:26,100 --> 00:01:49,017
+सबसे पहले basic formula याद करो। Parallel plate capacitor के लिए C बराबर epsilon naught A upon d। यहाँ A plate का area है, और d plates के बीच की दूरी। मतलब gap जितना छोटा, capacitance उतनी बड़ी। और अगर पूरा gap K वाले dielectric से भर दिया जाए, तो capacitance सीधे K गुना हो जाती है।
+
+7
+00:01:49,617 --> 00:01:52,345
+अब सबसे ज़रूरी सवाल: series या parallel?
+
+8
+00:01:52,345 --> 00:02:13,000
+सोचो, एक plate से दूसरी plate तक जाने के लिए electric field को पहले हवा वाली layer पार करनी पड़ती है, फिर dielectric वाली layer। रास्ता एक ही है, दो हिस्सों में बँटा हुआ। ऐसे में दोनों हिस्सों पर same charge होता है, और उनके voltages जुड़ते हैं। यही series की पहचान है।
+
+9
+00:02:13,600 --> 00:02:36,133
+तो इस setup को दो अलग capacitors मान लो। पहला, हवा वाला, जिसकी मोटाई d by 2 है। उसकी capacitance epsilon naught A upon d by 2, यानी 2C, क्योंकि gap आधा हो गया। दूसरा, dielectric वाला, उसी मोटाई का, लेकिन K बराबर 5 के साथ। उसकी capacitance 5 गुना, यानी 10C।
+
+10
+00:02:36,733 --> 00:02:56,183
+अब series का formula लगाओ। 1 upon C new बराबर 1 upon 2C plus 1 upon 10C। LCM लो, तो 5 upon 10C plus 1 upon 10C, यानी 6 upon 10C। अब इसे उल्टा करो, तो C new बराबर 10C upon 6, यानी 5C upon 3।
+
+11
+00:02:56,783 --> 00:03:08,450
+ध्यान दो, series में total capacitance हमेशा सबसे छोटी capacitance से भी कम होती है, और 5C by 3 सच में 2C से कम है।
+
+12
+00:03:09,050 --> 00:03:30,083
+यही बात एक line में भी लिखी जा सकती है। C new बराबर epsilon naught A upon, d by 2 divided by 1, plus d by 2 divided by 5। नीचे का हिस्सा बनता है 3d by 5। तो C new बराबर 5 by 3 गुना epsilon naught A upon d, यानी फिर से 5C by 3।
+
+13
+00:03:30,683 --> 00:03:52,533
+एक sanity check करते हैं। अगर पूरा gap हवा हो, तो capacitance C। अगर पूरा gap dielectric से भरा हो, तो 5C। हमारा answer, 5C by 3, इन दोनों के बीच में है, यानी लगभग एक दशमलव छह सात गुना। यह बिल्कुल सही लगता है, क्योंकि हमने सिर्फ़ आधा gap भरा है, पूरा नहीं।
+
+14
+00:03:53,133 --> 00:04:17,166
+अब percentage increase निकालो। Increase बराबर C new minus C, divided by C, into 100। C new की जगह 5C by 3 रखो। तो 5 by 3 minus 1, यानी 2 by 3, into 100। यह आता है छियासठ दशमलव छह सात percent। C यहाँ cancel हो जाता है, इसलिए answer किसी भी capacitor के लिए same रहेगा।
+
+15
+00:04:17,767 --> 00:04:36,532
+तो final answer है option B, छियासठ दशमलव छह सात percent। याद रखो, capacitance बढ़ी है, लेकिन 5 गुना नहीं, क्योंकि आधा gap अभी भी हवा है, और series में छोटी capacitance वाला हिस्सा ज़्यादा असर डालता है।
+
+16
+00:04:37,133 --> 00:05:01,450
+अब trap समझते हैं। अगर dielectric को आधी मोटाई में नहीं, बल्कि आधे area में, side by side रखा जाता, तो दोनों हिस्से parallel में होते, क्योंकि तब दोनों के बीच same voltage होता। तब capacitance होती C by 2 plus 5C by 2, यानी 3C। Increase होता 200 percent, यानी option C। जो figure नहीं देखते, वो यहीं फँसते हैं।
+
+17
+00:05:02,050 --> 00:05:21,599
+Option D, यानी 400 percent, तब आता जब पूरा gap dielectric से भर जाता, क्योंकि तब capacitance सीधे 5C हो जाती। और option A, तैंतीस दशमलव तीन चार, हमारे सही answer का लगभग आधा है, यानी कहीं calculation में गलती।
+
+18
+00:05:22,200 --> 00:05:40,116
+चलो recap करते हैं। पहला, figure देखो, dielectric layer की तरह रखा है या side में। Layer की तरह हो, तो series। Side में हो, तो parallel। दूसरा, हर हिस्से को अलग capacitor मानो। तीसरा, सही formula लगाओ, और आख़िर में percentage निकालो।
+
+19
+00:05:40,717 --> 00:05:51,134
+अब आपकी बारी। अगर यही dielectric gap का सिर्फ़ एक तिहाई हिस्सा भरता, उसी तरह layer बनाकर, तो capacitance कितने percent बढ़ती?
+
+20
+00:05:51,134 --> 00:05:56,816
+Same तरीका लगाओ, दो capacitors series में, और अपना answer ख़ुद निकालो।

@@ -1,0 +1,308 @@
+{
+  "question_id": "chemistry_Main12",
+  "scenes": [
+    {
+      "id": "s01",
+      "beat_ids": [
+        "b01"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "The trap",
+        "body": "Freezing point → acid strength?\nThe answer hides in 0.07 K"
+      },
+      "duration_hint_seconds": 18.49,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s02",
+      "beat_ids": [
+        "b02"
+      ],
+      "template": "grid_table",
+      "params": {
+        "title": "What we know",
+        "header": [
+          "Quantity",
+          "Value"
+        ],
+        "rows": [
+          [
+            "Acid mass",
+            "19.5 g"
+          ],
+          [
+            "Molar mass",
+            "78 g/mol"
+          ],
+          [
+            "Water",
+            "500 g"
+          ],
+          [
+            "ΔTf",
+            "1 K"
+          ],
+          [
+            "Kf (water)",
+            "1.86 K kg/mol"
+          ]
+        ]
+      },
+      "duration_hint_seconds": 22.64,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s03",
+      "beat_ids": [
+        "b03"
+      ],
+      "template": "answer_reveal",
+      "params": {
+        "title": "Options and answer",
+        "options": [
+          {
+            "label": "A",
+            "text": "10-6"
+          },
+          {
+            "label": "B",
+            "text": "4 × 10-4"
+          },
+          {
+            "label": "C",
+            "text": "3 × 10-5"
+          },
+          {
+            "label": "D",
+            "text": "3 × 10-3"
+          }
+        ],
+        "correct": "D"
+      },
+      "duration_hint_seconds": 22.26,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s04",
+      "beat_ids": [
+        "b04"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "The key formula",
+        "lines": [
+          "\\Delta T_f = i\\,K_f\\,m"
+        ]
+      },
+      "duration_hint_seconds": 24.15,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s05",
+      "beat_ids": [
+        "b05"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Step 1: moles and molality",
+        "lines": [
+          "n = \\frac{19.5}{78} = 0.25\\ \\text{mol}",
+          "m = \\frac{0.25}{0.5} = 0.5\\ \\text{mol/kg}"
+        ]
+      },
+      "duration_hint_seconds": 21.89,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s06",
+      "beat_ids": [
+        "b06"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Check: no dissociation",
+        "lines": [
+          "i = 1:\\ \\Delta T_f = 1.86 \\times 0.5 = 0.93\\ \\text{K}",
+          "\\text{but}\\ \\Delta T_f = 1\\ \\text{K} \\Rightarrow i > 1"
+        ]
+      },
+      "duration_hint_seconds": 21.89,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s07",
+      "beat_ids": [
+        "b07"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Step 2: van't Hoff factor",
+        "body": "HA ⇌ H⁺ + A⁻\nLeft: 1 − α, made: α + α\nParticles: 1 + α, so i = 1 + α"
+      },
+      "duration_hint_seconds": 20.0,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s08",
+      "beat_ids": [
+        "b08"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Step 2: solve for α",
+        "lines": [
+          "1 = (1 + \\alpha)(1.86)(0.5)",
+          "1 + \\alpha = \\frac{1}{0.93} \\approx 1.075",
+          "\\alpha = 0.075"
+        ]
+      },
+      "duration_hint_seconds": 23.02,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s09",
+      "beat_ids": [
+        "b09"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Is α sensible?",
+        "body": "About 7.5 in 100 molecules split\nSmall α: a weak acid"
+      },
+      "duration_hint_seconds": 17.36,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s10",
+      "beat_ids": [
+        "b10"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Step 3: Ka",
+        "lines": [
+          "K_a = \\frac{C\\alpha^2}{1 - \\alpha}",
+          "\\alpha^2 = 0.005625,\\quad 1 - \\alpha = 0.925"
+        ]
+      },
+      "duration_hint_seconds": 22.26,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s11",
+      "beat_ids": [
+        "b11"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Step 3: the number",
+        "lines": [
+          "K_a = \\frac{0.5 \\times 0.005625}{0.925}",
+          "K_a \\approx 0.003 = 3 \\times 10^{-3}"
+        ]
+      },
+      "duration_hint_seconds": 20.38,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s12",
+      "beat_ids": [
+        "b12"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Answer",
+        "body": "Option D\nKa ≈ 3 × 10⁻³"
+      },
+      "duration_hint_seconds": 16.23,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s13",
+      "beat_ids": [
+        "b13"
+      ],
+      "template": "grid_table",
+      "params": {
+        "title": "Common slips",
+        "header": [
+          "Slip",
+          "What goes wrong"
+        ],
+        "rows": [
+          [
+            "Forget i",
+            "ΔTf stays 0.93 K"
+          ],
+          [
+            "500 g as 500 kg",
+            "m off by 1000"
+          ],
+          [
+            "Forget α²",
+            "wrong power of 10"
+          ]
+        ]
+      },
+      "duration_hint_seconds": 23.77,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s14",
+      "beat_ids": [
+        "b14"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Recap",
+        "body": "1. Moles, then molality\n2. ΔTf = i Kf m, i = 1 + α\n3. Ka = Cα²/(1 − α)"
+      },
+      "duration_hint_seconds": 18.87,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s15",
+      "beat_ids": [
+        "b15"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Your turn",
+        "body": "Smaller drop in freezing point?\nα and Ka: up or down?"
+      },
+      "duration_hint_seconds": 11.32,
+      "beat_starts": [
+        0.0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,404 @@
+{
+  "question_id": "physics_Main7",
+  "scenes": [
+    {
+      "id": "s01",
+      "beat_ids": [
+        "b01"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "The trap",
+        "body": "Half-filled capacitor\n200 % ? Not so fast"
+      },
+      "duration_hint_seconds": 20.0,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s02",
+      "beat_ids": [
+        "b02"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "The question",
+        "body": "Air capacitor: C\nHalf filled, K = 5\nFind the % increase"
+      },
+      "duration_hint_seconds": 17.74,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s03",
+      "beat_ids": [
+        "b03"
+      ],
+      "template": "geometry",
+      "params": {
+        "title": "Half the gap, full plate",
+        "items": [
+          {
+            "kind": "line",
+            "id": "top",
+            "from": [
+              -3,
+              2
+            ],
+            "to": [
+              3,
+              2
+            ],
+            "label": "air, K = 1",
+            "label_at": [
+              0,
+              1.5
+            ]
+          },
+          {
+            "kind": "line",
+            "id": "bottom",
+            "from": [
+              -3,
+              0
+            ],
+            "to": [
+              3,
+              0
+            ]
+          },
+          {
+            "kind": "line",
+            "id": "slab",
+            "from": [
+              -3,
+              1
+            ],
+            "to": [
+              3,
+              1
+            ],
+            "role": "given",
+            "dashed": true,
+            "label": "dielectric, K = 5",
+            "label_at": [
+              0,
+              0.5
+            ]
+          },
+          {
+            "kind": "arrow",
+            "id": "d1",
+            "from": [
+              3.7,
+              1
+            ],
+            "to": [
+              3.7,
+              2
+            ],
+            "label": "d/2",
+            "label_at": [
+              4.35,
+              1.5
+            ]
+          },
+          {
+            "kind": "arrow",
+            "id": "d2",
+            "from": [
+              3.7,
+              1
+            ],
+            "to": [
+              3.7,
+              0
+            ],
+            "label": "d/2",
+            "label_at": [
+              4.35,
+              0.5
+            ]
+          }
+        ]
+      },
+      "duration_hint_seconds": 20.0,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s04",
+      "beat_ids": [
+        "b04"
+      ],
+      "template": "answer_reveal",
+      "params": {
+        "title": "Options and answer",
+        "options": [
+          {
+            "label": "A",
+            "text": "33.34"
+          },
+          {
+            "label": "B",
+            "text": "66.67"
+          },
+          {
+            "label": "C",
+            "text": "200"
+          },
+          {
+            "label": "D",
+            "text": "400"
+          }
+        ],
+        "correct": "B"
+      },
+      "duration_hint_seconds": 16.23,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s05",
+      "beat_ids": [
+        "b05"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Basic formula",
+        "lines": [
+          "C = \\frac{\\varepsilon_0 A}{d}",
+          "C_{\\text{full}} = K\\,C"
+        ]
+      },
+      "duration_hint_seconds": 21.51,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s06",
+      "beat_ids": [
+        "b06"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Step 1: series or parallel?",
+        "body": "Field crosses air, then dielectric\nSame charge on both layers\nVoltages add: series"
+      },
+      "duration_hint_seconds": 22.64,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s07",
+      "beat_ids": [
+        "b07"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Step 1: two capacitors",
+        "lines": [
+          "C_1 = \\frac{\\varepsilon_0 A}{d/2} = 2C",
+          "C_2 = \\frac{5\\,\\varepsilon_0 A}{d/2} = 10C"
+        ]
+      },
+      "duration_hint_seconds": 19.62,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s08",
+      "beat_ids": [
+        "b08a",
+        "b08b"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Step 2: series formula",
+        "lines": [
+          "\\frac{1}{C'} = \\frac{1}{2C} + \\frac{1}{10C}",
+          "\\frac{1}{C'} = \\frac{6}{10C}",
+          "C' = \\frac{5}{3}\\,C"
+        ]
+      },
+      "duration_hint_seconds": 26.79,
+      "beat_starts": [
+        0.0,
+        17.36
+      ]
+    },
+    {
+      "id": "s09",
+      "beat_ids": [
+        "b09"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Same in one line",
+        "lines": [
+          "C' = \\frac{\\varepsilon_0 A}{\\frac{d/2}{1} + \\frac{d/2}{5}}",
+          "C' = \\frac{\\varepsilon_0 A}{3d/5}",
+          "C' = \\frac{5}{3}\\cdot\\frac{\\varepsilon_0 A}{d}",
+          "C' = \\frac{5}{3}\\,C"
+        ]
+      },
+      "duration_hint_seconds": 21.51,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s10",
+      "beat_ids": [
+        "b10"
+      ],
+      "template": "grid_table",
+      "params": {
+        "title": "Sanity check",
+        "header": [
+          "Gap filled with",
+          "Capacitance"
+        ],
+        "rows": [
+          [
+            "Air only",
+            "C"
+          ],
+          [
+            "Half, in layers",
+            "5C/3 ≈ 1.67 C"
+          ],
+          [
+            "Dielectric only",
+            "5C"
+          ]
+        ]
+      },
+      "duration_hint_seconds": 20.38,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s11",
+      "beat_ids": [
+        "b11"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Step 3: percentage",
+        "lines": [
+          "\\% = \\frac{C' - C}{C} \\times 100",
+          "\\% = \\left(\\frac{5}{3} - 1\\right) \\times 100",
+          "\\% = \\frac{2}{3} \\times 100 = 66.67\\%"
+        ]
+      },
+      "duration_hint_seconds": 21.89,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s12",
+      "beat_ids": [
+        "b12"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Answer",
+        "body": "Option B\n66.67 %"
+      },
+      "duration_hint_seconds": 14.34,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s13",
+      "beat_ids": [
+        "b13"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "The trap: side by side",
+        "lines": [
+          "C_{\\text{side}} = \\frac{C}{2} + \\frac{5C}{2} = 3C",
+          "\\text{increase} = 200\\%"
+        ]
+      },
+      "duration_hint_seconds": 23.02,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s14",
+      "beat_ids": [
+        "b14"
+      ],
+      "template": "grid_table",
+      "params": {
+        "title": "Why not C, D or A",
+        "header": [
+          "Option",
+          "When it comes"
+        ],
+        "rows": [
+          [
+            "C: 200 %",
+            "side by side"
+          ],
+          [
+            "D: 400 %",
+            "gap fully filled"
+          ],
+          [
+            "A: 33.34 %",
+            "a calculation slip"
+          ]
+        ]
+      },
+      "duration_hint_seconds": 15.09,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s15",
+      "beat_ids": [
+        "b15"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Recap",
+        "body": "1. Layers: series\n2. Side by side: parallel\n3. Then the % formula"
+      },
+      "duration_hint_seconds": 16.23,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s16",
+      "beat_ids": [
+        "b16"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Your turn",
+        "body": "Slab fills one third?\nNew % increase?"
+      },
+      "duration_hint_seconds": 12.83,
+      "beat_starts": [
+        0.0
+      ]
+    }
+  ]
+}

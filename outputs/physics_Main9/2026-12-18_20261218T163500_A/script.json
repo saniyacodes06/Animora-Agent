@@ -1,0 +1,174 @@
+{
+  "question_id": "physics_Main9",
+  "config": "A",
+  "target_seconds": 300,
+  "language": "en",
+  "final_answer": {
+    "label": "A",
+    "value": null
+  },
+  "beats": [
+    {
+      "id": "b01",
+      "kind": "hook",
+      "narration": "Two wires, two shapes, and one trap. Many students add the straight parts incorrectly. Can you spot which part of the field each shape gives you before I show you?",
+      "on_screen": "The trap",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [],
+      "word_count": 30
+    },
+    {
+      "id": "b02",
+      "kind": "setup",
+      "narration": "Here is the setup. Two identical long wires carry current and are bent into the shapes in figures one and two. Each has a semicircular arc of radius r. We want the fields at the centres P and Q, which are B1 and B2, and the ratio B1 over B2.",
+      "on_screen": "Find B1/B2",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [],
+      "word_count": 50
+    },
+    {
+      "id": "b03",
+      "kind": "setup",
+      "narration": "Look at the options. A is two plus pi over one plus pi. B is one plus pi over one minus pi. C is two plus pi over one minus pi. D is one plus pi over two minus pi. Keep these in mind as we work through it.",
+      "on_screen": "Four options",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [],
+      "word_count": 49
+    },
+    {
+      "id": "b04",
+      "kind": "answer",
+      "narration": "The answer is A. Two plus pi over one plus pi. Let us see why it comes out that way.",
+      "on_screen": "Answer: A",
+      "visual": "answer_reveal",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [],
+      "word_count": 20
+    },
+    {
+      "id": "b05",
+      "kind": "step",
+      "narration": "Step 1. First, the field at the centre of a semicircular arc. For a radius r arc, it is mu naught I over four r. This is the piece both figures share.",
+      "on_screen": "Step 1: arc field",
+      "visual": "geometry",
+      "step_ref": 1,
+      "formula_refs": [],
+      "numbers_used": [
+        "4 (step 1)"
+      ],
+      "word_count": 32
+    },
+    {
+      "id": "b06",
+      "kind": "step",
+      "narration": "Step 2. Figure one has two long straight parts. Each one gives mu naught I over four pi r at P. Add the two straight parts and the arc, and B1 is mu naught I over two pi r, plus mu naught I over four r.",
+      "on_screen": "B1 = ?",
+      "visual": "equation_build",
+      "step_ref": 2,
+      "formula_refs": [],
+      "numbers_used": [
+        "4 (step 2)",
+        "2 (step 2)"
+      ],
+      "word_count": 46
+    },
+    {
+      "id": "b07",
+      "kind": "check",
+      "narration": "Notice the trap here. Figure one has two straight parts, so the straight contribution doubles. Did you count both of them?",
+      "on_screen": "Count the wires",
+      "visual": "diagram_free_body",
+      "step_ref": 2,
+      "formula_refs": [],
+      "numbers_used": [
+        "2 (step 2)"
+      ],
+      "word_count": 21
+    },
+    {
+      "id": "b08",
+      "kind": "step",
+      "narration": "Step 3. Figure two has only one long straight part, giving mu naught I over four pi r at Q. So B2 is mu naught I over four pi r, plus mu naught I over four r. Notice the difference from figure one.",
+      "on_screen": "B2 = ?",
+      "visual": "equation_build",
+      "step_ref": 3,
+      "formula_refs": [],
+      "numbers_used": [
+        "4 (step 3)"
+      ],
+      "word_count": 43
+    },
+    {
+      "id": "b09",
+      "kind": "step",
+      "narration": "Step 4. Now the ratio. Divide B1 by B2. The common factor of mu naught I over r cancels, leaving one over two pi, plus one over four, all over one over four pi, plus one over four.",
+      "on_screen": "Step 4: ratio",
+      "visual": "equation_build",
+      "step_ref": 4,
+      "formula_refs": [],
+      "numbers_used": [
+        "2 (step 4)",
+        "4 (step 4)"
+      ],
+      "word_count": 38
+    },
+    {
+      "id": "b10",
+      "kind": "step",
+      "narration": "Multiply top and bottom by four pi. The top becomes two plus pi, and the bottom becomes one plus pi. So B1 over B2 is two plus pi over one plus pi.",
+      "on_screen": "(2+π)/(1+π)",
+      "visual": "equation_build",
+      "step_ref": 4,
+      "formula_refs": [],
+      "numbers_used": [
+        "4 (step 4)",
+        "2 (step 4)"
+      ],
+      "word_count": 32
+    },
+    {
+      "id": "b11",
+      "kind": "check",
+      "narration": "Now the wrong options. Option B has one minus pi in the denominator. That would need a subtraction, which does not appear anywhere in our fields. Did you see that the fields add, not subtract?",
+      "on_screen": "No subtraction",
+      "visual": "text_card",
+      "step_ref": 4,
+      "formula_refs": [],
+      "numbers_used": [],
+      "word_count": 35
+    },
+    {
+      "id": "b12",
+      "kind": "recap",
+      "narration": "Recap. Each shape gives an arc field plus its straight part fields. Figure one has two straight parts, figure two has one, and the ratio is two plus pi over one plus pi. So the answer is A.",
+      "on_screen": "Two straight parts vs one",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [
+        "2 (step 2)"
+      ],
+      "word_count": 38
+    },
+    {
+      "id": "b13",
+      "kind": "recap",
+      "narration": "Try this for yourself. If figure two had two straight parts instead of one, what would the ratio become? Work it out before the next video.",
+      "on_screen": "Your turn",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [
+        "2 (question)"
+      ],
+      "word_count": 26
+    }
+  ]
+}

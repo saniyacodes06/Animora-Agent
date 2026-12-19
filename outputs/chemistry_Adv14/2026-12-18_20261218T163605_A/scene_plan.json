@@ -1,0 +1,200 @@
+{
+  "scenes": [
+    {
+      "id": "s01",
+      "beat_ids": [
+        "b01"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "The trap",
+        "body": "Same mass, different molar masses\nHe is light, Ar is heavy"
+      },
+      "duration_hint_seconds": 23.67,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s02",
+      "beat_ids": [
+        "b02a",
+        "b02b"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "The setup",
+        "body": "Cylinder 1: He m1, Ar m2\nCylinder 2: He m2, Ar m1\nMolar mass of Ar = 10 × molar mass of He"
+      },
+      "duration_hint_seconds": 31.84,
+      "beat_starts": [
+        0.0,
+        22.04
+      ]
+    },
+    {
+      "id": "s03",
+      "beat_ids": [
+        "b03a",
+        "b03b"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "The condition",
+        "body": "P1 = 5 × P2 at equal V and T\nFind m1/m2"
+      },
+      "duration_hint_seconds": 28.98,
+      "beat_starts": [
+        0.0,
+        17.14
+      ]
+    },
+    {
+      "id": "s04",
+      "beat_ids": [
+        "b04"
+      ],
+      "template": "answer_reveal",
+      "params": {
+        "title": "Answer",
+        "options": [],
+        "correct": "9.8"
+      },
+      "duration_hint_seconds": 24.9,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s05",
+      "beat_ids": [
+        "b05a",
+        "b05b"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Step 1: count moles",
+        "lines": [
+          "n_1 = \\frac{m_1}{4} + \\frac{m_2}{40}"
+        ]
+      },
+      "duration_hint_seconds": 30.61,
+      "beat_starts": [
+        0.0,
+        20.82
+      ]
+    },
+    {
+      "id": "s06",
+      "beat_ids": [
+        "b06a",
+        "b06b"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Cylinder 2 moles",
+        "lines": [
+          "n_2 = \\frac{m_2}{4} + \\frac{m_1}{40}"
+        ]
+      },
+      "duration_hint_seconds": 30.61,
+      "beat_starts": [
+        0.0,
+        19.18
+      ]
+    },
+    {
+      "id": "s07",
+      "beat_ids": [
+        "b07a",
+        "b07b"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Step 2: pressure ratio",
+        "lines": [
+          "\\frac{n_1}{n_2} = 5",
+          "\\frac{m_1}{4} + \\frac{m_2}{40} = 5\\left(\\frac{m_2}{4} + \\frac{m_1}{40}\\right)"
+        ]
+      },
+      "duration_hint_seconds": 29.8,
+      "beat_starts": [
+        0.0,
+        20.0
+      ]
+    },
+    {
+      "id": "s08",
+      "beat_ids": [
+        "b08a",
+        "b08b"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Volume cancels",
+        "body": "V and T cancel out\nOnly the moles are compared\nNo cylinder size or temperature needed"
+      },
+      "duration_hint_seconds": 27.35,
+      "beat_starts": [
+        0.0,
+        23.67
+      ]
+    },
+    {
+      "id": "s09",
+      "beat_ids": [
+        "b09a",
+        "b09b"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Step 3: solve",
+        "lines": [
+          "\\frac{m_1}{8} = \\frac{49\\, m_2}{40}"
+        ]
+      },
+      "duration_hint_seconds": 25.31,
+      "beat_starts": [
+        0.0,
+        22.45
+      ]
+    },
+    {
+      "id": "s10",
+      "beat_ids": [
+        "b10a",
+        "b10b"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Solving for m1/m2",
+        "lines": [
+          "\\frac{m_1}{m_2} = \\frac{49 \\cdot 8}{40} = \\frac{49}{5} = 9.8"
+        ]
+      },
+      "duration_hint_seconds": 25.71,
+      "beat_starts": [
+        0.0,
+        23.27
+      ]
+    },
+    {
+      "id": "s11",
+      "beat_ids": [
+        "b11a",
+        "b11b"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Your turn",
+        "body": "Recap: count moles, equal V cancels, solve the ratio\nTry it: pressure ratio 3 instead of 5"
+      },
+      "duration_hint_seconds": 32.24,
+      "beat_starts": [
+        0.0,
+        18.78
+      ]
+    }
+  ],
+  "question_id": "chemistry_Adv14"
+}

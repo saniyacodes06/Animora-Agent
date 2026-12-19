@@ -1,0 +1,156 @@
+{
+  "question_id": "chemistry_Adv14",
+  "config": "A",
+  "target_seconds": 300,
+  "language": "en",
+  "final_answer": {
+    "label": null,
+    "value": 9.8
+  },
+  "beats": [
+    {
+      "id": "b01",
+      "kind": "hook",
+      "narration": "Two cylinders, two gases, one pressure ratio. The trap is that the two gases have very different molar masses. Can you see why that matters before I show you?",
+      "on_screen": "The trap",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [],
+      "word_count": 29
+    },
+    {
+      "id": "b02",
+      "kind": "setup",
+      "narration": "Here is the setup. Two cylinders have frictionless pistons and hold mixtures of helium and argon. In the first, the masses are m1 for helium and m2 for argon. In the second, they are swapped. Argon's molar mass is 10 times helium's.",
+      "on_screen": "The setup",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [
+        "10 (question)"
+      ],
+      "word_count": 42
+    },
+    {
+      "id": "b03",
+      "kind": "setup",
+      "narration": "Now the condition. The pressure on the first piston is 5 times the pressure on the second. The volumes must match at the same temperature. We need the ratio m1 over m2.",
+      "on_screen": "The condition",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [
+        "5 (question)"
+      ],
+      "word_count": 32
+    },
+    {
+      "id": "b04",
+      "kind": "answer",
+      "narration": "Spoiler first. The ratio m1 over m2 comes out to 9.8. Keep that number in mind as we build it up step by step.",
+      "on_screen": "m1/m2 = 9.8",
+      "visual": "answer_reveal",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [
+        "9.8 (question)"
+      ],
+      "word_count": 24
+    },
+    {
+      "id": "b05",
+      "kind": "step",
+      "narration": "Step 1. Moles are mass divided by molar mass. Helium has molar mass 4, and argon has molar mass 40. So cylinder 1 holds m1 over 4 plus m2 over 40 moles.",
+      "on_screen": "Step 1: count moles",
+      "visual": "equation_build",
+      "step_ref": 1,
+      "formula_refs": [],
+      "numbers_used": [
+        "4 (question)",
+        "40 (question)"
+      ],
+      "word_count": 32
+    },
+    {
+      "id": "b06",
+      "kind": "step",
+      "narration": "Cylinder 2 is the same idea with the masses swapped. Its helium mass is m2, and its argon mass is m1. So it holds m2 over 4 plus m1 over 40 moles.",
+      "on_screen": "Cylinder 2 moles",
+      "visual": "equation_build",
+      "step_ref": 1,
+      "formula_refs": [],
+      "numbers_used": [
+        "4 (question)",
+        "40 (question)"
+      ],
+      "word_count": 32
+    },
+    {
+      "id": "b07",
+      "kind": "step",
+      "narration": "Step 2. Same volume and same temperature means the pressure ratio equals the mole ratio. That ratio is 5. So m1 over 4 plus m2 over 40 equals 5 times the quantity m2 over 4 plus m1 over 40.",
+      "on_screen": "Step 2: pressure ratio",
+      "visual": "equation_build",
+      "step_ref": 2,
+      "formula_refs": [],
+      "numbers_used": [
+        "5 (question)"
+      ],
+      "word_count": 39
+    },
+    {
+      "id": "b08",
+      "kind": "check",
+      "narration": "Notice what happened here. The volume cancels out completely, so the temperature and the actual volume never matter. Only the moles are left to compare.",
+      "on_screen": "Volume cancels",
+      "visual": "text_card",
+      "step_ref": 2,
+      "formula_refs": [],
+      "numbers_used": [],
+      "word_count": 25
+    },
+    {
+      "id": "b09",
+      "kind": "step",
+      "narration": "Step 3. Solve the equation. Multiply everything out and collect the m1 terms on one side. You get m1 over 8 equals 49 times m2 over 40.",
+      "on_screen": "Step 3: solve",
+      "visual": "equation_build",
+      "step_ref": 3,
+      "formula_refs": [],
+      "numbers_used": [
+        "8 (step 3)",
+        "49 (step 3)",
+        "40 (step 3)"
+      ],
+      "word_count": 27
+    },
+    {
+      "id": "b10",
+      "kind": "step",
+      "narration": "Divide both sides to isolate the ratio. Multiply by 8 and divide by m2. That gives m1 over m2 equals 49 over 5, which is 9.8.",
+      "on_screen": "m1/m2 = 9.8",
+      "visual": "equation_build",
+      "step_ref": 3,
+      "formula_refs": [],
+      "numbers_used": [
+        "9.8 (step 3)"
+      ],
+      "word_count": 26
+    },
+    {
+      "id": "b11",
+      "kind": "recap",
+      "narration": "So the answer is 9.8. The key moves were counting moles with the right molar mass for each gas, and letting the equal volume cancel the temperature and volume. Try this yourself: if the pressure ratio were 3 instead of 5, what would m1 over m2 become?",
+      "on_screen": "Your turn",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [
+        "3 (question)",
+        "5 (question)"
+      ],
+      "word_count": 47
+    }
+  ]
+}

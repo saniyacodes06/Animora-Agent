@@ -1,0 +1,191 @@
+{
+  "question_id": "maths_Main1",
+  "config": "A",
+  "target_seconds": 300,
+  "language": "en",
+  "final_answer": {
+    "label": "B",
+    "value": null
+  },
+  "beats": [
+    {
+      "id": "b01",
+      "kind": "hook",
+      "narration": "Here is a system of three equations with two unknown constants. The trap is that the answer is not about one solution. It is about the determinant being zero, and yet no solution at all. Can you see why that matters?",
+      "on_screen": "Zero determinant, no solution",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [],
+      "word_count": 41
+    },
+    {
+      "id": "b02",
+      "kind": "setup",
+      "narration": "Here is the question. Alpha and beta are real numbers. The system is x plus 2y plus z equals 5, then 2x plus y plus alpha z equals 5, then 8x plus 4y plus beta z equals 18. The system has no solution. Find beta over alpha.",
+      "on_screen": "The system",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [
+        "5 (question)",
+        "18 (question)"
+      ],
+      "word_count": 47
+    },
+    {
+      "id": "b03",
+      "kind": "setup",
+      "narration": "Look at the options: minus 4, 4, 8, and minus 8. The answer is B, which is 4. Let us see why. Start with the determinant of the coefficient matrix, because it decides whether the system has a unique solution.",
+      "on_screen": "Answer: B",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [
+        "4 (question)"
+      ],
+      "word_count": 40
+    },
+    {
+      "id": "b04",
+      "kind": "step",
+      "narration": "Step 1. Write the coefficient determinant. Its rows are one, two, one; two, one, alpha; and eight, four, beta. Delta is the determinant of that grid.",
+      "on_screen": "Step 1: coefficient determinant",
+      "visual": "equation_build",
+      "step_ref": 1,
+      "formula_refs": [],
+      "numbers_used": [
+        "1 (question)",
+        "2 (question)",
+        "8 (question)"
+      ],
+      "word_count": 26
+    },
+    {
+      "id": "b05",
+      "kind": "step",
+      "narration": "Step 2. Expand along the first row. The first term is beta minus 4 alpha. The second term is minus 2 times, in brackets, two beta minus 8 alpha. The third term is one times eight minus eight, which is zero.",
+      "on_screen": "Step 2: expand",
+      "visual": "equation_build",
+      "step_ref": 2,
+      "formula_refs": [],
+      "numbers_used": [
+        "4 (question)",
+        "8 (question)",
+        "2 (question)"
+      ],
+      "word_count": 41
+    },
+    {
+      "id": "b06",
+      "kind": "step",
+      "narration": "Step 2, continued. Simplify. Beta minus 4 alpha minus 4 beta plus 16 alpha gives minus 3 beta plus 12 alpha. So delta equals 12 alpha minus 3 beta. Notice that the last term vanished. That is a nice shortcut.",
+      "on_screen": "Delta = 12α − 3β",
+      "visual": "equation_build",
+      "step_ref": 2,
+      "formula_refs": [],
+      "numbers_used": [
+        "12 (step 2)",
+        "3 (step 2)"
+      ],
+      "word_count": 40
+    },
+    {
+      "id": "b07",
+      "kind": "check",
+      "narration": "Why set delta to zero? A system has no solution, or infinitely many, only when the determinant vanishes. Here the paper's condition is that the determinant is zero. Not this one, and not any other. Just delta equals zero.",
+      "on_screen": "Condition: Δ = 0",
+      "visual": "text_card",
+      "step_ref": 3,
+      "formula_refs": [],
+      "numbers_used": [],
+      "word_count": 39
+    },
+    {
+      "id": "b08",
+      "kind": "step",
+      "narration": "Step 3. Set delta to zero. So 12 alpha minus 3 beta equals zero. That is one equation linking alpha and beta. Keep it in front of you.",
+      "on_screen": "Step 3: Δ = 0",
+      "visual": "equation_build",
+      "step_ref": 3,
+      "formula_refs": [],
+      "numbers_used": [
+        "12 (step 2)",
+        "3 (step 2)"
+      ],
+      "word_count": 28
+    },
+    {
+      "id": "b09",
+      "kind": "step",
+      "narration": "Step 4. Rearrange. Three beta equals 12 alpha, so beta over alpha equals 4. Divide both sides by alpha and by three. The ratio is four, which is option B.",
+      "on_screen": "Step 4: β/α",
+      "visual": "equation_build",
+      "step_ref": 4,
+      "formula_refs": [],
+      "numbers_used": [
+        "12 (step 2)",
+        "3 (step 2)",
+        "4 (step 4)"
+      ],
+      "word_count": 30
+    },
+    {
+      "id": "b10",
+      "kind": "answer",
+      "narration": "So beta over alpha is 4. The answer is B. Did you expect the ratio to come out so cleanly?",
+      "on_screen": "β/α = 4, answer B",
+      "visual": "answer_reveal",
+      "step_ref": 4,
+      "formula_refs": [],
+      "numbers_used": [
+        "4 (step 4)"
+      ],
+      "word_count": 20
+    },
+    {
+      "id": "b11",
+      "kind": "check",
+      "narration": "Option A, minus 4, fails because the sign flips when you rearrange. Option C, 8, would need the minus 8 term to survive. Option D, minus 8, is the same mistake twice. Only four matches the ratio.",
+      "on_screen": "Why not A, C, D?",
+      "visual": "text_card",
+      "step_ref": 4,
+      "formula_refs": [],
+      "numbers_used": [
+        "4 (step 4)",
+        "8 (question)"
+      ],
+      "word_count": 37
+    },
+    {
+      "id": "b12",
+      "kind": "recap",
+      "narration": "Recap. The coefficient determinant is twelve alpha minus three beta. Setting it to zero gives beta over alpha equal to four. The key move was recognising that the no-solution condition is the zero determinant.",
+      "on_screen": "Key: Δ = 0",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [
+        "12 (step 2)",
+        "3 (step 2)",
+        "4 (step 4)"
+      ],
+      "word_count": 34
+    },
+    {
+      "id": "b13",
+      "kind": "recap",
+      "narration": "Now try this yourself. Change the third equation to 8x plus 4y plus beta z equals 20. Does the no-solution condition still hold? Think before you check.",
+      "on_screen": "Try it yourself",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [
+        "8 (question)",
+        "4 (question)",
+        "20 (question)"
+      ],
+      "word_count": 27
+    }
+  ]
+}

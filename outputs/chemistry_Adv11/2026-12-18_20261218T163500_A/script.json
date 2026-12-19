@@ -1,0 +1,162 @@
+{
+  "question_id": "chemistry_Adv11",
+  "config": "A",
+  "target_seconds": 300,
+  "language": "en",
+  "final_answer": {
+    "label": "C",
+    "value": null
+  },
+  "beats": [
+    {
+      "id": "b01",
+      "kind": "hook",
+      "narration": "Two first-order steps are running in opposite directions. Most students forget that both curves share one rate. Can you spot which one?",
+      "on_screen": "The shared rate",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [],
+      "word_count": 22
+    },
+    {
+      "id": "b02",
+      "kind": "setup",
+      "narration": "Here is the setup. R turns into P with forward constant kf, and P turns back into R with backward constant kb. At time zero there is no P, and kb is four times kf.",
+      "on_screen": "R ⇌ P, kb = 4kf",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [
+        "4 (question)"
+      ],
+      "word_count": 35
+    },
+    {
+      "id": "b03",
+      "kind": "setup",
+      "narration": "Now the question. Which graph correctly shows the fractions of R and P, each divided by the starting R, plotted against time? Keep that in mind as we go.",
+      "on_screen": "Which graph?",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [],
+      "word_count": 29
+    },
+    {
+      "id": "b04",
+      "kind": "answer",
+      "narration": "The answer is graph C. Let us see why it fits, starting with where the curves settle.",
+      "on_screen": "Answer: C",
+      "visual": "answer_reveal",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [],
+      "word_count": 17
+    },
+    {
+      "id": "b05",
+      "kind": "step",
+      "narration": "Step 1. At equilibrium the forward and backward rates are equal, so kf times R equals kb times P. Since kb is four kf, P is one quarter of R.",
+      "on_screen": "Step 1: balance rates",
+      "visual": "equation_build",
+      "step_ref": 1,
+      "formula_refs": [],
+      "numbers_used": [
+        "4 (question)",
+        "1/4 (step 1)"
+      ],
+      "word_count": 30
+    },
+    {
+      "id": "b06",
+      "kind": "step",
+      "narration": "Now use the total. R plus P equals the starting R. So the equilibrium fraction of R is 0.8, and the fraction of P is 0.2. Notice how the two add back to one.",
+      "on_screen": "R + P = R0",
+      "visual": "equation_build",
+      "step_ref": 1,
+      "formula_refs": [],
+      "numbers_used": [
+        "0.8 (step 1)",
+        "0.2 (step 1)"
+      ],
+      "word_count": 34
+    },
+    {
+      "id": "b07",
+      "kind": "check",
+      "narration": "Quick check. Do 0.8 and 0.2 sum to one? Yes. So the final levels are right, and any correct graph must level off there.",
+      "on_screen": "0.8 + 0.2 = 1",
+      "visual": "graph_line",
+      "step_ref": 1,
+      "formula_refs": [],
+      "numbers_used": [
+        "1 (step 1)"
+      ],
+      "word_count": 24
+    },
+    {
+      "id": "b08",
+      "kind": "step",
+      "narration": "Step 2. Both curves approach equilibrium at the same rate, which is kf plus kb. That sum is five times kf. This shared rate is the key to the shape.",
+      "on_screen": "Step 2: relaxation rate",
+      "visual": "equation_build",
+      "step_ref": 2,
+      "formula_refs": [],
+      "numbers_used": [
+        "5 (step 2)"
+      ],
+      "word_count": 30
+    },
+    {
+      "id": "b09",
+      "kind": "step",
+      "narration": "Not this. Two curves with different rates would cross the wrong way. This. Both curves must relax with the same rate, five kf, and that matches graph C.",
+      "on_screen": "Same rate, graph C",
+      "visual": "graph_line",
+      "step_ref": 2,
+      "formula_refs": [],
+      "numbers_used": [
+        "5 (step 2)"
+      ],
+      "word_count": 28
+    },
+    {
+      "id": "b10",
+      "kind": "check",
+      "narration": "Did you notice the trap? The rate is not kf alone, and not kb alone. It is the sum, because both directions act together.",
+      "on_screen": "Sum, not one rate",
+      "visual": "text_card",
+      "step_ref": 2,
+      "formula_refs": [],
+      "numbers_used": [],
+      "word_count": 24
+    },
+    {
+      "id": "b11",
+      "kind": "recap",
+      "narration": "Let us recap. Equilibrium gives R at 0.8 and P at 0.2 of the starting R. Both curves relax with rate five kf. Graph C shows exactly that.",
+      "on_screen": "R 0.8, P 0.2, rate 5kf",
+      "visual": "text_card",
+      "step_ref": 2,
+      "formula_refs": [],
+      "numbers_used": [
+        "0.8 (step 1)",
+        "0.2 (step 1)",
+        "5 (step 2)"
+      ],
+      "word_count": 28
+    },
+    {
+      "id": "b12",
+      "kind": "answer",
+      "narration": "So the correct graph is C. Try this yourself: if kb were equal to kf, what would the equilibrium ratios become?",
+      "on_screen": "Answer: C",
+      "visual": "answer_reveal",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [],
+      "word_count": 21
+    }
+  ]
+}

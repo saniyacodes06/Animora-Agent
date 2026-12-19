@@ -1,0 +1,383 @@
+1
+00:00:00,325 --> 00:00:03,750
+Two dipoles, one field, and one angle.
+
+2
+00:00:03,750 --> 00:00:07,763
+Most students fall into a trap with a single factor of two.
+
+3
+00:00:07,763 --> 00:00:10,550
+Can you spot where it hides before I show you?
+
+4
+00:00:11,758 --> 00:00:14,283
+Two short dipoles, A and B,
+
+5
+00:00:14,283 --> 00:00:17,220
+have moments p1 and p2.
+
+6
+00:00:17,220 --> 00:00:20,271
+Their axes are mutually perpendicular.
+
+7
+00:00:20,271 --> 00:00:26,621
+The resultant field at the point x makes an angle of 60 degrees with the line joining O and x.
+
+8
+00:00:26,621 --> 00:00:29,108
+Find p2 over p1.
+
+9
+00:00:30,150 --> 00:00:32,424
+Read the condition carefully.
+
+10
+00:00:32,424 --> 00:00:35,350
+Dipole A sits on the line from O to x.
+
+11
+00:00:35,350 --> 00:00:39,425
+Dipole B sits at O, perpendicular to that line.
+
+12
+00:00:39,425 --> 00:00:43,325
+So x is on one axis and broadside to the other.
+
+13
+00:00:44,367 --> 00:00:47,504
+So the answer is B, which is 2 root 3.
+
+14
+00:00:47,504 --> 00:00:50,517
+Keep that number in mind while we check each step.
+
+15
+00:00:50,517 --> 00:00:52,167
+Here is why it works.
+
+16
+00:00:53,792 --> 00:01:00,117
+A common mistake is to treat both dipoles as if their fields lie along one line.
+
+17
+00:01:00,117 --> 00:01:04,405
+Then the factor of two on the axial field simply goes missing,
+
+18
+00:01:04,405 --> 00:01:06,717
+and the ratio comes out wrong.
+
+19
+00:01:08,142 --> 00:01:09,217
+Step one.
+
+20
+00:01:09,217 --> 00:01:12,455
+Dipole A lies along the line from O to x,
+
+21
+00:01:12,455 --> 00:01:14,878
+so x sits on its axis.
+
+22
+00:01:14,878 --> 00:01:18,954
+The axial field is 2 k p1 over r cubed,
+
+23
+00:01:18,954 --> 00:01:20,991
+pointing along that axis.
+
+24
+00:01:21,446 --> 00:01:23,922
+Look at that factor of 2 carefully.
+
+25
+00:01:23,922 --> 00:01:28,321
+It belongs to the axial formula, not the broadside one.
+
+26
+00:01:28,321 --> 00:01:33,472
+Ask yourself whether the point sits on the axis or off it before you write it.
+
+27
+00:01:34,875 --> 00:01:35,838
+Step two.
+
+28
+00:01:35,838 --> 00:01:38,661
+Dipole B is perpendicular to the line at O,
+
+29
+00:01:38,661 --> 00:01:41,000
+so x is broadside to it.
+
+30
+00:01:41,000 --> 00:01:44,637
+Its field is k p2 over r cubed,
+
+31
+00:01:44,637 --> 00:01:48,550
+perpendicular to the axis, with no factor of 2.
+
+32
+00:01:48,975 --> 00:01:51,788
+Compare the two fields side by side.
+
+33
+00:01:51,788 --> 00:01:55,863
+The axial one carries the factor of 2 from step one.
+
+34
+00:01:55,863 --> 00:01:58,025
+The broadside one does not.
+
+35
+00:01:58,025 --> 00:02:01,025
+That asymmetry decides the whole question.
+
+36
+00:02:01,025 --> 00:02:02,850
+Nothing else changes.
+
+37
+00:02:04,275 --> 00:02:05,438
+Step three.
+
+38
+00:02:05,438 --> 00:02:08,838
+The resultant makes 60 degrees with the axis.
+
+39
+00:02:08,838 --> 00:02:14,638
+The axis field is the adjacent side and the broadside field is the opposite side,
+
+40
+00:02:14,638 --> 00:02:18,200
+so tan 60 equals E B over E A.
+
+41
+00:02:18,770 --> 00:02:20,520
+Why divide these two?
+
+42
+00:02:20,520 --> 00:02:23,232
+Because the angle is measured from the axis,
+
+43
+00:02:23,232 --> 00:02:26,258
+and tan is opposite over adjacent.
+
+44
+00:02:26,258 --> 00:02:31,270
+The broadside component sits opposite, the axial one sits next to it.
+
+45
+00:02:32,216 --> 00:02:35,392
+So tan 60 equals E B over E A,
+
+46
+00:02:35,392 --> 00:02:38,404
+which is p2 over 2 p1.
+
+47
+00:02:38,404 --> 00:02:40,867
+The k and the r cubed cancel,
+
+48
+00:02:40,867 --> 00:02:42,879
+leaving only the moments.
+
+49
+00:02:42,879 --> 00:02:45,716
+Notice the 2 stays in the denominator.
+
+50
+00:02:46,642 --> 00:02:49,429
+Here is the reason the angle matters.
+
+51
+00:02:49,429 --> 00:02:52,979
+The resultant is the vector sum of the two fields,
+
+52
+00:02:52,979 --> 00:02:56,505
+and its direction depends only on their ratio.
+
+53
+00:02:56,505 --> 00:02:58,917
+Read the ratio from the angle.
+
+54
+00:03:00,341 --> 00:03:01,317
+Step four.
+
+55
+00:03:01,317 --> 00:03:04,004
+Rearrange to isolate the ratio.
+
+56
+00:03:04,004 --> 00:03:08,105
+p2 over p1 equals 2 times tan 60.
+
+57
+00:03:08,105 --> 00:03:12,567
+Tan 60 is root 3, so the ratio is 2 root 3.
+
+58
+00:03:12,567 --> 00:03:14,492
+That is the whole algebra.
+
+59
+00:03:14,987 --> 00:03:17,875
+Notice how little arithmetic remains.
+
+60
+00:03:17,875 --> 00:03:22,649
+The angle already gives root 3, so no further calculation is needed here,
+
+61
+00:03:22,649 --> 00:03:24,437
+just care with the factor.
+
+62
+00:03:24,437 --> 00:03:25,862
+Keep it in view.
+
+63
+00:03:27,350 --> 00:03:28,911
+Now the key result.
+
+64
+00:03:28,911 --> 00:03:32,125
+p2 over p1 is 2 root 3.
+
+65
+00:03:32,125 --> 00:03:35,100
+Not root 3, and not one over root 3.
+
+66
+00:03:35,100 --> 00:03:37,924
+Pause here and check it against the options.
+
+67
+00:03:39,392 --> 00:03:42,567
+Notice that the answer is larger than one.
+
+68
+00:03:42,567 --> 00:03:45,480
+Dipole B must be the stronger source,
+
+69
+00:03:45,480 --> 00:03:50,442
+since the broadside field has to be large enough to tilt the resultant this far.
+
+70
+00:03:51,882 --> 00:03:55,308
+Option D, root 3, is the trap answer.
+
+71
+00:03:55,308 --> 00:03:58,870
+It comes from dropping the factor of 2 on the axial field.
+
+72
+00:03:58,870 --> 00:03:59,896
+Not this.
+
+73
+00:03:59,896 --> 00:04:00,795
+This.
+
+74
+00:04:00,795 --> 00:04:04,357
+Keep the 2 and the ratio becomes two root 3.
+
+75
+00:04:05,799 --> 00:04:08,536
+Option A is root 3 over 2,
+
+76
+00:04:08,536 --> 00:04:11,649
+and option C is one over root 3.
+
+77
+00:04:11,649 --> 00:04:14,024
+Both fail the same test.
+
+78
+00:04:14,024 --> 00:04:17,887
+Neither has the factor of 2 that the axial field must carry,
+
+79
+00:04:17,887 --> 00:04:19,575
+so neither matches.
+
+80
+00:04:20,991 --> 00:04:21,892
+Recap.
+
+81
+00:04:21,892 --> 00:04:25,729
+The axial field is 2 k p1 over r cubed.
+
+82
+00:04:25,729 --> 00:04:29,292
+The broadside field is k p2 over r cubed.
+
+83
+00:04:29,292 --> 00:04:34,667
+The angle of 60 degrees gives tan 60 equals p2 over 2 p1.
+
+84
+00:04:35,467 --> 00:04:38,892
+So p2 over p1 equals 2 tan 60,
+
+85
+00:04:38,892 --> 00:04:40,717
+which is 2 root 3.
+
+86
+00:04:40,717 --> 00:04:42,828
+That is the ratio of the two moments,
+
+87
+00:04:42,828 --> 00:04:44,592
+and it matches option B.
+
+88
+00:04:45,517 --> 00:04:47,192
+Three things to remember.
+
+89
+00:04:47,192 --> 00:04:49,753
+Find which dipole sits on the axis.
+
+90
+00:04:49,753 --> 00:04:53,253
+Apply the factor of 2 only to that axial field.
+
+91
+00:04:53,253 --> 00:04:56,104
+Then use tan as opposite over adjacent.
+
+92
+00:04:56,104 --> 00:04:57,267
+Every time.
+
+93
+00:04:58,025 --> 00:04:58,988
+Your turn.
+
+94
+00:04:58,988 --> 00:05:02,075
+Suppose dipole B also sat on the axis through x.
+
+95
+00:05:02,075 --> 00:05:04,588
+What would p2 over p1 become?
+
+96
+00:05:04,588 --> 00:05:07,025
+Try it yourself before you look at the answer.

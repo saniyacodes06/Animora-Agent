@@ -1,0 +1,391 @@
+1
+00:00:00,350 --> 00:00:05,112
+Here is a system of three equations with two unknown constants.
+
+2
+00:00:05,112 --> 00:00:08,850
+The trap is that the answer is not about one solution.
+
+3
+00:00:08,850 --> 00:00:11,338
+It is about the determinant being zero,
+
+4
+00:00:11,338 --> 00:00:13,588
+and yet no solution at all.
+
+5
+00:00:13,588 --> 00:00:15,512
+Can you see why that matters?
+
+6
+00:00:15,512 --> 00:00:20,488
+Take your time with it, because the logic matters more than the arithmetic here.
+
+7
+00:00:20,488 --> 00:00:22,475
+Many students guess first.
+
+8
+00:00:23,692 --> 00:00:25,167
+Here is the question.
+
+9
+00:00:25,167 --> 00:00:27,742
+Alpha and beta are real numbers.
+
+10
+00:00:27,742 --> 00:00:31,242
+The system is x plus 2y plus z equals 5,
+
+11
+00:00:31,242 --> 00:00:34,767
+then 2x plus y plus alpha z equals 5,
+
+12
+00:00:34,767 --> 00:00:38,980
+then 8x plus 4y plus beta z equals 18.
+
+13
+00:00:38,980 --> 00:00:41,391
+The system has no solution.
+
+14
+00:00:41,391 --> 00:00:43,655
+Find beta over alpha.
+
+15
+00:00:43,655 --> 00:00:49,641
+Read each equation carefully, since a single sign or coefficient changes everything.
+
+16
+00:00:50,072 --> 00:00:52,497
+Keep the question in mind as you go.
+
+17
+00:00:53,533 --> 00:00:55,683
+Look at the options: minus 4,
+
+18
+00:00:55,683 --> 00:00:57,920
+4, 8, and minus 8.
+
+19
+00:00:57,920 --> 00:01:00,545
+The answer is B, which is 4.
+
+20
+00:01:00,545 --> 00:01:01,845
+Let us see why.
+
+21
+00:01:01,845 --> 00:01:05,146
+Pause here and scan the list before reading on.
+
+22
+00:01:05,146 --> 00:01:09,545
+Each option is a possible ratio, so you can test them later.
+
+23
+00:01:09,545 --> 00:01:12,658
+Start with the determinant of the coefficient matrix,
+
+24
+00:01:12,658 --> 00:01:16,508
+because it decides whether the system has a unique solution.
+
+25
+00:01:17,550 --> 00:01:18,575
+Step 1.
+
+26
+00:01:18,575 --> 00:01:20,900
+Write the coefficient determinant.
+
+27
+00:01:20,900 --> 00:01:23,713
+Its rows are one, two, one; two,
+
+28
+00:01:23,713 --> 00:01:25,725
+one, alpha; and eight, four,
+
+29
+00:01:25,725 --> 00:01:26,888
+beta.
+
+30
+00:01:26,888 --> 00:01:29,625
+Delta is the determinant of that grid.
+
+31
+00:01:29,625 --> 00:01:32,987
+Read the rows from left to right and top to bottom,
+
+32
+00:01:32,987 --> 00:01:35,662
+keeping the order exactly as written.
+
+33
+00:01:35,662 --> 00:01:38,375
+Write each row as a separate line.
+
+34
+00:01:38,820 --> 00:01:39,732
+Step 2.
+
+35
+00:01:39,732 --> 00:01:42,057
+Expand along the first row.
+
+36
+00:01:42,057 --> 00:01:45,082
+The first term is beta minus 4 alpha.
+
+37
+00:01:45,082 --> 00:01:47,270
+The second term is minus 2 times,
+
+38
+00:01:47,270 --> 00:01:50,607
+in brackets, two beta minus 8 alpha.
+
+39
+00:01:50,607 --> 00:01:53,170
+The third term is one times eight minus eight,
+
+40
+00:01:53,170 --> 00:01:54,557
+which is zero.
+
+41
+00:01:54,557 --> 00:01:58,895
+Be careful with each sign, because the second term is subtracted.
+
+42
+00:01:58,895 --> 00:02:02,070
+Track each term separately, one at a time.
+
+43
+00:02:02,992 --> 00:02:04,992
+Step 2, continued.
+
+44
+00:02:04,992 --> 00:02:06,192
+Simplify.
+
+45
+00:02:06,192 --> 00:02:12,542
+Beta minus 4 alpha minus 4 beta plus 16 alpha gives minus 3 beta plus 12 alpha.
+
+46
+00:02:12,542 --> 00:02:15,792
+So delta equals 12 alpha minus 3 beta.
+
+47
+00:02:15,792 --> 00:02:18,367
+Notice that the last term vanished.
+
+48
+00:02:18,367 --> 00:02:20,304
+That is a nice shortcut.
+
+49
+00:02:20,304 --> 00:02:24,655
+Check each combined term twice before you move on to the next line.
+
+50
+00:02:24,655 --> 00:02:27,967
+Simplify carefully, combining like terms.
+
+51
+00:02:28,875 --> 00:02:30,700
+Why set delta to zero?
+
+52
+00:02:30,700 --> 00:02:34,337
+A system has no solution, or infinitely many,
+
+53
+00:02:34,337 --> 00:02:36,975
+only when the determinant vanishes.
+
+54
+00:02:36,975 --> 00:02:40,825
+Here the paper's condition is that the determinant is zero.
+
+55
+00:02:40,825 --> 00:02:43,075
+Not this one, and not any other.
+
+56
+00:02:43,075 --> 00:02:45,200
+Just delta equals zero.
+
+57
+00:02:45,200 --> 00:02:47,812
+This is the key idea of the whole problem,
+
+58
+00:02:47,812 --> 00:02:49,387
+so hold onto it.
+
+59
+00:02:49,387 --> 00:02:51,700
+Think about why this condition works.
+
+60
+00:02:53,125 --> 00:02:54,137
+Step 3.
+
+61
+00:02:54,137 --> 00:02:56,012
+Set delta to zero.
+
+62
+00:02:56,012 --> 00:02:59,625
+So 12 alpha minus 3 beta equals zero.
+
+63
+00:02:59,625 --> 00:03:02,800
+That is one equation linking alpha and beta.
+
+64
+00:03:02,800 --> 00:03:04,425
+Keep it in front of you.
+
+65
+00:03:04,425 --> 00:03:07,925
+Write it down on your own paper so you can refer to it.
+
+66
+00:03:07,925 --> 00:03:10,975
+This equation is the heart of the solution.
+
+67
+00:03:11,420 --> 00:03:12,370
+Step 4.
+
+68
+00:03:12,370 --> 00:03:13,557
+Rearrange.
+
+69
+00:03:13,557 --> 00:03:18,208
+Three beta equals 12 alpha, so beta over alpha equals 4.
+
+70
+00:03:18,208 --> 00:03:21,758
+Divide both sides by alpha and by three.
+
+71
+00:03:21,758 --> 00:03:24,470
+The ratio is four, which is option B.
+
+72
+00:03:24,470 --> 00:03:28,645
+Work slowly through the division, because it is easy to slip.
+
+73
+00:03:28,645 --> 00:03:32,070
+Dividing by alpha assumes it is not zero.
+
+74
+00:03:33,017 --> 00:03:35,567
+So beta over alpha is 4.
+
+75
+00:03:35,567 --> 00:03:36,729
+The answer is B.
+
+76
+00:03:36,729 --> 00:03:40,154
+Did you expect the ratio to come out so cleanly?
+
+77
+00:03:40,154 --> 00:03:43,992
+Notice how the answer matches one of the options exactly,
+
+78
+00:03:43,992 --> 00:03:45,792
+which is a good sign.
+
+79
+00:03:45,792 --> 00:03:48,992
+Clear answers like this reward careful work.
+
+80
+00:03:50,632 --> 00:03:55,607
+Option A, minus 4, fails because the sign flips when you rearrange.
+
+81
+00:03:55,607 --> 00:03:59,757
+Option C, 8, would need the minus 8 term to survive.
+
+82
+00:03:59,757 --> 00:04:03,545
+Option D, minus 8, is the same mistake twice.
+
+83
+00:04:03,545 --> 00:04:06,033
+Only four matches the ratio.
+
+84
+00:04:06,033 --> 00:04:09,845
+Each wrong option usually comes from one specific slip,
+
+85
+00:04:09,845 --> 00:04:11,545
+so spot the pattern.
+
+86
+00:04:11,545 --> 00:04:14,408
+Checking the options helps build confidence.
+
+87
+00:04:15,825 --> 00:04:16,725
+Recap.
+
+88
+00:04:16,725 --> 00:04:20,713
+The coefficient determinant is twelve alpha minus three beta.
+
+89
+00:04:20,713 --> 00:04:24,637
+Setting it to zero gives beta over alpha equal to four.
+
+90
+00:04:24,637 --> 00:04:29,900
+The key move was recognising that the no-solution condition is the zero determinant.
+
+91
+00:04:29,900 --> 00:04:33,587
+Hold on to this summary, because it captures the whole method.
+
+92
+00:04:33,587 --> 00:04:35,975
+Each step built on the one before.
+
+93
+00:04:36,792 --> 00:04:38,491
+Now try this yourself.
+
+94
+00:04:38,491 --> 00:04:43,729
+Change the third equation to 8x plus 4y plus beta z equals 20.
+
+95
+00:04:43,729 --> 00:04:46,253
+Does the no-solution condition still hold?
+
+96
+00:04:46,253 --> 00:04:47,729
+Think before you check.
+
+97
+00:04:47,729 --> 00:04:51,779
+Work through it on paper before looking at any further explanation.
+
+98
+00:04:51,779 --> 00:04:54,592
+Compare your result with the original answer.

@@ -1,0 +1,282 @@
+{
+  "question_id": "physics_Main9",
+  "scenes": [
+    {
+      "id": "s01",
+      "beat_ids": [
+        "b01a",
+        "b01b"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "The trap",
+        "body": "Count every straight part, not just the arc.\nWhich part of the field does each shape give?"
+      },
+      "duration_hint_seconds": 25.31,
+      "beat_starts": [
+        0.0,
+        18.78
+      ]
+    },
+    {
+      "id": "s02",
+      "beat_ids": [
+        "b02a",
+        "b02b"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "The setup",
+        "body": "Two identical long wires, same current I.\nEach has a semicircular arc of radius r.\nFind B1 / B2 at centres P and Q."
+      },
+      "duration_hint_seconds": 35.51,
+      "beat_starts": [
+        0.0,
+        19.59
+      ]
+    },
+    {
+      "id": "s03",
+      "beat_ids": [
+        "b03a",
+        "b03b"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Four options to compare",
+        "body": "Options differ only in small signs and numbers.\nWatch every sign as we work through it."
+      },
+      "duration_hint_seconds": 27.35,
+      "beat_starts": [
+        0.0,
+        23.67
+      ]
+    },
+    {
+      "id": "s04",
+      "beat_ids": [
+        "b04"
+      ],
+      "template": "answer_reveal",
+      "params": {
+        "title": "The answer",
+        "options": [
+          {
+            "label": "A",
+            "text": "(2+π)/(1+π)"
+          },
+          {
+            "label": "B",
+            "text": "(1+π)/(1−π)"
+          },
+          {
+            "label": "C",
+            "text": "(2+π)/(1−π)"
+          },
+          {
+            "label": "D",
+            "text": "(1+π)/(2−π)"
+          }
+        ],
+        "correct": "A"
+      },
+      "duration_hint_seconds": 16.33,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s05",
+      "beat_ids": [
+        "b05a",
+        "b05b"
+      ],
+      "template": "geometry",
+      "params": {
+        "title": "Step 1: arc field",
+        "items": [
+          {
+            "kind": "dot",
+            "id": "P",
+            "at": [
+              0,
+              0
+            ],
+            "label": "P",
+            "label_at": [
+              0.15,
+              -0.15
+            ]
+          },
+          {
+            "kind": "arc",
+            "id": "arc1",
+            "center": [
+              0,
+              0
+            ],
+            "radius": 1,
+            "start_deg": 0,
+            "end_deg": 180,
+            "role": "given",
+            "label": "arc r",
+            "label_at": [
+              -1.1,
+              0.4
+            ]
+          }
+        ]
+      },
+      "duration_hint_seconds": 26.94,
+      "beat_starts": [
+        0.0,
+        24.08
+      ]
+    },
+    {
+      "id": "s06",
+      "beat_ids": [
+        "b06a",
+        "b06b"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Step 2: B1 from figure one",
+        "lines": [
+          "B_{\\text{straight}} = \\frac{\\mu_0 I}{4\\pi r}",
+          "B_1 = 2\\cdot\\frac{\\mu_0 I}{4\\pi r} + \\frac{\\mu_0 I}{4r}",
+          "B_1 = \\frac{\\mu_0 I}{2\\pi r} + \\frac{\\mu_0 I}{4r}"
+        ]
+      },
+      "duration_hint_seconds": 26.53,
+      "beat_starts": [
+        0.0,
+        16.33
+      ]
+    },
+    {
+      "id": "s07",
+      "beat_ids": [
+        "b07"
+      ],
+      "template": "diagram_free_body",
+      "params": {
+        "title": "Count the wires",
+        "body_label": "P",
+        "forces": [
+          {
+            "label": "straight 1",
+            "angle_deg": 180
+          },
+          {
+            "label": "straight 2",
+            "angle_deg": 0
+          }
+        ]
+      },
+      "duration_hint_seconds": 16.33,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s08",
+      "beat_ids": [
+        "b08a",
+        "b08b"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Step 3: B2 at Q",
+        "lines": [
+          "B_{\\text{straight}} = \\frac{\\mu_0 I}{4\\pi r}",
+          "B_2 = \\frac{\\mu_0 I}{4\\pi r} + \\frac{\\mu_0 I}{4r}"
+        ]
+      },
+      "duration_hint_seconds": 25.71,
+      "beat_starts": [
+        0.0,
+        23.27
+      ]
+    },
+    {
+      "id": "s09",
+      "beat_ids": [
+        "b09"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Step 4: ratio",
+        "lines": [
+          "\\frac{B_1}{B_2} = \\frac{\\frac{1}{2\\pi} + \\frac{1}{4}}{\\frac{1}{4\\pi} + \\frac{1}{4}}"
+        ]
+      },
+      "duration_hint_seconds": 22.86,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s10",
+      "beat_ids": [
+        "b10"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Multiplying by 4π",
+        "lines": [
+          "\\frac{B_1}{B_2} = \\frac{2+\\pi}{1+\\pi}"
+        ]
+      },
+      "duration_hint_seconds": 19.59,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s11",
+      "beat_ids": [
+        "b11"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Check the signs",
+        "body": "The fields add, not subtract.\nNo minus sign appears in B1 or B2."
+      },
+      "duration_hint_seconds": 21.63,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s12",
+      "beat_ids": [
+        "b12"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Two straight parts vs one",
+        "body": "Figure 1: arc + two straight parts\nFigure 2: arc + one straight part\nRatio = (2+π)/(1+π), answer A"
+      },
+      "duration_hint_seconds": 24.08,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s13",
+      "beat_ids": [
+        "b13"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Your turn",
+        "body": "If figure two had two straight parts,\nwhat would the ratio become?\nCheck it against answer A."
+      },
+      "duration_hint_seconds": 17.96,
+      "beat_starts": [
+        0.0
+      ]
+    }
+  ]
+}

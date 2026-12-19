@@ -1,0 +1,319 @@
+1
+00:00:00,325 --> 00:00:03,962
+This Hess's law question looks like a long list of numbers,
+
+2
+00:00:03,962 --> 00:00:07,013
+and that can feel intimidating at first.
+
+3
+00:00:07,013 --> 00:00:10,000
+The trap is the sign of each heat value,
+
+4
+00:00:10,000 --> 00:00:13,863
+because a single flipped sign changes the whole answer.
+
+5
+00:00:13,863 --> 00:00:17,413
+Take a breath and scan the four reactions slowly.
+
+6
+00:00:17,413 --> 00:00:20,675
+Can you spot where a sign flips before I show you?
+
+7
+00:00:21,917 --> 00:00:23,555
+Here is the setup.
+
+8
+00:00:23,555 --> 00:00:27,129
+Four reactions are given, each with its heat change,
+
+9
+00:00:27,129 --> 00:00:30,405
+and they are all measured under the same conditions.
+
+10
+00:00:30,405 --> 00:00:35,305
+We need the enthalpy of formation of anhydrous solid aluminium chloride,
+
+11
+00:00:35,305 --> 00:00:40,279
+Al2Cl6, which is the solid made directly from its elements.
+
+12
+00:00:40,279 --> 00:00:46,891
+Formation means starting from the pure elements in their standard states and building one mole of compound.
+
+13
+00:00:47,347 --> 00:00:52,284
+So our job is to rebuild that single reaction from the four given ones,
+
+14
+00:00:52,284 --> 00:00:55,972
+and the heat we get at the end is the answer we want.
+
+15
+00:00:56,967 --> 00:01:02,267
+The answer is option D, minus 1527 kilojoules per mole.
+
+16
+00:01:02,267 --> 00:01:03,779
+Let us see how we get there,
+
+17
+00:01:03,779 --> 00:01:05,304
+step by step.
+
+18
+00:01:05,304 --> 00:01:11,517
+Each stage below adds one idea, so you can follow the reasoning without jumping ahead.
+
+19
+00:01:11,517 --> 00:01:14,304
+Keep the final value in mind as we go,
+
+20
+00:01:14,304 --> 00:01:16,767
+and check each result against it.
+
+21
+00:01:18,392 --> 00:01:19,604
+Step 1.
+
+22
+00:01:19,604 --> 00:01:22,517
+First, write the target reaction.
+
+23
+00:01:22,517 --> 00:01:30,467
+Two moles of solid aluminium react with three moles of chlorine gas to give one mole of solid Al2Cl6.
+
+24
+00:01:30,467 --> 00:01:34,279
+Every given reaction must be made to add up to this.
+
+25
+00:01:34,279 --> 00:01:37,817
+Notice that the aluminium and chlorine start as elements,
+
+26
+00:01:37,817 --> 00:01:41,616
+which is exactly what a formation reaction requires.
+
+27
+00:01:42,017 --> 00:01:48,892
+Keep this equation on screen, because every adjustment in the next steps aims at matching it exactly.
+
+28
+00:01:49,808 --> 00:01:50,808
+Step 2.
+
+29
+00:01:50,808 --> 00:01:52,871
+Now combine the reactions.
+
+30
+00:01:52,871 --> 00:01:56,858
+Take reaction one as it is, reaction two three times,
+
+31
+00:01:56,858 --> 00:02:01,045
+reaction three six times, and subtract reaction four.
+
+32
+00:02:01,045 --> 00:02:05,983
+Notice that reaction four is reversed, which flips its heat sign.
+
+33
+00:02:05,983 --> 00:02:13,133
+Each multiplier is chosen so that the unwanted species cancel out and only the target species remain.
+
+34
+00:02:13,583 --> 00:02:16,621
+Check the bookkeeping carefully before moving on,
+
+35
+00:02:16,621 --> 00:02:19,908
+since one wrong multiplier would spoil everything.
+
+36
+00:02:20,825 --> 00:02:21,700
+Step 3.
+
+37
+00:02:21,700 --> 00:02:24,612
+Now add up the heat values with their signs.
+
+38
+00:02:24,612 --> 00:02:27,412
+Reaction one gives minus 1200.
+
+39
+00:02:27,412 --> 00:02:31,838
+Reaction two, times three, gives minus 492.
+
+40
+00:02:31,838 --> 00:02:36,275
+Reaction three, times six, gives minus 498.
+
+41
+00:02:36,275 --> 00:02:40,175
+Reversed reaction four gives plus 663.
+
+42
+00:02:40,175 --> 00:02:42,500
+Read each sign aloud as you go,
+
+43
+00:02:42,500 --> 00:02:45,675
+because the signs carry the direction of heat flow.
+
+44
+00:02:46,145 --> 00:02:51,270
+Writing them in one column makes the sum much easier to follow and to check.
+
+45
+00:02:52,191 --> 00:02:54,566
+Pause here and check the sum.
+
+46
+00:02:54,566 --> 00:02:59,904
+Minus 1200, minus 492, minus 498,
+
+47
+00:02:59,904 --> 00:03:02,304
+plus 663.
+
+48
+00:03:02,304 --> 00:03:08,466
+The negative total is the answer you should expect for a formation reaction that releases heat.
+
+49
+00:03:08,466 --> 00:03:15,191
+If your total came out positive, look back at the sign you gave each reversed or multiplied term.
+
+50
+00:03:15,672 --> 00:03:21,522
+Most mistakes in this kind of problem come from a single sign that was copied incorrectly,
+
+51
+00:03:21,522 --> 00:03:24,547
+so recheck every term before going on.
+
+52
+00:03:25,958 --> 00:03:26,921
+Step 4.
+
+53
+00:03:26,921 --> 00:03:28,908
+Carry out the arithmetic.
+
+54
+00:03:28,908 --> 00:03:34,208
+Minus 1200 minus 492 is minus 1692.
+
+55
+00:03:34,208 --> 00:03:39,858
+Minus 1692 minus 498 is minus 2190.
+
+56
+00:03:39,858 --> 00:03:45,908
+Plus 663 brings it to minus 1527 kilojoules per mole.
+
+57
+00:03:45,908 --> 00:03:50,183
+Work through the subtractions one at a time rather than all at once.
+
+58
+00:03:50,658 --> 00:03:56,546
+Doing it in small stages keeps the running total easy to check against the earlier sum,
+
+59
+00:03:56,546 --> 00:03:59,208
+and it makes any slip easy to spot.
+
+60
+00:04:00,100 --> 00:04:01,512
+Here is what matters.
+
+61
+00:04:01,512 --> 00:04:03,950
+Reverse a reaction and flip its heat.
+
+62
+00:04:03,950 --> 00:04:07,000
+Multiply a reaction and multiply its heat.
+
+63
+00:04:07,000 --> 00:04:08,850
+Then add everything.
+
+64
+00:04:08,850 --> 00:04:12,663
+Minus 1527 is the enthalpy of formation.
+
+65
+00:04:12,663 --> 00:04:15,750
+These three rules work for any Hess's law problem,
+
+66
+00:04:15,750 --> 00:04:18,887
+so keep them in mind when you meet similar questions.
+
+67
+00:04:18,887 --> 00:04:23,175
+Practise them on a fresh set of reactions until they feel automatic.
+
+68
+00:04:24,017 --> 00:04:32,142
+So the enthalpy of formation of anhydrous Al2Cl6 is minus 1527 kilojoules per mole.
+
+69
+00:04:32,142 --> 00:04:33,667
+That is option D.
+
+70
+00:04:33,667 --> 00:04:37,441
+The negative sign tells us the formation releases heat,
+
+71
+00:04:37,441 --> 00:04:41,003
+which matches what we expect for a stable solid.
+
+72
+00:04:41,003 --> 00:04:45,991
+Choose D with confidence, and move on to the next question when you are ready.
+
+73
+00:04:47,683 --> 00:04:49,583
+Now try this yourself.
+
+74
+00:04:49,583 --> 00:04:53,608
+If you reverse reaction three and keep everything else the same,
+
+75
+00:04:53,608 --> 00:04:55,646
+what does the total become?
+
+76
+00:04:55,646 --> 00:04:58,933
+Do not solve it yet, just predict the sign.
+
+77
+00:04:58,933 --> 00:05:02,746
+Think about how the sign of the reversed term changes the sum,
+
+78
+00:05:02,746 --> 00:05:06,783
+and whether the total would move toward zero or away from it.
+
+79
+00:05:07,233 --> 00:05:10,271
+Make your prediction before checking the explanation,
+
+80
+00:05:10,271 --> 00:05:11,983
+and say it out loud.
