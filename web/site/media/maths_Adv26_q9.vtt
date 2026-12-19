@@ -1,0 +1,485 @@
+WEBVTT
+
+1
+00:00:00.350 --> 00:00:05.725
+You need equivalence relations with exactly 42 pairs on ten elements.
+
+2
+00:00:05.725 --> 00:00:08.700
+Most students try to count relations directly,
+
+3
+00:00:08.700 --> 00:00:10.787
+and they drown in cases.
+
+4
+00:00:10.787 --> 00:00:13.713
+There is a much smarter view of the problem.
+
+5
+00:00:13.713 --> 00:00:16.050
+Can you guess it before I show you?
+
+6
+00:00:16.475 --> 00:00:18.037
+Here is the question.
+
+7
+00:00:18.037 --> 00:00:21.163
+S is the set of numbers from 1 to 10.
+
+8
+00:00:21.163 --> 00:00:27.162
+We want the number of equivalence relations on S that have exactly 42 elements.
+
+9
+00:00:27.162 --> 00:00:30.312
+Notice that elements here means ordered pairs,
+
+10
+00:00:30.312 --> 00:00:31.950
+not numbers from S.
+
+11
+00:00:33.167 --> 00:00:35.379
+Let me give you the answer early.
+
+12
+00:00:35.379 --> 00:00:39.042
+The number of such relations is 2520.
+
+13
+00:00:39.042 --> 00:00:40.930
+Now let us see how it appears,
+
+14
+00:00:40.930 --> 00:00:44.717
+one step at a time, so that you could have found it yourself.
+
+15
+00:00:45.141 --> 00:00:50.429
+The common wrong approach is to list pairs and build a relation one pair at a time.
+
+16
+00:00:50.429 --> 00:00:55.567
+Reflexive, symmetric and transitive rules then fight you at every turn.
+
+17
+00:00:55.567 --> 00:00:56.717
+Not this.
+
+18
+00:00:56.717 --> 00:00:58.717
+Think in blocks instead.
+
+19
+00:00:59.742 --> 00:01:00.905
+Step 1.
+
+20
+00:01:00.905 --> 00:01:05.917
+An equivalence relation is the same as a partition of S into blocks.
+
+21
+00:01:05.917 --> 00:01:09.642
+A block of size a gives a times a ordered pairs.
+
+22
+00:01:09.642 --> 00:01:13.454
+So the relation has a1 squared plus a2 squared,
+
+23
+00:01:13.454 --> 00:01:15.667
+and so on, pairs.
+
+24
+00:01:16.067 --> 00:01:16.992
+Quick check.
+
+25
+00:01:16.992 --> 00:01:20.542
+One block holding all ten elements gives 10 squared,
+
+26
+00:01:20.542 --> 00:01:22.692
+which is 100 pairs.
+
+27
+00:01:22.692 --> 00:01:25.967
+Ten singleton blocks give just 10 pairs.
+
+28
+00:01:25.967 --> 00:01:29.442
+So 42 sits between those two extremes.
+
+29
+00:01:29.442 --> 00:01:31.517
+Good, it is possible.
+
+30
+00:01:32.942 --> 00:01:33.942
+Step 2.
+
+31
+00:01:33.942 --> 00:01:36.729
+Now the problem is only about numbers.
+
+32
+00:01:36.729 --> 00:01:39.467
+The block sizes must add up to 10,
+
+33
+00:01:39.467 --> 00:01:43.042
+because every element lies in exactly one block.
+
+34
+00:01:43.042 --> 00:01:46.042
+And their squares must add up to 42.
+
+35
+00:01:46.958 --> 00:01:47.920
+Step 3.
+
+36
+00:01:47.920 --> 00:01:50.208
+How big can the largest block be?
+
+37
+00:01:50.208 --> 00:01:54.720
+Seven or more is impossible, because 7 squared is 49,
+
+38
+00:01:54.720 --> 00:01:56.758
+already above 42.
+
+39
+00:01:56.758 --> 00:01:59.357
+So the largest block is at most 6.
+
+40
+00:01:59.853 --> 00:02:01.402
+Now the other side.
+
+41
+00:02:01.402 --> 00:02:03.652
+If the largest block is 4 or less,
+
+42
+00:02:03.652 --> 00:02:06.490
+the best sum of squares comes from sizes 4,
+
+43
+00:02:06.490 --> 00:02:07.902
+4 and 2.
+
+44
+00:02:07.902 --> 00:02:10.728
+That gives 16 plus 16 plus 4,
+
+45
+00:02:10.728 --> 00:02:12.503
+only 36.
+
+46
+00:02:12.503 --> 00:02:13.753
+Too small.
+
+47
+00:02:13.753 --> 00:02:16.503
+So the largest block is 5 or 6.
+
+48
+00:02:17.424 --> 00:02:18.450
+Step 4.
+
+49
+00:02:18.450 --> 00:02:21.137
+Suppose the largest block is 5.
+
+50
+00:02:21.137 --> 00:02:23.375
+The rest must add up to 5,
+
+51
+00:02:23.375 --> 00:02:26.137
+and their squares must add up to 17,
+
+52
+00:02:26.137 --> 00:02:29.713
+since 42 minus 25 is 17.
+
+53
+00:02:29.713 --> 00:02:32.075
+Which splits of 5 can do that?
+
+54
+00:02:32.495 --> 00:02:34.195
+Try 4 and 1.
+
+55
+00:02:34.195 --> 00:02:37.644
+That gives 16 plus 1, which is 17.
+
+56
+00:02:37.644 --> 00:02:38.832
+It works.
+
+57
+00:02:38.832 --> 00:02:41.470
+Sizes 3 and 2 give only 13,
+
+58
+00:02:41.470 --> 00:02:43.945
+and the other splits give even less.
+
+59
+00:02:43.945 --> 00:02:45.845
+So the sizes are 5, 4,
+
+60
+00:02:45.845 --> 00:02:46.720
+1.
+
+61
+00:02:47.642 --> 00:02:48.742
+Step 5.
+
+62
+00:02:48.742 --> 00:02:51.054
+Now the largest block is 6.
+
+63
+00:02:51.054 --> 00:02:53.117
+The rest must add up to 4,
+
+64
+00:02:53.117 --> 00:02:55.467
+and their squares must add up to 6,
+
+65
+00:02:55.467 --> 00:02:58.567
+since 42 minus 36 is 6.
+
+66
+00:02:58.567 --> 00:03:00.992
+Which splits of 4 can manage that?
+
+67
+00:03:01.422 --> 00:03:03.684
+Try 2, 1, 1.
+
+68
+00:03:03.684 --> 00:03:05.947
+The squares give 4 plus 1 plus 1,
+
+69
+00:03:05.947 --> 00:03:06.947
+which is 6.
+
+70
+00:03:06.947 --> 00:03:08.172
+It works.
+
+71
+00:03:08.172 --> 00:03:12.747
+Check the sum too: 6 plus 2 plus 1 plus 1 is 10.
+
+72
+00:03:12.747 --> 00:03:14.759
+So the sizes are 6, 2,
+
+73
+00:03:14.759 --> 00:03:15.984
+1, 1.
+
+74
+00:03:15.984 --> 00:03:18.322
+That makes two cases in total.
+
+75
+00:03:19.267 --> 00:03:20.542
+Step 6.
+
+76
+00:03:20.542 --> 00:03:22.605
+Now we count partitions.
+
+77
+00:03:22.605 --> 00:03:24.880
+For sizes 5, 4, 1,
+
+78
+00:03:24.880 --> 00:03:29.630
+all sizes are different, so the groups are automatically distinguishable.
+
+79
+00:03:29.630 --> 00:03:31.579
+Notice what that means.
+
+80
+00:03:31.579 --> 00:03:34.642
+We use ten factorial over 5 factorial,
+
+81
+00:03:34.642 --> 00:03:37.417
+4 factorial, 1 factorial.
+
+82
+00:03:37.842 --> 00:03:38.579
+Work it out.
+
+83
+00:03:38.579 --> 00:03:40.729
+That comes to 1260.
+
+84
+00:03:40.729 --> 00:03:42.192
+Does it feel right?
+
+85
+00:03:42.192 --> 00:03:46.117
+Choose the five elements first, then four of the remaining five,
+
+86
+00:03:46.117 --> 00:03:48.130
+and the last one is forced.
+
+87
+00:03:48.130 --> 00:03:50.742
+Nothing is double counted in this case.
+
+88
+00:03:51.658 --> 00:03:52.808
+Step 7.
+
+89
+00:03:52.808 --> 00:03:54.996
+Now sizes 6, 2, 1,
+
+90
+00:03:54.996 --> 00:03:55.833
+1.
+
+91
+00:03:55.833 --> 00:03:57.445
+Here is the trap.
+
+92
+00:03:57.445 --> 00:04:00.308
+The two singleton blocks have the same size,
+
+93
+00:04:00.308 --> 00:04:03.771
+so swapping them gives the very same partition.
+
+94
+00:04:03.771 --> 00:04:07.108
+The labelled count counts every partition twice.
+
+95
+00:04:07.563 --> 00:04:10.275
+So we divide by 2 factorial.
+
+96
+00:04:10.275 --> 00:04:15.338
+The labelled count is 2520, and half of that is 1260.
+
+97
+00:04:15.338 --> 00:04:21.538
+Remember the rule: divide by m factorial for each set of m blocks of equal size.
+
+98
+00:04:21.538 --> 00:04:23.525
+Not 2520 here.
+
+99
+00:04:23.525 --> 00:04:25.213
+Just 1260.
+
+100
+00:04:26.125 --> 00:04:26.937
+Step 8.
+
+101
+00:04:26.937 --> 00:04:28.662
+Add the two cases.
+
+102
+00:04:28.662 --> 00:04:32.575
+1260 plus 1260 is 2520.
+
+103
+00:04:32.575 --> 00:04:35.325
+So the answer is 2520.
+
+104
+00:04:35.325 --> 00:04:39.738
+Both cases contribute equally, which is a pleasant coincidence,
+
+105
+00:04:39.738 --> 00:04:42.800
+and a good reason to double check each one.
+
+106
+00:04:43.225 --> 00:04:44.037
+Recap.
+
+107
+00:04:44.037 --> 00:04:46.225
+Relations become partitions.
+
+108
+00:04:46.225 --> 00:04:50.488
+Sizes must add up to 10, and squares must add up to 42.
+
+109
+00:04:50.488 --> 00:04:52.613
+Only 5, 4, 1 and 6,
+
+110
+00:04:52.613 --> 00:04:54.613
+2, 1, 1 work.
+
+111
+00:04:54.613 --> 00:04:59.938
+Each gives 1260 partitions after dividing by 2 for the repeated singletons.
+
+112
+00:04:59.938 --> 00:05:01.825
+Total 2520.
+
+113
+00:05:02.642 --> 00:05:06.292
+A tempting wrong answer is 3780.
+
+114
+00:05:06.292 --> 00:05:10.117
+It comes from adding 1260 and 2520,
+
+115
+00:05:10.117 --> 00:05:14.967
+which means forgetting to divide the second case by 2 factorial.
+
+116
+00:05:14.967 --> 00:05:19.967
+Always look for repeated block sizes before you trust a factorial count.
+
+117
+00:05:20.342 --> 00:05:21.305
+Your turn.
+
+118
+00:05:21.305 --> 00:05:26.017
+Suppose the relation had exactly 36 elements instead of 42,
+
+119
+00:05:26.017 --> 00:05:28.017
+still on ten elements.
+
+120
+00:05:28.017 --> 00:05:32.642
+Which block sizes add up to 10 and have squares adding up to 36?
+
+121
+00:05:32.642 --> 00:05:35.717
+Try it, and do not forget repeated sizes.

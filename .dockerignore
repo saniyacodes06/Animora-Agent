@@ -1,0 +1,9 @@
+# only what the Dockerfile copies; secrets never enter the image
+*
+!backend/pyproject.toml
+!backend/constraints.txt
+!backend/src
+!web/package.json
+!web/package-lock.json
+**/__pycache__
+**/*.egg-info

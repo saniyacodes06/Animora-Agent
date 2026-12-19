@@ -7,6 +7,7 @@
     "data": "python ../scripts/export_web.py",
     "dev": "npm run data && vite",
     "build": "npm run data && tsc -b && vite build",
+    "build:library": "tsc -b && vite build --mode library",
     "preview": "vite preview"
   },
   "dependencies": {

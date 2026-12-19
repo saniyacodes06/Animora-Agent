@@ -3,7 +3,13 @@
 Each question gets its figure and, if one exists, a video: the newest outputs/<id>/*/video.mp4, unless
 PICK names a version. Subtitles (video.srt) are converted to WebVTT so the browser can show them.
 Run from anywhere: python scripts/export_web.py
+
+    python scripts/export_web.py --publish https://storage.googleapis.com/<bucket>
+
+also writes web/site/ (committed): the questions with a video, their figures and captions, and video links into
+that bucket. The public site is built from it, and a computer without the mp4 files plays the bucket's videos.
 """
+import argparse
 import json
 import re
 import shutil
@@ -11,6 +17,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = ROOT / "web" / "public"
+SITE = ROOT / "web" / "site"
 PICK = {"physics_Adv7": "v2_"}  # the owner's liked look
 
 
@@ -27,7 +34,30 @@ def copy(src: Path, dst: Path) -> None:
         shutil.copy2(src, dst)
 
 
+def publish(rows: list[dict], bucket_url: str) -> None:
+    """web/site/ from the rows whose video file is here."""
+    shutil.rmtree(SITE, ignore_errors=True)
+    (SITE / "media").mkdir(parents=True)
+    out = []
+    for r in rows:
+        if not r.get("video", "").startswith("media/"):
+            continue
+        for k in ("figure", "captions"):
+            if k in r:
+                shutil.copy2(PUBLIC / r[k], SITE / r[k])
+        out.append({**r, "video": f"{bucket_url.rstrip('/')}/{r['id']}.mp4"})
+    (SITE / "data.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+    print(f"web/site: {len(out)} questions with a video")
+
+
 def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--publish", metavar="BUCKET_URL")
+    bucket_url = ap.parse_args().publish
+    if bucket_url and not bucket_url.startswith("https://"):
+        ap.error("--publish needs the bucket's https:// address")
+    data = SITE / "data.json"
+    published = {r["id"]: r for r in json.loads(data.read_text(encoding="utf-8"))} if data.is_file() else {}
     media = PUBLIC / "media"
     media.mkdir(parents=True, exist_ok=True)
     out = []
@@ -56,9 +86,19 @@ def main() -> None:
                 vtt = "WEBVTT\n\n" + re.sub(r"(\d\d:\d\d:\d\d),(\d\d\d)", r"\1.\2", srt)
                 (media / f"{q['id']}.vtt").write_text(vtt, encoding="utf-8")
                 row["captions"] = f"media/{q['id']}.vtt"
+        elif q["id"] in published:  # made on another computer: play it from the bucket
+            there = published[q["id"]]
+            row |= {k: there[k] for k in ("video", "video_version", "captions") if k in there}
+            if "captions" in row:
+                copy(SITE / row["captions"], PUBLIC / row["captions"])
         out.append(row)
     (PUBLIC / "data.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"{len(out)} questions, {sum('video' in r for r in out)} with video")
+    if bucket_url:
+        here = sum(r.get("video", "").startswith("media/") for r in out)
+        if here < len(published):  # would drop videos from the public site
+            raise SystemExit(f"only {here} video files here, {len(published)} are published: run it where they all are")
+        publish(out, bucket_url)
 
 
 if __name__ == "__main__":

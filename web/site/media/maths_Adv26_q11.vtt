@@ -1,0 +1,353 @@
+WEBVTT
+
+1
+00:00:00.350 --> 00:00:02.688
+Four people, two kinds of pens,
+
+2
+00:00:02.688 --> 00:00:06.638
+and one rule that each person gets exactly six.
+
+3
+00:00:06.638 --> 00:00:09.113
+Most students count the wrong thing here,
+
+4
+00:00:09.113 --> 00:00:12.188
+and that mistake can cost them the whole problem.
+
+5
+00:00:12.188 --> 00:00:15.312
+Take a moment and look at the setup carefully.
+
+6
+00:00:15.312 --> 00:00:17.988
+Can you spot the shortcut before I show it?
+
+7
+00:00:17.988 --> 00:00:22.525
+Pause the video and think about which quantity is really worth counting.
+
+8
+00:00:23.742 --> 00:00:26.467
+Here is the problem, stated plainly.
+
+9
+00:00:26.467 --> 00:00:31.517
+We have 10 identical red pens and 14 identical blue pens.
+
+10
+00:00:31.517 --> 00:00:36.855
+We give them to four persons so that each person gets 6 pens in total.
+
+11
+00:00:36.855 --> 00:00:40.455
+Notice that the pens of the same colour are identical,
+
+12
+00:00:40.455 --> 00:00:43.492
+so only the number of each colour matters.
+
+13
+00:00:43.492 --> 00:00:45.692
+How many ways can this happen?
+
+14
+00:00:46.708 --> 00:00:47.770
+Step 1.
+
+15
+00:00:47.770 --> 00:00:51.083
+Let person i get r_i red pens.
+
+16
+00:00:51.083 --> 00:00:54.533
+Since each person must receive exactly 6 pens,
+
+17
+00:00:54.533 --> 00:00:58.333
+that person then gets 6 minus ri blue pens.
+
+18
+00:00:58.333 --> 00:01:03.895
+Red pens cannot be negative, and a person cannot receive more blue pens than they need,
+
+19
+00:01:03.895 --> 00:01:08.358
+so each r_i can only be between 0 and 6.
+
+20
+00:01:08.778 --> 00:01:12.578
+This bound on each r_i is what we will use later.
+
+21
+00:01:13.508 --> 00:01:14.570
+Step 2.
+
+22
+00:01:14.570 --> 00:01:19.608
+The red pens must total 10, since all of the red pens are handed out.
+
+23
+00:01:19.608 --> 00:01:25.245
+So r_1 plus r_2 plus r_3 plus r_4 equals 10.
+
+24
+00:01:25.245 --> 00:01:28.396
+Each of the four people contributes one red count,
+
+25
+00:01:28.396 --> 00:01:32.158
+and the four counts together must account for every red pen.
+
+26
+00:01:32.578 --> 00:01:35.753
+That single equation is the heart of the problem,
+
+27
+00:01:35.753 --> 00:01:38.053
+and everything else follows from it.
+
+28
+00:01:38.975 --> 00:01:40.875
+Does the blue count fit?
+
+29
+00:01:40.875 --> 00:01:44.975
+Four people get 6 each, that is 24 pens in total,
+
+30
+00:01:44.975 --> 00:01:48.300
+and 24 minus 10 leaves 14 blue.
+
+31
+00:01:48.300 --> 00:01:51.825
+It matches the 14 blue pens we were given.
+
+32
+00:01:51.825 --> 00:01:53.800
+So once we choose the red counts,
+
+33
+00:01:53.800 --> 00:01:58.550
+the blue counts are fixed, and we never need to choose the blues separately.
+
+34
+00:01:59.000 --> 00:02:02.675
+This is a useful check that our setup is consistent.
+
+35
+00:02:04.092 --> 00:02:05.092
+Step 3.
+
+36
+00:02:05.092 --> 00:02:08.253
+So the whole problem reduces to one task.
+
+37
+00:02:08.253 --> 00:02:11.067
+Count the solutions of that sum equal to 10,
+
+38
+00:02:11.067 --> 00:02:14.966
+with each r_i between 0 and 6.
+
+39
+00:02:14.966 --> 00:02:18.755
+Every such solution fixes the blue distribution uniquely,
+
+40
+00:02:18.755 --> 00:02:22.880
+so counting red solutions counts full distributions.
+
+41
+00:02:22.880 --> 00:02:27.242
+Our job is now purely a counting question about four numbers.
+
+42
+00:02:28.208 --> 00:02:31.246
+First, ignore the upper limit of 6.
+
+43
+00:02:31.246 --> 00:02:37.883
+The number of non-negative solutions of four variables summing to 10 is C of 13 choose 3.
+
+44
+00:02:37.883 --> 00:02:43.633
+Think of 10 identical stars placed in a row with 3 bars separating four groups,
+
+45
+00:02:43.633 --> 00:02:46.645
+which gives 13 positions in total.
+
+46
+00:02:46.645 --> 00:02:50.808
+Choosing where the 3 bars go gives C of 13 choose 3.
+
+47
+00:02:50.808 --> 00:02:53.258
+That gives 286.
+
+48
+00:02:54.299 --> 00:02:55.225
+Step 4.
+
+49
+00:02:55.225 --> 00:02:57.963
+Now we must remove the bad cases.
+
+50
+00:02:57.963 --> 00:03:01.774
+A bad case is one where some r_i is 7 or more,
+
+51
+00:03:01.774 --> 00:03:04.662
+since that breaks the upper limit of 6.
+
+52
+00:03:04.662 --> 00:03:07.500
+Put r_i equal to 7 plus s,
+
+53
+00:03:07.500 --> 00:03:09.387
+with s non-negative.
+
+54
+00:03:09.387 --> 00:03:12.524
+Substituting this shift removes the forbidden part,
+
+55
+00:03:12.524 --> 00:03:15.049
+and the remaining total becomes 3.
+
+56
+00:03:15.049 --> 00:03:18.000
+We will count those shifted solutions next.
+
+57
+00:03:18.908 --> 00:03:20.095
+Step 5.
+
+58
+00:03:20.095 --> 00:03:23.008
+Counting those gives C of 6 choose 3,
+
+59
+00:03:23.008 --> 00:03:24.533
+which is 20.
+
+60
+00:03:24.533 --> 00:03:29.946
+This is the stars and bars count for a total of 3 spread over four groups.
+
+61
+00:03:29.946 --> 00:03:33.046
+There are 4 choices for which person is bad.
+
+62
+00:03:33.046 --> 00:03:37.446
+Each choice of the bad person gives its own separate group of solutions,
+
+63
+00:03:37.446 --> 00:03:39.058
+so we multiply.
+
+64
+00:03:39.503 --> 00:03:42.953
+So 4 times 20 gives 80 bad solutions.
+
+65
+00:03:43.900 --> 00:03:45.163
+Step 6.
+
+66
+00:03:45.163 --> 00:03:47.775
+Can two people both be bad at once?
+
+67
+00:03:47.775 --> 00:03:50.350
+That would need at least 14 red pens,
+
+68
+00:03:50.350 --> 00:03:54.525
+since each bad person needs 7, and we only have 10.
+
+69
+00:03:54.525 --> 00:03:59.212
+So no solution is counted twice, and there is nothing to add back.
+
+70
+00:03:59.212 --> 00:04:04.300
+The subtraction in the previous step is therefore exact and needs no correction.
+
+71
+00:04:05.208 --> 00:04:06.433
+Step 7.
+
+72
+00:04:06.433 --> 00:04:10.308
+So the valid count is 286 minus 80,
+
+73
+00:04:10.308 --> 00:04:12.571
+which is 206.
+
+74
+00:04:12.571 --> 00:04:21.095
+Subtracting the bad cases from the total leaves exactly the distributions where every person gets at most 6 red pens.
+
+75
+00:04:21.095 --> 00:04:24.233
+Did you spot the overlap check before I did?
+
+76
+00:04:25.858 --> 00:04:26.858
+Recap.
+
+77
+00:04:26.858 --> 00:04:30.421
+Name the red pens, fix the blue pens by subtraction,
+
+78
+00:04:30.421 --> 00:04:35.683
+count with stars and bars, then remove the cases where a person gets too many.
+
+79
+00:04:35.683 --> 00:04:38.396
+Check for overlap before you subtract.
+
+80
+00:04:38.396 --> 00:04:42.983
+Remember that the blue count follows automatically once the red counts are chosen,
+
+81
+00:04:42.983 --> 00:04:46.733
+and that each person's count stays between 0 and 6.
+
+82
+00:04:47.108 --> 00:04:50.683
+Keep these four moves in mind for any similar problem.
+
+83
+00:04:51.441 --> 00:04:52.917
+Try this at home.
+
+84
+00:04:52.917 --> 00:04:56.953
+Change the blue pens to 12 and keep everything else the same.
+
+85
+00:04:56.953 --> 00:04:59.229
+Does the overlap check still hold?
+
+86
+00:04:59.229 --> 00:05:00.755
+Work it out yourself.
+
+87
+00:05:00.755 --> 00:05:04.417
+Think about how the red total and the per-person limit interact,
+
+88
+00:05:04.417 --> 00:05:07.642
+and whether two people could now both reach seven or more.

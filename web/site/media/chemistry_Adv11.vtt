@@ -1,0 +1,353 @@
+WEBVTT
+
+1
+00:00:00.350 --> 00:00:05.375
+Two first-order steps are running in opposite directions at the same time.
+
+2
+00:00:05.375 --> 00:00:08.838
+Most students forget that both curves share one rate,
+
+3
+00:00:08.838 --> 00:00:12.675
+and that single fact changes everything about the shape.
+
+4
+00:00:12.675 --> 00:00:15.912
+Pay close attention to the wording of each curve.
+
+5
+00:00:15.912 --> 00:00:17.663
+Can you spot which one?
+
+6
+00:00:17.663 --> 00:00:20.150
+Take a moment before you continue.
+
+7
+00:00:21.375 --> 00:00:23.575
+Here is the setup in full.
+
+8
+00:00:23.575 --> 00:00:26.837
+R turns into P with forward constant kf,
+
+9
+00:00:26.837 --> 00:00:30.988
+and P turns back into R with backward constant kb.
+
+10
+00:00:30.988 --> 00:00:36.488
+The reaction starts with R only, so at time zero there is no P at all.
+
+11
+00:00:36.488 --> 00:00:40.175
+The backward constant kb is four times kf,
+
+12
+00:00:40.175 --> 00:00:43.675
+which means the reverse direction is clearly stronger.
+
+13
+00:00:44.080 --> 00:00:47.055
+Keep these two constants in mind throughout.
+
+14
+00:00:47.055 --> 00:00:49.754
+Nothing else changes between the two steps.
+
+15
+00:00:50.825 --> 00:00:53.562
+Now the question, stated carefully.
+
+16
+00:00:53.562 --> 00:00:57.388
+Which graph correctly shows the fractions of R and P,
+
+17
+00:00:57.388 --> 00:01:01.375
+each divided by the starting R, plotted against time?
+
+18
+00:01:01.375 --> 00:01:06.150
+Both fractions start from their own values and move toward a final level.
+
+19
+00:01:06.150 --> 00:01:08.225
+Keep that in mind as we go,
+
+20
+00:01:08.225 --> 00:01:13.525
+because the answer depends on where each curve settles and how fast it gets there.
+
+21
+00:01:13.980 --> 00:01:16.930
+Read the question slowly before answering.
+
+22
+00:01:17.917 --> 00:01:19.542
+The answer is graph C.
+
+23
+00:01:19.542 --> 00:01:23.717
+Let us see why it fits, starting with where the curves settle.
+
+24
+00:01:23.717 --> 00:01:26.504
+Then we will look at how quickly they get there,
+
+25
+00:01:26.504 --> 00:01:30.205
+since the speed of approach is the part most people miss.
+
+26
+00:01:30.205 --> 00:01:35.442
+Follow each step closely and check the reasoning against the graph as you watch.
+
+27
+00:01:35.872 --> 00:01:39.172
+Keep your attention on the shape, not just the numbers.
+
+28
+00:01:40.792 --> 00:01:42.017
+Step 1.
+
+29
+00:01:42.017 --> 00:01:45.504
+At equilibrium the forward and backward rates are equal,
+
+30
+00:01:45.504 --> 00:01:48.842
+so kf times R equals kb times P.
+
+31
+00:01:48.842 --> 00:01:53.017
+Since kb is four kf, P is one quarter of R.
+
+32
+00:01:53.017 --> 00:02:00.241
+Write the balance out slowly, because every later result depends on this single ratio between the two species.
+
+33
+00:02:01.233 --> 00:02:02.933
+Now use the total.
+
+34
+00:02:02.933 --> 00:02:05.271
+R plus P equals the starting R.
+
+35
+00:02:05.271 --> 00:02:09.032
+So the equilibrium fraction of R is 0.8,
+
+36
+00:02:09.032 --> 00:02:12.220
+and the fraction of P is 0.2.
+
+37
+00:02:12.220 --> 00:02:15.258
+Notice how the two add back to one.
+
+38
+00:02:15.258 --> 00:02:20.795
+This conservation step is what pins down the final heights of both curves on the graph,
+
+39
+00:02:20.795 --> 00:02:22.358
+so do not skip it.
+
+40
+00:02:22.778 --> 00:02:25.228
+The numbers come straight from step one.
+
+41
+00:02:26.133 --> 00:02:26.920
+Quick check.
+
+42
+00:02:26.920 --> 00:02:30.471
+Do 0.8 and 0.2 sum to one?
+
+43
+00:02:30.471 --> 00:02:31.483
+Yes.
+
+44
+00:02:31.483 --> 00:02:36.283
+So the final levels are right, and any correct graph must level off there.
+
+45
+00:02:36.283 --> 00:02:39.583
+Look for that flat region at the end of each curve.
+
+46
+00:02:39.583 --> 00:02:42.246
+If a graph keeps drifting after this point,
+
+47
+00:02:42.246 --> 00:02:46.133
+it cannot be the right one, no matter how smooth it looks.
+
+48
+00:02:47.542 --> 00:02:48.592
+Step 2.
+
+49
+00:02:48.592 --> 00:02:51.617
+Both curves approach equilibrium at the same rate,
+
+50
+00:02:51.617 --> 00:02:53.917
+which is kf plus kb.
+
+51
+00:02:53.917 --> 00:02:56.892
+That sum is five times kf.
+
+52
+00:02:56.892 --> 00:02:59.792
+This shared rate is the key to the shape.
+
+53
+00:02:59.792 --> 00:03:03.755
+Each curve relaxes exponentially toward its final level,
+
+54
+00:03:03.755 --> 00:03:07.054
+and the speed of that approach is set by the total rate,
+
+55
+00:03:07.054 --> 00:03:09.392
+not by either constant alone.
+
+56
+00:03:09.812 --> 00:03:12.662
+The speed of approach is the core idea here.
+
+57
+00:03:13.617 --> 00:03:14.542
+Not this.
+
+58
+00:03:14.542 --> 00:03:18.067
+Two curves with different rates would cross the wrong way.
+
+59
+00:03:18.067 --> 00:03:19.167
+This.
+
+60
+00:03:19.167 --> 00:03:21.942
+Both curves must relax with the same rate,
+
+61
+00:03:21.942 --> 00:03:24.942
+five kf, and that matches graph C.
+
+62
+00:03:24.942 --> 00:03:29.017
+Compare the slopes near the start and near the end of each curve.
+
+63
+00:03:29.017 --> 00:03:32.992
+A mismatch in rates shows up as curves that bend differently,
+
+64
+00:03:32.992 --> 00:03:35.242
+which is what graph C avoids.
+
+65
+00:03:35.687 --> 00:03:38.262
+Check that the curve pattern matches the rate.
+
+66
+00:03:39.174 --> 00:03:40.700
+Did you notice the trap?
+
+67
+00:03:40.700 --> 00:03:44.674
+The rate is not kf alone, and not kb alone.
+
+68
+00:03:44.674 --> 00:03:48.537
+It is the sum, because both directions act together.
+
+69
+00:03:48.537 --> 00:03:53.799
+Many students pick the larger constant, but that ignores the reverse path.
+
+70
+00:03:53.799 --> 00:03:57.388
+Both pathways contribute to how quickly the system settles,
+
+71
+00:03:57.388 --> 00:03:59.662
+so both must appear in the rate.
+
+72
+00:03:59.662 --> 00:04:02.375
+Do not let the larger constant fool you.
+
+73
+00:04:03.792 --> 00:04:05.005
+Let us recap.
+
+74
+00:04:05.005 --> 00:04:09.467
+Equilibrium gives R at 0.8 and P at 0.2 of the starting R.
+
+75
+00:04:09.467 --> 00:04:12.642
+Both curves relax with rate five kf.
+
+76
+00:04:12.642 --> 00:04:14.979
+Graph C shows exactly that.
+
+77
+00:04:14.979 --> 00:04:17.692
+Put the three facts together: the final levels,
+
+78
+00:04:17.692 --> 00:04:20.155
+the shared rate, and the matching shape.
+
+79
+00:04:20.155 --> 00:04:22.091
+Each one points to the same graph,
+
+80
+00:04:22.091 --> 00:04:23.880
+so the answer is settled.
+
+81
+00:04:23.880 --> 00:04:26.092
+Remember this summary when you choose.
+
+82
+00:04:26.933 --> 00:04:28.533
+So the correct graph is C.
+
+83
+00:04:28.533 --> 00:04:32.395
+Try this yourself: if kb were equal to kf,
+
+84
+00:04:32.395 --> 00:04:35.333
+what would the equilibrium ratios become?
+
+85
+00:04:35.333 --> 00:04:39.308
+Work through the balance from step one with that new condition.
+
+86
+00:04:39.308 --> 00:04:43.021
+Then check whether your new fractions still add up to one,
+
+87
+00:04:43.021 --> 00:04:46.220
+and think about how the shared rate would change.
+
+88
+00:04:46.220 --> 00:04:48.783
+Write down your answer before checking.

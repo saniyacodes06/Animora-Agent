@@ -1,0 +1,905 @@
+[
+ {
+  "id": "chemistry_Adv11",
+  "paper": "JEE Advanced 2026 Paper 1",
+  "question_number": 2,
+  "subject": "chemistry",
+  "exam": "advanced",
+  "difficulty": "medium",
+  "text": "For a reversible reaction R ⇌ P, both steps are first-order elementary reactions with kf and kb. At t = 0, [R] = [R]0 and [P] = 0. If kb = 4kf, which graph correctly shows [R]/[R]0 and [P]/[R]0 against time?",
+  "answer": {
+   "label": "C",
+   "value": null
+  },
+  "options": [
+   {
+    "label": "A",
+    "text": "Graph A (see figure)"
+   },
+   {
+    "label": "B",
+    "text": "Graph B (see figure)"
+   },
+   {
+    "label": "C",
+    "text": "Graph C (see figure)"
+   },
+   {
+    "label": "D",
+    "text": "Graph D (see figure)"
+   }
+  ],
+  "topics": [
+   "Chemical Kinetics",
+   "Reversible first-order reactions",
+   "Equilibrium"
+  ],
+  "figure": "media/chemistry_Adv11.png",
+  "video": "https://storage.googleapis.com/animora-library-saniyacodes06/chemistry_Adv11.mp4",
+  "video_version": "2026-12-18_20261218T163500_A",
+  "captions": "media/chemistry_Adv11.vtt"
+ },
+ {
+  "id": "chemistry_Adv14",
+  "paper": "JEE Advanced 2026 Paper 1",
+  "question_number": 9,
+  "subject": "chemistry",
+  "exam": "advanced",
+  "difficulty": "medium",
+  "text": "Two cylinders, both fitted with frictionless pistons, are filled with mixtures of He and Ar gases. In the first cylinder, the masses of He and Ar are m1 and m2, respectively. In the second cylinder, the masses of He and Ar are m2 and m1, respectively. The molar mass of Ar is 10 times the molar mass of He. The external pressure applied by the piston on the first cylinder needs to be 5 times that on the second cylinder so that the volume of the gas mixtures in both the cylinders are equal at the same temperature. Assuming He and Ar behave like ideal gases, the value of (m1/m2) is ____.",
+  "answer": {
+   "label": null,
+   "value": 9.8,
+   "tolerance": 0.01
+  },
+  "options": [],
+  "topics": [
+   "States of Matter",
+   "Kinetic theory of gases",
+   "Molar heat capacity"
+  ],
+  "video": "https://storage.googleapis.com/animora-library-saniyacodes06/chemistry_Adv14.mp4",
+  "video_version": "2026-12-18_20261218T163605_A",
+  "captions": "media/chemistry_Adv14.vtt"
+ },
+ {
+  "id": "chemistry_Adv26_q1",
+  "paper": "JEE Advanced 2026 Paper 1",
+  "question_number": 1,
+  "subject": "chemistry",
+  "exam": "advanced",
+  "difficulty": "hard",
+  "text": "An ideal gas (0.5 mol), initially at 2 bar pressure, is compressed at a constant temperature of 600 K in two steps: first, against a constant external pressure of P bar (2 < P < 8), and then against constant external pressure of 8 bar. At each step, the compression is stopped only when the pressure of the gas becomes equal to the external pressure. The total work done on the gas in these steps is W. Considering all possible values of P (2 < P < 8) and taking the gas constant as R (in J K⁻¹ mol⁻¹), the minimum value of |W| (in J) is",
+  "answer": {
+   "label": "B",
+   "value": null
+  },
+  "options": [
+   {
+    "label": "A",
+    "text": "207R"
+   },
+   {
+    "label": "B",
+    "text": "600R"
+   },
+   {
+    "label": "C",
+    "text": "630R"
+   },
+   {
+    "label": "D",
+    "text": "900R"
+   }
+  ],
+  "topics": [
+   "Thermodynamics",
+   "Irreversible Work",
+   "Ideal Gas Isothermal Process",
+   "Work Optimisation"
+  ],
+  "video": "https://storage.googleapis.com/animora-library-saniyacodes06/chemistry_Adv26_q1.mp4",
+  "video_version": "2026-12-19_20261219T204136_B",
+  "captions": "media/chemistry_Adv26_q1.vtt"
+ },
+ {
+  "id": "chemistry_Adv26_q10",
+  "paper": "JEE Advanced 2026 Paper 1",
+  "question_number": 10,
+  "subject": "chemistry",
+  "exam": "advanced",
+  "difficulty": "medium",
+  "text": "The total number of all possible isomers for the square planar complex with formula K[M(NCS)(NO₂)(gly)] is ____.\n(M = metal ion and gly = NH₂CH₂COO⁻)",
+  "answer": {
+   "value": 8
+  },
+  "options": [],
+  "topics": [
+   "Coordination Chemistry",
+   "Isomerism",
+   "Ambidentate Ligands",
+   "Square Planar Complexes"
+  ],
+  "video": "https://storage.googleapis.com/animora-library-saniyacodes06/chemistry_Adv26_q10.mp4",
+  "video_version": "2026-12-19_20261219T204957_A_3",
+  "captions": "media/chemistry_Adv26_q10.vtt"
+ },
+ {
+  "id": "chemistry_Adv26_q11",
+  "paper": "JEE Advanced 2026 Paper 1",
+  "question_number": 11,
+  "subject": "chemistry",
+  "exam": "advanced",
+  "difficulty": "easy",
+  "text": "The sum of total number of carbonyl groups (>C=O) present in the major products X and Y in the following reactions is ____.",
+  "answer": {
+   "value": 4
+  },
+  "options": [],
+  "topics": [
+   "Carbonyl Compounds",
+   "Decarboxylation of Beta-Keto Acids",
+   "Stereochemistry of Cyclic Compounds",
+   "Acid Derivatives"
+  ],
+  "figure": "media/chemistry_Adv26_q11.png",
+  "video": "https://storage.googleapis.com/animora-library-saniyacodes06/chemistry_Adv26_q11.mp4",
+  "video_version": "2026-12-19_20261219T204745_A_2",
+  "captions": "media/chemistry_Adv26_q11.vtt"
+ },
+ {
+  "id": "chemistry_Adv26_q12",
+  "paper": "JEE Advanced 2026 Paper 1",
+  "question_number": 12,
+  "subject": "chemistry",
+  "exam": "advanced",
+  "difficulty": "medium",
+  "text": "Treatment of buta-1,3-diyne with NaNH₂ (2 equivalents), followed by reaction with excess of trans-CH₃-CH=CH-CH₂-Br gives X as the major product. The maximum number of carbon atoms that are collinear (in a straight line) in X is ____.",
+  "answer": {
+   "value": 6
+  },
+  "options": [],
+  "topics": [
+   "Hydrocarbons",
+   "Alkynes",
+   "Acidity of Terminal Alkynes",
+   "Collinearity and Hybridization"
+  ],
+  "video": "https://storage.googleapis.com/animora-library-saniyacodes06/chemistry_Adv26_q12.mp4",
+  "video_version": "2026-12-19_20261219T204143_A_2",
+  "captions": "media/chemistry_Adv26_q12.vtt"
+ },
+ {
+  "id": "chemistry_Adv26_q3",
+  "paper": "JEE Advanced 2026 Paper 1",
+  "question_number": 3,
+  "subject": "chemistry",
+  "exam": "advanced",
+  "difficulty": "easy",
+  "text": "The correct order of dipole moments for the given species is",
+  "answer": {
+   "label": "A",
+   "value": null
+  },
+  "options": [
+   {
+    "label": "A",
+    "text": "BF₃ = NH₄⁺ < NF₃ < NH₃"
+   },
+   {
+    "label": "B",
+    "text": "BF₃ < NH₄⁺ < NF₃ < NH₃"
+   },
+   {
+    "label": "C",
+    "text": "NH₄⁺ < BF₃ < NH₃ < NF₃"
+   },
+   {
+    "label": "D",
+    "text": "BF₃ < NH₄⁺ < NH₃ < NF₃"
+   }
+  ],
+  "topics": [
+   "Chemical Bonding",
+   "Dipole Moment",
+   "Molecular Geometry",
+   "Lone Pair Effects"
+  ],
+  "video": "https://storage.googleapis.com/animora-library-saniyacodes06/chemistry_Adv26_q3.mp4",
+  "video_version": "2026-12-19_20261219T205540_A_4",
+  "captions": "media/chemistry_Adv26_q3.vtt"
+ },
+ {
+  "id": "chemistry_Main11",
+  "paper": "JEE Main 2nd Apr 2026 Shift 1",
+  "question_number": 54,
+  "subject": "chemistry",
+  "exam": "main",
+  "difficulty": "medium",
+  "text": "Consider the following data:\n(i) 2Al(s) + 6HCl(aq) → Al2Cl6(aq) + 3H2(g) + 1200 kJ/mol\n(ii) H2(g) + Cl2(g) → 2HCl(g) + 164 kJ/mol\n(iii) HCl(g) + aq → HCl(aq) + 83 kJ/mol\n(iv) Al2Cl6(s) + aq → Al2Cl6(aq) + 663 kJ/mol\nThe enthalpy of formation of anhydrous solid Al2Cl6 is:",
+  "answer": {
+   "label": "D",
+   "value": null
+  },
+  "options": [
+   {
+    "label": "A",
+    "text": "−648 kJ/mol"
+   },
+   {
+    "label": "B",
+    "text": "−1350 kJ/mol"
+   },
+   {
+    "label": "C",
+    "text": "−2002 kJ/mol"
+   },
+   {
+    "label": "D",
+    "text": "−1527 kJ/mol"
+   }
+  ],
+  "topics": [
+   "Thermochemistry",
+   "Hess's law",
+   "Enthalpy of formation"
+  ],
+  "video": "https://storage.googleapis.com/animora-library-saniyacodes06/chemistry_Main11.mp4",
+  "video_version": "2026-12-18_20261218T163605_A",
+  "captions": "media/chemistry_Main11.vtt"
+ },
+ {
+  "id": "chemistry_Main12",
+  "paper": "JEE Main 2nd Apr 2026 Shift 1",
+  "question_number": 55,
+  "subject": "chemistry",
+  "exam": "main",
+  "difficulty": "medium",
+  "text": "19.5 g of fluoroacetic acid (molar mass 78 g/mol) is dissolved in 500 g of water at 298 K. The freezing point of water is depressed by 1 °C. Find Ka of fluoroacetic acid. (Kf of water = 1.86 K kg/mol; assume molarity and molality are equal.)",
+  "answer": {
+   "label": "D",
+   "value": null
+  },
+  "options": [
+   {
+    "label": "A",
+    "text": "10-6"
+   },
+   {
+    "label": "B",
+    "text": "4 × 10-4"
+   },
+   {
+    "label": "C",
+    "text": "3 × 10-5"
+   },
+   {
+    "label": "D",
+    "text": "3 × 10-3"
+   }
+  ],
+  "topics": [
+   "Solutions",
+   "Depression in freezing point",
+   "van 't Hoff factor",
+   "Ionic equilibrium"
+  ],
+  "video": "https://storage.googleapis.com/animora-library-saniyacodes06/chemistry_Main12.mp4",
+  "video_version": "2026-12-18_20261218T215428_A",
+  "captions": "media/chemistry_Main12.vtt"
+ },
+ {
+  "id": "maths_Adv1",
+  "paper": "JEE Advanced 2026 Paper 1",
+  "question_number": 2,
+  "subject": "maths",
+  "exam": "advanced",
+  "difficulty": "hard",
+  "text": "Let P be the point on the parabola y = x² such that the slope of the tangent to the parabola at the point P is 4. Let Q be the point in the first quadrant lying on the circle x² + y² = 2 such that the slope of the tangent to the circle at the point Q is −1. Let R be the point in the first quadrant lying on the ellipse x² + 4y² = 8 such that the slope of the tangent to the ellipse at the point R is −1/2. Then the radius of the circle passing through the points P, Q and R is",
+  "answer": {
+   "label": "C",
+   "value": null
+  },
+  "options": [
+   {
+    "label": "A",
+    "text": "√10"
+   },
+   {
+    "label": "B",
+    "text": "√5"
+   },
+   {
+    "label": "C",
+    "text": "√(5/2)"
+   },
+   {
+    "label": "D",
+    "text": "2√5"
+   }
+  ],
+  "topics": [
+   "Coordinate Geometry",
+   "Tangents to parabola and circle",
+   "Area"
+  ],
+  "video": "https://storage.googleapis.com/animora-library-saniyacodes06/maths_Adv1.mp4",
+  "video_version": "v3_2026-12-18_notebook_1080p60_kokoro",
+  "captions": "media/maths_Adv1.vtt"
+ },
+ {
+  "id": "maths_Adv26_q1",
+  "paper": "JEE Advanced 2026 Paper 1",
+  "question_number": 1,
+  "subject": "maths",
+  "exam": "advanced",
+  "difficulty": "medium",
+  "text": "Consider the function f : (0, ∞) → (−∞, ∞) given by\nf(x) = √x logₑ(x) − x + 1.\nThen which one of the following statements is TRUE?",
+  "answer": {
+   "label": "D",
+   "value": null
+  },
+  "options": [
+   {
+    "label": "A",
+    "text": "The derivative of the function f is decreasing in the interval (0, 1)"
+   },
+   {
+    "label": "B",
+    "text": "The function f has a local maximum at some point a ∈ (0, ∞)"
+   },
+   {
+    "label": "C",
+    "text": "The function f has a local minimum at some point b ∈ (0, ∞)"
+   },
+   {
+    "label": "D",
+    "text": "The function f has NEITHER a point of local maximum NOR a point of local minimum in the interval (0, ∞)"
+   }
+  ],
+  "topics": [
+   "Application of Derivatives",
+   "Monotonicity and Extrema",
+   "Logarithmic Functions"
+  ],
+  "video": "https://storage.googleapis.com/animora-library-saniyacodes06/maths_Adv26_q1.mp4",
+  "video_version": "2026-12-19_20261219T215838_A",
+  "captions": "media/maths_Adv26_q1.vtt"
+ },
+ {
+  "id": "maths_Adv26_q11",
+  "paper": "JEE Advanced 2026 Paper 1",
+  "question_number": 11,
+  "subject": "maths",
+  "exam": "advanced",
+  "difficulty": "medium",
+  "text": "The number of ways to distribute 10 identical red pens and 14 identical blue pens among four persons such that each person gets 6 pens, is ____.",
+  "answer": {
+   "value": 206
+  },
+  "options": [],
+  "topics": [
+   "Permutations and Combinations",
+   "Distribution of Identical Objects",
+   "Generating Functions"
+  ],
+  "video": "https://storage.googleapis.com/animora-library-saniyacodes06/maths_Adv26_q11.mp4",
+  "video_version": "2026-12-19_20261219T204143_A",
+  "captions": "media/maths_Adv26_q11.vtt"
+ },
+ {
+  "id": "maths_Adv26_q3",
+  "paper": "JEE Advanced 2026 Paper 1",
+  "question_number": 3,
+  "subject": "maths",
+  "exam": "advanced",
+  "difficulty": "easy",
+  "text": "Which one of the following matrices can be obtained by performing elementary row transformations on the 3 × 3 identity matrix?",
+  "answer": {
+   "label": "B",
+   "value": null
+  },
+  "options": [
+   {
+    "label": "A",
+    "text": "rows (1, 1, 1), (1, 1, 1), (1, 1, 1)"
+   },
+   {
+    "label": "B",
+    "text": "rows (1, 1, 1), (2, 3, 4), (1, 2, 1)"
+   },
+   {
+    "label": "C",
+    "text": "rows (1, 1, 1), (2, 3, 4), (2, 5, 8)"
+   },
+   {
+    "label": "D",
+    "text": "rows (1, 1, 1), (−1, 1, 2), (0, 2, 3)"
+   }
+  ],
+  "topics": [
+   "Matrices and Determinants",
+   "Elementary Row Operations",
+   "Rank of a Matrix",
+   "Determinant Test for Invertibility"
+  ],
+  "video": "https://storage.googleapis.com/animora-library-saniyacodes06/maths_Adv26_q3.mp4",
+  "video_version": "2026-12-19_20261219T204144_A",
+  "captions": "media/maths_Adv26_q3.vtt"
+ },
+ {
+  "id": "maths_Adv26_q4",
+  "paper": "JEE Advanced 2026 Paper 1",
+  "question_number": 4,
+  "subject": "maths",
+  "exam": "advanced",
+  "difficulty": "easy",
+  "text": "Considering only the principal values of the inverse trigonometric functions, the value of\ncot⁻¹(cot(−11)) + 10 sin(2 cos⁻¹(1/√2)) + 10 sin(2 tan⁻¹(2))\nis",
+  "answer": {
+   "label": "C",
+   "value": null
+  },
+  "options": [
+   {
+    "label": "A",
+    "text": "3π + 7"
+   },
+   {
+    "label": "B",
+    "text": "7"
+   },
+   {
+    "label": "C",
+    "text": "4π + 7"
+   },
+   {
+    "label": "D",
+    "text": "3π − 5"
+   }
+  ],
+  "topics": [
+   "Inverse Trigonometric Functions",
+   "Principal Values",
+   "Double Angle Formulae",
+   "Trigonometric Identities"
+  ],
+  "video": "https://storage.googleapis.com/animora-library-saniyacodes06/maths_Adv26_q4.mp4",
+  "video_version": "2026-12-19_20261219T204745_A",
+  "captions": "media/maths_Adv26_q4.vtt"
+ },
+ {
+  "id": "maths_Adv26_q9",
+  "paper": "JEE Advanced 2026 Paper 1",
+  "question_number": 9,
+  "subject": "maths",
+  "exam": "advanced",
+  "difficulty": "hard",
+  "text": "Let S = {1, 2, 3, ..., 10}. Consider the set\nX = {R : R is an equivalence relation on the set S such that R has exactly 42 elements}.\nThen the number of elements in X is ____.",
+  "answer": {
+   "value": 2520
+  },
+  "options": [],
+  "topics": [
+   "Relations and Functions",
+   "Equivalence Relations",
+   "Set Partitions",
+   "Counting"
+  ],
+  "video": "https://storage.googleapis.com/animora-library-saniyacodes06/maths_Adv26_q9.mp4",
+  "video_version": "2026-12-19_20261219T204746_B",
+  "captions": "media/maths_Adv26_q9.vtt"
+ },
+ {
+  "id": "maths_Main1",
+  "paper": "JEE Main 2nd Apr 2026 Shift 1",
+  "question_number": 3,
+  "subject": "maths",
+  "exam": "main",
+  "difficulty": "medium",
+  "text": "Let α, β ∈ ℝ be such that the system of linear equations\nx + 2y + z = 5,    2x + y + αz = 5,    8x + 4y + βz = 18\nhas no solution. Then β/α is equal to:",
+  "answer": {
+   "label": "B",
+   "value": null
+  },
+  "options": [
+   {
+    "label": "A",
+    "text": "−4"
+   },
+   {
+    "label": "B",
+    "text": "4"
+   },
+   {
+    "label": "C",
+    "text": "8"
+   },
+   {
+    "label": "D",
+    "text": "−8"
+   }
+  ],
+  "topics": [
+   "Matrices & Determinants",
+   "System of linear equations",
+   "Cramer's rule"
+  ],
+  "video": "https://storage.googleapis.com/animora-library-saniyacodes06/maths_Main1.mp4",
+  "video_version": "2026-12-18_20261218T163424_A",
+  "captions": "media/maths_Main1.vtt"
+ },
+ {
+  "id": "maths_Main2",
+  "paper": "JEE Main 2nd Apr 2026 Shift 1",
+  "question_number": 10,
+  "subject": "maths",
+  "exam": "main",
+  "difficulty": "medium",
+  "text": "Let the ellipse x2/a2 + y2/b2 = 1, a < b, pass through (4, 3) and have eccentricity √5/3. Then the length of its latus rectum is:",
+  "answer": {
+   "label": "D",
+   "value": null
+  },
+  "options": [
+   {
+    "label": "A",
+    "text": "4√5/3"
+   },
+   {
+    "label": "B",
+    "text": "2√5"
+   },
+   {
+    "label": "C",
+    "text": "7√5/3"
+   },
+   {
+    "label": "D",
+    "text": "8√5/3"
+   }
+  ],
+  "topics": [
+   "Conic Sections",
+   "Ellipse",
+   "Eccentricity and latus rectum"
+  ],
+  "video": "https://storage.googleapis.com/animora-library-saniyacodes06/maths_Main2.mp4",
+  "video_version": "v5_2026-12-17_computed-ellipse_kokoro"
+ },
+ {
+  "id": "maths_Main3",
+  "paper": "JEE Main 2nd Apr 2026 Shift 1",
+  "question_number": 14,
+  "subject": "maths",
+  "exam": "main",
+  "difficulty": "medium",
+  "text": "If a and b are vectors with |a| = 2 and |b| = 3, then the maximum value of 3|3a + 2b| + 4|3a − 2b| is:",
+  "answer": {
+   "label": "C",
+   "value": null
+  },
+  "options": [
+   {
+    "label": "A",
+    "text": "30"
+   },
+   {
+    "label": "B",
+    "text": "36"
+   },
+   {
+    "label": "C",
+    "text": "60"
+   },
+   {
+    "label": "D",
+    "text": "72"
+   }
+  ],
+  "topics": [
+   "Vector Algebra",
+   "Magnitude of vectors",
+   "Maximum value (Cauchy-Schwarz)"
+  ],
+  "video": "https://storage.googleapis.com/animora-library-saniyacodes06/maths_Main3.mp4",
+  "video_version": "2026-12-18_20261218T163052_A",
+  "captions": "media/maths_Main3.vtt"
+ },
+ {
+  "id": "physics_Adv26_q10",
+  "paper": "JEE Advanced 2026 Paper 1",
+  "question_number": 10,
+  "subject": "physics",
+  "exam": "advanced",
+  "difficulty": "easy",
+  "text": "As shown in the figure, five Carnot engines, each with efficiency η and same number of cycles per unit time, are operating between six heat reservoirs. The amount of heat released per cycle by one engine is completely absorbed by the next engine. Consider Q₀ to be the amount of heat absorbed per cycle by the first engine and W as the amount of total work done by all the engines per cycle, then the net efficiency of the system is found to be η_net = W/Q₀ = 211/243. The value of η is:",
+  "answer": {
+   "value": 0.33,
+   "tolerance": 0.01
+  },
+  "options": [],
+  "topics": [
+   "Thermodynamics",
+   "Carnot Engine",
+   "Heat Engine Efficiency",
+   "Series Carnot Engines"
+  ],
+  "figure": "media/physics_Adv26_q10.png",
+  "video": "https://storage.googleapis.com/animora-library-saniyacodes06/physics_Adv26_q10.mp4",
+  "video_version": "2026-12-19_20261219T204746_A",
+  "captions": "media/physics_Adv26_q10.vtt"
+ },
+ {
+  "id": "physics_Adv26_q11",
+  "paper": "JEE Advanced 2026 Paper 1",
+  "question_number": 11,
+  "subject": "physics",
+  "exam": "advanced",
+  "difficulty": "medium",
+  "text": "As shown in the figure, an insulated container is fitted with a thermally conducting but immovable partition (P₁) and a freely movable but thermally insulated piston (P₂). The partition P₁ with thermal conductivity K, cross sectional area A and width x divides the container into two sections, S₁ and S₂, each containing one mole of a monoatomic gas. The piston P₂ moves freely such that the gas in S₂ is always at the atmospheric pressure. Initially, the difference between the temperatures of S₁ and S₂ is ΔT₀. The time it takes for the temperature difference to become ΔT₀/2 is nxR/KA, where R is the universal gas constant. The value of n is:\n[Given: ln 2 ≈ 0.7]",
+  "answer": {
+   "value": 0.665,
+   "tolerance": 0.035
+  },
+  "options": [],
+  "topics": [
+   "Thermodynamics",
+   "Heat Conduction",
+   "Ideal Gas Processes",
+   "Thermal Time Constant"
+  ],
+  "figure": "media/physics_Adv26_q11.png",
+  "video": "https://storage.googleapis.com/animora-library-saniyacodes06/physics_Adv26_q11.mp4",
+  "video_version": "2026-12-19_20261219T204746_A",
+  "captions": "media/physics_Adv26_q11.vtt"
+ },
+ {
+  "id": "physics_Adv26_q12",
+  "paper": "JEE Advanced 2026 Paper 1",
+  "question_number": 12,
+  "subject": "physics",
+  "exam": "advanced",
+  "difficulty": "hard",
+  "text": "A hollow, right circular cone of base radius R and height h, with its tip at the origin is rotating about the Z-axis with an angular velocity ω, as shown in the figure. The cone carries a total charge Q uniformly distributed on its curved surface. The magnitude of magnetic field at a point (0, 0, z), where z ≫ R and z ≫ h, is (nμ₀/4π)(QR²ω/z³). The value of n is:",
+  "answer": {
+   "value": 0.5,
+   "tolerance": 0.01
+  },
+  "options": [],
+  "topics": [
+   "Magnetic Effects of Current",
+   "Biot-Savart Law",
+   "Moving Charges",
+   "Surface Charge Distribution"
+  ],
+  "figure": "media/physics_Adv26_q12.png",
+  "video": "https://storage.googleapis.com/animora-library-saniyacodes06/physics_Adv26_q12.mp4",
+  "video_version": "2026-12-19_20261219T204746_B",
+  "captions": "media/physics_Adv26_q12.vtt"
+ },
+ {
+  "id": "physics_Adv26_q2",
+  "paper": "JEE Advanced 2026 Paper 1",
+  "question_number": 2,
+  "subject": "physics",
+  "exam": "advanced",
+  "difficulty": "medium",
+  "text": "Consider a circuit consisting of a capacitor of capacitance C and a coil with N turns per unit length, cross sectional area S and length d, where d² ≫ S. There is another coil of length d/2, cross sectional area S/2 and 2N turns per unit length completely inside the larger coil, as shown in the figure. The ends of this smaller coil are connected with each other by an insulated conducting wire. The self-inductance of the larger coil is L. Neglecting edge effects and all the Ohmic resistances, the resonant frequency of the circuit is:",
+  "answer": {
+   "label": "C",
+   "value": null
+  },
+  "options": [
+   {
+    "label": "A",
+    "text": "4/√(15LC)"
+   },
+   {
+    "label": "B",
+    "text": "6/√(5LC)"
+   },
+   {
+    "label": "C",
+    "text": "2/√(3LC)"
+   },
+   {
+    "label": "D",
+    "text": "√(2/(3LC))"
+   }
+  ],
+  "topics": [
+   "Electromagnetic Induction",
+   "Mutual Inductance",
+   "LC Oscillations",
+   "Solenoid Inductance"
+  ],
+  "figure": "media/physics_Adv26_q2.png",
+  "video": "https://storage.googleapis.com/animora-library-saniyacodes06/physics_Adv26_q2.mp4",
+  "video_version": "2026-12-19_20261219T204747_A",
+  "captions": "media/physics_Adv26_q2.vtt"
+ },
+ {
+  "id": "physics_Adv26_q9",
+  "paper": "JEE Advanced 2026 Paper 1",
+  "question_number": 9,
+  "subject": "physics",
+  "exam": "advanced",
+  "difficulty": "easy",
+  "text": "A tank contains two immiscible liquids of densities 6ρ and 2ρ. The higher density liquid is filled up to a height L/2 from the bottom. A thin rod of density ρ and length L is fully immersed and hinged at the bottom so that it can oscillate freely, as shown in the figure. If the rod is slightly disturbed from its equilibrium, the time period of small oscillations is (2π/n)√(L/g), where g is the acceleration due to gravity. The value of n is:",
+  "answer": {
+   "value": 1.725,
+   "tolerance": 0.025
+  },
+  "options": [],
+  "topics": [
+   "Rotational Dynamics",
+   "Fluid Statics",
+   "Buoyancy",
+   "Simple Harmonic Motion"
+  ],
+  "figure": "media/physics_Adv26_q9.png",
+  "video": "https://storage.googleapis.com/animora-library-saniyacodes06/physics_Adv26_q9.mp4",
+  "video_version": "2026-12-19_20261219T204747_A",
+  "captions": "media/physics_Adv26_q9.vtt"
+ },
+ {
+  "id": "physics_Adv7",
+  "paper": "JEE Advanced 2026 Paper 1",
+  "question_number": 3,
+  "subject": "physics",
+  "exam": "advanced",
+  "difficulty": "hard",
+  "text": "A solid cylinder of radius R rolls without slipping with centre-of-mass speed v0 = √(gR/3) on a horizontal surface with a vertical edge (see figure). The speed of its centre of mass at the moment it loses contact with the surface due to rotation about the corner is:",
+  "answer": {
+   "label": "B",
+   "value": null
+  },
+  "options": [
+   {
+    "label": "A",
+    "text": "0"
+   },
+   {
+    "label": "B",
+    "text": "√(5gR/7)"
+   },
+   {
+    "label": "C",
+    "text": "√(gR/15)"
+   },
+   {
+    "label": "D",
+    "text": "√(3gR/7)"
+   }
+  ],
+  "topics": [
+   "Rotational Mechanics",
+   "Rolling without slipping",
+   "Energy conservation"
+  ],
+  "figure": "media/physics_Adv7.png",
+  "video": "https://storage.googleapis.com/animora-library-saniyacodes06/physics_Adv7.mp4",
+  "video_version": "v2_2026-12-18_new-look_1080p60_kokoro",
+  "captions": "media/physics_Adv7.vtt"
+ },
+ {
+  "id": "physics_Main7",
+  "paper": "JEE Main 2nd Apr 2026 Shift 1",
+  "question_number": 32,
+  "subject": "physics",
+  "exam": "main",
+  "difficulty": "easy",
+  "text": "A parallel-plate air capacitor has capacitance C. It is half-filled with a dielectric of constant K = 5, as shown in the figure. The percentage increase in capacitance is ____.",
+  "answer": {
+   "label": "B",
+   "value": null
+  },
+  "options": [
+   {
+    "label": "A",
+    "text": "33.34"
+   },
+   {
+    "label": "B",
+    "text": "66.67"
+   },
+   {
+    "label": "C",
+    "text": "200"
+   },
+   {
+    "label": "D",
+    "text": "400"
+   }
+  ],
+  "topics": [
+   "Electrostatics",
+   "Capacitors",
+   "Dielectrics"
+  ],
+  "figure": "media/physics_Main7.png",
+  "video": "https://storage.googleapis.com/animora-library-saniyacodes06/physics_Main7.mp4",
+  "video_version": "2026-12-18_20261218T222126_A",
+  "captions": "media/physics_Main7.vtt"
+ },
+ {
+  "id": "physics_Main8",
+  "paper": "JEE Main 2nd Apr 2026 Shift 1",
+  "question_number": 36,
+  "subject": "physics",
+  "exam": "main",
+  "difficulty": "medium",
+  "text": "Two short electric dipoles A and B, with dipole moments p1 and p2, are placed with their axes mutually perpendicular, as shown in the figure. The resultant electric field at the point x makes an angle of 60° with the line joining O and x. Find p2/p1.",
+  "answer": {
+   "label": "B",
+   "value": null
+  },
+  "options": [
+   {
+    "label": "A",
+    "text": "√3/2"
+   },
+   {
+    "label": "B",
+    "text": "2√3"
+   },
+   {
+    "label": "C",
+    "text": "1/√3"
+   },
+   {
+    "label": "D",
+    "text": "√3"
+   }
+  ],
+  "topics": [
+   "Electrostatics",
+   "Electric dipole",
+   "Electric field on axis and equator"
+  ],
+  "figure": "media/physics_Main8.png",
+  "video": "https://storage.googleapis.com/animora-library-saniyacodes06/physics_Main8.mp4",
+  "video_version": "2026-12-18_20261218T163300_A",
+  "captions": "media/physics_Main8.vtt"
+ },
+ {
+  "id": "physics_Main9",
+  "paper": "JEE Main 2nd Apr 2026 Shift 1",
+  "question_number": 39,
+  "subject": "physics",
+  "exam": "main",
+  "difficulty": "medium",
+  "text": "Two identical long current-carrying wires are bent into the shapes shown in figures (I) and (II). Each has a semicircular arc of radius r. The magnitudes of the magnetic fields at the centres P and Q of the semicircular arcs are B1 and B2. Find B1/B2.",
+  "answer": {
+   "label": "A",
+   "value": null
+  },
+  "options": [
+   {
+    "label": "A",
+    "text": "(2+π)/(1+π)"
+   },
+   {
+    "label": "B",
+    "text": "(1+π)/(1−π)"
+   },
+   {
+    "label": "C",
+    "text": "(2+π)/(1−π)"
+   },
+   {
+    "label": "D",
+    "text": "(1+π)/(2−π)"
+   }
+  ],
+  "topics": [
+   "Magnetic Effects of Current",
+   "Biot-Savart law",
+   "Field of arc and straight wire"
+  ],
+  "figure": "media/physics_Main9.png",
+  "video": "https://storage.googleapis.com/animora-library-saniyacodes06/physics_Main9.mp4",
+  "video_version": "2026-12-18_20261218T163500_A",
+  "captions": "media/physics_Main9.vtt"
+ }
+]

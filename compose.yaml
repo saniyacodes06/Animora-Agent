@@ -1,0 +1,12 @@
+# docker compose up --build            the real pipeline (needs backend/.env and llm.locked: false to generate)
+# SERVE_ARGS=--demo docker compose up  fake LLM, no key, no cost
+services:
+  app:
+    build: .
+    init: true
+    ports: ["127.0.0.1:5174:5174"]   # this computer only: the Generate button spends money
+    environment:
+      SERVE_ARGS: ${SERVE_ARGS:-}
+    volumes:
+      - .:/app
+      - /app/web/node_modules        # the image's Linux packages, not this computer's

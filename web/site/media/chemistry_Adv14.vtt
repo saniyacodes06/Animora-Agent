@@ -1,0 +1,325 @@
+WEBVTT
+
+1
+00:00:00.325 --> 00:00:04.412
+Two cylinders, two gases, one pressure ratio.
+
+2
+00:00:04.412 --> 00:00:09.075
+The trap is that the two gases have very different molar masses.
+
+3
+00:00:09.075 --> 00:00:12.238
+Helium is light and argon is much heavier,
+
+4
+00:00:12.238 --> 00:00:17.188
+so the same mass of each gas contains very different numbers of particles.
+
+5
+00:00:17.188 --> 00:00:20.637
+Can you see why that matters before I show you the working?
+
+6
+00:00:20.637 --> 00:00:22.850
+Take a moment with that idea.
+
+7
+00:00:24.058 --> 00:00:25.583
+Here is the setup.
+
+8
+00:00:25.583 --> 00:00:30.871
+Two cylinders have frictionless pistons and hold mixtures of helium and argon.
+
+9
+00:00:30.871 --> 00:00:36.196
+In the first, the masses are m1 for helium and m2 for argon.
+
+10
+00:00:36.196 --> 00:00:38.245
+In the second, they are swapped,
+
+11
+00:00:38.245 --> 00:00:42.858
+so the helium mass is m2 and the argon mass is m1.
+
+12
+00:00:42.858 --> 00:00:46.483
+Argon's molar mass is 10 times helium's.
+
+13
+00:00:46.882 --> 00:00:50.771
+Picture both cylinders side by side, each sealed,
+
+14
+00:00:50.771 --> 00:00:53.521
+each with a piston that moves freely.
+
+15
+00:00:53.521 --> 00:00:56.933
+Keep the two cylinders clearly separated in your mind.
+
+16
+00:00:58.016 --> 00:00:59.579
+Now the condition.
+
+17
+00:00:59.579 --> 00:01:04.154
+The pressure on the first piston is 5 times the pressure on the second.
+
+18
+00:01:04.154 --> 00:01:07.679
+The volumes must match at the same temperature.
+
+19
+00:01:07.679 --> 00:01:10.654
+Both cylinders are held at the same temperature,
+
+20
+00:01:10.654 --> 00:01:14.217
+so the gas laws apply directly to each one.
+
+21
+00:01:14.642 --> 00:01:17.892
+We need the ratio m1 over m2,
+
+22
+00:01:17.892 --> 00:01:23.017
+which tells us how the helium and argon masses compare in the first cylinder.
+
+23
+00:01:23.017 --> 00:01:26.741
+Read the ratio carefully, since the order matters.
+
+24
+00:01:27.758 --> 00:01:29.195
+Spoiler first.
+
+25
+00:01:29.195 --> 00:01:33.621
+The ratio m1 over m2 comes out to 9.8.
+
+26
+00:01:33.621 --> 00:01:37.521
+Keep that number in mind as we build it up step by step.
+
+27
+00:01:37.521 --> 00:01:43.083
+You will see each move, and by the end the number will feel earned rather than magic.
+
+28
+00:01:43.083 --> 00:01:48.221
+Every step follows from the gas law and the molar masses we already listed.
+
+29
+00:01:48.221 --> 00:01:50.183
+Write it down if it helps.
+
+30
+00:01:51.808 --> 00:01:52.883
+Step 1.
+
+31
+00:01:52.883 --> 00:01:55.983
+Moles are mass divided by molar mass.
+
+32
+00:01:55.983 --> 00:02:00.808
+Helium has molar mass 4, and argon has molar mass 40.
+
+33
+00:02:00.808 --> 00:02:06.471
+So cylinder 1 holds m1 over 4 plus m2 over 40 moles.
+
+34
+00:02:06.471 --> 00:02:09.983
+The helium part comes from m1 divided by 4,
+
+35
+00:02:09.983 --> 00:02:13.983
+and the argon part comes from m2 divided by 40.
+
+36
+00:02:14.458 --> 00:02:19.583
+Add the two pieces and you have the total number of moles in the first cylinder.
+
+37
+00:02:19.583 --> 00:02:23.433
+Mass divided by molar mass always gives moles.
+
+38
+00:02:24.408 --> 00:02:28.507
+Cylinder 2 is the same idea with the masses swapped.
+
+39
+00:02:28.507 --> 00:02:33.658
+Its helium mass is m2, and its argon mass is m1.
+
+40
+00:02:33.658 --> 00:02:38.545
+So it holds m2 over 4 plus m1 over 40 moles.
+
+41
+00:02:38.545 --> 00:02:42.396
+Notice that only the positions of the two masses changed,
+
+42
+00:02:42.396 --> 00:02:44.857
+not the molar masses themselves.
+
+43
+00:02:45.287 --> 00:02:50.075
+Helium still divides by 4 and argon still divides by 40,
+
+44
+00:02:50.075 --> 00:02:54.250
+so the bookkeeping stays consistent between the two cylinders.
+
+45
+00:02:54.250 --> 00:02:58.137
+Compare it carefully with the first cylinder's expression.
+
+46
+00:02:59.058 --> 00:03:00.120
+Step 2.
+
+47
+00:03:00.120 --> 00:03:06.183
+Same volume and same temperature means the pressure ratio equals the mole ratio.
+
+48
+00:03:06.183 --> 00:03:08.270
+That ratio is 5.
+
+49
+00:03:08.270 --> 00:03:18.008
+So m1 over 4 plus m2 over 40 equals 5 times the quantity m2 over 4 plus m1 over 40.
+
+50
+00:03:18.008 --> 00:03:21.658
+This is the equation that links the two cylinders together.
+
+51
+00:03:22.103 --> 00:03:27.141
+Everything we need to solve for the ratio is now written in one line.
+
+52
+00:03:27.141 --> 00:03:30.953
+Be careful to keep the right side grouped in parentheses.
+
+53
+00:03:31.950 --> 00:03:33.787
+Notice what happened here.
+
+54
+00:03:33.787 --> 00:03:39.975
+The volume cancels out completely, so the temperature and the actual volume never matter.
+
+55
+00:03:39.975 --> 00:03:42.675
+Only the moles are left to compare.
+
+56
+00:03:42.675 --> 00:03:48.875
+That is why the problem can be solved without knowing the size of the cylinders or the temperature.
+
+57
+00:03:48.875 --> 00:03:51.825
+Watch for this pattern in other gas problems,
+
+58
+00:03:51.825 --> 00:03:53.975
+because it saves a lot of work.
+
+59
+00:03:54.395 --> 00:03:57.220
+It is one of the most useful shortcuts here.
+
+60
+00:03:58.642 --> 00:03:59.680
+Step 3.
+
+61
+00:03:59.680 --> 00:04:01.442
+Solve the equation.
+
+62
+00:04:01.442 --> 00:04:06.229
+Multiply everything out and collect the m1 terms on one side.
+
+63
+00:04:06.229 --> 00:04:11.217
+You get m1 over 8 equals 49 times m2 over 40.
+
+64
+00:04:11.217 --> 00:04:16.779
+Each term is a fraction, so take care with the denominators as you clear them.
+
+65
+00:04:16.779 --> 00:04:22.117
+Check each multiplication line by line before moving on to the final division.
+
+66
+00:04:22.542 --> 00:04:24.692
+Keep the terms tidy as you go.
+
+67
+00:04:25.633 --> 00:04:28.808
+Divide both sides to isolate the ratio.
+
+68
+00:04:28.808 --> 00:04:32.283
+Multiply by 8 and divide by m2.
+
+69
+00:04:32.283 --> 00:04:36.433
+That gives m1 over m2 equals 49 over 5,
+
+70
+00:04:36.433 --> 00:04:38.420
+which is 9.8.
+
+71
+00:04:38.420 --> 00:04:42.221
+The fraction 49 over 5 is the exact form,
+
+72
+00:04:42.221 --> 00:04:46.358
+and the decimal 9.8 is the same value written out.
+
+73
+00:04:46.358 --> 00:04:51.583
+Either form answers the question, so use whichever one your class prefers.
+
+74
+00:04:52.008 --> 00:04:54.533
+Then state the final ratio clearly.
+
+75
+00:04:55.433 --> 00:04:57.671
+So the answer is 9.8.
+
+76
+00:04:57.671 --> 00:05:02.108
+The key moves were counting moles with the right molar mass for each gas,
+
+77
+00:05:02.108 --> 00:05:05.933
+and letting the equal volume cancel the temperature and volume.
+
+78
+00:05:05.933 --> 00:05:11.383
+Notice that the pressure ratio did all the heavy lifting once the mole counts were in place.
+
+79
+00:05:11.758 --> 00:05:16.233
+Try this yourself: if the pressure ratio were 3 instead of 5,
+
+80
+00:05:16.233 --> 00:05:18.719
+what would m1 over m2 become?
+
+81
+00:05:18.719 --> 00:05:23.332
+Redo the three steps with that new number and see how far the answer moves.

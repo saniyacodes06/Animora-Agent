@@ -20,13 +20,16 @@ type Question = {
 const SUBJECTS = ["all", "physics", "chemistry", "maths"] as const;
 const EXAMS = ["all", "main", "advanced"] as const;
 const LEVELS = ["all", "easy", "medium", "hard"] as const;
+/** The public site (vite --mode library) has no video server: the library only. */
+const LIBRARY_ONLY = import.meta.env.MODE === "library";
 /** Two lists, same pages: what has a video, and the new questions whose video the student generates. */
 const LISTS = {
   library: { name: "Library", about: "Videos that are ready to watch.", has: (q: Question) => !!q.video },
   "new-learning": { name: "New learning", about: "Answer first, then generate the video.", has: (q: Question) => q.set === "new-learning" },
 };
 type ListId = keyof typeof LISTS;
-const isList = (s: string): s is ListId => s in LISTS;
+const LIST_IDS = (Object.keys(LISTS) as ListId[]).filter((l) => l === "library" || !LIBRARY_ONLY);
+const isList = (s: string): s is ListId => (LIST_IDS as string[]).includes(s);
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 
 /** Hash routes: #/ , #/<list> , #/<list>/<question id>, where <list> is library or new-learning. The filters
@@ -70,7 +73,7 @@ export default function App() {
   );
 
   let page;
-  if (error) page = <p className="note">Could not load the paper: {error}. Run <code>npm run dev</code> in web/.</p>;
+  if (error) page = <p className="note">Could not load the paper. {LIBRARY_ONLY ? "Please refresh the page." : <>{error}. Run <code>npm run dev</code> in web/.</>}</p>;
   else if (!questions) page = <p className="note">Loading the paper…</p>;
   else if (isList(first) && id) {
     const i = shown.findIndex((q) => q.id === id);
@@ -101,7 +104,7 @@ function Home({ questions }: { questions: Question[] }) {
         <p>Real 2026 questions. Try each one first, then watch how it is solved.</p>
       </div>
       <div className="doors">
-        {(Object.keys(LISTS) as ListId[]).map((l) => (
+        {LIST_IDS.map((l) => (
           <button key={l} className="card door" onClick={() => go(`/${l}`)}>
             <b>{LISTS[l].name} →</b>
             <span>{LISTS[l].about}</span>
@@ -127,9 +130,10 @@ function Chips<T extends string>({ values, value, onPick }: { values: readonly T
 
 /** Library | New learning, on every list page. */
 function Tabs({ list }: { list: ListId }) {
+  if (LIST_IDS.length < 2) return null;
   return (
     <nav className="tabs">
-      {(Object.keys(LISTS) as ListId[]).map((l) => (
+      {LIST_IDS.map((l) => (
         <a key={l} href={`#/${l}`} className={l === list ? "tab on" : "tab"} aria-current={l === list ? "page" : undefined}>{LISTS[l].name}</a>
       ))}
     </nav>
@@ -292,7 +296,7 @@ function QuestionPage({ q: saved, list, prev, next, params, onMade }: {
                   <button className="pill learn-btn" onClick={startLearning}>▶ Learn with video</button>
                   {demo && <p className="muted small demo-note">Demo video: placeholder text, not the real solution.</p>}
                 </>
-              ) : (
+              ) : !LIBRARY_ONLY && (
                 <Generate id={q.id} onReady={(job) => { setMade({ video: job.video, captions: job.captions }); setDemo(job.demo); if (!job.demo) onMade(); }} />
               )}
             </div>

@@ -1,0 +1,357 @@
+WEBVTT
+
+1
+00:00:00.350 --> 00:00:03.462
+Two wires, two shapes, and one trap.
+
+2
+00:00:03.462 --> 00:00:06.150
+This problem looks simple at first glance,
+
+3
+00:00:06.150 --> 00:00:10.650
+but it hides a common mistake that catches even strong students.
+
+4
+00:00:10.650 --> 00:00:13.825
+Many students add the straight parts incorrectly.
+
+5
+00:00:13.825 --> 00:00:16.500
+Pay close attention to the straight sections,
+
+6
+00:00:16.500 --> 00:00:19.275
+because they are where most errors happen.
+
+7
+00:00:19.705 --> 00:00:24.055
+Can you spot which part of the field each shape gives you before I show you?
+
+8
+00:00:25.275 --> 00:00:26.925
+Here is the setup.
+
+9
+00:00:26.925 --> 00:00:33.300
+Two identical long wires carry current and are bent into the shapes in figures one and two.
+
+10
+00:00:33.300 --> 00:00:36.475
+Each has a semicircular arc of radius r.
+
+11
+00:00:36.475 --> 00:00:39.337
+Both wires carry the same current I,
+
+12
+00:00:39.337 --> 00:00:41.650
+and the arcs have the same radius,
+
+13
+00:00:41.650 --> 00:00:43.849
+so the comparison is fair.
+
+14
+00:00:44.300 --> 00:00:50.638
+Think of each shape as a combination of simple pieces whose fields you already know how to find.
+
+15
+00:00:50.638 --> 00:00:53.550
+We want the fields at the centres P and Q,
+
+16
+00:00:53.550 --> 00:00:58.575
+which are B1 and B2, and the ratio B1 over B2.
+
+17
+00:00:59.617 --> 00:01:01.092
+Look at the options.
+
+18
+00:01:01.092 --> 00:01:03.929
+A is two plus pi over one plus pi.
+
+19
+00:01:03.929 --> 00:01:07.105
+B is one plus pi over one minus pi.
+
+20
+00:01:07.105 --> 00:01:10.480
+C is two plus pi over one minus pi.
+
+21
+00:01:10.480 --> 00:01:13.829
+D is one plus pi over two minus pi.
+
+22
+00:01:13.829 --> 00:01:16.455
+Take a moment to read each one carefully,
+
+23
+00:01:16.455 --> 00:01:20.517
+since the options differ only in small signs and numbers.
+
+24
+00:01:20.942 --> 00:01:23.467
+Keep these in mind as we work through it.
+
+25
+00:01:24.467 --> 00:01:25.592
+The answer is A.
+
+26
+00:01:25.592 --> 00:01:28.555
+Two plus pi over one plus pi.
+
+27
+00:01:28.555 --> 00:01:30.767
+Let us see why it comes out that way.
+
+28
+00:01:30.767 --> 00:01:33.079
+We will build it up one step at a time,
+
+29
+00:01:33.079 --> 00:01:36.367
+so you can check every piece yourself as we go.
+
+30
+00:01:38.017 --> 00:01:39.205
+Step 1.
+
+31
+00:01:39.205 --> 00:01:43.355
+First, the field at the centre of a semicircular arc.
+
+32
+00:01:43.355 --> 00:01:47.192
+For a radius r arc, it is mu naught I over four r.
+
+33
+00:01:47.192 --> 00:01:49.942
+Recall that the field depends on the current,
+
+34
+00:01:49.942 --> 00:01:52.942
+the radius, and the shape of the arc.
+
+35
+00:01:52.942 --> 00:01:57.379
+Every point on a semicircle contributes in the same direction at the centre,
+
+36
+00:01:57.379 --> 00:01:59.267
+so the sum is simple.
+
+37
+00:01:59.717 --> 00:02:02.067
+This is the piece both figures share.
+
+38
+00:02:02.975 --> 00:02:04.025
+Step 2.
+
+39
+00:02:04.025 --> 00:02:07.025
+Figure one has two long straight parts.
+
+40
+00:02:07.025 --> 00:02:10.625
+Each one gives mu naught I over four pi r at P.
+
+41
+00:02:10.625 --> 00:02:14.525
+Because both straight parts are long and symmetric about P,
+
+42
+00:02:14.525 --> 00:02:18.550
+their contributions point the same way and simply add.
+
+43
+00:02:19.000 --> 00:02:21.125
+Add the two straight parts and the arc,
+
+44
+00:02:21.125 --> 00:02:24.100
+and B1 is mu naught I over two pi r,
+
+45
+00:02:24.100 --> 00:02:26.350
+plus mu naught I over four r.
+
+46
+00:02:27.517 --> 00:02:29.242
+Notice the trap here.
+
+47
+00:02:29.242 --> 00:02:34.179
+Figure one has two straight parts, so the straight contribution doubles.
+
+48
+00:02:34.179 --> 00:02:38.892
+Many learners forget the second wire and end up with only one contribution,
+
+49
+00:02:38.892 --> 00:02:41.980
+which gives the wrong ratio entirely.
+
+50
+00:02:41.980 --> 00:02:43.867
+Did you count both of them?
+
+51
+00:02:45.292 --> 00:02:46.517
+Step 3.
+
+52
+00:02:46.517 --> 00:02:49.567
+Figure two has only one long straight part,
+
+53
+00:02:49.567 --> 00:02:52.417
+giving mu naught I over four pi r at Q.
+
+54
+00:02:52.417 --> 00:02:56.405
+So B2 is mu naught I over four pi r,
+
+55
+00:02:56.405 --> 00:02:58.267
+plus mu naught I over four r.
+
+56
+00:02:58.267 --> 00:03:02.705
+This single straight part is the only difference between the two figures,
+
+57
+00:03:02.705 --> 00:03:06.192
+so the ratio depends entirely on that count.
+
+58
+00:03:06.687 --> 00:03:09.037
+Notice the difference from figure one.
+
+59
+00:03:09.958 --> 00:03:10.933
+Step 4.
+
+60
+00:03:10.933 --> 00:03:12.345
+Now the ratio.
+
+61
+00:03:12.345 --> 00:03:14.846
+Divide B1 by B2.
+
+62
+00:03:14.846 --> 00:03:18.295
+The common factor of mu naught I over r cancels,
+
+63
+00:03:18.295 --> 00:03:21.571
+leaving one over two pi, plus one over four,
+
+64
+00:03:21.571 --> 00:03:25.671
+all over one over four pi, plus one over four.
+
+65
+00:03:25.671 --> 00:03:30.871
+Writing both fractions with a common denominator makes the algebra easier to follow,
+
+66
+00:03:30.871 --> 00:03:32.783
+so keep the steps tidy.
+
+67
+00:03:33.758 --> 00:03:37.021
+Multiply top and bottom by four pi.
+
+68
+00:03:37.021 --> 00:03:41.908
+The top becomes two plus pi, and the bottom becomes one plus pi.
+
+69
+00:03:41.908 --> 00:03:46.758
+So B1 over B2 is two plus pi over one plus pi.
+
+70
+00:03:46.758 --> 00:03:53.508
+This removes the fractions inside the expression and leaves a clean ratio of two simple sums.
+
+71
+00:03:54.500 --> 00:03:56.424
+Now the wrong options.
+
+72
+00:03:56.424 --> 00:04:00.250
+Option B has one minus pi in the denominator.
+
+73
+00:04:00.250 --> 00:04:05.000
+That would need a subtraction, which does not appear anywhere in our fields.
+
+74
+00:04:05.000 --> 00:04:08.549
+Always check the signs first when you compare options,
+
+75
+00:04:08.549 --> 00:04:12.412
+because a single minus sign can change the answer.
+
+76
+00:04:12.412 --> 00:04:14.375
+Did you see that the fields add,
+
+77
+00:04:14.375 --> 00:04:15.799
+not subtract?
+
+78
+00:04:17.207 --> 00:04:18.120
+Recap.
+
+79
+00:04:18.120 --> 00:04:21.657
+Each shape gives an arc field plus its straight part fields.
+
+80
+00:04:21.657 --> 00:04:25.233
+Figure one has two straight parts, figure two has one,
+
+81
+00:04:25.233 --> 00:04:28.933
+and the ratio is two plus pi over one plus pi.
+
+82
+00:04:28.933 --> 00:04:30.108
+So the answer is A.
+
+83
+00:04:30.108 --> 00:04:32.608
+This is the full logic in one line,
+
+84
+00:04:32.608 --> 00:04:36.058
+and it is worth repeating before you move on to the next problem.
+
+85
+00:04:36.850 --> 00:04:38.550
+Try this for yourself.
+
+86
+00:04:38.550 --> 00:04:41.600
+If figure two had two straight parts instead of one,
+
+87
+00:04:41.600 --> 00:04:43.563
+what would the ratio become?
+
+88
+00:04:43.563 --> 00:04:49.700
+Think about the algebra carefully, and check your result by comparing it with the answer we just found.
+
+89
+00:04:49.700 --> 00:04:51.875
+Work it out before the next video.
