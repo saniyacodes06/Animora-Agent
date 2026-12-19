@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Animora: how we built it</title>
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    --brand: #B3191F; --brand-dark: #7A0C10; --paper: #F7F1EA; --card: #FFFBF6; --line: #EADFD3;
+    --blush: #F3D9D2; --ink: #2A0A0B; --muted: #6E5250; --right: #2F7D4F; --right-bg: #E4F1E8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; color: var(--ink); background: var(--paper);
+    font: 17px/1.6 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+  main { max-width: 980px; margin: 0 auto; padding: 32px 20px 80px; }
+  h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); line-height: 1.05; margin: 0 0 10px; letter-spacing: -0.02em; }
+  h1 span { color: var(--brand); }
+  h2 { font-size: 1.55rem; margin: 0 0 6px; }
+  h3 { font-size: 1.05rem; margin: 0 0 6px; }
+  p { margin: 0 0 12px; }
+  code { background: var(--blush); padding: 1px 6px; border-radius: 5px; font-size: 0.9em; }
+  .lead { font-size: 1.15rem; color: var(--muted); max-width: 720px; }
+  .card { background: var(--card); border: 2px solid var(--ink); border-radius: 16px; padding: 22px 24px; box-shadow: 5px 5px 0 var(--ink); }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 26px 0 34px; }
+  .stat { background: var(--card); border: 2px solid var(--ink); border-radius: 14px; padding: 12px 14px; box-shadow: 4px 4px 0 var(--brand); }
+  .stat b { display: block; font-size: 1.6rem; line-height: 1.2; color: var(--brand); }
+  .stat span { font-size: 0.85rem; color: var(--muted); }
+  nav.toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 34px; }
+  nav.toc a { text-decoration: none; color: var(--ink); background: var(--card); border: 2px solid var(--ink); border-radius: 999px; padding: 4px 12px; font-size: 0.85rem; font-weight: 600; }
+  nav.toc a:hover { background: var(--blush); }
+
+  /* pipeline diagram */
+  .flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; margin: 14px 0 6px; }
+  .box { flex: 1 1 120px; background: #fff; border: 2px solid var(--ink); border-radius: 12px; padding: 10px; text-align: center; font-size: 0.85rem; }
+  .box b { display: block; font-size: 0.95rem; }
+  .box.llm { background: var(--blush); }
+  .box.gate { background: var(--right-bg); }
+  .box.new { border-style: dashed; border-color: var(--brand); }
+  .arrow { align-self: center; color: var(--brand); font-weight: 700; }
+  .legend { font-size: 0.8rem; color: var(--muted); display: flex; gap: 16px; flex-wrap: wrap; }
+  .legend i { display: inline-block; width: 14px; height: 14px; background: #fff; border: 2px solid var(--ink); border-radius: 3px; vertical-align: -1px; margin-right: 4px; }
+
+  /* timeline */
+  .timeline { position: relative; margin-top: 10px; }
+  .timeline::before { content: ""; position: absolute; left: 19px; top: 0; bottom: 0; width: 4px; background: var(--ink); border-radius: 2px; }
+  .chapter { position: relative; padding-left: 60px; margin-bottom: 38px; }
+  .dot { position: absolute; left: 0; top: 18px; width: 42px; height: 42px; border-radius: 50%; background: var(--brand); color: #fff; border: 3px solid var(--ink); display: grid; place-items: center; font-weight: 800; }
+  .when { font-size: 0.8rem; font-weight: 700; color: var(--brand); text-transform: uppercase; letter-spacing: 0.06em; }
+  .options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0; }
+  .opt { border: 2px solid var(--line); border-radius: 12px; padding: 12px 14px; background: #fff; font-size: 0.93rem; }
+  .opt .tag { display: inline-block; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; padding: 1px 8px; border-radius: 999px; margin-bottom: 6px; background: var(--line); color: var(--muted); }
+  .opt.picked { border-color: var(--right); background: var(--right-bg); }
+  .opt.picked .tag { background: var(--right); color: #fff; }
+  .why { border-left: 5px solid var(--brand); background: var(--blush); padding: 10px 14px; border-radius: 0 10px 10px 0; font-size: 0.95rem; }
+  .why b { color: var(--brand-dark); }
+  ul { margin: 6px 0 12px; padding-left: 22px; }
+  li { margin-bottom: 4px; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 8px 0 12px; background: #fff; }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: var(--ink); color: #fff; font-weight: 600; }
+  td.num { text-align: right; white-space: nowrap; }
+  video { width: 100%; border-radius: 12px; border: 2px solid var(--ink); background: #000; margin-top: 8px; }
+  .note { font-size: 0.85rem; color: var(--muted); }
+  footer { margin-top: 50px; font-size: 0.85rem; color: var(--muted); }
+  @media (max-width: 700px) {
+    .options { grid-template-columns: 1fr; }
+    .card { padding: 18px; }
+    .arrow { display: none; }
+    .stats { grid-template-columns: 1fr 1fr; }
+  }
+  .lang { position: fixed; top: 14px; right: 14px; z-index: 10; display: flex; background: var(--card); border: 2px solid var(--ink); border-radius: 999px; box-shadow: 3px 3px 0 var(--ink); overflow: hidden; }
+  .lang button { font: inherit; font-size: 0.85rem; font-weight: 700; border: 0; background: none; padding: 6px 14px; cursor: pointer; color: var(--ink); }
+  .lang button[aria-pressed="true"] { background: var(--brand); color: #fff; }
+  body.en .hi, body.hi .en { display: none !important; }
+</style>
+</head>
+<body class="en">
+<div class="lang" role="group" aria-label="Language">
+  <button type="button" data-lang="en" aria-pressed="true">English</button>
+  <button type="button" data-lang="hi" aria-pressed="false">Hinglish</button>
+</div>
+<main>
+
+<header>
+  <p class="when"><span class="en">Project story</span><span class="hi">Project ki kahani</span> · Dec 15 – 19, 2026</p>
+  <h1 class="en">Animora: a JEE question goes in, <span>a 5-minute video comes out</span></h1>
+  <h1 class="hi">Animora: JEE ka question andar, <span>5 minute ki video bahar</span></h1>
+  <p class="lead en">An automated pipeline that takes one JEE Main or Advanced question and makes a narrated,
+    animated explainer video for it, plus a quiz site where students try the question first and watch the
+    video after. This page walks through what we built, in order, and why we picked each option.</p>
+  <p class="lead hi">Ek automated pipeline jo JEE Main ya Advanced ka ek question leti hai aur uski awaaz aur
+    animation wali explainer video bana deti hai. Saath mein ek quiz site hai jahan student pehle khud question
+    try karta hai, phir video dekhta hai. Is page par shuru se sab hai: kya banaya, kis order mein, aur har
+    jagah ek option kyun chuna.</p>
+</header>
+
+<section class="stats">
+  <div class="stat"><b>12</b><span class="en">questions with finished videos</span><span class="hi">questions ki video ban chuki hai</span></div>
+  <div class="stat"><b>~5 min</b><span class="en">per video, 1080p, 60 fps</span><span class="hi">har video, 1080p, 60 fps</span></div>
+  <div class="stat"><b>₹64</b><span class="en">total LLM spend so far (58 calls)</span><span class="hi">ab tak LLM ka kul kharcha (58 calls)</span></div>
+  <div class="stat"><b>₹0</b><span class="en">voice and rendering (run on the laptop)</span><span class="hi">voice aur rendering (laptop par chalte hain)</span></div>
+  <div class="stat"><b>2–5 min</b><span class="en">to render one video</span><span class="hi">ek video render hone mein</span></div>
+  <div class="stat"><b>160</b><span class="en">automatic tests, all offline</span><span class="hi">automatic tests, sab bina internet</span></div>
+</section>
+
+<nav class="toc">
+  <a href="#big-picture"><span class="en">The big picture</span><span class="hi">Poori tasveer</span></a>
+  <a href="#c1">1 · <span class="en">Foundations</span><span class="hi">Neev</span></a>
+  <a href="#c2">2 · <span class="en">First model runs</span><span class="hi">Pehle model runs</span></a>
+  <a href="#c3">3 · <span class="en">From script to video</span><span class="hi">Script se video</span></a>
+  <a href="#c4">4 · <span class="en">Voices</span><span class="hi">Awaaz</span></a>
+  <a href="#c5">5 · <span class="en">Research and quality</span><span class="hi">Research aur quality</span></a>
+  <a href="#c6">6 · <span class="en">One command</span><span class="hi">Ek command</span></a>
+  <a href="#c7">7 · <span class="en">The quiz site</span><span class="hi">Quiz site</span></a>
+  <a href="#c8">8 · Batching</a>
+  <a href="#c9">9 · <span class="en">Next: live interface</span><span class="hi">Aage: live interface</span></a>
+  <a href="#cost"><span class="en">Costs</span><span class="hi">Kharcha</span></a>
+</nav>
+
+<section id="big-picture" class="card">
+  <h2><span class="en">The big picture</span><span class="hi">Poori tasveer</span></h2>
+  <p class="en">Every video goes through the same chain. Pink steps ask a language model (LLM). Green steps are
+    plain code checks. Everything else is ordinary code running on the laptop.</p>
+  <p class="hi">Har video isi chain se guzarti hai. Pink steps mein LLM (language model) kaam karta hai. Green
+    steps sirf code ke checks hain. Baaki sab normal code hai jo laptop par chalta hai.</p>
+  <div class="flow">
+    <div class="box new llm"><b>Tag</b><span class="en">topics, difficulty</span><span class="hi">topics, difficulty</span></div><div class="arrow">→</div>
+    <div class="box new llm"><b>Solve</b><span class="en">steps, answer</span><span class="hi">steps, answer</span></div><div class="arrow">→</div>
+    <div class="box llm"><b>Script</b><span class="en">what is said</span><span class="hi">kya bola jayega</span></div><div class="arrow">→</div>
+    <div class="box gate"><b>Gate G1</b><span class="en">checks script</span><span class="hi">script check</span></div><div class="arrow">→</div>
+    <div class="box llm"><b>Scene plan</b><span class="en">what is shown</span><span class="hi">kya dikhega</span></div><div class="arrow">→</div>
+    <div class="box gate"><b>Gate G2</b><span class="en">checks plan</span><span class="hi">plan check</span></div><div class="arrow">→</div>
+    <div class="box"><b>Voice</b><span class="en">text to speech</span><span class="hi">text se awaaz</span></div><div class="arrow">→</div>
+    <div class="box"><b>Render</b>Manim + ffmpeg</div><div class="arrow">→</div>
+    <div class="box"><b>Video</b>mp4 + subtitles</div>
+  </div>
+  <div class="legend">
+    <span><i style="background:var(--blush)"></i><span class="en">LLM call</span><span class="hi">LLM call</span></span>
+    <span><i style="background:var(--right-bg)"></i><span class="en">code check (free)</span><span class="hi">code check (free)</span></span>
+    <span><i style="border-style:dashed;border-color:var(--brand)"></i><span class="en">added last, in the batch pipeline</span><span class="hi">sabse baad mein jude, batch pipeline mein</span></span>
+  </div>
+  <p class="en" style="margin-top:14px">If a gate fails, the model gets <b>one repair round</b> with the exact
+    problems listed. If it still fails, the question is marked <code>needs_review</code> instead of becoming a bad video.</p>
+  <p class="hi" style="margin-top:14px">Gate fail hua to model ko <b>ek repair round</b> milta hai, saath mein
+    exact galtiyon ki list. Phir bhi fail hua to question <code>needs_review</code> par ruk jaata hai, kharab video nahi banti.</p>
+</section>
+
+<section class="timeline" style="margin-top:44px">
+
+<!-- 1 -->
+<article class="chapter" id="c1">
+  <div class="dot">1</div>
+  <div class="card">
+    <p class="when">Dec 15 · <span class="en">Foundations</span><span class="hi">Neev</span></p>
+    <h2 class="en">Pre-defined questions, plain rules, everything logged</h2>
+    <h2 class="hi">Pehle se tay questions, saaf rules, sab kuch logged</h2>
+    <p class="en">We started with the boring parts that keep everything honest. Each question is a JSON file with
+      its text, options, official answer, solution steps and difficulty. A loader checks every file against a
+      schema before anything else runs. A router reads the difficulty and picks a model setup. An LLM client
+      talks to OpenRouter with a cache (the same prompt is never paid for twice) and records tokens and cost for
+      every call. Each run gets its own folder with all inputs, outputs and logs.</p>
+    <p class="hi">Shuru boring par zaroori cheezon se kiya, jo sab kuch imaandaar rakhti hain. Har question ek JSON
+      file hai: text, options, official answer, solution steps aur difficulty. Kuch bhi chalne se pehle loader har
+      file ko schema se check karta hai. Router difficulty padhkar model setup chunta hai. LLM client OpenRouter se
+      baat karta hai, cache ke saath (same prompt ka paisa do baar nahi lagta), aur har call ke tokens aur kharcha
+      likhta hai. Har run ka apna folder hai jisme saare inputs, outputs aur logs hain.</p>
+    <div class="options">
+      <div class="opt"><span class="tag">Option A</span><br>
+        <span class="en"><b>Let an LLM read the PDF</b> and pull out the question, answer and steps on every run.</span>
+        <span class="hi"><b>LLM se PDF padhwao</b> aur har run mein question, answer aur steps nikalwao.</span></div>
+      <div class="opt picked"><span class="tag"><span class="en">We did this</span><span class="hi">Humne ye kiya</span></span><br>
+        <span class="en"><b>Hand-checked JSON per question</b>, validated by a schema. PDF extraction kept as a separate benchmark, not in the main path.</span>
+        <span class="hi"><b>Har question ki haath se check ki hui JSON</b>, schema se validate. PDF extraction alag benchmark mein rakha, main path mein nahi.</span></div>
+    </div>
+    <p class="why en"><b>Why:</b> a wrong answer in the input means a wrong video, and nothing later can catch it.
+      Starting from checked data let us build and test the rest of the pipeline on solid ground.</p>
+    <p class="why hi"><b>Kyun:</b> input mein answer galat to video bhi galat, aur aage koi step use pakad nahi
+      sakta. Check kiye hue data se shuru karke baaki pipeline pakki zameen par bani aur test hui.</p>
+    <div class="options">
+      <div class="opt"><span class="tag">Option A</span><br>
+        <span class="en"><b>One model for every question.</b> Simple, but either too weak for hard questions or too expensive for easy ones.</span>
+        <span class="hi"><b>Har question ke liye ek hi model.</b> Simple, par ya to hard questions ke liye kamzor, ya easy ke liye bahut mehenga.</span></div>
+      <div class="opt picked"><span class="tag"><span class="en">We did this</span><span class="hi">Humne ye kiya</span></span><br>
+        <span class="en"><b>Two configs by difficulty.</b> Config A (cheap model) for easy and medium, Config B (strong model) for hard.</span>
+        <span class="hi"><b>Difficulty ke hisaab se do configs.</b> Easy aur medium ke liye Config A (sasta model), hard ke liye Config B (strong model).</span></div>
+    </div>
+    <p class="why en"><b>Why:</b> most questions are easy or medium, so most of the money goes on the cheap model,
+      and the strong model is spent only where it matters.</p>
+    <p class="why hi"><b>Kyun:</b> zyadatar questions easy ya medium hote hain, to zyada paisa saste model par jaata
+      hai, aur strong model sirf wahan lagta hai jahan zarurat hai.</p>
+  </div>
+</article>
+
+<!-- 2 -->
+<article class="chapter" id="c2">
+  <div class="dot">2</div>
+  <div class="card">
+    <p class="when">Dec 15 – 17 · <span class="en">First model runs</span><span class="hi">Pehle model runs</span></p>
+    <h2 class="en">The model writes the script, code checks it</h2>
+    <h2 class="hi">Model script likhta hai, code use check karta hai</h2>
+    <p class="en">The script is the narration, split into short "beats" (hook, setup, steps, answer, common trap,
+      recap) of about 700–780 words for five minutes. Gate G1 checks it with code: the final answer must match the
+      official one, every solution step must be covered, every number must come from the question or the steps,
+      and the length must fit. We built a 12-question working set (4 Advanced, 8 Main) to test on.</p>
+    <p class="hi">Script matlab narration, chhote "beats" mein bata hua (hook, setup, steps, answer, common trap,
+      recap), paanch minute ke liye lagbhag 700–780 words. Gate G1 code se check karta hai: final answer official
+      answer se match ho, har solution step cover ho, har number question ya steps se aaya ho, aur length theek ho.
+      Test karne ke liye 12 questions ka set banaya (4 Advanced, 8 Main).</p>
+    <div class="options">
+      <div class="opt"><span class="tag">Option A</span><br>
+        <span class="en"><b>DeepSeek V4 Flash</b> for Config A: very cheap.</span>
+        <span class="hi">Config A ke liye <b>DeepSeek V4 Flash</b>: bahut sasta.</span></div>
+      <div class="opt picked"><span class="tag"><span class="en">We did this</span><span class="hi">Humne ye kiya</span></span><br>
+        <span class="en"><b>Claude Haiku 5.5</b> for Config A, <b>Claude Sonnet 5.5</b> for Config B.</span>
+        <span class="hi">Config A ke liye <b>Claude Haiku 5.5</b>, Config B ke liye <b>Claude Sonnet 5.5</b>.</span></div>
+    </div>
+    <p class="why en"><b>Why:</b> with reasoning off, DeepSeek wrote scripts of only 107–268 words when the gate
+      needs about 400+. All 6 Config A questions failed. Haiku wrote full-length scripts.</p>
+    <p class="why hi"><b>Kyun:</b> reasoning off karke DeepSeek ne sirf 107–268 words ki scripts likhi, jabki gate ko
+      400+ chahiye. Config A ke saare 6 questions fail hue. Haiku ne poori lambai ki scripts likhi.</p>
+    <div class="options">
+      <div class="opt"><span class="tag">Option A</span><br>
+        <span class="en"><b>Another LLM as judge</b> to grade each script.</span>
+        <span class="hi">Har script ko grade karne ke liye <b>doosra LLM judge</b>.</span></div>
+      <div class="opt picked"><span class="tag"><span class="en">We did this</span><span class="hi">Humne ye kiya</span></span><br>
+        <span class="en"><b>Deterministic gates</b> written in code, plus one targeted repair round.</span>
+        <span class="hi">Code mein likhe <b>pakke (deterministic) gates</b>, aur ek targeted repair round.</span></div>
+    </div>
+    <p class="why en"><b>Why:</b> code checks are free, give the same verdict every time, and say exactly what is
+      wrong, so the repair prompt can fix only the broken beats.</p>
+    <p class="why hi"><b>Kyun:</b> code ke checks free hain, har baar same faisla dete hain, aur exact batate hain ki
+      kya galat hai. Isliye repair prompt sirf toote hue beats theek karta hai.</p>
+    <p class="note en">Prompts went through three versions: v1, then v2 (stricter rules), then v3, which splits each
+      prompt into fixed rules plus the per-question part, so the provider can cache the rules.</p>
+    <p class="note hi">Prompts ke teen version bane: v1, phir v2 (sakht rules), phir v3. v3 mein har prompt do hisson
+      mein hai: fixed rules aur question wala hissa, taaki provider rules ko cache kar sake.</p>
+  </div>
+</article>
+
+<!-- 3 -->
+<article class="chapter" id="c3">
+  <div class="dot">3</div>
+  <div class="card">
+    <p class="when">Dec 17 – 18 · <span class="en">From script to video</span><span class="hi">Script se video</span></p>
+    <h2 class="en">Scene plans, Manim templates, a look we like</h2>
+    <h2 class="hi">Scene plan, Manim templates, aur ek look jo pasand aaya</h2>
+    <p class="en">A second LLM step, the scene plan, decides what is on screen for each beat: it picks a template
+      from a fixed catalogue (equation build, text card, options list, geometry diagram, free-body diagram, answer
+      reveal…) and fills in its parameters as JSON. Gate G2 checks the plan: every beat covered, scene lengths
+      sensible, text short enough to fit. Our code then turns each scene into a Manim animation and ffmpeg joins
+      them into one video.</p>
+    <p class="hi">Doosra LLM step, scene plan, tay karta hai ki har beat par screen par kya dikhega: fixed catalogue
+      se ek template chunta hai (equation build, text card, options list, geometry diagram, free-body diagram,
+      answer reveal…) aur uske parameters JSON mein bharta hai. Gate G2 plan check karta hai: har beat cover ho,
+      scene ki lambai theek ho, text screen mein fit ho. Phir hamara code har scene ko Manim animation banata hai
+      aur ffmpeg sabko jod kar ek video banata hai.</p>
+    <div class="options">
+      <div class="opt"><span class="tag">Option A</span><br>
+        <span class="en"><b>Let the LLM write Manim code</b> directly. Most flexible.</span>
+        <span class="hi"><b>LLM seedha Manim code likhe.</b> Sabse flexible.</span></div>
+      <div class="opt picked"><span class="tag"><span class="en">We did this</span><span class="hi">Humne ye kiya</span></span><br>
+        <span class="en"><b>LLM picks templates and fills JSON.</b> Our code draws them.</span>
+        <span class="hi"><b>LLM template chune aur JSON bhare.</b> Drawing hamara code kare.</span></div>
+    </div>
+    <p class="why en"><b>Why:</b> generated code breaks in endless ways and can't be checked before running.
+      A JSON plan can be checked by G2 in milliseconds, and every video keeps one consistent style.</p>
+    <p class="why hi"><b>Kyun:</b> LLM ka likha code hazaar tarah se toot-ta hai aur chalane se pehle check nahi ho
+      sakta. JSON plan ko G2 milliseconds mein check kar leta hai, aur har video ka style ek jaisa rehta hai.</p>
+    <div class="options">
+      <div class="opt"><span class="tag">Option A</span><br>
+        <span class="en"><b>Render scenes one by one</b>, recompiling every formula each time. ~1.5 min of Manim at 720p.</span>
+        <span class="hi"><b>Scenes ek-ek karke render</b>, har baar har formula dobara compile. 720p par ~1.5 min Manim.</span></div>
+      <div class="opt picked"><span class="tag"><span class="en">We did this</span><span class="hi">Humne ye kiya</span></span><br>
+        <span class="en"><b>Render scenes in parallel</b> with a shared formula cache, and quick still-frame previews.</span>
+        <span class="hi"><b>Scenes parallel mein render</b>, formulas ka shared cache, aur jaldi wale still-frame previews.</span></div>
+    </div>
+    <p class="why en"><b>Why:</b> scenes don't depend on each other, so the laptop's cores can work at once. That
+      made <b>1080p at 60 fps</b> affordable in the same time.</p>
+    <p class="why hi"><b>Kyun:</b> scenes ek doosre par depend nahi karte, to laptop ke saare cores ek saath kaam
+      kar sakte hain. Isse <b>1080p, 60 fps</b> bhi utne hi time mein ban gaya.</p>
+    <p class="en">While testing we worked without spending: a <b>fake mode</b> replays hand-written or saved scripts,
+      and an <b>LLM lock</b> in the config blocks every paid call. The first question, maths_Main2, went through
+      five hand-written versions this way. Then physics_Adv7 was written by Sonnet for real (₹21), and its
+      <b>version 2 became the reference look</b>: navy theme, drawn diagrams, equations that carry over between
+      scenes, a progress bar and a "Step 3 of 6" chip.</p>
+    <p class="hi">Testing ke time bina paisa kharch kiye kaam kiya: <b>fake mode</b> haath se likhi ya saved scripts
+      chalata hai, aur config ka <b>LLM lock</b> har paid call rok deta hai. Pehla question maths_Main2 isi tarah
+      paanch hand-written versions se guzra. Phir physics_Adv7 Sonnet ne asli mein likha (₹21), aur uska
+      <b>version 2 reference look ban gaya</b>: navy theme, drawn diagrams, ek scene se agle scene tak chalti
+      equations, progress bar aur "Step 3 of 6" chip.</p>
+    <video controls preload="metadata" src="../outputs/physics_Adv7/v2_2026-12-18_new-look_1080p60_kokoro/video.mp4" onerror="this.remove()"></video>
+    <p class="note en">The reference video (physics_Adv7 v2). It plays when this page is opened from the project folder.</p>
+    <p class="note hi">Reference video (physics_Adv7 v2). Ye tab chalegi jab page project folder se khola jaye.</p>
+  </div>
+</article>
+
+<!-- 4 -->
+<article class="chapter" id="c4">
+  <div class="dot">4</div>
+  <div class="card">
+    <p class="when">Dec 17 – 18 · <span class="en">Voices</span><span class="hi">Awaaz</span></p>
+    <h2 class="en">Four voice engines tried, one kept</h2>
+    <h2 class="hi">Chaar voice engines try kiye, ek rakha</h2>
+    <p class="en">We tried Microsoft edge-tts, Google Gemini TTS, Google Cloud Chirp 3 HD and Kokoro-82M. Each beat
+      is spoken separately, and the length of its audio sets the length of its scene, so picture and voice stay
+      together.</p>
+    <p class="hi">Microsoft edge-tts, Google Gemini TTS, Google Cloud Chirp 3 HD aur Kokoro-82M try kiye. Har beat
+      alag se bola jaata hai, aur uske audio ki lambai hi scene ki lambai tay karti hai, isliye picture aur awaaz
+      saath chalte hain.</p>
+    <div class="options">
+      <div class="opt"><span class="tag">Option A</span><br>
+        <span class="en"><b>Cloud voices</b> (Gemini, Chirp). Very natural, but Gemini's free tier is about 10 requests a day per key, and both need accounts and network.</span>
+        <span class="hi"><b>Cloud voices</b> (Gemini, Chirp). Bahut natural, par Gemini ka free tier ek key par din ke ~10 requests deta hai, aur dono ko account aur internet chahiye.</span></div>
+      <div class="opt picked"><span class="tag"><span class="en">We did this</span><span class="hi">Humne ye kiya</span></span><br>
+        <span class="en"><b>Kokoro, running on the laptop.</b> Free, offline, no rate limits. Cloud voices kept as options.</span>
+        <span class="hi"><b>Kokoro, laptop par.</b> Free, offline, koi rate limit nahi. Cloud voices option ke roop mein rakhe.</span></div>
+    </div>
+    <p class="why en"><b>Why:</b> a pipeline that makes many videos can't depend on a daily free quota. Kokoro also
+      gives <b>word timings</b>, which the cloud voices don't, and that unlocked the word sync in the next chapter.</p>
+    <p class="why hi"><b>Kyun:</b> bahut saari videos banane wali pipeline roz ke free quota par nahi chal sakti.
+      Kokoro <b>word timings</b> bhi deta hai, jo cloud voices nahi dete, aur isi se agle chapter ka word sync bana.</p>
+    <p class="en">Twist: two videos have <b>Hindi narration with English on screen</b> (Kokoro's Hindi voice). Their
+      scripts were written by Claude Code instead of the API, so they cost ₹0.</p>
+    <p class="hi">Twist: do videos mein <b>awaaz Hindi mein hai aur screen par English</b> (Kokoro ki Hindi voice).
+      Unki scripts API ki jagah Claude Code ne likhi, isliye ₹0 laga.</p>
+  </div>
+</article>
+
+<!-- 5 -->
+<article class="chapter" id="c5">
+  <div class="dot">5</div>
+  <div class="card">
+    <p class="when">Dec 18 · <span class="en">Research and quality</span><span class="hi">Research aur quality</span></p>
+    <h2 class="en">We researched what good explainers do, then added it</h2>
+    <h2 class="hi">Achhi explainer videos kya karti hain, research kiya, phir joda</h2>
+    <p class="en">We wrote a research brief about the video we liked, compared it with existing tools and Manim
+      community practice, and a review pointed out what was still weak. What we added:</p>
+    <p class="hi">Jo video pasand aayi uspar research brief likha, use maujooda tools aur Manim community ke tareekon
+      se compare kiya, aur ek review ne bataya ki kya abhi bhi kamzor hai. Jo joda:</p>
+    <ul class="en">
+      <li><b>Word sync:</b> items appear on the spoken word, and subtitles are timed per word.</li>
+      <li><b>Notebook panel:</b> a "So far" panel keeps earlier results on screen.</li>
+      <li><b>Layout check:</b> each scene's last frame is checked so text never overflows or overlaps.</li>
+      <li><b>Loudness:</b> audio normalised to −14 LUFS, the level YouTube uses, with subtitles inside the mp4.</li>
+    </ul>
+    <ul class="hi">
+      <li><b>Word sync:</b> cheezein usi word par aati hain jab woh bola jaata hai, aur subtitles har word ke time par.</li>
+      <li><b>Notebook panel:</b> "So far" panel pichhle results screen par rakhta hai.</li>
+      <li><b>Layout check:</b> har scene ka last frame check hota hai taaki text bahar na jaaye ya overlap na ho.</li>
+      <li><b>Loudness:</b> audio −14 LUFS par set, jo YouTube ka level hai, aur subtitles mp4 ke andar.</li>
+    </ul>
+    <div class="options">
+      <div class="opt"><span class="tag">Option A</span><br>
+        <span class="en"><b>Sync per beat</b>: a whole sentence's visuals appear at once.</span>
+        <span class="hi"><b>Har beat par sync</b>: poore sentence ke visuals ek saath aate hain.</span></div>
+      <div class="opt picked"><span class="tag"><span class="en">We did this</span><span class="hi">Humne ye kiya</span></span><br>
+        <span class="en"><b>Sync per word</b>, using Kokoro's word timings.</span>
+        <span class="hi"><b>Har word par sync</b>, Kokoro ki word timings se.</span></div>
+    </div>
+    <p class="why en"><b>Why:</b> when the equation appears exactly as it is said, students follow without
+      re-reading. It cost nothing extra, because the timings come free with the voice.</p>
+    <p class="why hi"><b>Kyun:</b> jab equation theek usi waqt aati hai jab boli jaati hai, student bina dobara padhe
+      samajh leta hai. Iska koi extra kharcha nahi, kyunki timings voice ke saath free aati hain.</p>
+  </div>
+</article>
+
+<!-- 6 -->
+<article class="chapter" id="c6">
+  <div class="dot">6</div>
+  <div class="card">
+    <p class="when">Dec 18 – 19 · <span class="en">One command</span><span class="hi">Ek command</span></p>
+    <h2 class="en"><code>make</code>: question in, archived video out</h2>
+    <h2 class="hi"><code>make</code>: question andar, video bankar save</h2>
+    <p class="en">By now the steps were separate commands. We joined them: <code>make &lt;ids&gt;</code> prepares
+      every question in parallel (reuses a good earlier run, else saved scripts, else the LLM with fresh retries),
+      renders one at a time, then archives the video, subtitles, stills and notes, and adds a line to a log of
+      everything made.</p>
+    <p class="hi">Ab tak har step alag command tha. Sabko joda: <code>make &lt;ids&gt;</code> har question parallel
+      mein taiyar karta hai (pehle ka achha run ho to wahi, warna saved script, warna LLM se fresh retries ke saath),
+      ek-ek karke render karta hai, phir video, subtitles, stills aur notes save karta hai, aur ek log mein line
+      jodta hai.</p>
+    <div class="options">
+      <div class="opt"><span class="tag">Option A</span><br>
+        <span class="en"><b>Run each stage by hand</b>: script, plan, render, copy files.</span>
+        <span class="hi"><b>Har stage haath se chalao</b>: script, plan, render, files copy.</span></div>
+      <div class="opt picked"><span class="tag"><span class="en">We did this</span><span class="hi">Humne ye kiya</span></span><br>
+        <span class="en"><b>One command</b> that skips work already done and reports what happened.</span>
+        <span class="hi"><b>Ek command</b> jo ho chuka kaam chhod deta hai aur bata deta hai kya hua.</span></div>
+    </div>
+    <p class="why en"><b>Why:</b> the same command works for 1 question or 15, and it never pays twice for something
+      that already passed. Rendering stays one at a time because each voice and Manim process uses about 1 GB of memory.</p>
+    <p class="why hi"><b>Kyun:</b> wahi command 1 question ke liye bhi chalta hai aur 15 ke liye bhi, aur jo pass ho
+      chuka uska paisa do baar nahi lagta. Render ek-ek karke hota hai kyunki voice aur Manim ka har process ~1 GB
+      memory leta hai.</p>
+    <p class="en">Result: <b>9 new videos</b> in one go, 290–358 seconds long, all passing every check, each rendered
+      in 2–5 minutes.</p>
+    <p class="hi">Nateeja: ek baar mein <b>9 nayi videos</b>, 290–358 second lambi, saare checks pass, har ek 2–5
+      minute mein render.</p>
+  </div>
+</article>
+
+<!-- 7 -->
+<article class="chapter" id="c7">
+  <div class="dot">7</div>
+  <div class="card">
+    <p class="when">Dec 19 · <span class="en">The quiz site</span><span class="hi">Quiz site</span></p>
+    <h2 class="en">Students try first, then watch</h2>
+    <h2 class="hi">Student pehle try karta hai, phir dekhta hai</h2>
+    <p class="en">A small web app (React, Vite, TypeScript), styled like a quiz card. Pick Physics, Chemistry or
+      Maths and Main or Advanced, open a question, choose an answer or pass. Right answer: "this is how you solved
+      it?" Wrong or passed: "let's understand with the video". <b>Learn with video</b> splits the screen 20 / 80:
+      the question, your choice and the correct option on the left, the video on the right. Every question shows
+      its <b>topic chips</b> (chapter first, then concepts). It works on laptop and phone.</p>
+    <p class="hi">Ek chhoti web app (React, Vite, TypeScript), quiz card jaisi design. Physics, Chemistry ya Maths
+      aur Main ya Advanced chuno, question kholo, answer do ya pass karo. Sahi answer: "this is how you solved it?"
+      Galat ya pass: "let's understand with the video". <b>Learn with video</b> screen ko 20 / 80 mein baant-ta hai:
+      left mein question, tumhara choice aur sahi option, right mein video. Har question par <b>topic chips</b>
+      dikhte hain (pehle chapter, phir concepts). Laptop aur phone dono par chalta hai.</p>
+    <div class="options">
+      <div class="opt"><span class="tag">Option A</span><br>
+        <span class="en"><b>Keep the developer run viewer</b> we built on day one (shows runs, logs, costs).</span>
+        <span class="hi"><b>Pehle din wala developer run viewer</b> hi rakho (runs, logs, kharcha dikhata hai).</span></div>
+      <div class="opt picked"><span class="tag"><span class="en">We did this</span><span class="hi">Humne ye kiya</span></span><br>
+        <span class="en"><b>A student-facing quiz site</b> built from a static export of the questions and videos.</span>
+        <span class="hi"><b>Students ke liye quiz site</b>, questions aur videos ke static export se bani.</span></div>
+    </div>
+    <p class="why en"><b>Why:</b> attempting the question before watching makes the video land better, and a static
+      site needs no server: one script copies the data and videos, and the site just reads them.</p>
+    <p class="why hi"><b>Kyun:</b> dekhne se pehle question try karne par video zyada samajh aati hai. Aur static site
+      ko server nahi chahiye: ek script data aur videos copy karti hai, site bas unhe padhti hai.</p>
+  </div>
+</article>
+
+<!-- 8 -->
+<article class="chapter" id="c8">
+  <div class="dot">8</div>
+  <div class="card">
+    <p class="when">Dec 19 · Batching</p>
+    <h2 class="en">Let the model do the hand-typed parts too, at half price</h2>
+    <h2 class="hi">Jo haath se type hota tha woh bhi model kare, aadhe daam mein</h2>
+    <p class="en">Until now a human typed each question's steps, answer, topics and difficulty. The new <b>batch
+      pipeline</b> adds two LLM steps in front: a <b>tagger</b> (topics, difficulty, figure description) and a
+      <b>solver</b> (steps and answer, checked against the official key, which the solver never sees). All calls go
+      through Anthropic's Message Batches API in rounds: round 1 tags and solves every question, round 2 writes
+      every script, round 3 plans, round 4 repairs. Each round is one batch.</p>
+    <p class="hi">Ab tak har question ke steps, answer, topics aur difficulty insaan type karta tha. Nayi <b>batch
+      pipeline</b> aage do LLM steps jodti hai: <b>tagger</b> (topics, difficulty, figure ka description) aur
+      <b>solver</b> (steps aur answer, official key se check, jo solver ko kabhi dikhti nahi). Saari calls
+      Anthropic ki Message Batches API se rounds mein jaati hain: round 1 mein har question ka tag aur solve, round 2
+      mein har script, round 3 mein plan, round 4 mein repair. Har round ek batch hai.</p>
+    <div class="options">
+      <div class="opt"><span class="tag">Option A</span><br>
+        <span class="en"><b>Live parallel calls</b> through OpenRouter. Done in ~10 minutes, full price.</span>
+        <span class="hi">OpenRouter se <b>live parallel calls</b>. ~10 minute mein kaam, poori price.</span></div>
+      <div class="opt picked"><span class="tag"><span class="en">We did this</span><span class="hi">Humne ye kiya</span></span><br>
+        <span class="en"><b>Anthropic Batch API.</b> 50% off every token; each round takes up to an hour.</span>
+        <span class="hi"><b>Anthropic Batch API.</b> Har token par 50% off; har round mein ek ghante tak.</span></div>
+    </div>
+    <p class="why en"><b>Why:</b> for a set of questions nobody is waiting on, half price matters more than speed.
+      The trick that kept it small: the existing stages run unchanged against a "replay" client that answers from
+      stored batch results, so the same gates and repairs apply. Every answer is saved, so a stopped job resumes
+      without paying twice.</p>
+    <p class="why hi"><b>Kyun:</b> jin questions ka koi turant intezaar nahi kar raha, unke liye aadhi price speed se
+      zyada maayne rakhti hai. Code chhota rakhne ki trick: purane stages bina badle ek "replay" client se chalte
+      hain jo stored batch results se jawab deta hai, isliye wahi gates aur repairs lagte hain. Har answer save hota
+      hai, to ruka hua job bina dobara paisa diye wahin se chalta hai.</p>
+    <div class="options">
+      <div class="opt"><span class="tag">Option A</span><br>
+        <span class="en"><b>Call it an "agent".</b></span>
+        <span class="hi">Ise <b>"agent"</b> kaho.</span></div>
+      <div class="opt picked"><span class="tag"><span class="en">We did this</span><span class="hi">Humne ye kiya</span></span><br>
+        <span class="en"><b>Call it a pipeline</b>, because that's what it is.</span>
+        <span class="hi">Ise <b>pipeline</b> kaho, kyunki ye wahi hai.</span></div>
+    </div>
+    <p class="why en"><b>Why:</b> an agent decides its own next step and loops with tools. Here our code fixes the
+      order and the gates decide pass or retry. That fixed order is also why batching fits: every request is known
+      before the round starts.</p>
+    <p class="why hi"><b>Kyun:</b> agent apna agla step khud tay karta hai aur tools ke saath loop chalata hai. Yahan
+      order hamara code tay karta hai aur pass ya retry gates tay karte hain. Isi fixed order ki wajah se batching fit
+      baithti hai: round shuru hone se pehle har request pata hoti hai.</p>
+    <p class="en">Ready to run: <b>15 questions from JEE Advanced 2026 Paper 1</b>, 5 per subject (2 easy, 2 medium,
+      1 hard), with official answers and cropped figures. Estimated cost: <b>about ₹84</b> for all 15 (about ₹167
+      without batching). Tested end to end against a fake API; not yet run for real.</p>
+    <p class="hi">Chalne ke liye taiyar: <b>JEE Advanced 2026 Paper 1 ke 15 questions</b>, har subject se 5 (2 easy,
+      2 medium, 1 hard), official answers aur crop kiye figures ke saath. Andazan kharcha: saare 15 ka <b>lagbhag ₹84</b>
+      (bina batching ~₹167). Fake API ke saath poora test hua; asli mein abhi chala nahi.</p>
+  </div>
+</article>
+
+<!-- 9 -->
+<article class="chapter" id="c9">
+  <div class="dot">9</div>
+  <div class="card">
+    <p class="when"><span class="en">Next · Live interface</span><span class="hi">Aage · Live interface</span></p>
+    <h2 class="en">The same pipeline, live, behind an interface</h2>
+    <h2 class="hi">Wahi pipeline, live, ek interface ke peeche</h2>
+    <p class="en">Batching is for sets. For one question at a time, the plan is an interface where you put in a
+      question and watch each stage happen with live (normal) API calls: tag, solve, script, plan, then render, with
+      the gate results and cost shown as they come in.</p>
+    <p class="hi">Batching sets ke liye hai. Ek-ek question ke liye plan hai ek interface ka: question daalo aur har
+      stage live (normal) API calls se hote dekho: tag, solve, script, plan, phir render, aur saath mein gate ke
+      results aur kharcha jaise-jaise aaye.</p>
+    <div class="options">
+      <div class="opt"><span class="tag">Batch</span><br>
+        <span class="en">Many questions, half price, results in hours. Best for building the library.</span>
+        <span class="hi">Bahut questions, aadhi price, results ghanton mein. Library banane ke liye best.</span></div>
+      <div class="opt picked"><span class="tag">Live</span><br>
+        <span class="en">One question, full price, results in minutes. Best for a person waiting at the screen.</span>
+        <span class="hi">Ek question, poori price, results minuton mein. Jab koi screen par intezaar kar raha ho.</span></div>
+    </div>
+    <p class="why en"><b>Also on the list:</b> a code check of the solver's maths (SymPy) for questions without an
+      official key, sound cues, the geometry template offered to the LLM directly, and hosting for the videos so the
+      quiz site can go online.</p>
+    <p class="why hi"><b>List mein aur bhi:</b> bina official key wale questions ke liye solver ke maths ka code check
+      (SymPy), sound cues, geometry template seedha LLM ko dena, aur videos ki hosting taaki quiz site online ja sake.</p>
+  </div>
+</article>
+
+</section>
+
+<section id="cost" class="card">
+  <h2 class="en">What it cost (from our own logs)</h2>
+  <h2 class="hi">Kitna kharcha hua (hamare logs se)</h2>
+  <p class="en">Every LLM call logs its tokens and cost. These are the real totals, at ₹95 per US dollar.</p>
+  <p class="hi">Har LLM call apne tokens aur kharcha log karti hai. Ye asli totals hain, ₹95 = 1 US dollar par.</p>
+  <table>
+    <tr><th><span class="en">What</span><span class="hi">Kya</span></th><th>Calls</th><th class="num"><span class="en">Cost</span><span class="hi">Kharcha</span></th></tr>
+    <tr><td><span class="en">Config A, Claude Haiku 5.5 (7 questions)</span><span class="hi">Config A, Claude Haiku 5.5 (7 questions)</span></td><td>49</td><td class="num">₹19.16</td></tr>
+    <tr><td>&nbsp;&nbsp;<span class="en">of which: calls cut off at the token limit (since fixed)</span><span class="hi">isme se: token limit par kati calls (ab theek)</span></td><td></td><td class="num">₹9.44 <span class="en">wasted</span><span class="hi">bekaar</span></td></tr>
+    <tr><td><span class="en">Config B, Claude Sonnet 5.5 (2 hard questions)</span><span class="hi">Config B, Claude Sonnet 5.5 (2 hard questions)</span></td><td>9</td><td class="num">₹45.02</td></tr>
+    <tr><td><span class="en">Hindi scripts (written by Claude Code)</span><span class="hi">Hindi scripts (Claude Code ne likhi)</span></td><td>0</td><td class="num">₹0</td></tr>
+    <tr><td><span class="en">Voice (Kokoro) and rendering (Manim, ffmpeg) on the laptop</span><span class="hi">Voice (Kokoro) aur rendering (Manim, ffmpeg) laptop par</span></td><td></td><td class="num">₹0</td></tr>
+    <tr><td><b>Total</b></td><td><b>58</b></td><td class="num"><b>₹64.18</b></td></tr>
+  </table>
+  <h3 style="margin-top:18px"><span class="en">Per question</span><span class="hi">Har question</span></h3>
+  <table>
+    <tr><th>Setup</th><th class="num">Live calls</th><th class="num"><span class="en">Batch pipeline (with tag + solve)</span><span class="hi">Batch pipeline (tag + solve ke saath)</span></th></tr>
+    <tr><td>Easy / medium (Haiku)</td><td class="num">~₹1.4</td><td class="num">~₹3</td></tr>
+    <tr><td>Hard (Sonnet)</td><td class="num">~₹21–24</td><td class="num">~₹11</td></tr>
+    <tr><td><span class="en">15 questions (10 easy/medium + 5 hard)</span><span class="hi">15 questions (10 easy/medium + 5 hard)</span></td><td class="num"><span class="en">~₹167 with tag + solve</span><span class="hi">~₹167 tag + solve ke saath</span></td><td class="num">~₹84</td></tr>
+  </table>
+  <p class="note en">Batch figures are estimates from the token counts in our logs and Anthropic's batch prices
+    (Haiku 5.5 $0.05 / $0.25, Sonnet 5.5 $1 / $5 per million tokens in / out). The batch column includes the solver
+    on Sonnet for every question, which is most of its cost.</p>
+  <p class="note hi">Batch wale numbers andaza hain: hamare logs ke token counts aur Anthropic ki batch price se
+    (Haiku 5.5 $0.05 / $0.25, Sonnet 5.5 $1 / $5 per million tokens in / out). Batch column mein har question ka
+    solver Sonnet par hai, aur zyada kharcha wahi hai.</p>
+</section>
+
+<footer>
+  <span class="en">Built Dec 15 – 19, 2026. Details:</span><span class="hi">Dec 15 – 19, 2026 mein bana. Detail ke liye:</span>
+  <code>01_MASTER_ARCHITECTURE.md</code> (design), <code>outputs/VIDEOS.md</code>
+  (<span class="en">every video made</span><span class="hi">har bani video</span>),
+  <code>docs/batch_pipeline.md</code> (batching).
+</footer>
+
+</main>
+<script>
+  // English / Hinglish switch; the choice is remembered in this browser.
+  function setLang(lang) {
+    document.body.className = lang;
+    document.documentElement.lang = lang === "hi" ? "hi-Latn" : "en";
+    document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    try { localStorage.setItem("story-lang", lang); } catch (e) {}
+  }
+  document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
+  let saved = null;
+  try { saved = localStorage.getItem("story-lang"); } catch (e) {}
+  setLang(location.hash === "#hi" ? "hi" : saved === "hi" ? "hi" : "en");
+</script>
+</body>
+</html>
