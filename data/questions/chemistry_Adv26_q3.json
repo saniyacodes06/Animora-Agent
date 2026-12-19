@@ -1,0 +1,57 @@
+{
+  "id": "chemistry_Adv26_q3",
+  "paper": "JEE Advanced 2026 Paper 1",
+  "question_number": 3,
+  "subject": "chemistry",
+  "exam": "advanced",
+  "difficulty": "easy",
+  "topics": [
+    "Chemical Bonding",
+    "Dipole Moment",
+    "Molecular Geometry",
+    "Lone Pair Effects"
+  ],
+  "text": "The correct order of dipole moments for the given species is",
+  "text_source": "source_pdf",
+  "options": [
+    {
+      "label": "A",
+      "text": "BF₃ = NH₄⁺ < NF₃ < NH₃"
+    },
+    {
+      "label": "B",
+      "text": "BF₃ < NH₄⁺ < NF₃ < NH₃"
+    },
+    {
+      "label": "C",
+      "text": "NH₄⁺ < BF₃ < NH₃ < NF₃"
+    },
+    {
+      "label": "D",
+      "text": "BF₃ < NH₄⁺ < NH₃ < NF₃"
+    }
+  ],
+  "answer": {
+    "label": "A",
+    "value": null
+  },
+  "steps": [
+    "BF3 is trigonal planar with three identical B-F bonds at 120 degrees. The bond dipoles cancel, so the net dipole moment is 0.",
+    "NH4+ is perfectly tetrahedral with four identical N-H bonds. The bond dipoles cancel, so the net dipole moment is 0 (a dipole moment is not normally assigned to such a symmetric ion).",
+    "So BF3 = NH4+ = 0, and these two are the lowest in the order.",
+    "NH3 is pyramidal. The N-H bond dipoles point from H toward N (N is more electronegative), and the lone-pair dipole also points away from the nitrogen. These add up, giving a large net moment of about 1.47 D.",
+    "NF3 is also pyramidal. The N-F bond dipoles point from N toward F (F is more electronegative than N), which is opposite to the lone-pair dipole. They largely cancel, so the net moment is small, about 0.23 D.",
+    "Therefore NF3 (0.23 D) < NH3 (1.47 D).",
+    "Combining the results gives BF3 = NH4+ < NF3 < NH3, which is option A."
+  ],
+  "formulas": [
+    "Dipole moment mu = q x d (vector sum of bond dipoles)",
+    "Symmetric geometries (trigonal planar, tetrahedral) have zero net dipole moment"
+  ],
+  "figure": {
+    "present": false,
+    "path": null,
+    "description": null
+  },
+  "notes": "Batch set (2 easy, 2 medium, 1 hard per subject). Difficulty set by Claude Code when picking; answer from the answer printed in the official paper PDF (jeeadv.ac.in/past_qps/2026_1_English.pdf)."
+}

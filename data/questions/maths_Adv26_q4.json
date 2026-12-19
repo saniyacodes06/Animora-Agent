@@ -1,0 +1,58 @@
+{
+  "id": "maths_Adv26_q4",
+  "paper": "JEE Advanced 2026 Paper 1",
+  "question_number": 4,
+  "subject": "maths",
+  "exam": "advanced",
+  "difficulty": "easy",
+  "topics": [
+    "Inverse Trigonometric Functions",
+    "Principal Values",
+    "Double Angle Formulae",
+    "Trigonometric Identities"
+  ],
+  "text": "Considering only the principal values of the inverse trigonometric functions, the value of\ncot⁻¹(cot(−11)) + 10 sin(2 cos⁻¹(1/√2)) + 10 sin(2 tan⁻¹(2))\nis",
+  "text_source": "source_pdf",
+  "options": [
+    {
+      "label": "A",
+      "text": "3π + 7"
+    },
+    {
+      "label": "B",
+      "text": "7"
+    },
+    {
+      "label": "C",
+      "text": "4π + 7"
+    },
+    {
+      "label": "D",
+      "text": "3π − 5"
+    }
+  ],
+  "answer": {
+    "label": "C",
+    "value": null
+  },
+  "steps": [
+    "The principal value range of cot⁻¹ x is (0, π), so cot⁻¹(cot θ) equals θ only when θ lies in (0, π). For other θ we first shift by a multiple of π, because cot has period π.",
+    "For the first term, cot(−11) = cot(−11 + 4π). Since 4π ≈ 12.566, we get −11 + 4π ≈ 1.566, which lies in (0, π).",
+    "Hence cot⁻¹(cot(−11)) = 4π − 11.",
+    "For the second term, cos⁻¹(1/√2) = π/4. So 10 sin(2·π/4) = 10 sin(π/2) = 10.",
+    "For the third term, let α = tan⁻¹(2), so tan α = 2. Then sin 2α = 2 tan α/(1 + tan²α) = 4/5. So 10 sin(2 tan⁻¹ 2) = 10 · 4/5 = 8.",
+    "Add the three terms: (4π − 11) + 10 + 8 = 4π + 7. This matches option C. A check on the first term: 4π − 11 ≈ 1.566 is inside (0, π), as required."
+  ],
+  "formulas": [
+    "Principal value range of cot⁻¹ x is (0, π)",
+    "cot(θ + nπ) = cot θ",
+    "sin 2α = 2 tan α / (1 + tan² α)",
+    "cos⁻¹(1/√2) = π/4"
+  ],
+  "figure": {
+    "present": false,
+    "path": null,
+    "description": null
+  },
+  "notes": "Batch set (2 easy, 2 medium, 1 hard per subject). Difficulty set by Claude Code when picking; answer from the answer printed in the official paper PDF (jeeadv.ac.in/past_qps/2026_1_English.pdf)."
+}

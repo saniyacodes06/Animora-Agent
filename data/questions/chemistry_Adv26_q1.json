@@ -1,0 +1,58 @@
+{
+  "id": "chemistry_Adv26_q1",
+  "paper": "JEE Advanced 2026 Paper 1",
+  "question_number": 1,
+  "subject": "chemistry",
+  "exam": "advanced",
+  "difficulty": "hard",
+  "topics": [
+    "Thermodynamics",
+    "Irreversible Work",
+    "Ideal Gas Isothermal Process",
+    "Work Optimisation"
+  ],
+  "text": "An ideal gas (0.5 mol), initially at 2 bar pressure, is compressed at a constant temperature of 600 K in two steps: first, against a constant external pressure of P bar (2 < P < 8), and then against constant external pressure of 8 bar. At each step, the compression is stopped only when the pressure of the gas becomes equal to the external pressure. The total work done on the gas in these steps is W. Considering all possible values of P (2 < P < 8) and taking the gas constant as R (in J K⁻¹ mol⁻¹), the minimum value of |W| (in J) is",
+  "text_source": "source_pdf",
+  "options": [
+    {
+      "label": "A",
+      "text": "207R"
+    },
+    {
+      "label": "B",
+      "text": "600R"
+    },
+    {
+      "label": "C",
+      "text": "630R"
+    },
+    {
+      "label": "D",
+      "text": "900R"
+    }
+  ],
+  "answer": {
+    "label": "B",
+    "value": null
+  },
+  "steps": [
+    "Let n = 0.5 mol and T = 600 K, so nRT = 0.5 × 600 × R = 300R joules. The gas starts at 2 bar, with volume V1 = nRT/2.",
+    "Step 1: the gas is compressed against a constant external pressure P until its own pressure equals P. The final volume is V2 = nRT/P. The work done on the gas is W1 = P(V1 − V2) = P(nRT/2 − nRT/P) = nRT(P/2 − 1).",
+    "Step 2: the gas is compressed from pressure P to 8 bar against a constant 8 bar. The volume goes from nRT/P to nRT/8. The work done on the gas is W2 = 8(nRT/P − nRT/8) = nRT(8/P − 1).",
+    "The total work done on the gas is W = W1 + W2 = nRT(P/2 + 8/P − 2). Every term is positive for 2 < P < 8, so |W| = W.",
+    "To minimise W, set dW/dP = 0. This gives 1/2 − 8/P² = 0, so P² = 16 and P = 4 bar. This lies inside the range 2 < P < 8. The second derivative is 16/P³ > 0, so it is a minimum.",
+    "At P = 4: P/2 + 8/P − 2 = 2 + 2 − 2 = 2. So |W|min = 2 × nRT = 2 × 300R = 600R.",
+    "Check: the reversible isothermal work is nRT ln4 ≈ 300R × 1.386 ≈ 416R, which is less than 600R. This is consistent, because irreversible compression needs more work. The answer is option B."
+  ],
+  "formulas": [
+    "Work done on gas against constant external pressure: W = P_ext (V_initial − V_final)",
+    "Ideal gas at constant T: V = nRT/P",
+    "Minimum of a function: dW/dP = 0"
+  ],
+  "figure": {
+    "present": false,
+    "path": null,
+    "description": null
+  },
+  "notes": "Batch set (2 easy, 2 medium, 1 hard per subject). Difficulty set by Claude Code when picking; answer from the answer printed in the official paper PDF (jeeadv.ac.in/past_qps/2026_1_English.pdf)."
+}

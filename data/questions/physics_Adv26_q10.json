@@ -1,0 +1,41 @@
+{
+  "id": "physics_Adv26_q10",
+  "paper": "JEE Advanced 2026 Paper 1",
+  "question_number": 10,
+  "subject": "physics",
+  "exam": "advanced",
+  "difficulty": "easy",
+  "topics": [
+    "Thermodynamics",
+    "Carnot Engine",
+    "Heat Engine Efficiency",
+    "Series Carnot Engines"
+  ],
+  "text": "As shown in the figure, five Carnot engines, each with efficiency η and same number of cycles per unit time, are operating between six heat reservoirs. The amount of heat released per cycle by one engine is completely absorbed by the next engine. Consider Q₀ to be the amount of heat absorbed per cycle by the first engine and W as the amount of total work done by all the engines per cycle, then the net efficiency of the system is found to be η_net = W/Q₀ = 211/243. The value of η is:",
+  "text_source": "source_pdf",
+  "answer": {
+    "value": 0.33,
+    "tolerance": 0.01
+  },
+  "steps": [
+    "Each engine converts a fraction η of its absorbed heat into work and rejects the fraction (1−η) as heat.",
+    "The heat rejected by one engine is fully absorbed by the next, so Q1 = (1−η)Q0, Q2 = (1−η)^2 Q0, and in general Qn = (1−η)^n Q0. The last rejected heat is Q5 = (1−η)^5 Q0.",
+    "The total work done by all five engines is the sum of the individual works, and the intermediate heats cancel. So W = (Q0−Q1)+(Q1−Q2)+...+(Q4−Q5) = Q0 − Q5.",
+    "The net efficiency is therefore η_net = W/Q0 = 1 − (1−η)^5.",
+    "Set 1 − (1−η)^5 = 211/243. Then (1−η)^5 = 32/243 = (2/3)^5.",
+    "Taking the fifth root gives 1−η = 2/3, so η = 1/3.",
+    "Check: (2/3)^5 = 32/243 and 1 − 32/243 = 211/243, which matches the given net efficiency."
+  ],
+  "formulas": [
+    "Heat rejected by an engine = (1−η) × heat absorbed",
+    "Q_n = (1−η)^n Q_0",
+    "W_total = Q_0 − Q_5",
+    "η_net = 1 − (1−η)^5"
+  ],
+  "figure": {
+    "present": true,
+    "path": "data/figs/physics_Adv26_q10.png",
+    "description": "Five Carnot engines are stacked vertically between six horizontal heat reservoirs. Heat Q₀ enters the top engine from the top reservoir, which passes Q₁ to the next engine and so on; each engine rejects heat Q₁ through Q₅ downward, with work outputs W₁ through W₅ shown to the right of each engine. Dots indicate omitted engines between the third and fourth reservoirs, and the bottom engine rejects Q₅ to the lowest reservoir."
+  },
+  "notes": "Batch set (2 easy, 2 medium, 1 hard per subject). Difficulty set by Claude Code when picking; answer from the answer printed in the official paper PDF (jeeadv.ac.in/past_qps/2026_1_English.pdf)."
+}

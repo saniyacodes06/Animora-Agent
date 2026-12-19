@@ -1,0 +1,42 @@
+{
+  "id": "physics_Adv26_q9",
+  "paper": "JEE Advanced 2026 Paper 1",
+  "question_number": 9,
+  "subject": "physics",
+  "exam": "advanced",
+  "difficulty": "easy",
+  "topics": [
+    "Rotational Dynamics",
+    "Fluid Statics",
+    "Buoyancy",
+    "Simple Harmonic Motion"
+  ],
+  "text": "A tank contains two immiscible liquids of densities 6ρ and 2ρ. The higher density liquid is filled up to a height L/2 from the bottom. A thin rod of density ρ and length L is fully immersed and hinged at the bottom so that it can oscillate freely, as shown in the figure. If the rod is slightly disturbed from its equilibrium, the time period of small oscillations is (2π/n)√(L/g), where g is the acceleration due to gravity. The value of n is:",
+  "text_source": "source_pdf",
+  "answer": {
+    "value": 1.725,
+    "tolerance": 0.025
+  },
+  "steps": [
+    "Let the rod have cross-section A and be tilted by a small angle θ from the vertical. Take torques about the hinge at the bottom. The rod's mass is m = ρAL, so its weight is ρALg.",
+    "Gravity acts at the centre, a distance L/2 from the hinge. Its torque is ρALg·(L/2)·θ = ρAgL²θ/2, and it tends to increase θ (destabilising).",
+    "The lower half of the rod (length L/2) is in the liquid of density 6ρ. Its buoyant force is 6ρ·A(L/2)·g = 3ρALg, acting at L/4 from the hinge. Its restoring torque is 3ρALg·(L/4)·θ = (3/4)ρAgL²θ.",
+    "The upper half (length L/2) is in the liquid of density 2ρ. Its buoyant force is 2ρ·A(L/2)·g = ρALg, acting at 3L/4 from the hinge. Its restoring torque is ρALg·(3L/4)·θ = (3/4)ρAgL²θ.",
+    "The net restoring torque is τ = (3/4 + 3/4 − 1/2)ρAgL²θ = ρAgL²θ.",
+    "The moment of inertia of the rod about the hinge is I = mL²/3 = ρAL³/3.",
+    "The equation of motion is I α = −τ, so (ρAL³/3) θ'' = −ρAgL²θ. This gives θ'' = −(3g/L)θ, which is SHM with ω² = 3g/L.",
+    "The period is T = 2π/ω = 2π√(L/(3g)) = (2π/√3)√(L/g). Comparing with (2π/n)√(L/g) gives n = √3 ≈ 1.73."
+  ],
+  "formulas": [
+    "Buoyant force = ρ_liquid · V_submerged · g, acting at the centre of the submerged part",
+    "Moment of inertia of a rod about its end: I = mL²/3",
+    "Torque equation: I·α = −τ_restoring",
+    "SHM: ω² = (restoring torque per unit angle)/I, T = 2π/ω"
+  ],
+  "figure": {
+    "present": true,
+    "path": "data/figs/physics_Adv26_q9.png",
+    "description": "A tall container holds two immiscible liquids: a lighter upper layer and a darker, denser lower layer that fills up to height L/2 from the bottom. A thin rod of length L is hinged at its bottom end and stands vertically, fully immersed, with its top near the surface. The rod length L is marked along it, and L/2 is marked as the depth of the denser liquid layer. A dashed arc at the top indicates small angular oscillations of the rod."
+  },
+  "notes": "Batch set (2 easy, 2 medium, 1 hard per subject). Difficulty set by Claude Code when picking; answer from the answer printed in the official paper PDF (jeeadv.ac.in/past_qps/2026_1_English.pdf)."
+}

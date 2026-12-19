@@ -1,0 +1,41 @@
+{
+  "id": "physics_Adv26_q12",
+  "paper": "JEE Advanced 2026 Paper 1",
+  "question_number": 12,
+  "subject": "physics",
+  "exam": "advanced",
+  "difficulty": "hard",
+  "topics": [
+    "Magnetic Effects of Current",
+    "Biot-Savart Law",
+    "Moving Charges",
+    "Surface Charge Distribution"
+  ],
+  "text": "A hollow, right circular cone of base radius R and height h, with its tip at the origin is rotating about the Z-axis with an angular velocity ω, as shown in the figure. The cone carries a total charge Q uniformly distributed on its curved surface. The magnitude of magnetic field at a point (0, 0, z), where z ≫ R and z ≫ h, is (nμ₀/4π)(QR²ω/z³). The value of n is:",
+  "text_source": "source_pdf",
+  "answer": {
+    "value": 0.5,
+    "tolerance": 0.01
+  },
+  "steps": [
+    "For z ≫ R and z ≫ h, the rotating charged cone acts as a point magnetic dipole of moment m. On its axis the field is B = (μ0/4π)(2m/z³).",
+    "Let L = sqrt(R² + h²) be the slant length. The curved area is πRL, so the surface charge density is σ = Q/(πRL).",
+    "Take a thin ring on the surface at slant distance s from the tip. Its radius is r = sR/L and its width along the slant is ds. Its charge is dq = σ(2πr)ds.",
+    "The ring's current is dI = dq·ω/(2π). Its dipole moment is dm = dI·πr² = (1/2)dq ω r² = πσω r³ ds.",
+    "Integrate from s = 0 to L: m = πσω(R/L)³ ∫₀^L s³ ds = πσω(R³/L³)(L⁴/4) = πσω R³L/4.",
+    "Substitute σ = Q/(πRL): m = π·Q/(πRL)·ω·R³L/4 = QωR²/4. This is independent of h, as expected.",
+    "Then B = (μ0/4π)·2·(QωR²/4)/z³ = (μ0/4π)·(1/2)·(QR²ω/z³).",
+    "Comparing with B = (nμ0/4π)(QR²ω/z³) gives n = 1/2. Check: a rotating uniformly charged disc of the same radius would have m = QωR²/4 as well, which is consistent with the cone's result."
+  ],
+  "formulas": [
+    "On-axis dipole field (far): B = (μ0/4π)(2m/z³)",
+    "Magnetic moment of a ring: dm = I·A = (1/2) dq ω r²",
+    "Surface charge density: σ = Q/(πRL), L = sqrt(R² + h²)"
+  ],
+  "figure": {
+    "present": true,
+    "path": "data/figs/physics_Adv26_q12.png",
+    "description": "A hollow right circular cone with its tip at the origin and axis along the Z-axis is rotating about Z with angular velocity ω. The base radius is labeled R and the height is labeled h, with the base at height h above the tip."
+  },
+  "notes": "Batch set (2 easy, 2 medium, 1 hard per subject). Difficulty set by Claude Code when picking; answer from the answer printed in the official paper PDF (jeeadv.ac.in/past_qps/2026_1_English.pdf)."
+}

@@ -1,0 +1,57 @@
+{
+  "id": "maths_Adv26_q3",
+  "paper": "JEE Advanced 2026 Paper 1",
+  "question_number": 3,
+  "subject": "maths",
+  "exam": "advanced",
+  "difficulty": "easy",
+  "topics": [
+    "Matrices and Determinants",
+    "Elementary Row Operations",
+    "Rank of a Matrix",
+    "Determinant Test for Invertibility"
+  ],
+  "text": "Which one of the following matrices can be obtained by performing elementary row transformations on the 3 × 3 identity matrix?",
+  "text_source": "source_pdf",
+  "options": [
+    {
+      "label": "A",
+      "text": "rows (1, 1, 1), (1, 1, 1), (1, 1, 1)"
+    },
+    {
+      "label": "B",
+      "text": "rows (1, 1, 1), (2, 3, 4), (1, 2, 1)"
+    },
+    {
+      "label": "C",
+      "text": "rows (1, 1, 1), (2, 3, 4), (2, 5, 8)"
+    },
+    {
+      "label": "D",
+      "text": "rows (1, 1, 1), (−1, 1, 2), (0, 2, 3)"
+    }
+  ],
+  "answer": {
+    "label": "B",
+    "value": null
+  },
+  "steps": [
+    "Each elementary row operation (swap two rows, scale a row by a nonzero number, add a multiple of one row to another) is multiplication by an invertible elementary matrix. So any matrix obtained from I by row operations is invertible, and its determinant is nonzero.",
+    "Conversely, every invertible 3×3 matrix can be reached from I this way. So the task is to find the option with a nonzero determinant.",
+    "Option A has all three rows identical, so its determinant is 0. It is not reachable.",
+    "Option C: det = 1(3·8 − 4·5) − 1(2·8 − 4·2) + 1(2·5 − 3·2) = 4 − 8 + 4 = 0. It is not reachable.",
+    "Option D: det = 1(1·3 − 2·2) − 1((−1)·3 − 2·0) + 1((−1)·2 − 1·0) = −1 + 3 − 2 = 0. It is not reachable.",
+    "Option B: det = 1(3·1 − 4·2) − 1(2·1 − 4·1) + 1(2·2 − 3·1) = −5 + 2 + 1 = −2, which is nonzero. So B is invertible and can be obtained from I by row operations."
+  ],
+  "formulas": [
+    "Elementary row operations preserve invertibility (determinant stays nonzero)",
+    "A matrix is a product of elementary matrices iff det ≠ 0",
+    "det of 3×3 by cofactor expansion along row 1: a(ei − fh) − b(di − fg) + c(dh − eg)"
+  ],
+  "figure": {
+    "present": false,
+    "path": null,
+    "description": null
+  },
+  "notes": "Batch set (2 easy, 2 medium, 1 hard per subject). Difficulty set by Claude Code when picking; answer from the answer printed in the official paper PDF (jeeadv.ac.in/past_qps/2026_1_English.pdf)."
+}

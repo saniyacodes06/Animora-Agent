@@ -1,0 +1,59 @@
+{
+  "id": "maths_Adv26_q1",
+  "paper": "JEE Advanced 2026 Paper 1",
+  "question_number": 1,
+  "subject": "maths",
+  "exam": "advanced",
+  "difficulty": "medium",
+  "topics": [
+    "Application of Derivatives",
+    "Monotonicity and Extrema",
+    "Logarithmic Functions"
+  ],
+  "text": "Consider the function f : (0, ∞) → (−∞, ∞) given by\nf(x) = √x logₑ(x) − x + 1.\nThen which one of the following statements is TRUE?",
+  "text_source": "source_pdf",
+  "options": [
+    {
+      "label": "A",
+      "text": "The derivative of the function f is decreasing in the interval (0, 1)"
+    },
+    {
+      "label": "B",
+      "text": "The function f has a local maximum at some point a ∈ (0, ∞)"
+    },
+    {
+      "label": "C",
+      "text": "The function f has a local minimum at some point b ∈ (0, ∞)"
+    },
+    {
+      "label": "D",
+      "text": "The function f has NEITHER a point of local maximum NOR a point of local minimum in the interval (0, ∞)"
+    }
+  ],
+  "answer": {
+    "label": "D",
+    "value": null
+  },
+  "steps": [
+    "Differentiate: f'(x) = ln x/(2√x) + √x·(1/x) − 1 = ln x/(2√x) + 1/√x − 1. Over a common denominator, f'(x) = (ln x + 2 − 2√x)/(2√x).",
+    "The denominator 2√x is positive, so the sign of f'(x) is the sign of g(x) = ln x + 2 − 2√x.",
+    "Differentiate g: g'(x) = 1/x − 1/√x = (1 − √x)/x. This is positive for 0 < x < 1 and negative for x > 1, so g has its maximum at x = 1.",
+    "Evaluate the maximum: g(1) = 0 + 2 − 2 = 0. Hence g(x) ≤ 0 for all x > 0, with equality only at x = 1.",
+    "Therefore f'(x) ≤ 0 on (0, ∞), and f'(x) = 0 only at x = 1. So f is strictly decreasing on (0, ∞), and f' does not change sign at x = 1.",
+    "Because f' never changes sign, f has no local maximum and no local minimum. This rules out B and C.",
+    "Check option A: f''(x) = 1/(2x^{3/2}) − ln x/(4x^{3/2}) − 1/(2x^{3/2}) = −ln x/(4x^{3/2}). This is positive on (0, 1), so f' is increasing there, not decreasing. A is false.",
+    "Only D is true: f has neither a local maximum nor a local minimum in (0, ∞)."
+  ],
+  "formulas": [
+    "f'(x) = (ln x + 2 − 2√x)/(2√x)",
+    "g(x) = ln x + 2 − 2√x, g'(x) = (1 − √x)/x",
+    "f''(x) = −ln x/(4x^{3/2})",
+    "Product rule: (uv)' = u'v + uv'"
+  ],
+  "figure": {
+    "present": false,
+    "path": null,
+    "description": null
+  },
+  "notes": "Batch set (2 easy, 2 medium, 1 hard per subject). Difficulty set by Claude Code when picking; answer from the answer printed in the official paper PDF (jeeadv.ac.in/past_qps/2026_1_English.pdf)."
+}

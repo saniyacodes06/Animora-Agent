@@ -8,32 +8,47 @@
     ],
     "created": "2026-12-16",
     "counts": {
-      "total": 12,
+      "total": 27,
       "by_exam": {
-        "advanced": 4,
+        "advanced": 19,
         "main": 8
       },
       "by_subject": {
-        "chemistry": 4,
-        "maths": 4,
-        "physics": 4
+        "chemistry": 9,
+        "maths": 9,
+        "physics": 9
       }
     },
     "configs": {
       "A": [
         "chemistry_Adv11",
         "chemistry_Adv14",
+        "chemistry_Adv26_q10",
+        "chemistry_Adv26_q11",
+        "chemistry_Adv26_q12",
+        "chemistry_Adv26_q3",
         "chemistry_Main11",
         "chemistry_Main12",
+        "maths_Adv26_q1",
+        "maths_Adv26_q11",
+        "maths_Adv26_q3",
+        "maths_Adv26_q4",
         "maths_Main1",
         "maths_Main2",
         "maths_Main3",
+        "physics_Adv26_q10",
+        "physics_Adv26_q11",
+        "physics_Adv26_q2",
+        "physics_Adv26_q9",
         "physics_Main7",
         "physics_Main8",
         "physics_Main9"
       ],
       "B": [
+        "chemistry_Adv26_q1",
         "maths_Adv1",
+        "maths_Adv26_q9",
+        "physics_Adv26_q12",
         "physics_Adv7"
       ]
     },
@@ -53,6 +68,11 @@
       "exam": "advanced",
       "difficulty": "medium",
       "difficulty_source": "human",
+      "topics": [
+        "Chemical Kinetics",
+        "Reversible first-order reactions",
+        "Equilibrium"
+      ],
       "text": "For a reversible reaction R ⇌ P, both steps are first-order elementary reactions with kf and kb. At t = 0, [R] = [R]0 and [P] = 0. If kb = 4kf, which graph correctly shows [R]/[R]0 and [P]/[R]0 against time?",
       "text_source": "source_pdf",
       "formulas": [],
@@ -97,6 +117,11 @@
       "exam": "advanced",
       "difficulty": "medium",
       "difficulty_source": "human",
+      "topics": [
+        "States of Matter",
+        "Kinetic theory of gases",
+        "Molar heat capacity"
+      ],
       "text": "Two cylinders, both fitted with frictionless pistons, are filled with mixtures of He and Ar gases. In the first cylinder, the masses of He and Ar are m1 and m2, respectively. In the second cylinder, the masses of He and Ar are m2 and m1, respectively. The molar mass of Ar is 10 times the molar mass of He. The external pressure applied by the piston on the first cylinder needs to be 5 times that on the second cylinder so that the volume of the gas mixtures in both the cylinders are equal at the same temperature. Assuming He and Ar behave like ideal gases, the value of (m1/m2) is ____.",
       "text_source": "source_pdf",
       "formulas": [],
@@ -119,6 +144,235 @@
       "notes": "Was hard; set to medium on 2026-12-17 so only 2 questions use Config B."
     },
     {
+      "id": "chemistry_Adv26_q1",
+      "paper": "JEE Advanced 2026 Paper 1",
+      "question_number": 1,
+      "subject": "chemistry",
+      "exam": "advanced",
+      "difficulty": "hard",
+      "topics": [
+        "Thermodynamics",
+        "Irreversible Work",
+        "Ideal Gas Isothermal Process",
+        "Work Optimisation"
+      ],
+      "text": "An ideal gas (0.5 mol), initially at 2 bar pressure, is compressed at a constant temperature of 600 K in two steps: first, against a constant external pressure of P bar (2 < P < 8), and then against constant external pressure of 8 bar. At each step, the compression is stopped only when the pressure of the gas becomes equal to the external pressure. The total work done on the gas in these steps is W. Considering all possible values of P (2 < P < 8) and taking the gas constant as R (in J K⁻¹ mol⁻¹), the minimum value of |W| (in J) is",
+      "text_source": "source_pdf",
+      "options": [
+        {
+          "label": "A",
+          "text": "207R"
+        },
+        {
+          "label": "B",
+          "text": "600R"
+        },
+        {
+          "label": "C",
+          "text": "630R"
+        },
+        {
+          "label": "D",
+          "text": "900R"
+        }
+      ],
+      "answer": {
+        "label": "B",
+        "value": null
+      },
+      "steps": [
+        "Let n = 0.5 mol and T = 600 K, so nRT = 0.5 × 600 × R = 300R joules. The gas starts at 2 bar, with volume V1 = nRT/2.",
+        "Step 1: the gas is compressed against a constant external pressure P until its own pressure equals P. The final volume is V2 = nRT/P. The work done on the gas is W1 = P(V1 − V2) = P(nRT/2 − nRT/P) = nRT(P/2 − 1).",
+        "Step 2: the gas is compressed from pressure P to 8 bar against a constant 8 bar. The volume goes from nRT/P to nRT/8. The work done on the gas is W2 = 8(nRT/P − nRT/8) = nRT(8/P − 1).",
+        "The total work done on the gas is W = W1 + W2 = nRT(P/2 + 8/P − 2). Every term is positive for 2 < P < 8, so |W| = W.",
+        "To minimise W, set dW/dP = 0. This gives 1/2 − 8/P² = 0, so P² = 16 and P = 4 bar. This lies inside the range 2 < P < 8. The second derivative is 16/P³ > 0, so it is a minimum.",
+        "At P = 4: P/2 + 8/P − 2 = 2 + 2 − 2 = 2. So |W|min = 2 × nRT = 2 × 300R = 600R.",
+        "Check: the reversible isothermal work is nRT ln4 ≈ 300R × 1.386 ≈ 416R, which is less than 600R. This is consistent, because irreversible compression needs more work. The answer is option B."
+      ],
+      "formulas": [
+        "Work done on gas against constant external pressure: W = P_ext (V_initial − V_final)",
+        "Ideal gas at constant T: V = nRT/P",
+        "Minimum of a function: dW/dP = 0"
+      ],
+      "figure": {
+        "present": false,
+        "path": null,
+        "description": null
+      },
+      "notes": "Batch set (2 easy, 2 medium, 1 hard per subject). Difficulty set by Claude Code when picking; answer from the answer printed in the official paper PDF (jeeadv.ac.in/past_qps/2026_1_English.pdf)."
+    },
+    {
+      "id": "chemistry_Adv26_q10",
+      "paper": "JEE Advanced 2026 Paper 1",
+      "question_number": 10,
+      "subject": "chemistry",
+      "exam": "advanced",
+      "difficulty": "medium",
+      "topics": [
+        "Coordination Chemistry",
+        "Isomerism",
+        "Ambidentate Ligands",
+        "Square Planar Complexes"
+      ],
+      "text": "The total number of all possible isomers for the square planar complex with formula K[M(NCS)(NO₂)(gly)] is ____.\n(M = metal ion and gly = NH₂CH₂COO⁻)",
+      "text_source": "source_pdf",
+      "answer": {
+        "value": 8
+      },
+      "steps": [
+        "The complex is square planar of type M(AB)(c)(d). Gly⁻ (NH₂CH₂COO⁻) is an unsymmetrical bidentate ligand AB, binding through N and O, so it takes two cis positions. The monodentate ligands c = NCS and d = NO₂ take the other two positions.",
+        "Geometrical isomers: the two remaining positions are trans to either the N end or the O end of glycinate. Either c is trans to N(gly) and d is trans to O(gly), or the reverse. This gives 2 geometrical isomers.",
+        "Optical isomerism is absent. A square planar complex has a mirror plane (the molecular plane), so each geometrical isomer is achiral.",
+        "Linkage isomerism: thiocyanate is ambidentate and can bind as NCS (through N) or SCN (through S). This gives 2 possibilities.",
+        "Nitrite is also ambidentate and can bind as NO₂ (through N) or ONO (through O). This gives 2 possibilities.",
+        "Each of the 2×2 = 4 linkage combinations has 2 geometrical arrangements. Total isomers = 2 × 2 × 2 = 8."
+      ],
+      "formulas": [
+        "Total isomers = (geometrical isomers) × (linkage isomer combinations)",
+        "M(AB)(c)(d) square planar: 2 geometrical isomers, no optical isomers"
+      ],
+      "figure": {
+        "present": false,
+        "path": null,
+        "description": null
+      },
+      "notes": "Batch set (2 easy, 2 medium, 1 hard per subject). Difficulty set by Claude Code when picking; answer from the answer printed in the official paper PDF (jeeadv.ac.in/past_qps/2026_1_English.pdf)."
+    },
+    {
+      "id": "chemistry_Adv26_q11",
+      "paper": "JEE Advanced 2026 Paper 1",
+      "question_number": 11,
+      "subject": "chemistry",
+      "exam": "advanced",
+      "difficulty": "easy",
+      "topics": [
+        "Carbonyl Compounds",
+        "Decarboxylation of Beta-Keto Acids",
+        "Stereochemistry of Cyclic Compounds",
+        "Acid Derivatives"
+      ],
+      "text": "The sum of total number of carbonyl groups (>C=O) present in the major products X and Y in the following reactions is ____.",
+      "text_source": "source_pdf",
+      "answer": {
+        "value": 4
+      },
+      "steps": [
+        "Reaction 1: in HO2C–CH(CH3)–CO–CH(CH3)–CO2H, each CO2H is on a carbon directly attached to the ketone C=O. So both CO2H groups are β-keto acids.",
+        "β-Keto acids lose CO2 on heating through a cyclic six-membered transition state, giving an enol that tautomerises to the ketone. Losing both CO2 groups gives X = CH3CH2–CO–CH2CH3 (pentan-3-one).",
+        "X therefore has 1 carbonyl group (the ketone).",
+        "Reaction 2: in the cyclopentanone, each CO2H is on a ring carbon that is β to the ring C=O (C=O, then CH2, then CH–CO2H). The CO2H groups are therefore not β-keto acids and do not decarboxylate easily.",
+        "The two CO2H groups are cis on adjacent carbons, like a succinic or phthalic-type 1,2-diacid. On heating, the diacid loses H2O and forms a cyclic five-membered anhydride, so Y is a cis-fused bicyclic anhydride that still contains the ring ketone.",
+        "Y contains 1 ketone C=O plus 2 anhydride C=O groups, so it has 3 carbonyl groups.",
+        "Total number of carbonyl groups = 1 (X) + 3 (Y) = 4."
+      ],
+      "formulas": [
+        "β-Keto acid → ketone + CO2 (on heating)",
+        "cis-1,2-Dicarboxylic acid → cyclic anhydride + H2O (on heating)"
+      ],
+      "figure": {
+        "present": true,
+        "path": "data/figs/chemistry_Adv26_q11.png",
+        "description": "Reaction 1: HO₂C–CH(CH₃)–CO–CH(CH₃)–CO₂H (2,4-dimethyl-3-oxopentanedioic acid) is heated to give X. Reaction 2: 4-oxocyclopentane-1,2-dicarboxylic acid (a cyclopentanone whose two CO₂H groups sit cis, both wedged, on the two adjacent ring carbons opposite the C=O) is heated to give Y."
+      },
+      "notes": "Batch set (2 easy, 2 medium, 1 hard per subject). Difficulty set by Claude Code when picking; answer from the answer printed in the official paper PDF (jeeadv.ac.in/past_qps/2026_1_English.pdf)."
+    },
+    {
+      "id": "chemistry_Adv26_q12",
+      "paper": "JEE Advanced 2026 Paper 1",
+      "question_number": 12,
+      "subject": "chemistry",
+      "exam": "advanced",
+      "difficulty": "medium",
+      "topics": [
+        "Hydrocarbons",
+        "Alkynes",
+        "Acidity of Terminal Alkynes",
+        "Collinearity and Hybridization"
+      ],
+      "text": "Treatment of buta-1,3-diyne with NaNH₂ (2 equivalents), followed by reaction with excess of trans-CH₃-CH=CH-CH₂-Br gives X as the major product. The maximum number of carbon atoms that are collinear (in a straight line) in X is ____.",
+      "text_source": "source_pdf",
+      "answer": {
+        "value": 6
+      },
+      "steps": [
+        "NaNH2 (2 equivalents) is a strong base and removes both terminal acetylenic protons of HC≡C–C≡CH, giving the dianion ⁻C≡C–C≡C⁻.",
+        "Each acetylide carbon attacks the primary allylic bromide CH3CH=CH–CH2Br by SN2, displacing Br⁻. Excess bromide ensures both ends react.",
+        "The major product X is CH3–CH=CH–CH2–C≡C–C≡C–CH2–CH=CH–CH3, with both C=C bonds trans (12 carbons).",
+        "Number the carbons C1 to C12. The four sp carbons C5, C6, C7, C8 form a linear diyne unit.",
+        "The atoms attached directly to the terminal sp carbons, C4 (on C5) and C9 (on C8), also lie on the same straight line, because an sp carbon's substituents lie along the axis.",
+        "C4 and C9 are sp3 carbons, so the next carbons C3 and C10 are bonded at about 109.5° and fall off the line.",
+        "The collinear carbons are therefore C4, C5, C6, C7, C8, C9, which is 6 carbons."
+      ],
+      "formulas": [
+        "R–C≡C–H + NaNH2 → R–C≡C⁻Na⁺ + NH3",
+        "R–C≡C⁻ + R'–CH2–Br → R–C≡C–CH2–R' + Br⁻ (SN2)",
+        "sp hybridisation gives a bond angle of 180°"
+      ],
+      "figure": {
+        "present": false,
+        "path": null,
+        "description": null
+      },
+      "notes": "Batch set (2 easy, 2 medium, 1 hard per subject). Difficulty set by Claude Code when picking; answer from the answer printed in the official paper PDF (jeeadv.ac.in/past_qps/2026_1_English.pdf)."
+    },
+    {
+      "id": "chemistry_Adv26_q3",
+      "paper": "JEE Advanced 2026 Paper 1",
+      "question_number": 3,
+      "subject": "chemistry",
+      "exam": "advanced",
+      "difficulty": "easy",
+      "topics": [
+        "Chemical Bonding",
+        "Dipole Moment",
+        "Molecular Geometry",
+        "Lone Pair Effects"
+      ],
+      "text": "The correct order of dipole moments for the given species is",
+      "text_source": "source_pdf",
+      "options": [
+        {
+          "label": "A",
+          "text": "BF₃ = NH₄⁺ < NF₃ < NH₃"
+        },
+        {
+          "label": "B",
+          "text": "BF₃ < NH₄⁺ < NF₃ < NH₃"
+        },
+        {
+          "label": "C",
+          "text": "NH₄⁺ < BF₃ < NH₃ < NF₃"
+        },
+        {
+          "label": "D",
+          "text": "BF₃ < NH₄⁺ < NH₃ < NF₃"
+        }
+      ],
+      "answer": {
+        "label": "A",
+        "value": null
+      },
+      "steps": [
+        "BF3 is trigonal planar with three identical B-F bonds at 120 degrees. The bond dipoles cancel, so the net dipole moment is 0.",
+        "NH4+ is perfectly tetrahedral with four identical N-H bonds. The bond dipoles cancel, so the net dipole moment is 0 (a dipole moment is not normally assigned to such a symmetric ion).",
+        "So BF3 = NH4+ = 0, and these two are the lowest in the order.",
+        "NH3 is pyramidal. The N-H bond dipoles point from H toward N (N is more electronegative), and the lone-pair dipole also points away from the nitrogen. These add up, giving a large net moment of about 1.47 D.",
+        "NF3 is also pyramidal. The N-F bond dipoles point from N toward F (F is more electronegative than N), which is opposite to the lone-pair dipole. They largely cancel, so the net moment is small, about 0.23 D.",
+        "Therefore NF3 (0.23 D) < NH3 (1.47 D).",
+        "Combining the results gives BF3 = NH4+ < NF3 < NH3, which is option A."
+      ],
+      "formulas": [
+        "Dipole moment mu = q x d (vector sum of bond dipoles)",
+        "Symmetric geometries (trigonal planar, tetrahedral) have zero net dipole moment"
+      ],
+      "figure": {
+        "present": false,
+        "path": null,
+        "description": null
+      },
+      "notes": "Batch set (2 easy, 2 medium, 1 hard per subject). Difficulty set by Claude Code when picking; answer from the answer printed in the official paper PDF (jeeadv.ac.in/past_qps/2026_1_English.pdf)."
+    },
+    {
       "id": "chemistry_Main11",
       "paper": "JEE Main 2nd Apr 2026 Shift 1",
       "question_number": 54,
@@ -126,6 +380,11 @@
       "exam": "main",
       "difficulty": "medium",
       "difficulty_source": "human",
+      "topics": [
+        "Thermochemistry",
+        "Hess's law",
+        "Enthalpy of formation"
+      ],
       "text": "Consider the following data:\n(i) 2Al(s) + 6HCl(aq) → Al2Cl6(aq) + 3H2(g) + 1200 kJ/mol\n(ii) H2(g) + Cl2(g) → 2HCl(g) + 164 kJ/mol\n(iii) HCl(g) + aq → HCl(aq) + 83 kJ/mol\n(iv) Al2Cl6(s) + aq → Al2Cl6(aq) + 663 kJ/mol\nThe enthalpy of formation of anhydrous solid Al2Cl6 is:",
       "text_source": "source_pdf",
       "formulas": [],
@@ -172,6 +431,12 @@
       "exam": "main",
       "difficulty": "medium",
       "difficulty_source": "human",
+      "topics": [
+        "Solutions",
+        "Depression in freezing point",
+        "van 't Hoff factor",
+        "Ionic equilibrium"
+      ],
       "text": "19.5 g of fluoroacetic acid (molar mass 78 g/mol) is dissolved in 500 g of water at 298 K. The freezing point of water is depressed by 1 °C. Find Ka of fluoroacetic acid. (Kf of water = 1.86 K kg/mol; assume molarity and molality are equal.)",
       "text_source": "source_pdf",
       "formulas": [],
@@ -217,6 +482,11 @@
       "exam": "advanced",
       "difficulty": "hard",
       "difficulty_source": "human",
+      "topics": [
+        "Coordinate Geometry",
+        "Tangents to parabola and circle",
+        "Area"
+      ],
       "text": "Let P be the point on the parabola y = x² such that the slope of the tangent to the parabola at the point P is 4. Let Q be the point in the first quadrant lying on the circle x² + y² = 2 such that the slope of the tangent to the circle at the point Q is −1. Let R be the point in the first quadrant lying on the ellipse x² + 4y² = 8 such that the slope of the tangent to the ellipse at the point R is −1/2. Then the radius of the circle passing through the points P, Q and R is",
       "text_source": "source_pdf",
       "formulas": [],
@@ -255,6 +525,257 @@
       "notes": ""
     },
     {
+      "id": "maths_Adv26_q1",
+      "paper": "JEE Advanced 2026 Paper 1",
+      "question_number": 1,
+      "subject": "maths",
+      "exam": "advanced",
+      "difficulty": "medium",
+      "topics": [
+        "Application of Derivatives",
+        "Monotonicity and Extrema",
+        "Logarithmic Functions"
+      ],
+      "text": "Consider the function f : (0, ∞) → (−∞, ∞) given by\nf(x) = √x logₑ(x) − x + 1.\nThen which one of the following statements is TRUE?",
+      "text_source": "source_pdf",
+      "options": [
+        {
+          "label": "A",
+          "text": "The derivative of the function f is decreasing in the interval (0, 1)"
+        },
+        {
+          "label": "B",
+          "text": "The function f has a local maximum at some point a ∈ (0, ∞)"
+        },
+        {
+          "label": "C",
+          "text": "The function f has a local minimum at some point b ∈ (0, ∞)"
+        },
+        {
+          "label": "D",
+          "text": "The function f has NEITHER a point of local maximum NOR a point of local minimum in the interval (0, ∞)"
+        }
+      ],
+      "answer": {
+        "label": "D",
+        "value": null
+      },
+      "steps": [
+        "Differentiate: f'(x) = ln x/(2√x) + √x·(1/x) − 1 = ln x/(2√x) + 1/√x − 1. Over a common denominator, f'(x) = (ln x + 2 − 2√x)/(2√x).",
+        "The denominator 2√x is positive, so the sign of f'(x) is the sign of g(x) = ln x + 2 − 2√x.",
+        "Differentiate g: g'(x) = 1/x − 1/√x = (1 − √x)/x. This is positive for 0 < x < 1 and negative for x > 1, so g has its maximum at x = 1.",
+        "Evaluate the maximum: g(1) = 0 + 2 − 2 = 0. Hence g(x) ≤ 0 for all x > 0, with equality only at x = 1.",
+        "Therefore f'(x) ≤ 0 on (0, ∞), and f'(x) = 0 only at x = 1. So f is strictly decreasing on (0, ∞), and f' does not change sign at x = 1.",
+        "Because f' never changes sign, f has no local maximum and no local minimum. This rules out B and C.",
+        "Check option A: f''(x) = 1/(2x^{3/2}) − ln x/(4x^{3/2}) − 1/(2x^{3/2}) = −ln x/(4x^{3/2}). This is positive on (0, 1), so f' is increasing there, not decreasing. A is false.",
+        "Only D is true: f has neither a local maximum nor a local minimum in (0, ∞)."
+      ],
+      "formulas": [
+        "f'(x) = (ln x + 2 − 2√x)/(2√x)",
+        "g(x) = ln x + 2 − 2√x, g'(x) = (1 − √x)/x",
+        "f''(x) = −ln x/(4x^{3/2})",
+        "Product rule: (uv)' = u'v + uv'"
+      ],
+      "figure": {
+        "present": false,
+        "path": null,
+        "description": null
+      },
+      "notes": "Batch set (2 easy, 2 medium, 1 hard per subject). Difficulty set by Claude Code when picking; answer from the answer printed in the official paper PDF (jeeadv.ac.in/past_qps/2026_1_English.pdf)."
+    },
+    {
+      "id": "maths_Adv26_q11",
+      "paper": "JEE Advanced 2026 Paper 1",
+      "question_number": 11,
+      "subject": "maths",
+      "exam": "advanced",
+      "difficulty": "medium",
+      "topics": [
+        "Permutations and Combinations",
+        "Distribution of Identical Objects",
+        "Generating Functions"
+      ],
+      "text": "The number of ways to distribute 10 identical red pens and 14 identical blue pens among four persons such that each person gets 6 pens, is ____.",
+      "text_source": "source_pdf",
+      "answer": {
+        "value": 206
+      },
+      "steps": [
+        "Let person i get r_i red pens. Since each person gets exactly 6 pens, they get 6 - r_i blue pens. So r_i must satisfy 0 ≤ r_i ≤ 6.",
+        "The red pens must total 10, so r_1 + r_2 + r_3 + r_4 = 10.",
+        "The blue pens then total 4·6 - 10 = 14 automatically, which matches the given 14. So the problem reduces to counting solutions of r_1+r_2+r_3+r_4 = 10 with 0 ≤ r_i ≤ 6. Each such solution fixes the blue distribution uniquely.",
+        "Without the upper limit, the number of non-negative solutions is C(10+3, 3) = C(13,3) = 286.",
+        "Remove the solutions where some r_i ≥ 7. Put r_i = 7 + s with s ≥ 0. Then the sum of the four variables becomes 3, giving C(3+3, 3) = C(6,3) = 20 solutions. There are 4 choices of i, so 4 × 20 = 80 bad solutions.",
+        "Two variables cannot both be ≥ 7, because that would need at least 14 red pens and only 10 exist. So there is no overlap to correct for.",
+        "The number of valid distributions is 286 - 80 = 206."
+      ],
+      "formulas": [
+        "Number of non-negative integer solutions of x_1+...+x_k = n is C(n+k-1, k-1)",
+        "Inclusion-exclusion: valid = total - (solutions violating a bound)"
+      ],
+      "figure": {
+        "present": false,
+        "path": null,
+        "description": null
+      },
+      "notes": "Batch set (2 easy, 2 medium, 1 hard per subject). Difficulty set by Claude Code when picking; answer from the answer printed in the official paper PDF (jeeadv.ac.in/past_qps/2026_1_English.pdf)."
+    },
+    {
+      "id": "maths_Adv26_q3",
+      "paper": "JEE Advanced 2026 Paper 1",
+      "question_number": 3,
+      "subject": "maths",
+      "exam": "advanced",
+      "difficulty": "easy",
+      "topics": [
+        "Matrices and Determinants",
+        "Elementary Row Operations",
+        "Rank of a Matrix",
+        "Determinant Test for Invertibility"
+      ],
+      "text": "Which one of the following matrices can be obtained by performing elementary row transformations on the 3 × 3 identity matrix?",
+      "text_source": "source_pdf",
+      "options": [
+        {
+          "label": "A",
+          "text": "rows (1, 1, 1), (1, 1, 1), (1, 1, 1)"
+        },
+        {
+          "label": "B",
+          "text": "rows (1, 1, 1), (2, 3, 4), (1, 2, 1)"
+        },
+        {
+          "label": "C",
+          "text": "rows (1, 1, 1), (2, 3, 4), (2, 5, 8)"
+        },
+        {
+          "label": "D",
+          "text": "rows (1, 1, 1), (−1, 1, 2), (0, 2, 3)"
+        }
+      ],
+      "answer": {
+        "label": "B",
+        "value": null
+      },
+      "steps": [
+        "Each elementary row operation (swap two rows, scale a row by a nonzero number, add a multiple of one row to another) is multiplication by an invertible elementary matrix. So any matrix obtained from I by row operations is invertible, and its determinant is nonzero.",
+        "Conversely, every invertible 3×3 matrix can be reached from I this way. So the task is to find the option with a nonzero determinant.",
+        "Option A has all three rows identical, so its determinant is 0. It is not reachable.",
+        "Option C: det = 1(3·8 − 4·5) − 1(2·8 − 4·2) + 1(2·5 − 3·2) = 4 − 8 + 4 = 0. It is not reachable.",
+        "Option D: det = 1(1·3 − 2·2) − 1((−1)·3 − 2·0) + 1((−1)·2 − 1·0) = −1 + 3 − 2 = 0. It is not reachable.",
+        "Option B: det = 1(3·1 − 4·2) − 1(2·1 − 4·1) + 1(2·2 − 3·1) = −5 + 2 + 1 = −2, which is nonzero. So B is invertible and can be obtained from I by row operations."
+      ],
+      "formulas": [
+        "Elementary row operations preserve invertibility (determinant stays nonzero)",
+        "A matrix is a product of elementary matrices iff det ≠ 0",
+        "det of 3×3 by cofactor expansion along row 1: a(ei − fh) − b(di − fg) + c(dh − eg)"
+      ],
+      "figure": {
+        "present": false,
+        "path": null,
+        "description": null
+      },
+      "notes": "Batch set (2 easy, 2 medium, 1 hard per subject). Difficulty set by Claude Code when picking; answer from the answer printed in the official paper PDF (jeeadv.ac.in/past_qps/2026_1_English.pdf)."
+    },
+    {
+      "id": "maths_Adv26_q4",
+      "paper": "JEE Advanced 2026 Paper 1",
+      "question_number": 4,
+      "subject": "maths",
+      "exam": "advanced",
+      "difficulty": "easy",
+      "topics": [
+        "Inverse Trigonometric Functions",
+        "Principal Values",
+        "Double Angle Formulae",
+        "Trigonometric Identities"
+      ],
+      "text": "Considering only the principal values of the inverse trigonometric functions, the value of\ncot⁻¹(cot(−11)) + 10 sin(2 cos⁻¹(1/√2)) + 10 sin(2 tan⁻¹(2))\nis",
+      "text_source": "source_pdf",
+      "options": [
+        {
+          "label": "A",
+          "text": "3π + 7"
+        },
+        {
+          "label": "B",
+          "text": "7"
+        },
+        {
+          "label": "C",
+          "text": "4π + 7"
+        },
+        {
+          "label": "D",
+          "text": "3π − 5"
+        }
+      ],
+      "answer": {
+        "label": "C",
+        "value": null
+      },
+      "steps": [
+        "The principal value range of cot⁻¹ x is (0, π), so cot⁻¹(cot θ) equals θ only when θ lies in (0, π). For other θ we first shift by a multiple of π, because cot has period π.",
+        "For the first term, cot(−11) = cot(−11 + 4π). Since 4π ≈ 12.566, we get −11 + 4π ≈ 1.566, which lies in (0, π).",
+        "Hence cot⁻¹(cot(−11)) = 4π − 11.",
+        "For the second term, cos⁻¹(1/√2) = π/4. So 10 sin(2·π/4) = 10 sin(π/2) = 10.",
+        "For the third term, let α = tan⁻¹(2), so tan α = 2. Then sin 2α = 2 tan α/(1 + tan²α) = 4/5. So 10 sin(2 tan⁻¹ 2) = 10 · 4/5 = 8.",
+        "Add the three terms: (4π − 11) + 10 + 8 = 4π + 7. This matches option C. A check on the first term: 4π − 11 ≈ 1.566 is inside (0, π), as required."
+      ],
+      "formulas": [
+        "Principal value range of cot⁻¹ x is (0, π)",
+        "cot(θ + nπ) = cot θ",
+        "sin 2α = 2 tan α / (1 + tan² α)",
+        "cos⁻¹(1/√2) = π/4"
+      ],
+      "figure": {
+        "present": false,
+        "path": null,
+        "description": null
+      },
+      "notes": "Batch set (2 easy, 2 medium, 1 hard per subject). Difficulty set by Claude Code when picking; answer from the answer printed in the official paper PDF (jeeadv.ac.in/past_qps/2026_1_English.pdf)."
+    },
+    {
+      "id": "maths_Adv26_q9",
+      "paper": "JEE Advanced 2026 Paper 1",
+      "question_number": 9,
+      "subject": "maths",
+      "exam": "advanced",
+      "difficulty": "hard",
+      "topics": [
+        "Relations and Functions",
+        "Equivalence Relations",
+        "Set Partitions",
+        "Counting"
+      ],
+      "text": "Let S = {1, 2, 3, ..., 10}. Consider the set\nX = {R : R is an equivalence relation on the set S such that R has exactly 42 elements}.\nThen the number of elements in X is ____.",
+      "text_source": "source_pdf",
+      "answer": {
+        "value": 2520
+      },
+      "steps": [
+        "An equivalence relation on S is the same as a partition of S into blocks. If the block sizes are a1, a2, ..., ak, then the relation has a1^2 + a2^2 + ... + ak^2 ordered pairs.",
+        "So we need block sizes with a1 + ... + ak = 10 and a1^2 + ... + ak^2 = 42.",
+        "The largest block cannot be 7 or more, since 7^2 = 49 > 42. It cannot be 4 or less either, since the largest possible sum of squares is then 4^2 + 4^2 + 2^2 = 36 < 42.",
+        "If the largest block is 5, the remaining sizes sum to 5 and their squares sum to 17. Only (4,1) works, giving sizes (5,4,1) with 25 + 16 + 1 = 42. The other splits (3,2), (3,1,1), (2,2,1), ... give at most 13.",
+        "If the largest block is 6, the remaining sizes sum to 4 and their squares sum to 6. Only (2,1,1) works, giving sizes (6,2,1,1) with 36 + 4 + 1 + 1 = 42.",
+        "For sizes (5,4,1), all block sizes are distinct, so the number of partitions is 10!/(5!·4!·1!) = 1260.",
+        "For sizes (6,2,1,1), the two singleton blocks are interchangeable, so we divide by 2!. The number of partitions is 10!/(6!·2!·1!·1!·2!) = 2520/2 = 1260.",
+        "Total = 1260 + 1260 = 2520."
+      ],
+      "formulas": [
+        "Number of elements in the equivalence relation = sum of (block size)^2",
+        "Number of ways to split n objects into labelled groups of sizes a_i = n!/(a_1! a_2! ... a_k!)",
+        "Divide by m! for each set of m blocks of equal size"
+      ],
+      "figure": {
+        "present": false,
+        "path": null,
+        "description": null
+      },
+      "notes": "Batch set (2 easy, 2 medium, 1 hard per subject). Difficulty set by Claude Code when picking; answer from the answer printed in the official paper PDF (jeeadv.ac.in/past_qps/2026_1_English.pdf)."
+    },
+    {
       "id": "maths_Main1",
       "paper": "JEE Main 2nd Apr 2026 Shift 1",
       "question_number": 3,
@@ -262,6 +783,11 @@
       "exam": "main",
       "difficulty": "medium",
       "difficulty_source": "human",
+      "topics": [
+        "Matrices & Determinants",
+        "System of linear equations",
+        "Cramer's rule"
+      ],
       "text": "Let α, β ∈ ℝ be such that the system of linear equations\nx + 2y + z = 5,    2x + y + αz = 5,    8x + 4y + βz = 18\nhas no solution. Then β/α is equal to:",
       "text_source": "source_pdf",
       "formulas": [],
@@ -308,6 +834,11 @@
       "exam": "main",
       "difficulty": "medium",
       "difficulty_source": "human",
+      "topics": [
+        "Conic Sections",
+        "Ellipse",
+        "Eccentricity and latus rectum"
+      ],
       "text": "Let the ellipse x2/a2 + y2/b2 = 1, a < b, pass through (4, 3) and have eccentricity √5/3. Then the length of its latus rectum is:",
       "text_source": "source_pdf",
       "formulas": [],
@@ -354,6 +885,11 @@
       "exam": "main",
       "difficulty": "medium",
       "difficulty_source": "human",
+      "topics": [
+        "Vector Algebra",
+        "Magnitude of vectors",
+        "Maximum value (Cauchy-Schwarz)"
+      ],
       "text": "If a and b are vectors with |a| = 2 and |b| = 3, then the maximum value of 3|3a + 2b| + 4|3a − 2b| is:",
       "text_source": "source_pdf",
       "formulas": [],
@@ -393,6 +929,230 @@
       "notes": ""
     },
     {
+      "id": "physics_Adv26_q10",
+      "paper": "JEE Advanced 2026 Paper 1",
+      "question_number": 10,
+      "subject": "physics",
+      "exam": "advanced",
+      "difficulty": "easy",
+      "topics": [
+        "Thermodynamics",
+        "Carnot Engine",
+        "Heat Engine Efficiency",
+        "Series Carnot Engines"
+      ],
+      "text": "As shown in the figure, five Carnot engines, each with efficiency η and same number of cycles per unit time, are operating between six heat reservoirs. The amount of heat released per cycle by one engine is completely absorbed by the next engine. Consider Q₀ to be the amount of heat absorbed per cycle by the first engine and W as the amount of total work done by all the engines per cycle, then the net efficiency of the system is found to be η_net = W/Q₀ = 211/243. The value of η is:",
+      "text_source": "source_pdf",
+      "answer": {
+        "value": 0.33,
+        "tolerance": 0.01
+      },
+      "steps": [
+        "Each engine converts a fraction η of its absorbed heat into work and rejects the fraction (1−η) as heat.",
+        "The heat rejected by one engine is fully absorbed by the next, so Q1 = (1−η)Q0, Q2 = (1−η)^2 Q0, and in general Qn = (1−η)^n Q0. The last rejected heat is Q5 = (1−η)^5 Q0.",
+        "The total work done by all five engines is the sum of the individual works, and the intermediate heats cancel. So W = (Q0−Q1)+(Q1−Q2)+...+(Q4−Q5) = Q0 − Q5.",
+        "The net efficiency is therefore η_net = W/Q0 = 1 − (1−η)^5.",
+        "Set 1 − (1−η)^5 = 211/243. Then (1−η)^5 = 32/243 = (2/3)^5.",
+        "Taking the fifth root gives 1−η = 2/3, so η = 1/3.",
+        "Check: (2/3)^5 = 32/243 and 1 − 32/243 = 211/243, which matches the given net efficiency."
+      ],
+      "formulas": [
+        "Heat rejected by an engine = (1−η) × heat absorbed",
+        "Q_n = (1−η)^n Q_0",
+        "W_total = Q_0 − Q_5",
+        "η_net = 1 − (1−η)^5"
+      ],
+      "figure": {
+        "present": true,
+        "path": "data/figs/physics_Adv26_q10.png",
+        "description": "Five Carnot engines are stacked vertically between six horizontal heat reservoirs. Heat Q₀ enters the top engine from the top reservoir, which passes Q₁ to the next engine and so on; each engine rejects heat Q₁ through Q₅ downward, with work outputs W₁ through W₅ shown to the right of each engine. Dots indicate omitted engines between the third and fourth reservoirs, and the bottom engine rejects Q₅ to the lowest reservoir."
+      },
+      "notes": "Batch set (2 easy, 2 medium, 1 hard per subject). Difficulty set by Claude Code when picking; answer from the answer printed in the official paper PDF (jeeadv.ac.in/past_qps/2026_1_English.pdf)."
+    },
+    {
+      "id": "physics_Adv26_q11",
+      "paper": "JEE Advanced 2026 Paper 1",
+      "question_number": 11,
+      "subject": "physics",
+      "exam": "advanced",
+      "difficulty": "medium",
+      "topics": [
+        "Thermodynamics",
+        "Heat Conduction",
+        "Ideal Gas Processes",
+        "Thermal Time Constant"
+      ],
+      "text": "As shown in the figure, an insulated container is fitted with a thermally conducting but immovable partition (P₁) and a freely movable but thermally insulated piston (P₂). The partition P₁ with thermal conductivity K, cross sectional area A and width x divides the container into two sections, S₁ and S₂, each containing one mole of a monoatomic gas. The piston P₂ moves freely such that the gas in S₂ is always at the atmospheric pressure. Initially, the difference between the temperatures of S₁ and S₂ is ΔT₀. The time it takes for the temperature difference to become ΔT₀/2 is nxR/KA, where R is the universal gas constant. The value of n is:\n[Given: ln 2 ≈ 0.7]",
+      "text_source": "source_pdf",
+      "answer": {
+        "value": 0.665,
+        "tolerance": 0.035
+      },
+      "steps": [
+        "S1 is at constant volume (partition immovable), so its heat capacity is Cv = 3R/2. S2 is at constant atmospheric pressure (free piston), so its heat capacity is Cp = 5R/2.",
+        "Heat conducted through the partition per unit time is KA(T1 - T2)/x. Let T1 > T2 and ΔT = T1 - T2.",
+        "For S1: (3R/2) dT1/dt = -KAΔT/x. For S2: (5R/2) dT2/dt = +KAΔT/x.",
+        "Subtracting, d(ΔT)/dt = -(KA/x)(2/(3R) + 2/(5R)) ΔT = -(16KA/(15Rx)) ΔT.",
+        "Integrating, ΔT = ΔT0 exp(-16KA t/(15Rx)).",
+        "Setting ΔT = ΔT0/2 gives t = (15Rx/(16KA)) ln 2.",
+        "With ln 2 = 0.7, t = (15 × 0.7/16) xR/KA = (10.5/16) xR/KA ≈ 0.66 xR/KA, so n ≈ 0.66."
+      ],
+      "formulas": [
+        "Heat conduction rate: H = KA ΔT / x",
+        "Cv = 3R/2 and Cp = 5R/2 for a monoatomic ideal gas",
+        "d(ΔT)/dt = -(KA/x)(1/C1 + 1/C2) ΔT",
+        "ΔT = ΔT0 exp(-t/τ)"
+      ],
+      "figure": {
+        "present": true,
+        "path": "data/figs/physics_Adv26_q11.png",
+        "description": "An insulated horizontal cylinder is divided by a fixed, thermally conducting partition P1 of width x and cross-sectional area A into two gas sections S1 (left) and S2 (right). A thermally insulated piston P2 at the right end moves freely so that the gas in S2 stays at atmospheric pressure."
+      },
+      "notes": "Batch set (2 easy, 2 medium, 1 hard per subject). Difficulty set by Claude Code when picking; answer from the answer printed in the official paper PDF (jeeadv.ac.in/past_qps/2026_1_English.pdf)."
+    },
+    {
+      "id": "physics_Adv26_q12",
+      "paper": "JEE Advanced 2026 Paper 1",
+      "question_number": 12,
+      "subject": "physics",
+      "exam": "advanced",
+      "difficulty": "hard",
+      "topics": [
+        "Magnetic Effects of Current",
+        "Biot-Savart Law",
+        "Moving Charges",
+        "Surface Charge Distribution"
+      ],
+      "text": "A hollow, right circular cone of base radius R and height h, with its tip at the origin is rotating about the Z-axis with an angular velocity ω, as shown in the figure. The cone carries a total charge Q uniformly distributed on its curved surface. The magnitude of magnetic field at a point (0, 0, z), where z ≫ R and z ≫ h, is (nμ₀/4π)(QR²ω/z³). The value of n is:",
+      "text_source": "source_pdf",
+      "answer": {
+        "value": 0.5,
+        "tolerance": 0.01
+      },
+      "steps": [
+        "For z ≫ R and z ≫ h, the rotating charged cone acts as a point magnetic dipole of moment m. On its axis the field is B = (μ0/4π)(2m/z³).",
+        "Let L = sqrt(R² + h²) be the slant length. The curved area is πRL, so the surface charge density is σ = Q/(πRL).",
+        "Take a thin ring on the surface at slant distance s from the tip. Its radius is r = sR/L and its width along the slant is ds. Its charge is dq = σ(2πr)ds.",
+        "The ring's current is dI = dq·ω/(2π). Its dipole moment is dm = dI·πr² = (1/2)dq ω r² = πσω r³ ds.",
+        "Integrate from s = 0 to L: m = πσω(R/L)³ ∫₀^L s³ ds = πσω(R³/L³)(L⁴/4) = πσω R³L/4.",
+        "Substitute σ = Q/(πRL): m = π·Q/(πRL)·ω·R³L/4 = QωR²/4. This is independent of h, as expected.",
+        "Then B = (μ0/4π)·2·(QωR²/4)/z³ = (μ0/4π)·(1/2)·(QR²ω/z³).",
+        "Comparing with B = (nμ0/4π)(QR²ω/z³) gives n = 1/2. Check: a rotating uniformly charged disc of the same radius would have m = QωR²/4 as well, which is consistent with the cone's result."
+      ],
+      "formulas": [
+        "On-axis dipole field (far): B = (μ0/4π)(2m/z³)",
+        "Magnetic moment of a ring: dm = I·A = (1/2) dq ω r²",
+        "Surface charge density: σ = Q/(πRL), L = sqrt(R² + h²)"
+      ],
+      "figure": {
+        "present": true,
+        "path": "data/figs/physics_Adv26_q12.png",
+        "description": "A hollow right circular cone with its tip at the origin and axis along the Z-axis is rotating about Z with angular velocity ω. The base radius is labeled R and the height is labeled h, with the base at height h above the tip."
+      },
+      "notes": "Batch set (2 easy, 2 medium, 1 hard per subject). Difficulty set by Claude Code when picking; answer from the answer printed in the official paper PDF (jeeadv.ac.in/past_qps/2026_1_English.pdf)."
+    },
+    {
+      "id": "physics_Adv26_q2",
+      "paper": "JEE Advanced 2026 Paper 1",
+      "question_number": 2,
+      "subject": "physics",
+      "exam": "advanced",
+      "difficulty": "medium",
+      "topics": [
+        "Electromagnetic Induction",
+        "Mutual Inductance",
+        "LC Oscillations",
+        "Solenoid Inductance"
+      ],
+      "text": "Consider a circuit consisting of a capacitor of capacitance C and a coil with N turns per unit length, cross sectional area S and length d, where d² ≫ S. There is another coil of length d/2, cross sectional area S/2 and 2N turns per unit length completely inside the larger coil, as shown in the figure. The ends of this smaller coil are connected with each other by an insulated conducting wire. The self-inductance of the larger coil is L. Neglecting edge effects and all the Ohmic resistances, the resonant frequency of the circuit is:",
+      "text_source": "source_pdf",
+      "options": [
+        {
+          "label": "A",
+          "text": "4/√(15LC)"
+        },
+        {
+          "label": "B",
+          "text": "6/√(5LC)"
+        },
+        {
+          "label": "C",
+          "text": "2/√(3LC)"
+        },
+        {
+          "label": "D",
+          "text": "√(2/(3LC))"
+        }
+      ],
+      "answer": {
+        "label": "C",
+        "value": null
+      },
+      "steps": [
+        "For the large coil, B = μ0·N·I and the self-inductance is L = μ0 N² S d.",
+        "For the small coil, n2 = 2N, area S/2 and length d/2, so L2 = μ0 (2N)² (S/2)(d/2) = μ0 N² S d = L.",
+        "The small coil lies fully inside the large one, so the mutual inductance is M = μ0 n1 n2 A2 l2 = μ0 · N · 2N · (S/2) · (d/2) = μ0 N² S d / 2 = L/2.",
+        "The small coil is shorted and has no resistance, so its total flux stays zero: L2·I2 + M·I1 = 0. This gives I2 = −(M/L2) I1 = −I1/2.",
+        "The flux linked by the large coil is Φ1 = L·I1 + M·I2 = (L − M²/L2) I1. So the effective inductance is L_eff = L − (L/2)²/L = 3L/4.",
+        "The circuit is an LC circuit with L_eff, so ω = 1/√(L_eff·C) = 1/√(3LC/4) = 2/√(3LC), which is option C."
+      ],
+      "formulas": [
+        "Self-inductance of a long solenoid: L = μ0 n² A l",
+        "Mutual inductance of a coil inside another: M = μ0 n1 n2 A_inner l_inner",
+        "Shorted lossless coil: flux = 0, so L2 I2 + M I1 = 0",
+        "L_eff = L1 − M²/L2",
+        "ω = 1/√(L_eff C)"
+      ],
+      "figure": {
+        "present": true,
+        "path": "data/figs/physics_Adv26_q2.png",
+        "description": "A long solenoid of length d with N turns per unit length and cross-sectional area S, connected across a capacitor C and an AC source. A smaller coil of length d/2, area S/2 and 2N turns per unit length sits concentric inside the larger coil; its two ends are joined by a plain conducting wire, forming a closed loop. The length d and the length d/2 are marked on the figure."
+      },
+      "notes": "Batch set (2 easy, 2 medium, 1 hard per subject). Difficulty set by Claude Code when picking; answer from the answer printed in the official paper PDF (jeeadv.ac.in/past_qps/2026_1_English.pdf)."
+    },
+    {
+      "id": "physics_Adv26_q9",
+      "paper": "JEE Advanced 2026 Paper 1",
+      "question_number": 9,
+      "subject": "physics",
+      "exam": "advanced",
+      "difficulty": "easy",
+      "topics": [
+        "Rotational Dynamics",
+        "Fluid Statics",
+        "Buoyancy",
+        "Simple Harmonic Motion"
+      ],
+      "text": "A tank contains two immiscible liquids of densities 6ρ and 2ρ. The higher density liquid is filled up to a height L/2 from the bottom. A thin rod of density ρ and length L is fully immersed and hinged at the bottom so that it can oscillate freely, as shown in the figure. If the rod is slightly disturbed from its equilibrium, the time period of small oscillations is (2π/n)√(L/g), where g is the acceleration due to gravity. The value of n is:",
+      "text_source": "source_pdf",
+      "answer": {
+        "value": 1.725,
+        "tolerance": 0.025
+      },
+      "steps": [
+        "Let the rod have cross-section A and be tilted by a small angle θ from the vertical. Take torques about the hinge at the bottom. The rod's mass is m = ρAL, so its weight is ρALg.",
+        "Gravity acts at the centre, a distance L/2 from the hinge. Its torque is ρALg·(L/2)·θ = ρAgL²θ/2, and it tends to increase θ (destabilising).",
+        "The lower half of the rod (length L/2) is in the liquid of density 6ρ. Its buoyant force is 6ρ·A(L/2)·g = 3ρALg, acting at L/4 from the hinge. Its restoring torque is 3ρALg·(L/4)·θ = (3/4)ρAgL²θ.",
+        "The upper half (length L/2) is in the liquid of density 2ρ. Its buoyant force is 2ρ·A(L/2)·g = ρALg, acting at 3L/4 from the hinge. Its restoring torque is ρALg·(3L/4)·θ = (3/4)ρAgL²θ.",
+        "The net restoring torque is τ = (3/4 + 3/4 − 1/2)ρAgL²θ = ρAgL²θ.",
+        "The moment of inertia of the rod about the hinge is I = mL²/3 = ρAL³/3.",
+        "The equation of motion is I α = −τ, so (ρAL³/3) θ'' = −ρAgL²θ. This gives θ'' = −(3g/L)θ, which is SHM with ω² = 3g/L.",
+        "The period is T = 2π/ω = 2π√(L/(3g)) = (2π/√3)√(L/g). Comparing with (2π/n)√(L/g) gives n = √3 ≈ 1.73."
+      ],
+      "formulas": [
+        "Buoyant force = ρ_liquid · V_submerged · g, acting at the centre of the submerged part",
+        "Moment of inertia of a rod about its end: I = mL²/3",
+        "Torque equation: I·α = −τ_restoring",
+        "SHM: ω² = (restoring torque per unit angle)/I, T = 2π/ω"
+      ],
+      "figure": {
+        "present": true,
+        "path": "data/figs/physics_Adv26_q9.png",
+        "description": "A tall container holds two immiscible liquids: a lighter upper layer and a darker, denser lower layer that fills up to height L/2 from the bottom. A thin rod of length L is hinged at its bottom end and stands vertically, fully immersed, with its top near the surface. The rod length L is marked along it, and L/2 is marked as the depth of the denser liquid layer. A dashed arc at the top indicates small angular oscillations of the rod."
+      },
+      "notes": "Batch set (2 easy, 2 medium, 1 hard per subject). Difficulty set by Claude Code when picking; answer from the answer printed in the official paper PDF (jeeadv.ac.in/past_qps/2026_1_English.pdf)."
+    },
+    {
       "id": "physics_Adv7",
       "paper": "JEE Advanced 2026 Paper 1",
       "question_number": 3,
@@ -400,6 +1160,11 @@
       "exam": "advanced",
       "difficulty": "hard",
       "difficulty_source": "human",
+      "topics": [
+        "Rotational Mechanics",
+        "Rolling without slipping",
+        "Energy conservation"
+      ],
       "text": "A solid cylinder of radius R rolls without slipping with centre-of-mass speed v0 = √(gR/3) on a horizontal surface with a vertical edge (see figure). The speed of its centre of mass at the moment it loses contact with the surface due to rotation about the corner is:",
       "text_source": "source_pdf",
       "formulas": [],
@@ -448,6 +1213,11 @@
       "exam": "main",
       "difficulty": "easy",
       "difficulty_source": "human",
+      "topics": [
+        "Electrostatics",
+        "Capacitors",
+        "Dielectrics"
+      ],
       "text": "A parallel-plate air capacitor has capacitance C. It is half-filled with a dielectric of constant K = 5, as shown in the figure. The percentage increase in capacitance is ____.",
       "text_source": "source_pdf",
       "formulas": [],
@@ -493,6 +1263,11 @@
       "exam": "main",
       "difficulty": "medium",
       "difficulty_source": "human",
+      "topics": [
+        "Electrostatics",
+        "Electric dipole",
+        "Electric field on axis and equator"
+      ],
       "text": "Two short electric dipoles A and B, with dipole moments p1 and p2, are placed with their axes mutually perpendicular, as shown in the figure. The resultant electric field at the point x makes an angle of 60° with the line joining O and x. Find p2/p1.",
       "text_source": "source_pdf",
       "formulas": [],
@@ -539,6 +1314,11 @@
       "exam": "main",
       "difficulty": "medium",
       "difficulty_source": "human",
+      "topics": [
+        "Magnetic Effects of Current",
+        "Biot-Savart law",
+        "Field of arc and straight wire"
+      ],
       "text": "Two identical long current-carrying wires are bent into the shapes shown in figures (I) and (II). Each has a semicircular arc of radius r. The magnitudes of the magnetic fields at the centres P and Q of the semicircular arcs are B1 and B2. Find B1/B2.",
       "text_source": "source_pdf",
       "formulas": [],

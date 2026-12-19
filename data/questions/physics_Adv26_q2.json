@@ -1,0 +1,59 @@
+{
+  "id": "physics_Adv26_q2",
+  "paper": "JEE Advanced 2026 Paper 1",
+  "question_number": 2,
+  "subject": "physics",
+  "exam": "advanced",
+  "difficulty": "medium",
+  "topics": [
+    "Electromagnetic Induction",
+    "Mutual Inductance",
+    "LC Oscillations",
+    "Solenoid Inductance"
+  ],
+  "text": "Consider a circuit consisting of a capacitor of capacitance C and a coil with N turns per unit length, cross sectional area S and length d, where d² ≫ S. There is another coil of length d/2, cross sectional area S/2 and 2N turns per unit length completely inside the larger coil, as shown in the figure. The ends of this smaller coil are connected with each other by an insulated conducting wire. The self-inductance of the larger coil is L. Neglecting edge effects and all the Ohmic resistances, the resonant frequency of the circuit is:",
+  "text_source": "source_pdf",
+  "options": [
+    {
+      "label": "A",
+      "text": "4/√(15LC)"
+    },
+    {
+      "label": "B",
+      "text": "6/√(5LC)"
+    },
+    {
+      "label": "C",
+      "text": "2/√(3LC)"
+    },
+    {
+      "label": "D",
+      "text": "√(2/(3LC))"
+    }
+  ],
+  "answer": {
+    "label": "C",
+    "value": null
+  },
+  "steps": [
+    "For the large coil, B = μ0·N·I and the self-inductance is L = μ0 N² S d.",
+    "For the small coil, n2 = 2N, area S/2 and length d/2, so L2 = μ0 (2N)² (S/2)(d/2) = μ0 N² S d = L.",
+    "The small coil lies fully inside the large one, so the mutual inductance is M = μ0 n1 n2 A2 l2 = μ0 · N · 2N · (S/2) · (d/2) = μ0 N² S d / 2 = L/2.",
+    "The small coil is shorted and has no resistance, so its total flux stays zero: L2·I2 + M·I1 = 0. This gives I2 = −(M/L2) I1 = −I1/2.",
+    "The flux linked by the large coil is Φ1 = L·I1 + M·I2 = (L − M²/L2) I1. So the effective inductance is L_eff = L − (L/2)²/L = 3L/4.",
+    "The circuit is an LC circuit with L_eff, so ω = 1/√(L_eff·C) = 1/√(3LC/4) = 2/√(3LC), which is option C."
+  ],
+  "formulas": [
+    "Self-inductance of a long solenoid: L = μ0 n² A l",
+    "Mutual inductance of a coil inside another: M = μ0 n1 n2 A_inner l_inner",
+    "Shorted lossless coil: flux = 0, so L2 I2 + M I1 = 0",
+    "L_eff = L1 − M²/L2",
+    "ω = 1/√(L_eff C)"
+  ],
+  "figure": {
+    "present": true,
+    "path": "data/figs/physics_Adv26_q2.png",
+    "description": "A long solenoid of length d with N turns per unit length and cross-sectional area S, connected across a capacitor C and an AC source. A smaller coil of length d/2, area S/2 and 2N turns per unit length sits concentric inside the larger coil; its two ends are joined by a plain conducting wire, forming a closed loop. The length d and the length d/2 are marked on the figure."
+  },
+  "notes": "Batch set (2 easy, 2 medium, 1 hard per subject). Difficulty set by Claude Code when picking; answer from the answer printed in the official paper PDF (jeeadv.ac.in/past_qps/2026_1_English.pdf)."
+}

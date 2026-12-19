@@ -1,0 +1,39 @@
+{
+  "id": "chemistry_Adv26_q12",
+  "paper": "JEE Advanced 2026 Paper 1",
+  "question_number": 12,
+  "subject": "chemistry",
+  "exam": "advanced",
+  "difficulty": "medium",
+  "topics": [
+    "Hydrocarbons",
+    "Alkynes",
+    "Acidity of Terminal Alkynes",
+    "Collinearity and Hybridization"
+  ],
+  "text": "Treatment of buta-1,3-diyne with NaNH₂ (2 equivalents), followed by reaction with excess of trans-CH₃-CH=CH-CH₂-Br gives X as the major product. The maximum number of carbon atoms that are collinear (in a straight line) in X is ____.",
+  "text_source": "source_pdf",
+  "answer": {
+    "value": 6
+  },
+  "steps": [
+    "NaNH2 (2 equivalents) is a strong base and removes both terminal acetylenic protons of HC≡C–C≡CH, giving the dianion ⁻C≡C–C≡C⁻.",
+    "Each acetylide carbon attacks the primary allylic bromide CH3CH=CH–CH2Br by SN2, displacing Br⁻. Excess bromide ensures both ends react.",
+    "The major product X is CH3–CH=CH–CH2–C≡C–C≡C–CH2–CH=CH–CH3, with both C=C bonds trans (12 carbons).",
+    "Number the carbons C1 to C12. The four sp carbons C5, C6, C7, C8 form a linear diyne unit.",
+    "The atoms attached directly to the terminal sp carbons, C4 (on C5) and C9 (on C8), also lie on the same straight line, because an sp carbon's substituents lie along the axis.",
+    "C4 and C9 are sp3 carbons, so the next carbons C3 and C10 are bonded at about 109.5° and fall off the line.",
+    "The collinear carbons are therefore C4, C5, C6, C7, C8, C9, which is 6 carbons."
+  ],
+  "formulas": [
+    "R–C≡C–H + NaNH2 → R–C≡C⁻Na⁺ + NH3",
+    "R–C≡C⁻ + R'–CH2–Br → R–C≡C–CH2–R' + Br⁻ (SN2)",
+    "sp hybridisation gives a bond angle of 180°"
+  ],
+  "figure": {
+    "present": false,
+    "path": null,
+    "description": null
+  },
+  "notes": "Batch set (2 easy, 2 medium, 1 hard per subject). Difficulty set by Claude Code when picking; answer from the answer printed in the official paper PDF (jeeadv.ac.in/past_qps/2026_1_English.pdf)."
+}

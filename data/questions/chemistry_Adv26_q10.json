@@ -1,0 +1,37 @@
+{
+  "id": "chemistry_Adv26_q10",
+  "paper": "JEE Advanced 2026 Paper 1",
+  "question_number": 10,
+  "subject": "chemistry",
+  "exam": "advanced",
+  "difficulty": "medium",
+  "topics": [
+    "Coordination Chemistry",
+    "Isomerism",
+    "Ambidentate Ligands",
+    "Square Planar Complexes"
+  ],
+  "text": "The total number of all possible isomers for the square planar complex with formula K[M(NCS)(NO₂)(gly)] is ____.\n(M = metal ion and gly = NH₂CH₂COO⁻)",
+  "text_source": "source_pdf",
+  "answer": {
+    "value": 8
+  },
+  "steps": [
+    "The complex is square planar of type M(AB)(c)(d). Gly⁻ (NH₂CH₂COO⁻) is an unsymmetrical bidentate ligand AB, binding through N and O, so it takes two cis positions. The monodentate ligands c = NCS and d = NO₂ take the other two positions.",
+    "Geometrical isomers: the two remaining positions are trans to either the N end or the O end of glycinate. Either c is trans to N(gly) and d is trans to O(gly), or the reverse. This gives 2 geometrical isomers.",
+    "Optical isomerism is absent. A square planar complex has a mirror plane (the molecular plane), so each geometrical isomer is achiral.",
+    "Linkage isomerism: thiocyanate is ambidentate and can bind as NCS (through N) or SCN (through S). This gives 2 possibilities.",
+    "Nitrite is also ambidentate and can bind as NO₂ (through N) or ONO (through O). This gives 2 possibilities.",
+    "Each of the 2×2 = 4 linkage combinations has 2 geometrical arrangements. Total isomers = 2 × 2 × 2 = 8."
+  ],
+  "formulas": [
+    "Total isomers = (geometrical isomers) × (linkage isomer combinations)",
+    "M(AB)(c)(d) square planar: 2 geometrical isomers, no optical isomers"
+  ],
+  "figure": {
+    "present": false,
+    "path": null,
+    "description": null
+  },
+  "notes": "Batch set (2 easy, 2 medium, 1 hard per subject). Difficulty set by Claude Code when picking; answer from the answer printed in the official paper PDF (jeeadv.ac.in/past_qps/2026_1_English.pdf)."
+}

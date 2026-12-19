@@ -1,0 +1,41 @@
+{
+  "id": "physics_Adv26_q11",
+  "paper": "JEE Advanced 2026 Paper 1",
+  "question_number": 11,
+  "subject": "physics",
+  "exam": "advanced",
+  "difficulty": "medium",
+  "topics": [
+    "Thermodynamics",
+    "Heat Conduction",
+    "Ideal Gas Processes",
+    "Thermal Time Constant"
+  ],
+  "text": "As shown in the figure, an insulated container is fitted with a thermally conducting but immovable partition (P₁) and a freely movable but thermally insulated piston (P₂). The partition P₁ with thermal conductivity K, cross sectional area A and width x divides the container into two sections, S₁ and S₂, each containing one mole of a monoatomic gas. The piston P₂ moves freely such that the gas in S₂ is always at the atmospheric pressure. Initially, the difference between the temperatures of S₁ and S₂ is ΔT₀. The time it takes for the temperature difference to become ΔT₀/2 is nxR/KA, where R is the universal gas constant. The value of n is:\n[Given: ln 2 ≈ 0.7]",
+  "text_source": "source_pdf",
+  "answer": {
+    "value": 0.665,
+    "tolerance": 0.035
+  },
+  "steps": [
+    "S1 is at constant volume (partition immovable), so its heat capacity is Cv = 3R/2. S2 is at constant atmospheric pressure (free piston), so its heat capacity is Cp = 5R/2.",
+    "Heat conducted through the partition per unit time is KA(T1 - T2)/x. Let T1 > T2 and ΔT = T1 - T2.",
+    "For S1: (3R/2) dT1/dt = -KAΔT/x. For S2: (5R/2) dT2/dt = +KAΔT/x.",
+    "Subtracting, d(ΔT)/dt = -(KA/x)(2/(3R) + 2/(5R)) ΔT = -(16KA/(15Rx)) ΔT.",
+    "Integrating, ΔT = ΔT0 exp(-16KA t/(15Rx)).",
+    "Setting ΔT = ΔT0/2 gives t = (15Rx/(16KA)) ln 2.",
+    "With ln 2 = 0.7, t = (15 × 0.7/16) xR/KA = (10.5/16) xR/KA ≈ 0.66 xR/KA, so n ≈ 0.66."
+  ],
+  "formulas": [
+    "Heat conduction rate: H = KA ΔT / x",
+    "Cv = 3R/2 and Cp = 5R/2 for a monoatomic ideal gas",
+    "d(ΔT)/dt = -(KA/x)(1/C1 + 1/C2) ΔT",
+    "ΔT = ΔT0 exp(-t/τ)"
+  ],
+  "figure": {
+    "present": true,
+    "path": "data/figs/physics_Adv26_q11.png",
+    "description": "An insulated horizontal cylinder is divided by a fixed, thermally conducting partition P1 of width x and cross-sectional area A into two gas sections S1 (left) and S2 (right). A thermally insulated piston P2 at the right end moves freely so that the gas in S2 stays at atmospheric pressure."
+  },
+  "notes": "Batch set (2 easy, 2 medium, 1 hard per subject). Difficulty set by Claude Code when picking; answer from the answer printed in the official paper PDF (jeeadv.ac.in/past_qps/2026_1_English.pdf)."
+}
