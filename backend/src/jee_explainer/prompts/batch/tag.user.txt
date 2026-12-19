@@ -1,0 +1,11 @@
+TASK: TAG (prompt tag_v1)
+
+<question>
+{{question}}
+</question>
+
+<output_schema>
+{{schema}}
+</output_schema>
+
+Tag the question now, as JSON only.

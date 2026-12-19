@@ -1,0 +1,11 @@
+TASK: SOLVE (prompt solve_v1)
+
+<question>
+{{question}}
+</question>
+
+<output_schema>
+{{schema}}
+</output_schema>
+
+Solve the question now, as JSON only.

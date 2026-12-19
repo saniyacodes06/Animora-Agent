@@ -17,7 +17,7 @@ render = ["manim==0.22.1", "kokoro==0.9.4", "soundfile", "torch==2.8.0", "google
 where = ["src"]
 
 [tool.setuptools.package-data]
-jee_explainer = ["prompts/*.txt", "prompts/v3/*.txt", "schemas/*.json", "templates/*.yaml"]
+jee_explainer = ["prompts/*.txt", "prompts/v3/*.txt", "prompts/batch/*.txt", "schemas/*.json", "templates/*.yaml"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

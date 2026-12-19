@@ -44,6 +44,7 @@ class Project:
     tts_engine: str | None = None  # overrides pipeline.yaml tts.engine (cli render --voice)
     render_quality: str | None = None  # overrides pipeline.yaml render.quality (cli render --quality)
     llm_cache: bool = True  # the pilot turns it off: repeated runs must be fresh model calls
+    runs_root: Path | None = None  # overrides <root>/runs (the batch pipeline's scratch runs)
 
     @classmethod
     def at(cls, root: Path, data_dir: Path | None = None) -> Project:
@@ -55,7 +56,7 @@ class Project:
 
     @property
     def runs_dir(self) -> Path:
-        return self.root / "runs"
+        return self.runs_root or self.root / "runs"
 
     def settings(self) -> Settings:
         settings = Settings.from_yaml(self.root / "config" / "pipeline.yaml")

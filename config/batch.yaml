@@ -1,0 +1,36 @@
+# Animora Batch Pipeline (docs/batch_pipeline.md).
+# Every model call goes to Anthropic's Message Batches API (half price, results within 24 h, usually < 1 h).
+# Key: ANTHROPIC_API_KEY in backend/.env (gitignored). pipeline.yaml llm.locked must be false to send anything;
+# while it is true, `batch` only writes the requests it would send (a dry run).
+
+api:
+  url: https://api.anthropic.com/v1/messages/batches
+  version: "2026-10-21"      # anthropic-version header (batch-processing docs, 2026-12-19)
+  poll_seconds: 60           # how often to ask whether a batch has ended
+  max_wait_hours: 24         # a batch expires after 24 h
+
+# Script and scene plan keep using models.yaml's routing (easy/medium -> A Haiku, hard -> B Sonnet).
+# This maps those OpenRouter ids to Anthropic ids. Prices: standard USD per million tokens (pricing page,
+# 2026-12-19); the batch discount (50 percent) is applied on top.
+models:
+  anthropic/claude-haiku-5.5: {id: claude-haiku-5-5, thinking_off_ok: true, price: {input: 0.10, output: 0.50}}
+  anthropic/claude-sonnet-5.5: {id: claude-sonnet-5-5, thinking_off_ok: false, price: {input: 2.0, output: 10.0}}
+batch_discount: 0.5
+
+# The two new steps before the script. reasoning uses the same shape as models.yaml: {enabled: false} or
+# {effort: low|medium|high}.
+steps:
+  tag:   {model: anthropic/claude-haiku-5.5, max_tokens: 2000, reasoning: {enabled: false}}
+  # The solver decides what the video teaches, so it gets the strong model on every question.
+  solve: {model: anthropic/claude-sonnet-5.5, max_tokens: 16000, reasoning: {effort: high}}
+
+attempts: 2                  # a step whose gate still fails gets one fresh try in the next round
+
+# Output tokens per call seen in our runs (runs/*/logs/llm, 2026-12-18), for the dry-run estimate only.
+typical_output_tokens:
+  tag: 300
+  solve: 5000
+  write_script: 6000
+  repair_script: 5300
+  plan_scenes: 4000
+  repair_scene_plan: 3000

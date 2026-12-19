@@ -6,6 +6,7 @@
     python -m jee_explainer.cli script --all [--fake]
     python -m jee_explainer.cli plan <id>|--all [--run RUN_ID] [--fake]     (Phase 2: scene plan + G2)
     python -m jee_explainer.cli render <id>|--all [--run RUN_ID] [--fake]   (Phase 2: Manim, silent scenes)
+    python -m jee_explainer.cli batch <id>... | --all [--job NAME] [--dry-run]  (batch pipeline, docs/batch_pipeline.md)
 
 plan and render work on the newest run of the question whose script passed G1 (or --run).
 """
@@ -14,12 +15,12 @@ from __future__ import annotations
 
 import argparse
 import json
+import logging
+import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
 from functools import partial
-import logging
-import sys
 from pathlib import Path
 
 from . import ROOT, log_to_file
@@ -91,6 +92,14 @@ def main(argv: list[str] | None = None) -> int:
     p_make.add_argument("--workers", type=int, default=6, help="questions scripted and planned at once")
     p_make.add_argument("--quality", choices=["l", "m", "h", "k"], help="manim quality (default: pipeline.yaml)")
     p_make.add_argument("--voice", choices=["kokoro", "chirp", "gemini"], help="tts engine (default: pipeline.yaml)")
+    p_batch = sub.add_parser("batch", help="batch pipeline: raw question(s) to tagged, solved, scripted and planned runs "
+                                           "via Anthropic's Batches API (half price)")
+    p_batch.add_argument("ids", nargs="*", help="ids in data/inbox/ (new) or data/questions/ (script + plan only)")
+    p_batch.add_argument("--all", action="store_true", help="every question in data/inbox/")
+    p_batch.add_argument("--job", help="job name; give an old one to resume it (default: a new timestamp)")
+    p_batch.add_argument("--attempts", type=int, help="tries per step (default: config/batch.yaml)")
+    p_batch.add_argument("--dry-run", action="store_true", 
+                         help="write round 1's requests and the estimate; send nothing")
     p_pilot.add_argument("ids", nargs="*", default=["maths_Adv1", "physics_Adv7"])
     p_pilot.add_argument("--prompts", nargs="+", default=["v2", "v3"], help="prompt sets to compare")
     p_pilot.add_argument("--repeat", type=int, default=3, help="runs per question per prompt set")
@@ -109,6 +118,15 @@ def main(argv: list[str] | None = None) -> int:
         project = replace(project, render_quality=args.quality)
     if getattr(args, "fresh", False):
         project = replace(project, llm_cache=False)
+    if args.cmd == "batch":  # before loading data/questions: new questions are not there yet
+        from .batch.runner import inbox_ids, run_job
+        ids = inbox_ids(project) if args.all else args.ids
+        if not ids:
+            print("no questions: give ids, or --all with files in data/inbox/", file=sys.stderr)
+            return 1
+        result = run_job(project, ids, job=args.job, attempts=args.attempts, dry_run=args.dry_run)
+        return 0 if not result["sent"] or all(r["status"] == "ok" for r in result["rows"]) else 1
+
     try:
         questions = project.questions()
     except QuestionValidationError as e:
