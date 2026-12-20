@@ -32,7 +32,8 @@ const LIST_IDS = (Object.keys(LISTS) as ListId[]).filter((l) => l === "library" 
 const isList = (s: string): s is ListId => (LIST_IDS as string[]).includes(s);
 /** What the library opens with: its Recent button. Any other filter, All included, leaves it. */
 const NEWEST = ["chemistry_Adv26_q3", "maths_Main3", "physics_Adv7"];
-const RECENT = [...NEWEST, "maths_Adv1"];
+const HINDI = ["chemistry_Main12", "physics_Main7"]; // Hindi narration
+const RECENT = [...NEWEST, "maths_Adv1", ...HINDI];
 const FILTERS = ["subject", "exam", "difficulty", "show"];
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 
@@ -180,6 +181,7 @@ function Paper({ list, shown, all, recent, subject, exam, difficulty, params }: 
               <span className="tag">{q.exam === "main" ? "Main" : "Advanced"}</span>
               {q.video && <span className="tag has-video">▶ video</span>}
               {NEWEST.includes(q.id) && <span className="tag newest">New</span>}
+              {HINDI.includes(q.id) && <span className="tag hindi" title="Hindi narration">HN</span>}
             </span>
             <span className="tile-text">{q.text.length > 140 ? q.text.slice(0, 140) + "…" : q.text}</span>
             <span className="muted small">{q.paper} · Q{q.question_number}</span>
@@ -241,7 +243,7 @@ function QuestionPage({ q: saved, list, prev, next, params, onMade }: {
             <p className={`verdict ${stage}`}>{verdict}<br />Correct: <b>{correct}</b></p>
           </aside>
           <video className="video" controls autoPlay playsInline preload="metadata" src={q.video}>
-            {q.captions && <track kind="captions" src={q.captions} srcLang="en" label="English" default />}
+            {q.captions && <track kind="captions" src={q.captions} srcLang={HINDI.includes(q.id) ? "hi" : "en"} label={HINDI.includes(q.id) ? "Hindi" : "English"} default />}
           </video>
         </div>
       </section>

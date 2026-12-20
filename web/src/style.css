@@ -229,3 +229,4 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--brand); out
 .chip.recent { background: #DFE7FF; color: #2446A8; }
 .chip.recent.on { background: #2F56C9; color: #fff; }
 .tag.newest { background: #2F56C9; color: #fff; }
+.tag.hindi { background: #6B3FA0; color: #fff; }
