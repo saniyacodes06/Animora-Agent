@@ -1,393 +1,261 @@
 WEBVTT
 
 1
-00:00:00.325 --> 00:00:04.050
+00:00:00.300 --> 00:00:03.737
 Two vectors, two modulus terms, and one maximum.
 
 2
-00:00:04.050 --> 00:00:07.112
+00:00:03.737 --> 00:00:06.575
 Most students plug in one angle and stop.
 
 3
-00:00:07.112 --> 00:00:09.338
+00:00:06.575 --> 00:00:08.575
 Can you spot the trap before I do?
 
 4
-00:00:09.338 --> 00:00:11.250
+00:00:08.575 --> 00:00:10.300
 Stay with me to the end.
 
 5
-00:00:12.457 --> 00:00:14.107
+00:00:11.083 --> 00:00:12.558
 Here is the question.
 
 6
-00:00:14.107 --> 00:00:17.732
+00:00:12.558 --> 00:00:16.133
 Vectors a and b have magnitudes 2 and 3.
 
 7
-00:00:17.732 --> 00:00:22.746
+00:00:16.133 --> 00:00:20.683
 Find the maximum of 3 times the magnitude of 3a plus 2b,
 
 8
-00:00:22.746 --> 00:00:26.982
+00:00:20.683 --> 00:00:24.533
 plus 4 times the magnitude of 3a minus 2b.
 
 9
-00:00:27.992 --> 00:00:33.067
+00:00:25.241 --> 00:00:30.017
 The easy-to-miss part: the angle between a and b is not given.
 
 10
-00:00:33.067 --> 00:00:36.579
+00:00:30.017 --> 00:00:33.141
 It can be anything, so the expression depends on it,
 
 11
-00:00:36.579 --> 00:00:39.867
+00:00:33.141 --> 00:00:36.117
 and we must search over every possible value.
 
 12
-00:00:40.849 --> 00:00:45.513
+00:00:36.824 --> 00:00:41.037
 The options are 30, 36, 60 and 72.
 
 13
-00:00:45.513 --> 00:00:49.150
+00:00:41.037 --> 00:00:44.275
 Keep them in mind, because the answer is one of them.
 
 14
-00:00:49.150 --> 00:00:52.250
+00:00:44.275 --> 00:00:47.074
 Watch which one survives the maximum step.
 
 15
-00:00:52.650 --> 00:00:55.437
+00:00:47.444 --> 00:00:50.057
 The answer is C, which is 60.
 
 16
-00:00:55.437 --> 00:00:57.336
+00:00:50.057 --> 00:00:51.782
 Let me show you how it arises,
 
 17
-00:00:57.336 --> 00:01:00.438
+00:00:51.782 --> 00:00:54.720
 step by step, and why the other options fail,
 
 18
-00:01:00.438 --> 00:01:02.550
+00:00:54.720 --> 00:00:56.694
 so you can rebuild it yourself.
 
 19
-00:01:04.132 --> 00:01:08.620
+00:00:57.858 --> 00:01:02.070
 The common wrong approach is to assume a and b are perpendicular,
 
 20
-00:01:08.620 --> 00:01:11.733
+00:01:02.070 --> 00:01:04.757
 or to test only the easiest angle.
 
 21
-00:01:11.733 --> 00:01:15.908
+00:01:04.757 --> 00:01:08.608
 That fixes one value of theta and throws away the search.
 
 22
-00:01:16.363 --> 00:01:20.026
-Another trap is to treat the two moduli as independent,
-
-23
-00:01:20.026 --> 00:01:22.863
-and maximise each one alone.
-
-24
-00:01:22.863 --> 00:01:25.701
-That ignores the single angle they share,
-
-25
-00:01:25.701 --> 00:01:27.763
-so the answer would be wrong.
-
-26
-00:01:29.175 --> 00:01:30.274
+00:01:09.325 --> 00:01:10.375
 Step 1.
 
-27
-00:01:30.274 --> 00:01:34.125
+23
+00:01:10.375 --> 00:01:13.925
 Square the modulus, since squaring removes the bars.
 
-28
-00:01:34.125 --> 00:01:37.500
+24
+00:01:13.925 --> 00:01:17.125
 Expanding gives 9 times modulus a squared,
 
-29
-00:01:37.500 --> 00:01:42.350
+25
+00:01:17.125 --> 00:01:21.762
 plus 4 times modulus b squared, plus or minus 12 a dot b.
 
-30
-00:01:42.350 --> 00:01:46.425
+26
+00:01:21.762 --> 00:01:25.574
 That is 72 plus or minus 72 cos theta.
 
-31
-00:01:47.342 --> 00:01:48.717
-Why square first?
-
-32
-00:01:48.717 --> 00:01:52.530
-The modulus has a square root that is hard to expand.
-
-33
-00:01:52.530 --> 00:01:56.692
-Squaring removes it, and we take the root again at the very end.
-
-34
-00:01:56.692 --> 00:01:58.392
-Keep that in mind.
-
-35
-00:01:59.883 --> 00:02:03.571
-Notice that the plus sign goes with 3a plus 2b,
-
-36
-00:02:03.571 --> 00:02:06.908
-and the minus sign with 3a minus 2b.
-
-37
-00:02:06.908 --> 00:02:10.383
-Two expressions, one formula, one angle.
-
-38
-00:02:10.383 --> 00:02:12.633
-That is why the angle is shared.
-
-39
-00:02:14.058 --> 00:02:14.983
+27
+00:01:26.267 --> 00:01:27.130
 Step 2.
 
-40
-00:02:14.983 --> 00:02:17.445
+28
+00:01:27.130 --> 00:01:29.405
 Use the half-angle identities.
 
-41
-00:02:17.445 --> 00:02:20.783
+29
+00:01:29.405 --> 00:01:32.417
 Each bracket becomes twice a squared trig term,
 
-42
-00:02:20.783 --> 00:02:25.171
+30
+00:01:32.417 --> 00:01:36.504
 and the square root leaves 12 times the absolute value of cosine,
 
-43
-00:02:25.171 --> 00:02:28.033
+31
+00:01:36.504 --> 00:01:39.117
 or sine, of theta over 2.
 
-44
-00:02:28.966 --> 00:02:30.617
-Why half angles?
-
-45
-00:02:30.617 --> 00:02:34.117
-The sum of cosines becomes a single squared term,
-
-46
-00:02:34.117 --> 00:02:36.792
-which the square root can handle cleanly.
-
-47
-00:02:36.792 --> 00:02:39.242
-That is the purpose of the identities.
-
-48
-00:02:39.242 --> 00:02:41.142
-Nothing else is changed.
-
-49
-00:02:42.633 --> 00:02:44.396
-Notice what happened.
-
-50
-00:02:44.396 --> 00:02:50.433
-The plus-case modulus depends on cosine, the minus-case modulus depends on sine.
-
-51
-00:02:50.433 --> 00:02:52.545
-That split is the whole trick.
-
-52
-00:02:52.545 --> 00:02:54.908
-Keep it in mind for the maximum.
-
-53
-00:02:55.338 --> 00:02:56.438
+32
+00:01:39.775 --> 00:01:40.762
 Step 3.
 
-54
-00:02:56.438 --> 00:02:59.963
+33
+00:01:40.762 --> 00:01:43.950
 Multiply each modulus by its coefficient.
 
-55
-00:02:59.963 --> 00:03:04.050
+34
+00:01:43.950 --> 00:01:47.575
 Three times 12 gives 36 for the cosine term.
 
-56
-00:03:04.050 --> 00:03:07.838
+35
+00:01:47.575 --> 00:01:51.037
 Four times 12 gives 48 for the sine term.
 
-57
-00:03:07.838 --> 00:03:15.313
+36
+00:01:51.037 --> 00:01:57.900
 So the expression is 36 times the absolute cosine plus 48 times the absolute sine.
 
-58
-00:03:15.728 --> 00:03:18.765
-Keep each coefficient with its own term.
-
-59
-00:03:18.765 --> 00:03:24.278
-The 36 belongs to the cosine, and the 48 belongs to the sine.
-
-60
-00:03:24.278 --> 00:03:26.991
-Mixing them would give a wrong maximum.
-
-61
-00:03:26.991 --> 00:03:28.653
-So be careful here.
-
-62
-00:03:30.125 --> 00:03:31.675
-Look at what this gives.
-
-63
-00:03:31.675 --> 00:03:35.025
-The expression is now one function of the half angle,
-
-64
-00:03:35.025 --> 00:03:38.375
-which is what makes the maximum possible to find.
-
-65
-00:03:38.375 --> 00:03:40.925
-Question: can you see the form?
-
-66
-00:03:42.341 --> 00:03:43.392
+37
+00:01:58.583 --> 00:01:59.571
 Step 4.
 
-67
-00:03:43.392 --> 00:03:50.242
+38
+00:01:59.571 --> 00:02:06.333
 Maximum of a times cosine plus b times sine is the square root of a squared plus b squared.
 
-68
-00:03:50.242 --> 00:03:54.517
+39
+00:02:06.333 --> 00:02:10.208
 Here that is the root of 36 squared plus 48 squared,
 
-69
-00:03:54.517 --> 00:03:56.091
+40
+00:02:10.208 --> 00:02:11.658
 which gives 60.
 
-70
-00:03:57.007 --> 00:03:59.920
+41
+00:02:12.325 --> 00:02:14.975
 The maximum over all angles is the square root,
 
-71
-00:03:59.920 --> 00:04:02.108
+42
+00:02:14.975 --> 00:02:16.950
 so no angle beats 60.
 
-72
-00:04:02.108 --> 00:04:03.821
+43
+00:02:16.950 --> 00:02:18.525
 Is 60 in the list?
 
-73
-00:04:03.821 --> 00:04:05.132
+44
+00:02:18.525 --> 00:02:19.725
 Yes, option C.
 
-74
-00:04:05.132 --> 00:04:06.708
+45
+00:02:19.725 --> 00:02:21.125
 Good, that matches.
 
-75
-00:04:08.150 --> 00:04:10.800
+46
+00:02:22.017 --> 00:02:24.492
 Option A, 30, is too small.
 
-76
-00:04:10.800 --> 00:04:14.563
+47
+00:02:24.492 --> 00:02:27.980
 At a single angle the expression already reaches 36,
 
-77
-00:04:14.563 --> 00:04:17.263
+48
+00:02:27.980 --> 00:02:30.417
 so 30 cannot be the maximum.
 
-78
-00:04:17.263 --> 00:04:19.400
+49
+00:02:30.417 --> 00:02:32.367
 Good, we can rule it out.
 
-79
-00:04:19.875 --> 00:04:22.625
+50
+00:02:32.792 --> 00:02:35.242
 Now the wrong option, 36.
 
-80
-00:04:22.625 --> 00:04:25.175
+51
+00:02:35.242 --> 00:02:37.617
 At the angle where the sine term vanishes,
 
-81
-00:04:25.175 --> 00:04:27.600
+52
+00:02:37.617 --> 00:02:39.855
 only 36 remains.
 
-82
-00:04:27.600 --> 00:04:29.400
+53
+00:02:39.855 --> 00:02:41.592
 That is one value on the curve,
 
-83
-00:04:29.400 --> 00:04:31.925
+54
+00:02:41.592 --> 00:02:43.967
 not the maximum, so B fails.
 
-84
-00:04:32.380 --> 00:04:36.817
+55
+00:02:44.367 --> 00:02:48.417
 Option D, 72, is the constant from step one.
 
-85
-00:04:36.817 --> 00:04:41.292
+56
+00:02:48.417 --> 00:02:52.555
 It sits inside the squared expression, not the maximum of the whole thing,
 
-86
-00:04:41.292 --> 00:04:42.830
+57
+00:02:52.555 --> 00:02:53.942
 so it is a trap.
 
-87
-00:04:44.241 --> 00:04:45.191
+58
+00:02:54.833 --> 00:02:55.744
 Recap.
 
-88
-00:04:45.191 --> 00:04:49.380
+59
+00:02:55.744 --> 00:02:59.796
 Squaring gives 72 plus or minus 72 cos theta.
 
-89
-00:04:49.380 --> 00:04:54.392
+60
+00:02:59.796 --> 00:03:04.632
 Half-angle identities split it into 36 cosine and 48 sine.
 
-90
-00:04:54.392 --> 00:04:56.592
+61
+00:03:04.632 --> 00:03:06.757
 The maximum is the root of their squares,
 
-91
-00:04:56.592 --> 00:04:57.917
+62
+00:03:06.757 --> 00:03:08.058
 which is 60.
 
-92
-00:04:58.724 --> 00:05:01.387
-Three ideas carry the whole question.
-
-93
-00:05:01.387 --> 00:05:03.412
-Square to remove the bars.
-
-94
-00:05:03.412 --> 00:05:06.137
-Use half angles to split the expression.
-
-95
-00:05:06.137 --> 00:05:09.200
-Then take the root of the squares to find the maximum.
-
-96
-00:05:10.008 --> 00:05:14.908
+63
+00:03:08.725 --> 00:03:13.262
 Your challenge: for which angle does the maximum of this expression occur?
 
-97
-00:05:14.908 --> 00:05:18.308
+64
+00:03:13.262 --> 00:03:16.375
 Work out the angle yourself before the next video.
 
-98
-00:05:18.308 --> 00:05:21.158
+65
+00:03:16.375 --> 00:03:18.899
 Check your answer against the four options.

@@ -21,7 +21,7 @@ def reply_to(text: str, answer: dict) -> dict:
     if task.startswith("TASK: SOLVE"):
         return {"steps": phy["steps"], "formulas": ["F = ma"], "answer": answer}
     if task.startswith("TASK: WRITE_SCRIPT"):
-        return fake_script_for(phy, 750)  # 300 s at 2.5 words a second
+        return fake_script_for(phy, 550)  # a medium question: 200 s at 2.75 words a second
     if task.startswith("TASK: PLAN_SCENES"):
         beats = json.loads(re.search(r"<beats>\n(.*?)\n</beats>", text, re.S).group(1))
         return fake_plan_for(beats)

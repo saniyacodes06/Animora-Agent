@@ -65,6 +65,7 @@ PROMPT_SETS: dict[str, dict[str, Prompt]] = {
 @dataclass(frozen=True)
 class Settings:
     target_seconds: float = 180
+    target_by_difficulty: dict[str, float] = field(default_factory=dict)  # easy, medium, hard; else target_seconds
     wps: tuple[float, float] = (2.3, 2.6)
     tolerance: float = 0.08
     temperature: float = 0.2
@@ -95,6 +96,7 @@ class Settings:
         scenes, render = cfg.get("scenes", {}), cfg.get("render", {})
         return cls(
             target_seconds=cfg.get("target_seconds", 180),
+            target_by_difficulty=cfg.get("target_seconds_by_difficulty") or {},
             wps=(cfg["words_per_second"]["min"], cfg["words_per_second"]["max"]),
             tolerance=cfg.get("word_tolerance", 0.08),
             temperature=llm.get("temperature", 0.2),

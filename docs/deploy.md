@@ -37,7 +37,7 @@ the bucket.
 
 ```sh
 python scripts/export_web.py --publish https://storage.googleapis.com/animora-library-saniyacodes06
-gcloud storage cp web/public/media/*.mp4 gs://animora-library-saniyacodes06/
+gcloud storage cp <file> <gs:// name>     # once per "upload:" line the first command printed
 ```
 
 Commit `web/site/`. The bucket is public (anyone can play a video, nobody can list or change it), so keep it

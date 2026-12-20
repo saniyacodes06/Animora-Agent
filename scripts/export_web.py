@@ -18,7 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = ROOT / "web" / "public"
 SITE = ROOT / "web" / "site"
-PICK = {"physics_Adv7": "v2_"}  # the owner's liked look
+PICK: dict[str, str] = {}  # question id: start of the outputs/ folder name to show instead of the newest
 
 
 def video_dir(qid: str) -> Path | None:
@@ -34,8 +34,9 @@ def copy(src: Path, dst: Path) -> None:
         shutil.copy2(src, dst)
 
 
-def publish(rows: list[dict], bucket_url: str) -> None:
-    """web/site/ from the rows whose video file is here."""
+def publish(rows: list[dict], bucket_url: str, published: dict[str, dict]) -> None:
+    """web/site/ from the rows whose video file is here. A changed video gets a new name in the bucket, so the live
+    site keeps playing the old one, with its own captions, until this is deployed. Prints what to upload."""
     shutil.rmtree(SITE, ignore_errors=True)
     (SITE / "media").mkdir(parents=True)
     out = []
@@ -45,7 +46,12 @@ def publish(rows: list[dict], bucket_url: str) -> None:
         for k in ("figure", "captions"):
             if k in r:
                 shutil.copy2(PUBLIC / r[k], SITE / r[k])
-        out.append({**r, "video": f"{bucket_url.rstrip('/')}/{r['id']}.mp4"})
+        old = published.get(r["id"], {})
+        url = old.get("video", "")
+        if old.get("video_version") != r["video_version"] or not url.startswith(bucket_url):
+            url = f"{bucket_url.rstrip('/')}/{r['id']}-{r['video_version']}.mp4"
+            print(f"upload: web/public/{r['video']} {url.replace('https://storage.googleapis.com/', 'gs://')}")
+        out.append({**r, "video": url})
     (SITE / "data.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(f"web/site: {len(out)} questions with a video")
 
@@ -98,7 +104,7 @@ def main() -> None:
         here = sum(r.get("video", "").startswith("media/") for r in out)
         if here < len(published):  # would drop videos from the public site
             raise SystemExit(f"only {here} video files here, {len(published)} are published: run it where they all are")
-        publish(out, bucket_url)
+        publish(out, bucket_url, published)
 
 
 if __name__ == "__main__":

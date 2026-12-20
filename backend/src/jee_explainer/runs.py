@@ -58,8 +58,12 @@ class Project:
     def runs_dir(self) -> Path:
         return self.runs_root or self.root / "runs"
 
-    def settings(self) -> Settings:
+    def settings(self, question: Question | None = None) -> Settings:
+        """pipeline.yaml, with the video length for this question's difficulty."""
         settings = Settings.from_yaml(self.root / "config" / "pipeline.yaml")
+        target = settings.target_by_difficulty.get(question["difficulty"]) if question else None
+        if target:
+            settings = replace(settings, target_seconds=target)
         if self.prompts:
             settings = replace(settings, prompts=self.prompts)
         return replace(settings, render_quality=self.render_quality) if self.render_quality else settings
@@ -244,7 +248,7 @@ def execute_run(run_dir: Path, question: Question, decision: RouteDecision, clie
 
 
 def run_question(project: Project, question: Question, *, fake: bool = False) -> dict[str, Any]:
-    settings = project.settings()
+    settings = project.settings(question)
     decision = project.route(question)
     client = make_client(project, question, settings, fake)
     run_dir = create_run(project, question, decision, settings, fake)
@@ -597,7 +601,7 @@ def execute_render(run_dir: Path, question: Question, decision: RouteDecision, c
 
 def plan_question(project: Project, question: Question, *, run_id: str | None = None,
                   fake: bool = False) -> dict[str, Any]:
-    settings, decision = project.settings(), project.route(question)
+    settings, decision = project.settings(question), project.route(question)
     run_dir = find_run(project, question["id"], run_id, fake)
     client = make_client(project, question, settings, fake, run_dir)
     return execute_scene_plan(run_dir, question, decision, client, settings)
@@ -605,7 +609,7 @@ def plan_question(project: Project, question: Question, *, run_id: str | None = 
 
 def render_question(project: Project, question: Question, *, run_id: str | None = None,
                     fake: bool = False, stills: bool = False) -> dict[str, Any]:
-    settings, decision = project.settings(), project.route(question)
+    settings, decision = project.settings(question), project.route(question)
     run_dir = find_run(project, question["id"], run_id, fake)
     if stills:
         results = execute_stills(run_dir, settings, project.runs_dir / "_cache" / "render")
@@ -741,13 +745,14 @@ def archive(project: Project, run_dir: Path, summary: dict[str, Any]) -> Path:
     out = project.root / "outputs" / qid / f"{datetime.now():%Y-%m-%d}_{run_dir.name}"
     (out / "stills").mkdir(parents=True, exist_ok=True)
     for src, dst in [("renders/preview.mp4", "video.mp4"), ("renders/preview.srt", "video.srt"),
-                     ("timeline.json", "timeline.json"), ("script.json", "script.json"),
-                     ("scene_plan.json", "scene_plan.json")]:
+                     ("timeline.json", "timeline.json")]:
         if (run_dir / src).is_file():
             shutil.copyfile(run_dir / src, out / dst)
     for png in (run_dir / "qc").glob("*_final.png"):
         shutil.copyfile(png, out / "stills" / png.name)
     script = final_script(run_dir) or {}
+    write_json(out / "script.json", script)  # as voiced: after repairs, not the first draft
+    write_json(out / "scene_plan.json", final_plan(run_dir))
     seconds = (_read(run_dir / "timeline.json") or {}).get("total_seconds")
     notes = [f"# {qid} ({run_dir.name}), made {datetime.now():%Y-%m-%d %H:%M}", "",
              f"- Status: {summary['status']}; config {summary.get('config')}; narration {script.get('language', 'en')}",

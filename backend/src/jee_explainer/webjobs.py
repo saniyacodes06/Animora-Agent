@@ -221,6 +221,7 @@ def demo_project(project: Project) -> Project:
     shutil.copytree(project.root / "config", root / "config", dirs_exist_ok=True)
     cfg = root / "config" / "pipeline.yaml"
     text = cfg.read_text(encoding="utf-8").replace("locked: false", "locked: true")
+    text = re.sub(r"(?m)^target_seconds_by_difficulty:.*$", "", text)  # every demo video has the one short length
     cfg.write_text(re.sub(r"(?m)^target_seconds: \d+", f"target_seconds: {DEMO_SECONDS}", text), encoding="utf-8")
     return Project.at(root)
 
@@ -242,7 +243,7 @@ class DemoClient:
     """Answers each pipeline prompt by its TASK line with a placeholder that passes the gates."""
 
     def __init__(self, raw: dict[str, Any], project: Project, delay: float = 1.5):
-        settings = project.settings()
+        settings = project.settings(raw)
         self.raw, self.words = raw, round(settings.target_seconds * settings.mid_wps)
         self.delay = delay  # so the page's steps can be seen moving
         self.steps = ["Demo step one: write down what the question gives us.",

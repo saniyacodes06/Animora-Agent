@@ -31,7 +31,8 @@ type ListId = keyof typeof LISTS;
 const LIST_IDS = (Object.keys(LISTS) as ListId[]).filter((l) => l === "library" || !LIBRARY_ONLY);
 const isList = (s: string): s is ListId => (LIST_IDS as string[]).includes(s);
 /** What the library opens with: its Recent button. Any other filter, All included, leaves it. */
-const RECENT = ["physics_Adv7", "maths_Adv1"];
+const NEWEST = ["chemistry_Adv26_q3", "maths_Main3", "physics_Adv7"];
+const RECENT = [...NEWEST, "maths_Adv1"];
 const FILTERS = ["subject", "exam", "difficulty", "show"];
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 
@@ -178,6 +179,7 @@ function Paper({ list, shown, all, recent, subject, exam, difficulty, params }: 
               <span className={`tag ${q.subject}`}>{cap(q.subject)}</span>
               <span className="tag">{q.exam === "main" ? "Main" : "Advanced"}</span>
               {q.video && <span className="tag has-video">▶ video</span>}
+              {NEWEST.includes(q.id) && <span className="tag newest">New</span>}
             </span>
             <span className="tile-text">{q.text.length > 140 ? q.text.slice(0, 140) + "…" : q.text}</span>
             <span className="muted small">{q.paper} · Q{q.question_number}</span>

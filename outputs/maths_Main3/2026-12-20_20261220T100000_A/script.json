@@ -1,0 +1,234 @@
+{
+  "question_id": "maths_Main3",
+  "config": "A",
+  "target_seconds": 300,
+  "language": "en",
+  "final_answer": {
+    "label": "C",
+    "value": null
+  },
+  "beats": [
+    {
+      "id": "b01",
+      "kind": "hook",
+      "narration": "Two vectors, two modulus terms, and one maximum. Most students plug in one angle and stop. Can you spot the trap before I do? Stay with me to the end.",
+      "on_screen": "The hidden angle",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [],
+      "word_count": 30
+    },
+    {
+      "id": "b02",
+      "kind": "setup",
+      "narration": "Here is the question. Vectors a and b have magnitudes 2 and 3. Find the maximum of 3 times the magnitude of 3a plus 2b, plus 4 times the magnitude of 3a minus 2b.",
+      "on_screen": "The question",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [
+        "2 (question)",
+        "3 (question)",
+        "4 (question)"
+      ],
+      "word_count": 34
+    },
+    {
+      "id": "b03",
+      "kind": "setup",
+      "narration": "The easy-to-miss part: the angle between a and b is not given. It can be anything, so the expression depends on it, and we must search over every possible value.",
+      "on_screen": "The angle is free",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [],
+      "word_count": 30
+    },
+    {
+      "id": "b04",
+      "kind": "setup",
+      "narration": "The options are 30, 36, 60 and 72. Keep them in mind, because the answer is one of them. Watch which one survives the maximum step.",
+      "on_screen": "Four options",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [
+        "30 (question)",
+        "36 (question)",
+        "60 (question)",
+        "72 (question)"
+      ],
+      "word_count": 26
+    },
+    {
+      "id": "b05",
+      "kind": "answer",
+      "narration": "The answer is C, which is 60. Let me show you how it arises, step by step, and why the other options fail, so you can rebuild it yourself.",
+      "on_screen": "Answer: C, 60",
+      "visual": "answer_reveal",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [
+        "60 (step 4)"
+      ],
+      "word_count": 29
+    },
+    {
+      "id": "b06",
+      "kind": "setup",
+      "narration": "The common wrong approach is to assume a and b are perpendicular, or to test only the easiest angle. That fixes one value of theta and throws away the search.",
+      "on_screen": "Fixing one angle",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [],
+      "word_count": 30
+    },
+    {
+      "id": "b08",
+      "kind": "step",
+      "narration": "Step 1. Square the modulus, since squaring removes the bars. Expanding gives 9 times modulus a squared, plus 4 times modulus b squared, plus or minus 12 a dot b. That is 72 plus or minus 72 cos theta.",
+      "on_screen": "Step 1: square it",
+      "visual": "equation_build",
+      "step_ref": 1,
+      "formula_refs": [],
+      "numbers_used": [
+        "9 (step 1)",
+        "4 (step 1)",
+        "12 (step 1)",
+        "72 (step 1)"
+      ],
+      "word_count": 39
+    },
+    {
+      "id": "b11",
+      "kind": "step",
+      "narration": "Step 2. Use the half-angle identities. Each bracket becomes twice a squared trig term, and the square root leaves 12 times the absolute value of cosine, or sine, of theta over 2.",
+      "on_screen": "Step 2: half angles",
+      "visual": "equation_build",
+      "step_ref": 2,
+      "formula_refs": [],
+      "numbers_used": [
+        "12 (step 2)",
+        "2 (step 2)"
+      ],
+      "word_count": 32
+    },
+    {
+      "id": "b14",
+      "kind": "step",
+      "narration": "Step 3. Multiply each modulus by its coefficient. Three times 12 gives 36 for the cosine term. Four times 12 gives 48 for the sine term. So the expression is 36 times the absolute cosine plus 48 times the absolute sine.",
+      "on_screen": "Step 3: combine",
+      "visual": "equation_build",
+      "step_ref": 3,
+      "formula_refs": [],
+      "numbers_used": [
+        "36 (step 3)",
+        "48 (step 3)",
+        "3 (question)",
+        "4 (question)",
+        "12 (step 1)"
+      ],
+      "word_count": 41
+    },
+    {
+      "id": "b17",
+      "kind": "step",
+      "narration": "Step 4. Maximum of a times cosine plus b times sine is the square root of a squared plus b squared. Here that is the root of 36 squared plus 48 squared, which gives 60.",
+      "on_screen": "Step 4: maximum",
+      "visual": "equation_build",
+      "step_ref": 4,
+      "formula_refs": [],
+      "numbers_used": [
+        "36 (step 3)",
+        "48 (step 3)",
+        "60 (step 4)"
+      ],
+      "word_count": 35
+    },
+    {
+      "id": "b18",
+      "kind": "check",
+      "narration": "The maximum over all angles is the square root, so no angle beats 60. Is 60 in the list? Yes, option C. Good, that matches.",
+      "on_screen": "Matches option C",
+      "visual": "text_card",
+      "step_ref": 4,
+      "formula_refs": [],
+      "numbers_used": [
+        "60 (step 4)"
+      ],
+      "word_count": 25
+    },
+    {
+      "id": "b19",
+      "kind": "check",
+      "narration": "Option A, 30, is too small. At a single angle the expression already reaches 36, so 30 cannot be the maximum. Good, we can rule it out.",
+      "on_screen": "Option A: 30",
+      "visual": "grid_table",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [
+        "30 (question)",
+        "36 (step 3)"
+      ],
+      "word_count": 27
+    },
+    {
+      "id": "b20",
+      "kind": "check",
+      "narration": "Now the wrong option, 36. At the angle where the sine term vanishes, only 36 remains. That is one value on the curve, not the maximum, so B fails.",
+      "on_screen": "Option B: 36",
+      "visual": "grid_table",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [
+        "36 (step 3)"
+      ],
+      "word_count": 29
+    },
+    {
+      "id": "b21",
+      "kind": "check",
+      "narration": "Option D, 72, is the constant from step one. It sits inside the squared expression, not the maximum of the whole thing, so it is a trap.",
+      "on_screen": "Option D: 72",
+      "visual": "grid_table",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [
+        "72 (step 1)"
+      ],
+      "word_count": 27
+    },
+    {
+      "id": "b22",
+      "kind": "recap",
+      "narration": "Recap. Squaring gives 72 plus or minus 72 cos theta. Half-angle identities split it into 36 cosine and 48 sine. The maximum is the root of their squares, which is 60.",
+      "on_screen": "Key results",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [
+        "72 (step 1)",
+        "36 (step 3)",
+        "48 (step 3)",
+        "60 (step 4)"
+      ],
+      "word_count": 31
+    },
+    {
+      "id": "b24",
+      "kind": "check",
+      "narration": "Your challenge: for which angle does the maximum of this expression occur? Work out the angle yourself before the next video. Check your answer against the four options.",
+      "on_screen": "Your challenge",
+      "visual": "text_card",
+      "step_ref": null,
+      "formula_refs": [],
+      "numbers_used": [
+        "4 (question)"
+      ],
+      "word_count": 28
+    }
+  ],
+  "final_answer_check": "C"
+}

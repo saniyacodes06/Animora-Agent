@@ -38,6 +38,7 @@ from manim import (
     NumberLine,
     Scene,
     Square,
+    ShowPassingFlash,
     SurroundingRectangle,
     Table,
     FadeOut,
@@ -60,14 +61,25 @@ TEXT, TITLE, MUTED, ACCENT = THEME["text"], THEME["title"], THEME["muted"], THEM
 _installed = set(manimpango.list_fonts())
 FONT = next((f for f in THEME["fonts"] if f in _installed), "sans-serif")
 config.background_color = THEME["background"]
+CARD = THEME["card"]
 COLOURS = [ROLE["given"], ROLE["unknown"], ROLE["wrong"]]  # curves, arrows, intervals, in order
 AREA_W, AREA_H = 12.4, 5.4  # drawing area below the title; frame is 14.2 x 8
 AREA_CENTRE = DOWN * 0.45
 PANEL_W = 3.0  # the notebook panel on the left: results of earlier steps
 
 
+_ELEMENTS = "Na|Mg|Al|Si|Cl|Ca|Cr|Mn|Fe|Co|Ni|Cu|Zn|Br|Ag|Xe|Pt|H|B|C|N|O|F|P|S|K|I"
+_FORMULA = re.compile(rf"(?<![A-Za-z0-9])(?=[A-Za-z]*\d)(?:(?:{_ELEMENTS})\d{{0,2}}){{2,}}[+]?(?![A-Za-z0-9])")
+
+
+def formulas(s: str) -> str:
+    """BF3 and NH4+ as BF₃ and NH₄⁺."""
+    return _FORMULA.sub(lambda m: m[0].translate(str.maketrans("0123456789+", "₀₁₂₃₄₅₆₇₈₉⁺")), s)
+
+
 def txt(s: str, size: float, color: str = TEXT, **kw: Any) -> Text:
     """Text in the theme font and colour."""
+    s = formulas(s)
     return Text(s, font=FONT, font_size=size, color=color, **kw)
 
 
@@ -95,9 +107,21 @@ def fit(m: Mobject, w: float = AREA_W, h: float = AREA_H) -> Mobject:
     return m
 
 
+def panel(m: Mobject, width: float, color: str) -> VGroup:
+    """A content row on its own card with a coloured edge, `width` wide, the content at its left."""
+    card = RoundedRectangle(corner_radius=0.14, width=width, height=m.height + 0.55, stroke_width=1.5,
+                            stroke_color=MUTED, fill_color=CARD, fill_opacity=1)
+    edge = Line(card.get_corner(UP + LEFT) + DOWN * 0.14, card.get_corner(DOWN + LEFT) + UP * 0.14, color=color,
+                stroke_width=8)
+    m.move_to(card.get_left() + RIGHT * 0.45, aligned_edge=LEFT)
+    return VGroup(card, edge, m)
+
+
 def num(v: float) -> str:
     return f"{v:g}"
 
+
+FIRST_BY = 0.8  # the first item of a scene is on screen by then
 
 _STOP = {"the", "an", "of", "is", "and", "or", "to", "in", "on", "at", "it", "we", "so", "not", "by", "for", "with",
          "as", "be", "this", "that", "are", "was", "its", "our", "you", "your", "over", "times", "plus", "minus",
@@ -145,6 +169,8 @@ def word_times(words: list[list[Any]], keysets: list[set[str]], fallback: list[f
         t = max(t - 0.2, 0.0) if t is not None else fb
         t = min(t, end - (len(keysets) - len(times)) * step)
         times.append(max(t, times[-1] + gap) if times else t)
+    if times:  # never a title over an empty screen while the narrator gets to the first item
+        times[0] = min(times[0], FIRST_BY)
     return times
 
 
@@ -255,8 +281,7 @@ class Template(Scene):
         if intro:
             self.play(*intro, run_time=self.anim(0.6))
         self.draw()
-        if self.seconds - FADE - self.time > 0.02:  # hold the last frame until the narration ends
-            self.wait(self.seconds - FADE - self.time)
+        self.hold()
         # read by stages/render.py: overlaps in the settled frame
         try:
             found = layout_problems(self.mobjects, config.frame_width, config.frame_height)
@@ -267,6 +292,19 @@ class Template(Scene):
         print("LAYOUT " + json.dumps(found))
         if not config.save_last_frame:  # a still (-s) keeps the settled frame
             Scene.play(self, FadeOut(*[m for m in self.mobjects if m is not bar]), run_time=FADE)
+
+    focus: list[Mobject] = []  # what a glint of light runs around while the narration goes on
+
+    def hold(self) -> None:
+        """Keep the last frame until the narration ends, with a glint every few seconds so it is never frozen."""
+        end, i = self.seconds - FADE, 0
+        while self.focus and end - self.time > 3.0:
+            self.wait(1.6)
+            ring = SurroundingRectangle(self.focus[i % len(self.focus)], color=TITLE, buff=0.02, corner_radius=0.14)
+            self.play(ShowPassingFlash(ring, time_width=0.35), run_time=1.1)
+            i += 1
+        if end - self.time > 0.02:
+            self.wait(end - self.time)
 
     def notebook(self, notes: list[str]) -> Mobject:
         """Left panel, "So far": the results of earlier steps that this step builds on, like a notebook margin."""
@@ -354,16 +392,20 @@ class TextCard(Template):
         body = self.params.get("body", "")
         if body.strip():
             cpl = TEMPLATES["text_card"]["text_limits"]["body"][0]
-            size = 64 if len(body) <= 24 else 36  # a short label or formula is the point of the scene: show it big
-            lines = VGroup(*[txt(line or " ", size) for line in wrap_lines(body, cpl)])
-            lines.arrange(DOWN, aligned_edge=LEFT, buff=0.25)
+            size = 60 if len(body) <= 24 else 44  # a short label or formula is the point of the scene: show it big
+            rows = [txt(line or " ", size) for line in wrap_lines(body, cpl)]
+            width = max(max(r.width for r in rows) + 1.0, 0.75 * self.area_w)
+            edges = [ROLE["given"], ROLE["unknown"], ROLE["result"], ROLE["wrong"]]
+            lines = VGroup(*[panel(r, width, edges[i % 4]) for i, r in enumerate(rows)])
+            lines.arrange(DOWN, buff=0.3)
             self.place(lines)
+            self.focus = [x[0] for x in lines]
             plain = wrap_lines(body, cpl)
             times = word_times(self.words, [text_keys(x) for x in plain], self.reveal_times(len(lines), 0.6),
                                end=self.seconds - FADE, step=self.anim(0.6))
             for line, t in zip(lines, times, strict=True):  # each line shows as the narration reaches it
                 self.wait_until(t)
-                self.play(FadeIn(line, shift=UP * 0.2), run_time=self.anim(0.6))
+                self.play(FadeIn(line, shift=RIGHT * 0.5), run_time=self.anim(0.5))
 
 
 class EquationBuild(Template):
@@ -377,7 +419,7 @@ class EquationBuild(Template):
             src.insert(0, carry)  # the previous scene's result, so the derivation carries on from it
         lines = VGroup(*[tex(line, 46) for line in src])
         lines.arrange(DOWN, buff=0.45)  # centred: a derivation reads down the middle of the screen
-        self.place(lines, grow=1.4)
+        self.place(lines, grow=1.9)
         first = 1 if carry else 0
         if carry:  # already seen: shown at once, dimmed
             self.play(FadeIn(lines[0].set_color(TEXT).set_opacity(0.5)), run_time=self.anim(0.4))
@@ -388,12 +430,12 @@ class EquationBuild(Template):
             self.wait_until(t)
             line = lines[i]
             if i:
-                self.play(lines[i - 1].animate.set_color(TEXT).set_opacity(0.5), run_time=self.anim(0.3))
+                self.play(lines[i - 1].animate.set_color(ROLE["given"]).set_opacity(0.75), run_time=self.anim(0.3))
             line.set_color(ROLE["unknown"])  # the line being said now
             self.play(Write(line), run_time=self.anim(1.2))
-        self.play(lines[-1].animate.set_color(ROLE["result"]),
-                  Create(SurroundingRectangle(lines[-1], color=ROLE["result"], buff=0.18, corner_radius=0.08)),
-                  run_time=self.anim(0.5))
+        box = SurroundingRectangle(lines[-1], color=ROLE["result"], buff=0.18, corner_radius=0.08)
+        self.play(lines[-1].animate.set_color(ROLE["result"]), Create(box), run_time=self.anim(0.5))
+        self.focus = [box]
         note = self.context.get("note_out")
         if note and hasattr(self, "note_items"):  # the result is copied into the notebook for later steps
             same = [m for m, n in zip(self.note_items, self.context.get("notes") or [], strict=True)
@@ -413,12 +455,14 @@ class FreeBody(Template):
             start = d * 0.8 / max(abs(d[0]), abs(d[1]))  # on the square's edge
             arrow = Arrow(start, start + d * 1.8, buff=0, color=COLOURS[i % len(COLOURS)])
             arrows.add(arrow)
-            lb = label(force["label"], 28, COLOURS[i % len(COLOURS)])
+            lb = label(force["label"], 32, COLOURS[i % len(COLOURS)])
             reach = abs(d[0]) * lb.width / 2 + abs(d[1]) * lb.height / 2  # past the tip by the label's own size
             labels.add(lb.move_to(start + d * (1.8 + 0.2 + reach)))
-        group = self.place(VGroup(box, arrows, labels))
+        group = self.place(VGroup(box, arrows, labels), grow=1.3)
         self.play(FadeIn(group[0]), run_time=self.anim(0.6))
-        for arrow, name in zip(group[1], group[2], strict=True):
+        self.focus = [group[0][0]]
+        for arrow, name, t in zip(group[1], group[2], self.reveal_times(len(arrows), 0.5), strict=True):
+            self.wait_until(t)
             self.play(GrowArrow(arrow), FadeIn(name), run_time=self.anim(0.6))
 
 
@@ -460,9 +504,16 @@ class NumberLineScene(Template):
                           color=MUTED)
         parts = VGroup(line, txt(num(a), 24, MUTED).next_to(line.n2p(a), DOWN),
                        txt(num(b), 24, MUTED).next_to(line.n2p(b), DOWN))
-        for m in p.get("marks", []):
-            dot = Dot(line.n2p(m["value"]), color=TEXT)
-            parts.add(dot, txt(m["label"], 26).next_to(dot, DOWN, buff=0.45))
+        marks = VGroup()
+        for i, m in enumerate(p.get("marks", [])):
+            colour = [ROLE["given"], ROLE["unknown"], ROLE["result"]][i % 3]
+            dot = Dot(line.n2p(m["value"]), color=colour, radius=0.14)
+            name = txt(m["label"], 36, colour).next_to(dot, UP, buff=0.95)
+            value = txt(num(m["value"]), 30, colour).next_to(dot, DOWN, buff=0.35)
+            if m["value"] in (a, b):  # the end of the line already shows its value
+                value = VGroup()
+            marks.add(VGroup(Line(name.get_bottom() + DOWN * 0.1, dot.get_top(), color=colour, stroke_width=3), dot, name,
+                             value))
         for i, iv in enumerate(p.get("intervals", [])):
             colour, lift = COLOURS[i % len(COLOURS)], UP * (0.4 + 0.45 * i)
             seg = Line(line.n2p(iv["from"]), line.n2p(iv["to"]), stroke_width=8, color=colour).shift(lift)
@@ -474,7 +525,14 @@ class NumberLineScene(Template):
             parts.add(seg, ends)
             if iv.get("label"):
                 parts.add(txt(iv["label"], 24, colour).next_to(seg, UP, buff=0.15))
-        self.play(FadeIn(self.place(parts)), run_time=self.anim(1.0))
+        self.place(VGroup(parts, marks))
+        self.play(FadeIn(parts), run_time=self.anim(1.0))
+        names = [text_keys(formulas(m["label"])) | text_keys(m["label"]) for m in p.get("marks", [])]
+        for mark, t in zip(marks, word_times(self.words, names, self.reveal_times(len(marks), 0.5),
+                                             end=self.seconds - FADE, step=self.anim(0.7)), strict=True):
+            self.wait_until(t)
+            self.play(FadeIn(mark, shift=DOWN * 0.6), run_time=self.anim(0.7))
+        self.focus = [m[2] for m in marks]
 
 
 def ellipse_geometry(a2: float, b2: float) -> dict[str, Any]:
@@ -754,8 +812,10 @@ class AnswerReveal(Template):
             self.play(Create(SurroundingRectangle(answer, color=ROLE["result"], buff=0.3, corner_radius=0.1)),
                       run_time=self.anim(0.6))
             return
-        rows = option_rows(p["options"])
-        self.place(rows)
+        texts = option_rows(p["options"])
+        width = max(texts.width + 1.0, 0.6 * self.area_w)
+        rows = VGroup(*[panel(r, width, MUTED) for r in texts]).arrange(DOWN, buff=0.25)
+        self.place(rows, grow=1.15)
         reading = self.beat_starts[1] if len(self.beat_starts) > 1 else self.seconds * 0.4
         fallback = [i * reading * 0.8 / len(rows) for i in range(len(rows))]
         for row, t in zip(rows, self._label_times([o["label"] for o in p["options"]], 0.0, fallback), strict=True):
@@ -765,10 +825,11 @@ class AnswerReveal(Template):
             self.wait_until(self._label_times([p["correct"]], self.beat_starts[-1], [self.beat_starts[-1]])[0])
         right = next(r for r, o in zip(rows, p["options"], strict=True) if o["label"] == p["correct"])
         others = [r for r in rows if r is not right]
-        self.play(right.animate.set_color(ROLE["result"]),
-                  *[r.animate.set_opacity(0.45) for r in others],  # the wrong options step back
-                  Create(SurroundingRectangle(right, color=ROLE["result"], buff=0.15, corner_radius=0.08)),
+        self.play(right[2].animate.set_color(ROLE["result"]), right[1].animate.set_color(ROLE["result"]),
+                  right[0].animate.set_stroke(ROLE["result"], width=4),
+                  *[r[2].animate.set_opacity(0.45) for r in others],  # the wrong options step back
                   run_time=self.anim(0.8))
+        self.focus = [right[0]]
 
 
 __all__ = ["TextCard", "EquationBuild", "FreeBody", "GraphLine", "NumberLineScene", "EllipseScene", "GeometryScene",

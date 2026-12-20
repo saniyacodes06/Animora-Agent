@@ -1,0 +1,473 @@
+{
+  "scenes": [
+    {
+      "id": "s01",
+      "beat_ids": [
+        "b01"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "The hidden angle",
+        "body": "Two modulus terms, one maximum"
+      },
+      "duration_hint_seconds": 12.24,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s02",
+      "beat_ids": [
+        "b02"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "The question",
+        "body": "|a| = 2,  |b| = 3\n3|3a + 2b| + 4|3a − 2b|\nFind the maximum"
+      },
+      "duration_hint_seconds": 13.88,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s03",
+      "beat_ids": [
+        "b03"
+      ],
+      "template": "geometry",
+      "params": {
+        "title": "The angle is free",
+        "items": [
+          {
+            "kind": "dot",
+            "at": [
+              0,
+              0
+            ]
+          },
+          {
+            "kind": "arrow",
+            "id": "a",
+            "from": [
+              0,
+              0
+            ],
+            "to": [
+              2,
+              0
+            ],
+            "role": "given",
+            "label": "|a| = 2",
+            "label_at": [
+              1.6,
+              -0.35
+            ]
+          },
+          {
+            "kind": "arrow",
+            "id": "b",
+            "from": [
+              0,
+              0
+            ],
+            "to": [
+              2.95,
+              0.52
+            ],
+            "role": "unknown",
+            "label": "|b| = 3"
+          },
+          {
+            "kind": "rotate",
+            "targets": [
+              "b"
+            ],
+            "about": [
+              0,
+              0
+            ],
+            "degrees": 130
+          },
+          {
+            "kind": "rotate",
+            "targets": [
+              "b"
+            ],
+            "about": [
+              0,
+              0
+            ],
+            "degrees": -80
+          },
+          {
+            "kind": "angle",
+            "vertex": [
+              0,
+              0
+            ],
+            "from": [
+              2,
+              0
+            ],
+            "to": [
+              1.18,
+              2.76
+            ],
+            "role": "result",
+            "label": "θ"
+          }
+        ]
+      },
+      "duration_hint_seconds": 12.24,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s04",
+      "beat_ids": [
+        "b04",
+        "b05"
+      ],
+      "template": "answer_reveal",
+      "params": {
+        "title": "Answer: the maximum",
+        "options": [
+          {
+            "label": "A",
+            "text": "30"
+          },
+          {
+            "label": "B",
+            "text": "36"
+          },
+          {
+            "label": "C",
+            "text": "60"
+          },
+          {
+            "label": "D",
+            "text": "72"
+          }
+        ],
+        "correct": "C"
+      },
+      "duration_hint_seconds": 22.45,
+      "beat_starts": [
+        0.0,
+        10.61
+      ]
+    },
+    {
+      "id": "s05",
+      "beat_ids": [
+        "b06"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Common traps",
+        "body": "Assuming a and b are perpendicular\nTesting only one angle"
+      },
+      "duration_hint_seconds": 23.67,
+      "beat_starts": [
+        0.0,
+        12.24
+      ]
+    },
+    {
+      "id": "s06",
+      "beat_ids": [
+        "b08"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Step 1: square it",
+        "lines": [
+          "|3a \\pm 2b|^2 = 9|a|^2 + 4|b|^2 \\pm 12\\, a\\cdot b",
+          "= 72 \\pm 72\\cos\\theta"
+        ]
+      },
+      "duration_hint_seconds": 15.92,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s07",
+      "beat_ids": [
+        "b11"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Step 2: half angles",
+        "lines": [
+          "72 + 72\\cos\\theta = 144\\cos^2\\frac{\\theta}{2}",
+          "72 - 72\\cos\\theta = 144\\sin^2\\frac{\\theta}{2}",
+          "12\\left|\\cos\\frac{\\theta}{2}\\right| \\text{ and } 12\\left|\\sin\\frac{\\theta}{2}\\right|"
+        ]
+      },
+      "duration_hint_seconds": 13.06,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s08",
+      "beat_ids": [
+        "b14"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Step 3: combine",
+        "lines": [
+          "3|3a+2b| = 36\\left|\\cos\\frac{\\theta}{2}\\right|",
+          "4|3a-2b| = 48\\left|\\sin\\frac{\\theta}{2}\\right|",
+          "36\\left|\\cos\\frac{\\theta}{2}\\right| + 48\\left|\\sin\\frac{\\theta}{2}\\right|"
+        ]
+      },
+      "duration_hint_seconds": 40.82,
+      "beat_starts": [
+        0.0,
+        11.43,
+        28.16
+      ]
+    },
+    {
+      "id": "s09",
+      "beat_ids": [
+        "b17"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Step 4: maximum",
+        "lines": [
+          "\\max\\left(A|\\cos x| + B|\\sin x|\\right) = \\sqrt{A^2 + B^2}",
+          "\\sqrt{36^2 + 48^2} = \\sqrt{3600} = 60"
+        ]
+      },
+      "duration_hint_seconds": 14.29,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s10",
+      "beat_ids": [
+        "b18"
+      ],
+      "template": "graph_line",
+      "params": {
+        "title": "No angle beats 60",
+        "x_label": "θ (degrees)",
+        "y_label": "value",
+        "x_range": [
+          0,
+          180
+        ],
+        "y_range": [
+          0,
+          70
+        ],
+        "curves": [
+          {
+            "label": "expression",
+            "points": [
+              [
+                0,
+                36.0
+              ],
+              [
+                6,
+                38.46
+              ],
+              [
+                12,
+                40.82
+              ],
+              [
+                18,
+                43.07
+              ],
+              [
+                24,
+                45.19
+              ],
+              [
+                30,
+                47.2
+              ],
+              [
+                36,
+                49.07
+              ],
+              [
+                42,
+                50.81
+              ],
+              [
+                48,
+                52.41
+              ],
+              [
+                54,
+                53.87
+              ],
+              [
+                60,
+                55.18
+              ],
+              [
+                66,
+                56.33
+              ],
+              [
+                72,
+                57.34
+              ],
+              [
+                78,
+                58.18
+              ],
+              [
+                84,
+                58.87
+              ],
+              [
+                90,
+                59.4
+              ],
+              [
+                96,
+                59.76
+              ],
+              [
+                102,
+                59.96
+              ],
+              [
+                108,
+                59.99
+              ],
+              [
+                114,
+                59.86
+              ],
+              [
+                120,
+                59.57
+              ],
+              [
+                126,
+                59.11
+              ],
+              [
+                132,
+                58.49
+              ],
+              [
+                138,
+                57.71
+              ],
+              [
+                144,
+                56.78
+              ],
+              [
+                150,
+                55.68
+              ],
+              [
+                156,
+                54.44
+              ],
+              [
+                162,
+                53.04
+              ],
+              [
+                168,
+                51.5
+              ],
+              [
+                174,
+                49.82
+              ],
+              [
+                180,
+                48.0
+              ]
+            ]
+          },
+          {
+            "label": "60",
+            "points": [
+              [
+                0,
+                60
+              ],
+              [
+                180,
+                60
+              ]
+            ]
+          }
+        ]
+      },
+      "duration_hint_seconds": 10.2,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s11",
+      "beat_ids": [
+        "b19",
+        "b20",
+        "b21"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Ruling out wrong options",
+        "body": "A: 30 is below 36\nB: one value, not the maximum\nD: 72 is the step 1 constant"
+      },
+      "duration_hint_seconds": 33.88,
+      "beat_starts": [
+        0.0,
+        11.02,
+        22.86
+      ]
+    },
+    {
+      "id": "s12",
+      "beat_ids": [
+        "b22"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Key results",
+        "body": "Squared: 72 ± 72 cos θ\nHalf angles: 36 cos and 48 sin\nMaximum: √(36² + 48²) = 60"
+      },
+      "duration_hint_seconds": 12.65,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s13",
+      "beat_ids": [
+        "b24"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Your challenge",
+        "body": "For which angle is the maximum reached?"
+      },
+      "duration_hint_seconds": 11.43,
+      "beat_starts": [
+        0.0
+      ]
+    }
+  ],
+  "question_id": "maths_Main3"
+}

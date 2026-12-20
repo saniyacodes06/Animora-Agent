@@ -1,0 +1,259 @@
+1
+00:00:00,300 --> 00:00:03,737
+Two vectors, two modulus terms, and one maximum.
+
+2
+00:00:03,737 --> 00:00:06,575
+Most students plug in one angle and stop.
+
+3
+00:00:06,575 --> 00:00:08,575
+Can you spot the trap before I do?
+
+4
+00:00:08,575 --> 00:00:10,300
+Stay with me to the end.
+
+5
+00:00:11,083 --> 00:00:12,558
+Here is the question.
+
+6
+00:00:12,558 --> 00:00:16,133
+Vectors a and b have magnitudes 2 and 3.
+
+7
+00:00:16,133 --> 00:00:20,683
+Find the maximum of 3 times the magnitude of 3a plus 2b,
+
+8
+00:00:20,683 --> 00:00:24,533
+plus 4 times the magnitude of 3a minus 2b.
+
+9
+00:00:25,241 --> 00:00:30,017
+The easy-to-miss part: the angle between a and b is not given.
+
+10
+00:00:30,017 --> 00:00:33,141
+It can be anything, so the expression depends on it,
+
+11
+00:00:33,141 --> 00:00:36,117
+and we must search over every possible value.
+
+12
+00:00:36,824 --> 00:00:41,037
+The options are 30, 36, 60 and 72.
+
+13
+00:00:41,037 --> 00:00:44,275
+Keep them in mind, because the answer is one of them.
+
+14
+00:00:44,275 --> 00:00:47,074
+Watch which one survives the maximum step.
+
+15
+00:00:47,444 --> 00:00:50,057
+The answer is C, which is 60.
+
+16
+00:00:50,057 --> 00:00:51,782
+Let me show you how it arises,
+
+17
+00:00:51,782 --> 00:00:54,720
+step by step, and why the other options fail,
+
+18
+00:00:54,720 --> 00:00:56,694
+so you can rebuild it yourself.
+
+19
+00:00:57,858 --> 00:01:02,070
+The common wrong approach is to assume a and b are perpendicular,
+
+20
+00:01:02,070 --> 00:01:04,757
+or to test only the easiest angle.
+
+21
+00:01:04,757 --> 00:01:08,608
+That fixes one value of theta and throws away the search.
+
+22
+00:01:09,325 --> 00:01:10,375
+Step 1.
+
+23
+00:01:10,375 --> 00:01:13,925
+Square the modulus, since squaring removes the bars.
+
+24
+00:01:13,925 --> 00:01:17,125
+Expanding gives 9 times modulus a squared,
+
+25
+00:01:17,125 --> 00:01:21,762
+plus 4 times modulus b squared, plus or minus 12 a dot b.
+
+26
+00:01:21,762 --> 00:01:25,574
+That is 72 plus or minus 72 cos theta.
+
+27
+00:01:26,267 --> 00:01:27,130
+Step 2.
+
+28
+00:01:27,130 --> 00:01:29,405
+Use the half-angle identities.
+
+29
+00:01:29,405 --> 00:01:32,417
+Each bracket becomes twice a squared trig term,
+
+30
+00:01:32,417 --> 00:01:36,504
+and the square root leaves 12 times the absolute value of cosine,
+
+31
+00:01:36,504 --> 00:01:39,117
+or sine, of theta over 2.
+
+32
+00:01:39,775 --> 00:01:40,762
+Step 3.
+
+33
+00:01:40,762 --> 00:01:43,950
+Multiply each modulus by its coefficient.
+
+34
+00:01:43,950 --> 00:01:47,575
+Three times 12 gives 36 for the cosine term.
+
+35
+00:01:47,575 --> 00:01:51,037
+Four times 12 gives 48 for the sine term.
+
+36
+00:01:51,037 --> 00:01:57,900
+So the expression is 36 times the absolute cosine plus 48 times the absolute sine.
+
+37
+00:01:58,583 --> 00:01:59,571
+Step 4.
+
+38
+00:01:59,571 --> 00:02:06,333
+Maximum of a times cosine plus b times sine is the square root of a squared plus b squared.
+
+39
+00:02:06,333 --> 00:02:10,208
+Here that is the root of 36 squared plus 48 squared,
+
+40
+00:02:10,208 --> 00:02:11,658
+which gives 60.
+
+41
+00:02:12,325 --> 00:02:14,975
+The maximum over all angles is the square root,
+
+42
+00:02:14,975 --> 00:02:16,950
+so no angle beats 60.
+
+43
+00:02:16,950 --> 00:02:18,525
+Is 60 in the list?
+
+44
+00:02:18,525 --> 00:02:19,725
+Yes, option C.
+
+45
+00:02:19,725 --> 00:02:21,125
+Good, that matches.
+
+46
+00:02:22,017 --> 00:02:24,492
+Option A, 30, is too small.
+
+47
+00:02:24,492 --> 00:02:27,980
+At a single angle the expression already reaches 36,
+
+48
+00:02:27,980 --> 00:02:30,417
+so 30 cannot be the maximum.
+
+49
+00:02:30,417 --> 00:02:32,367
+Good, we can rule it out.
+
+50
+00:02:32,792 --> 00:02:35,242
+Now the wrong option, 36.
+
+51
+00:02:35,242 --> 00:02:37,617
+At the angle where the sine term vanishes,
+
+52
+00:02:37,617 --> 00:02:39,855
+only 36 remains.
+
+53
+00:02:39,855 --> 00:02:41,592
+That is one value on the curve,
+
+54
+00:02:41,592 --> 00:02:43,967
+not the maximum, so B fails.
+
+55
+00:02:44,367 --> 00:02:48,417
+Option D, 72, is the constant from step one.
+
+56
+00:02:48,417 --> 00:02:52,555
+It sits inside the squared expression, not the maximum of the whole thing,
+
+57
+00:02:52,555 --> 00:02:53,942
+so it is a trap.
+
+58
+00:02:54,833 --> 00:02:55,744
+Recap.
+
+59
+00:02:55,744 --> 00:02:59,796
+Squaring gives 72 plus or minus 72 cos theta.
+
+60
+00:02:59,796 --> 00:03:04,632
+Half-angle identities split it into 36 cosine and 48 sine.
+
+61
+00:03:04,632 --> 00:03:06,757
+The maximum is the root of their squares,
+
+62
+00:03:06,757 --> 00:03:08,058
+which is 60.
+
+63
+00:03:08,725 --> 00:03:13,262
+Your challenge: for which angle does the maximum of this expression occur?
+
+64
+00:03:13,262 --> 00:03:16,375
+Work out the angle yourself before the next video.
+
+65
+00:03:16,375 --> 00:03:18,899
+Check your answer against the four options.

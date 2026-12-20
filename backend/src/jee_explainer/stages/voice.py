@@ -36,6 +36,18 @@ def probe_seconds(path: Path) -> float:
     return float(out.stdout.strip())
 
 
+# The letter a (a side, a vector, an option) as opposed to the word "a": what follows it can never follow the word.
+_LETTER_A = re.compile(
+    r"(?<![\w'\[\]-])([aA])(?=\s*(?:[,.;:?!)]|$)|\s+(?:(?:squared|cubed)(?!\s+(?:\w+\s+)?(?:terms?|brackets?|numbers?|values?))"
+    r"|equals?|is|was|would|means|are|over|times|and|or|to|from"
+    r"|(?:plus|minus)(?!\s+(?:sign|side|case|point))|(?:dot|cross)(?!\s+products?))\b(?!-))")
+
+
+def say_letters(text: str) -> str:
+    """Kokoro reads a lone "a" as the word (uh). Marks the ones that are a letter so it says "ay"."""
+    return _LETTER_A.sub(r"[\1](/ˈA/)", text)
+
+
 _KOKORO: dict[str, Any] = {}  # lang code -> KPipeline, loaded once per process (~11 s, ~330 MB model)
 
 
@@ -50,6 +62,8 @@ def _kokoro(text: str, tts: dict[str, Any], tmp: str) -> list[list[Any]]:
     if lang not in _KOKORO:
         _KOKORO[lang] = KPipeline(lang_code=lang, repo_id="hexgrad/Kokoro-82M")
     parts, words, offset = [], [], 0.0
+    if lang in "ab":
+        text = say_letters(text)
     for r in _KOKORO[lang](text, voice=tts["voice"], speed=float(tts.get("speed", 1.0))):
         audio = r.audio.numpy()
         parts.append(audio)
@@ -176,6 +190,8 @@ def speak(text: str, tts: dict[str, Any], out: Path, cache_dir: Path) -> list[li
     # Kokoro keeps its old key, so clips already made stay cached
     parts = [engine, text, voice, str(rate), str(tts.get("speed", "")) if engine == "kokoro" else "",
              str(tts.get("lang", "")) if engine == "kokoro" else ""]
+    if engine == "kokoro" and tts.get("lang", "a") in "ab" and say_letters(text) != text:
+        parts.append("letter a")  # only clips that sound different now are voiced again
     if engine == "gemini":
         parts.append(tts.get("gemini_model", ""))
     key = sha256_text(*parts)

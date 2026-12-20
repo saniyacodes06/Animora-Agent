@@ -87,7 +87,7 @@ def create_app(root: Path = ROOT, data_dir: Path | None = None, demo: bool = Fal
         q = questions().get(req.question_id)
         if q is None:
             raise HTTPException(404, f"unknown question {req.question_id!r}")
-        settings, decision = project.settings(), project.route(q)
+        settings, decision = project.settings(q), project.route(q)
         try:
             client = make_client(project, q, settings, req.fake)
         except LLMError as e:
@@ -125,7 +125,7 @@ def create_app(root: Path = ROOT, data_dir: Path | None = None, demo: bool = Fal
         g = (detail.get("gates") or {}).get(gate) or {}
         if (g["after"] if g.get("after") is not None else g.get("before")) != []:
             raise HTTPException(409, f"{gate} has not passed on this run")
-        settings, decision = project.settings(), project.route(q)
+        settings, decision = project.settings(q), project.route(q)
         try:
             client = make_client(project, q, settings, fake or bool(detail["summary"].get("fake")), run_dir)
         except LLMError as e:

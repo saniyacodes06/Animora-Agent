@@ -3,6 +3,7 @@
 background: "#0F172A"      # dark navy, easier on the eye than pure black
 text: "#E2E8F0"            # body text
 title: "#F8FAFC"           # scene titles
+card: "#1E293B"            # the rows of text cards and options
 muted: "#64748B"           # earlier equation lines, axes, guides
 accent: "#38BDF8"          # the title rule and small chrome
 roles:                     # the same colour means the same thing in every video

@@ -1,0 +1,199 @@
+1
+00:00:00,325 --> 00:00:03,975
+Dipole moments look simple, but one ion is a trap.
+
+2
+00:00:03,975 --> 00:00:07,963
+Can you tell which species have zero dipole moment before I show you?
+
+3
+00:00:07,963 --> 00:00:09,600
+Think about the shape first.
+
+4
+00:00:10,383 --> 00:00:11,758
+Here is the question.
+
+5
+00:00:11,758 --> 00:00:14,583
+We must order the dipole moments of BF3,
+
+6
+00:00:14,583 --> 00:00:19,820
+NH4 plus, NH3 and NF3 from smallest to largest.
+
+7
+00:00:19,820 --> 00:00:23,583
+Each option gives a different order, so every species matters.
+
+8
+00:00:24,291 --> 00:00:25,630
+The answer is option A.
+
+9
+00:00:25,630 --> 00:00:29,753
+BF3 and NH4 plus come first, both at zero.
+
+10
+00:00:29,753 --> 00:00:32,403
+Then NF3, then NH3.
+
+11
+00:00:32,403 --> 00:00:34,542
+Let's see why this order is right.
+
+12
+00:00:35,733 --> 00:00:36,708
+Step 1.
+
+13
+00:00:36,708 --> 00:00:42,970
+BF3 is trigonal planar, with three identical B-F bonds at 120 degrees.
+
+14
+00:00:42,970 --> 00:00:46,833
+Each bond dipole points out, and they cancel perfectly.
+
+15
+00:00:46,833 --> 00:00:49,158
+So the net dipole moment is zero.
+
+16
+00:00:49,849 --> 00:00:50,724
+Step 2.
+
+17
+00:00:50,724 --> 00:00:55,586
+NH4 plus is tetrahedral, with four identical N-H bonds.
+
+18
+00:00:55,586 --> 00:00:59,599
+The bond dipoles cancel, so its net moment is zero.
+
+19
+00:00:59,599 --> 00:01:03,400
+Ions this symmetric are not normally assigned a dipole moment.
+
+20
+00:01:04,083 --> 00:01:08,121
+So BF3 and NH4 plus both sit at zero.
+
+21
+00:01:08,121 --> 00:01:10,095
+They are the lowest in the order.
+
+22
+00:01:10,095 --> 00:01:13,108
+Did you notice that the ion does not break the pattern?
+
+23
+00:01:14,000 --> 00:01:14,850
+Step 4.
+
+24
+00:01:14,850 --> 00:01:16,875
+NH3 is pyramidal.
+
+25
+00:01:16,875 --> 00:01:22,200
+The N-H dipoles point toward nitrogen, and the lone pair points the same way.
+
+26
+00:01:22,200 --> 00:01:24,375
+These add up to a large net moment,
+
+27
+00:01:24,375 --> 00:01:26,575
+about 1.47 debye.
+
+28
+00:01:27,267 --> 00:01:28,330
+Step 5.
+
+29
+00:01:28,330 --> 00:01:33,567
+NF3 is also pyramidal, but the N-F dipoles point away from nitrogen.
+
+30
+00:01:33,567 --> 00:01:35,792
+That is opposite to the lone pair.
+
+31
+00:01:35,792 --> 00:01:40,067
+So they largely cancel, leaving about 0.23 debye.
+
+32
+00:01:40,775 --> 00:01:42,113
+Now compare them.
+
+33
+00:01:42,113 --> 00:01:47,737
+NF3 is 0.23 debye, and NH3 is 1.47 debye.
+
+34
+00:01:47,737 --> 00:01:50,600
+So NF3 is smaller than NH3.
+
+35
+00:01:51,450 --> 00:01:55,250
+Putting it together, we get BF3 equals NH4 plus,
+
+36
+00:01:55,250 --> 00:01:57,925
+then NF3, then NH3.
+
+37
+00:01:57,925 --> 00:01:59,400
+Look at the first two.
+
+38
+00:01:59,400 --> 00:02:01,675
+Both are zero because of symmetry.
+
+39
+00:02:01,675 --> 00:02:04,900
+The last two differ only in the direction of the lone pair.
+
+40
+00:02:05,608 --> 00:02:10,283
+Now check option D, the one that places NH3 below NF3.
+
+41
+00:02:10,283 --> 00:02:12,621
+Its order contradicts the numbers.
+
+42
+00:02:12,621 --> 00:02:18,045
+NF3 at 0.23 is smaller than NH3 at 1.47,
+
+43
+00:02:18,045 --> 00:02:19,558
+so D is wrong.
+
+44
+00:02:20,225 --> 00:02:22,024
+Here is the key idea.
+
+45
+00:02:22,024 --> 00:02:26,375
+Symmetry kills the dipole, and the lone pair can add or cancel it.
+
+46
+00:02:26,375 --> 00:02:31,674
+Ask yourself, for each species, whether the bond dipoles cancel before you add anything.
+
+47
+00:02:32,317 --> 00:02:33,667
+Try this at home.
+
+48
+00:02:33,667 --> 00:02:37,842
+Compare the dipole moments of ClF3 and BCl3.
+
+49
+00:02:37,842 --> 00:02:39,679
+Which one is zero, and why?
+
+50
+00:02:39,679 --> 00:02:41,867
+Work it out before you check your answer.

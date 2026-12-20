@@ -88,7 +88,7 @@ def advance(project: Project, raw: dict[str, Any], job_dir: Path, store: Store, 
     record = got["record"]
     write_json(job_dir / "intake" / f"{raw['id']}.json", got)
 
-    settings, decision = project.settings(), project.route(record)
+    settings, decision = project.settings(record), project.route(record)
     scratch = replace(project, runs_root=job_dir / "scratch")
     shutil.rmtree(scratch.runs_dir / raw["id"], ignore_errors=True)
     extra = {"record": record, "record_changed": got["changed"], "config": decision.config_name}

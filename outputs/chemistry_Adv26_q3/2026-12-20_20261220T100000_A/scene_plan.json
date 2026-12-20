@@ -1,0 +1,507 @@
+{
+  "scenes": [
+    {
+      "id": "s01",
+      "beat_ids": [
+        "b01"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Dipole moments trap",
+        "lines": [
+          "\\mu = q \\times d",
+          "\\text{The shape decides}"
+        ]
+      },
+      "duration_hint_seconds": 20.41,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s02",
+      "beat_ids": [
+        "b02"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Order the dipoles",
+        "body": "BF3, NH4+, NH3, NF3\nsmallest to largest"
+      },
+      "duration_hint_seconds": 23.67,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s03",
+      "beat_ids": [
+        "b03"
+      ],
+      "template": "answer_reveal",
+      "params": {
+        "title": "Answer",
+        "options": [
+          {
+            "label": "A",
+            "text": "BF₃ = NH₄⁺ < NF₃ < NH₃"
+          },
+          {
+            "label": "B",
+            "text": "BF₃ < NH₄⁺ < NF₃ < NH₃"
+          },
+          {
+            "label": "C",
+            "text": "NH₄⁺ < BF₃ < NH₃ < NF₃"
+          },
+          {
+            "label": "D",
+            "text": "BF₃ < NH₄⁺ < NH₃ < NF₃"
+          }
+        ],
+        "correct": "A"
+      },
+      "duration_hint_seconds": 22.86,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s04",
+      "beat_ids": [
+        "b04"
+      ],
+      "template": "diagram_free_body",
+      "params": {
+        "title": "Step 1: BF3",
+        "body_label": "BF3",
+        "forces": [
+          {
+            "label": "B-F dipole",
+            "angle_deg": 90
+          },
+          {
+            "label": "B-F dipole",
+            "angle_deg": 330
+          },
+          {
+            "label": "B-F dipole",
+            "angle_deg": 210
+          }
+        ]
+      },
+      "duration_hint_seconds": 24.9,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s05",
+      "beat_ids": [
+        "b05"
+      ],
+      "template": "diagram_free_body",
+      "params": {
+        "title": "Step 2: NH4 plus",
+        "body_label": "NH4+",
+        "forces": [
+          {
+            "label": "N-H dipole",
+            "angle_deg": 90
+          },
+          {
+            "label": "N-H dipole",
+            "angle_deg": 0
+          },
+          {
+            "label": "N-H dipole",
+            "angle_deg": 180
+          },
+          {
+            "label": "N-H dipole",
+            "angle_deg": 270
+          }
+        ]
+      },
+      "duration_hint_seconds": 26.53,
+      "beat_starts": [
+        0.0,
+        21.22
+      ]
+    },
+    {
+      "id": "s06",
+      "beat_ids": [
+        "b06"
+      ],
+      "template": "number_line",
+      "params": {
+        "title": "Both are zero",
+        "x_range": [
+          0,
+          2
+        ],
+        "marks": [
+          {
+            "value": 0,
+            "label": "BF3, NH4+"
+          }
+        ]
+      },
+      "duration_hint_seconds": 23.67,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s07",
+      "beat_ids": [
+        "b07"
+      ],
+      "template": "geometry",
+      "params": {
+        "title": "Step 4: NH3, they add",
+        "items": [
+          {
+            "kind": "line",
+            "from": [
+              0,
+              0
+            ],
+            "to": [
+              -1.1,
+              -0.7
+            ],
+            "label": "H",
+            "label_at": [
+              -1.35,
+              -0.85
+            ]
+          },
+          {
+            "kind": "line",
+            "from": [
+              0,
+              0
+            ],
+            "to": [
+              0,
+              -1.1
+            ],
+            "label": "H",
+            "label_at": [
+              0,
+              -1.4
+            ]
+          },
+          {
+            "kind": "line",
+            "from": [
+              0,
+              0
+            ],
+            "to": [
+              1.1,
+              -0.7
+            ],
+            "label": "H",
+            "label_at": [
+              1.35,
+              -0.85
+            ]
+          },
+          {
+            "kind": "dot",
+            "at": [
+              0,
+              0
+            ],
+            "label": "N",
+            "label_at": [
+              0,
+              0.35
+            ]
+          },
+          {
+            "kind": "arrow",
+            "from": [
+              -3.4,
+              -1.1
+            ],
+            "to": [
+              -3.4,
+              0.09999999999999998
+            ],
+            "role": "given",
+            "label": "3 bonds",
+            "label_at": [
+              -3.4,
+              1.0
+            ]
+          },
+          {
+            "kind": "arrow",
+            "from": [
+              3.0,
+              -1.1
+            ],
+            "to": [
+              3.0,
+              0.09999999999999998
+            ],
+            "role": "unknown",
+            "label": "lone pair",
+            "label_at": [
+              3.0,
+              1.0
+            ]
+          },
+          {
+            "kind": "arrow",
+            "from": [
+              5.4,
+              -1.6
+            ],
+            "to": [
+              5.4,
+              0.6000000000000001
+            ],
+            "role": "result",
+            "label": "1.47 D",
+            "label_at": [
+              5.4,
+              1.0
+            ]
+          }
+        ]
+      },
+      "duration_hint_seconds": 25.71,
+      "beat_starts": [
+        0.0,
+        18.78
+      ]
+    },
+    {
+      "id": "s08",
+      "beat_ids": [
+        "b08"
+      ],
+      "template": "geometry",
+      "params": {
+        "title": "Step 5: NF3, they oppose",
+        "items": [
+          {
+            "kind": "line",
+            "from": [
+              0,
+              0
+            ],
+            "to": [
+              -1.1,
+              -0.7
+            ],
+            "label": "F",
+            "label_at": [
+              -1.35,
+              -0.85
+            ]
+          },
+          {
+            "kind": "line",
+            "from": [
+              0,
+              0
+            ],
+            "to": [
+              0,
+              -1.1
+            ],
+            "label": "F",
+            "label_at": [
+              0,
+              -1.4
+            ]
+          },
+          {
+            "kind": "line",
+            "from": [
+              0,
+              0
+            ],
+            "to": [
+              1.1,
+              -0.7
+            ],
+            "label": "F",
+            "label_at": [
+              1.35,
+              -0.85
+            ]
+          },
+          {
+            "kind": "dot",
+            "at": [
+              0,
+              0
+            ],
+            "label": "N",
+            "label_at": [
+              0,
+              0.35
+            ]
+          },
+          {
+            "kind": "arrow",
+            "from": [
+              -3.4,
+              0.25
+            ],
+            "to": [
+              -3.4,
+              -1.25
+            ],
+            "role": "given",
+            "label": "3 bonds",
+            "label_at": [
+              -3.4,
+              1.0
+            ]
+          },
+          {
+            "kind": "arrow",
+            "from": [
+              3.0,
+              -1.1
+            ],
+            "to": [
+              3.0,
+              0.09999999999999998
+            ],
+            "role": "unknown",
+            "label": "lone pair",
+            "label_at": [
+              3.0,
+              1.0
+            ]
+          },
+          {
+            "kind": "arrow",
+            "from": [
+              5.4,
+              -0.25
+            ],
+            "to": [
+              5.4,
+              -0.75
+            ],
+            "role": "result",
+            "label": "0.23 D",
+            "label_at": [
+              5.4,
+              1.0
+            ]
+          }
+        ]
+      },
+      "duration_hint_seconds": 25.71,
+      "beat_starts": [
+        0.0,
+        19.59
+      ]
+    },
+    {
+      "id": "s09",
+      "beat_ids": [
+        "b09"
+      ],
+      "template": "number_line",
+      "params": {
+        "title": "NF3 vs NH3",
+        "x_range": [
+          0,
+          1.6
+        ],
+        "marks": [
+          {
+            "value": 0.23,
+            "label": "NF3"
+          },
+          {
+            "value": 1.47,
+            "label": "NH3"
+          }
+        ]
+      },
+      "duration_hint_seconds": 21.22,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s10",
+      "beat_ids": [
+        "b10"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Final order",
+        "lines": [
+          "\\text{BF}_3 = \\text{NH}_4^+ < \\text{NF}_3 < \\text{NH}_3"
+        ]
+      },
+      "duration_hint_seconds": 24.08,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s11",
+      "beat_ids": [
+        "b11"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Option D fails",
+        "body": "NH3 below NF3 contradicts\n0.23 < 1.47"
+      },
+      "duration_hint_seconds": 22.86,
+      "beat_starts": [
+        0.0
+      ]
+    },
+    {
+      "id": "s12",
+      "beat_ids": [
+        "b12"
+      ],
+      "template": "text_card",
+      "params": {
+        "title": "Symmetry first",
+        "body": "1. Do bond dipoles cancel? Then zero.\n2. If not, do lone pairs add or oppose?"
+      },
+      "duration_hint_seconds": 25.71,
+      "beat_starts": [
+        0.0,
+        18.78
+      ]
+    },
+    {
+      "id": "s13",
+      "beat_ids": [
+        "b13"
+      ],
+      "template": "equation_build",
+      "params": {
+        "title": "Your turn",
+        "lines": [
+          "\\text{Compare } \\mu_{ClF_3} \\text{ and } \\mu_{BCl_3}"
+        ]
+      },
+      "duration_hint_seconds": 19.59,
+      "beat_starts": [
+        0.0
+      ]
+    }
+  ],
+  "question_id": "chemistry_Adv26_q3"
+}

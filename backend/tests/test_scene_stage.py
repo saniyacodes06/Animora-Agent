@@ -138,14 +138,14 @@ def test_render_repair_once_then_needs_review(project, phy, scripted):
 
 
 def test_plan_repair_round(project, phy, scripted):
-    beats = split_beats(_read(scripted / "script.json")["beats"], 61)
+    beats = split_beats(_read(scripted / "script.json")["beats"], int(25 * project.settings().mid_wps))
     good = {"scenes": [{"id": f"s{n:02d}", "beat_ids": [b["id"]], "template": "text_card",
                         "params": {"title": f"T{n}", "body": "B\nC"}} for n, b in enumerate(beats, 1)]}
     broken = json.loads(json.dumps(good))
     broken["scenes"][0]["template"] = "free_code"
     client = FakeClient({"TASK: REPAIR_SCENE_PLAN": good,  # v3: the repair returns the whole plan
                          "TASK: PLAN_SCENES": broken})
-    s = execute_scene_plan(scripted, phy, project.route(phy), client, project.settings())
+    s = execute_scene_plan(scripted, phy, project.route(phy), client, project.settings(phy))
     gates = _read(scripted / "gates.json")
     assert gates["G2"]["before"] and gates["G2"]["after"] == [] and s["status"] == "ok"
     assert _read(scripted / "scene_plan_repair.json")["scenes"][0]["template"] == "text_card"
@@ -324,7 +324,7 @@ def test_prepare_question_uses_saved_script_then_reuses_the_run(project, phy):
                                                     "for this question")
     saved = project.root / "data" / "scripts" / phy["id"]
     saved.mkdir(parents=True)
-    settings = project.settings()  # a saved script of the right length for the real 5 minute target
+    settings = project.settings(phy)  # a saved script of the right length for this question
     script = fake_script_for(phy, round(settings.target_seconds * settings.mid_wps))
     (saved / "script.json").write_text(json.dumps(script), encoding="utf-8")
     run_dir, how = prepare_question(project, phy)
