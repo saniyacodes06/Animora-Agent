@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Animora: performance and limitations</title>
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    --brand: #B3191F; --brand-dark: #7A0C10; --paper: #F7F1EA; --card: #FFFBF6; --line: #EADFD3;
+    --blush: #F3D9D2; --ink: #2A0A0B; --muted: #6E5250; --right: #2F7D4F; --right-bg: #E4F1E8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; color: var(--ink); background: var(--paper);
+    font: 17px/1.6 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+  main { max-width: 980px; margin: 0 auto; padding: 32px 20px 80px; }
+  h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); line-height: 1.05; margin: 0 0 10px; letter-spacing: -0.02em; }
+  h1 span { color: var(--brand); }
+  h2 { font-size: 1.55rem; margin: 0 0 6px; }
+  h3 { font-size: 1.05rem; margin: 0 0 6px; }
+  p { margin: 0 0 12px; }
+  code { background: var(--blush); padding: 1px 6px; border-radius: 5px; font-size: 0.9em; }
+  .lead { font-size: 1.15rem; color: var(--muted); max-width: 720px; }
+  .card { background: var(--card); border: 2px solid var(--ink); border-radius: 16px; padding: 22px 24px; box-shadow: 5px 5px 0 var(--ink); }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 26px 0 34px; }
+  .stat { background: var(--card); border: 2px solid var(--ink); border-radius: 14px; padding: 12px 14px; box-shadow: 4px 4px 0 var(--brand); }
+  .stat b { display: block; font-size: 1.6rem; line-height: 1.2; color: var(--brand); }
+  .stat span { font-size: 0.85rem; color: var(--muted); }
+  nav.toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 34px; }
+  nav.toc a { text-decoration: none; color: var(--ink); background: var(--card); border: 2px solid var(--ink); border-radius: 999px; padding: 4px 12px; font-size: 0.85rem; font-weight: 600; }
+  nav.toc a.hot { background: var(--brand); color: #fff; }
+  nav.toc a.hot:hover { background: var(--brand-dark); }
+  nav.toc a:hover { background: var(--blush); }
+
+  /* pipeline diagram */
+  .flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; margin: 14px 0 6px; }
+  .box { flex: 1 1 120px; background: #fff; border: 2px solid var(--ink); border-radius: 12px; padding: 10px; text-align: center; font-size: 0.85rem; }
+  .box b { display: block; font-size: 0.95rem; }
+  .box.llm { background: var(--blush); }
+  .box.gate { background: var(--right-bg); }
+  .box.new { border-style: dashed; border-color: var(--brand); }
+  .arrow { align-self: center; color: var(--brand); font-weight: 700; }
+  .legend { font-size: 0.8rem; color: var(--muted); display: flex; gap: 16px; flex-wrap: wrap; }
+  .legend i { display: inline-block; width: 14px; height: 14px; background: #fff; border: 2px solid var(--ink); border-radius: 3px; vertical-align: -1px; margin-right: 4px; }
+
+  /* timeline */
+  .timeline { position: relative; margin-top: 10px; }
+  .timeline::before { content: ""; position: absolute; left: 19px; top: 0; bottom: 0; width: 4px; background: var(--ink); border-radius: 2px; }
+  .chapter { position: relative; padding-left: 60px; margin-bottom: 38px; }
+  .dot { position: absolute; left: 0; top: 18px; width: 42px; height: 42px; border-radius: 50%; background: var(--brand); color: #fff; border: 3px solid var(--ink); display: grid; place-items: center; font-weight: 800; }
+  .when { font-size: 0.8rem; font-weight: 700; color: var(--brand); text-transform: uppercase; letter-spacing: 0.06em; }
+  .options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0; }
+  .opt { border: 2px solid var(--line); border-radius: 12px; padding: 12px 14px; background: #fff; font-size: 0.93rem; }
+  .opt .tag { display: inline-block; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; padding: 1px 8px; border-radius: 999px; margin-bottom: 6px; background: var(--line); color: var(--muted); }
+  .opt.picked { border-color: var(--right); background: var(--right-bg); }
+  .opt.picked .tag { background: var(--right); color: #fff; }
+  .why { border-left: 5px solid var(--brand); background: var(--blush); padding: 10px 14px; border-radius: 0 10px 10px 0; font-size: 0.95rem; }
+  .why b { color: var(--brand-dark); }
+  ul { margin: 6px 0 12px; padding-left: 22px; }
+  li { margin-bottom: 4px; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 8px 0 12px; background: #fff; }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: var(--ink); color: #fff; font-weight: 600; }
+  td.num { text-align: right; white-space: nowrap; }
+  video { width: 100%; border-radius: 12px; border: 2px solid var(--ink); background: #000; margin-top: 8px; }
+  .scroll { overflow-x: auto; }
+  .scroll th.num { text-align: right; }
+  summary { cursor: pointer; font-weight: 700; border: 2px solid var(--ink); border-radius: 12px; padding: 10px 16px; background: var(--blush); }
+  .note { font-size: 0.85rem; color: var(--muted); }
+  footer { margin-top: 50px; font-size: 0.85rem; color: var(--muted); }
+  @media (max-width: 700px) {
+    .options { grid-template-columns: 1fr; }
+    .card { padding: 18px; }
+    .arrow { display: none; }
+    .stats { grid-template-columns: 1fr 1fr; }
+  }
+  .lang { position: fixed; top: 14px; right: 14px; z-index: 10; display: flex; background: var(--card); border: 2px solid var(--ink); border-radius: 999px; box-shadow: 3px 3px 0 var(--ink); overflow: hidden; }
+  .lang button { font: inherit; font-size: 0.85rem; font-weight: 700; border: 0; background: none; padding: 6px 14px; cursor: pointer; color: var(--ink); }
+  .lang button[aria-pressed="true"] { background: var(--brand); color: #fff; }
+  body.en .hi, body.hi .en { display: none !important; }
+</style>
+</head>
+<body class="en">
+<main>
+
+<header>
+  <p class="when">December 20, 2026</p>
+  <h1>Animora: <span>performance and limitations</span></h1>
+  <p class="lead">What changed in the latest round, what each video cost, and what is still limited.</p>
+</header>
+
+<nav class="toc" style="margin-top:24px">
+  <a href="story.html" class="hot">&larr; How we built it</a>
+  <a href="#changes">What changed</a>
+  <a href="#performance">Performance</a>
+  <a href="#manual">Manual work</a>
+  <a href="#limits">Challenges and limitations</a>
+</nav>
+
+<section id="changes" class="card" style="margin-bottom:38px">
+  <h2>What changed in this round</h2>
+  <ol>
+    <li><b>The letter a.</b> It is now said "ay" when it is a name, as in vector a. The word a, as in "a ball", is unchanged.</li>
+    <li><b>Less static, better use of the screen.</b> Larger equations, coloured cards, more moving figures, and the first line appears at once. Speech is a little faster.</li>
+    <li><b>Three new videos, one per subject.</b> Chemistry (easy), Maths (medium) and Physics (hard). They are the first three cards in the <a href="https://animora-agent.vercel.app/">video library</a>.</li>
+    <li><b>Fewer pauses, length that fits the question.</b> Pauses are shorter. The target is now about 2:20 for easy, 3:20 for medium and 4:40 for hard, not always 5 minutes.</li>
+    <li><b>Performance, question by question.</b> Cost, time, length, checks and repairs, and <a href="#manual">manual work</a> are below.</li>
+  </ol>
+</section>
+
+<section id="performance" class="card" style="margin-bottom:38px">
+  <h2>Performance, question by question</h2>
+  <p>The numbers come from our own logs: what the language model cost, how long the pipeline took, how long the
+    video is, and how often the automatic checks sent something back.</p>
+
+  <h3 style="margin-top:18px">The 3 newest videos</h3>
+  <div class="scroll"><table>
+    <tr><th>Question</th><th class="num">LLM cost</th><th class="num">Processing time</th><th class="num">Video length</th><th class="num">Problems found by checks</th><th class="num">Repair and retry calls</th></tr>
+    <tr><td><b>Chemistry</b> Q3<br><span class="note">Order of dipole moments, JEE Advanced 2026 Paper 1, easy</span></td><td class="num">₹3.14</td><td class="num">5:15<br><span class="note">AI 2:48 + video 2:27</span></td><td class="num">2:42</td><td class="num">6<br><span class="note">script 3, scenes 3</span></td><td class="num">8</td></tr>
+    <tr><td><b>Maths</b> Q14<br><span class="note">Maximum with vectors a and b, JEE Main 2nd Apr 2026 Shift 1, medium</span></td><td class="num">₹2.27</td><td class="num">5:26<br><span class="note">AI 2:54 + video 2:32</span></td><td class="num">3:20</td><td class="num">4<br><span class="note">script 0, scenes 4</span></td><td class="num">2</td></tr>
+    <tr><td><b>Physics</b> Q3<br><span class="note">Cylinder rolling over an edge, JEE Advanced 2026 Paper 1, hard</span></td><td class="num">₹21.24</td><td class="num">4:59<br><span class="note">AI 1:40 + video 3:19</span></td><td class="num">4:36</td><td class="num">0<br><span class="note">script 0, scenes 0</span></td><td class="num">2</td></tr>
+  </table></div>
+  <p class="note">These three are shorter versions of earlier videos (they were 5:17 to 5:23). They reuse the script and
+    scenes the model had already written, so the cost and the checks are from that first generation and the new render
+    cost ₹0 in LLM calls. Some scripts and scenes were then edited by hand; that editing time is not in the table.</p>
+
+  <h3 style="margin-top:26px">The other 24 videos</h3>
+  <div class="stats" style="margin:12px 0 16px">
+    <div class="stat"><b>₹2.65</b><span>average LLM cost, easy or medium question (17 videos)</span></div>
+    <div class="stat"><b>₹21.50</b><span>average LLM cost, hard question (4 videos, stronger model)</span></div>
+    <div class="stat"><b>5:06</b><span>typical (median) processing time, for the 21 made through the API</span></div>
+    <div class="stat"><b>5:13</b><span>average video length (4:45 to 5:58)</span></div>
+    <div class="stat"><b>21 of 21</b><span>passed every automatic check before being rendered</span></div>
+    <div class="stat"><b>0</b><span>wrong final answers among the problems the checks found</span></div>
+  </div>
+  <p>The checks are strict on purpose and run before anything is drawn, so a mistake costs one more model call, not a bad
+    video. In the final runs, 1 of the 21 videos passed on the first try. The other 20 were sent back for repair, with
+    87 problems in total, and all were fixed. Most were about length and layout:</p>
+  <div class="scroll"><table>
+    <tr><th>What the checks found</th><th class="num">Times</th></tr>
+    <tr><td>Picture stays still too long</td><td class="num">24</td></tr>
+    <tr><td>Text too long for its place</td><td class="num">21</td></tr>
+    <tr><td>Script shorter or longer than the target</td><td class="num">17</td></tr>
+    <tr><td>Screen text repeats the voice word for word</td><td class="num">14</td></tr>
+    <tr><td>A drawing is missing its start or end point</td><td class="num">7</td></tr>
+    <tr><td>Order or repeat mistakes</td><td class="num">3</td></tr>
+    <tr><td>A number that could not be traced to the question</td><td class="num">1</td></tr>
+  </table></div>
+  <p class="note">Across all runs, these 21 videos needed 87 repair and retry calls. Their full LLM cost, retries included,
+    is ₹131.14. The script length target was a fixed 5 minutes then; it now depends on difficulty.</p>
+  <details>
+    <summary>Show all 24 videos</summary>
+    <div class="scroll"><table>
+    <tr><th>Question</th><th class="num">LLM cost</th><th class="num">Processing time</th><th class="num">Video length</th><th class="num">Problems found by checks</th><th class="num">Repair and retry calls</th></tr>
+    <tr><td><b>Chemistry</b> Q1<br><span class="note">JEE Advanced 2026 Paper 1, hard</span></td><td class="num">₹22.75</td><td class="num">5:54<br><span class="note">AI 1:47 + video 4:07</span></td><td class="num">5:39</td><td class="num">5<br><span class="note">script 3, scenes 2</span></td><td class="num">2</td></tr>
+    <tr><td><b>Chemistry</b> Q2<br><span class="note">JEE Advanced 2026 Paper 1, medium</span></td><td class="num">₹2.32</td><td class="num">5:57<br><span class="note">AI 3:06 + video 2:50</span></td><td class="num">4:50</td><td class="num">1<br><span class="note">script 1, scenes 0</span></td><td class="num">3</td></tr>
+    <tr><td><b>Chemistry</b> Q9<br><span class="note">JEE Advanced 2026 Paper 1, medium</span></td><td class="num">₹2.76</td><td class="num">6:35<br><span class="note">AI 3:29 + video 3:06</span></td><td class="num">5:24</td><td class="num">2<br><span class="note">script 1, scenes 1</span></td><td class="num">6</td></tr>
+    <tr><td><b>Chemistry</b> Q10<br><span class="note">JEE Advanced 2026 Paper 1, medium</span></td><td class="num">₹3.52</td><td class="num">6:45<br><span class="note">AI 3:00 + video 3:45</span></td><td class="num">5:35</td><td class="num">4<br><span class="note">script 3, scenes 1</span></td><td class="num">8</td></tr>
+    <tr><td><b>Chemistry</b> Q11<br><span class="note">JEE Advanced 2026 Paper 1, easy</span></td><td class="num">₹2.57</td><td class="num">4:44<br><span class="note">AI 1:35 + video 3:09</span></td><td class="num">5:13</td><td class="num">9<br><span class="note">script 1, scenes 8</span></td><td class="num">4</td></tr>
+    <tr><td><b>Chemistry</b> Q12<br><span class="note">JEE Advanced 2026 Paper 1, medium</span></td><td class="num">₹3.27</td><td class="num">6:34<br><span class="note">AI 2:23 + video 4:11</span></td><td class="num">5:10</td><td class="num">15<br><span class="note">script 2, scenes 13</span></td><td class="num">6</td></tr>
+    <tr><td><b>Chemistry</b> Q54<br><span class="note">JEE Main 2nd Apr 2026 Shift 1, medium</span></td><td class="num">₹3.60</td><td class="num">7:21<br><span class="note">AI 4:13 + video 3:08</span></td><td class="num">5:13</td><td class="num">2<br><span class="note">script 1, scenes 1</span></td><td class="num">10</td></tr>
+    <tr><td><b>Chemistry</b> Q55<br><span class="note">JEE Main 2nd Apr 2026 Shift 1, medium</span></td><td class="num">₹0 †</td><td class="num">4:09<br><span class="note">video only</span></td><td class="num">5:38</td><td class="num">n/a</td><td class="num">n/a</td></tr>
+    <tr><td><b>Maths</b> Q1<br><span class="note">JEE Advanced 2026 Paper 1, medium</span></td><td class="num">₹3.83</td><td class="num">5:42<br><span class="note">AI 2:36 + video 3:06</span></td><td class="num">5:08</td><td class="num">8<br><span class="note">script 2, scenes 6</span></td><td class="num">8</td></tr>
+    <tr><td><b>Maths</b> Q2<br><span class="note">JEE Advanced 2026 Paper 1, hard</span></td><td class="num">₹23.78</td><td class="num">4:37<br><span class="note">AI 1:48 + video 2:49</span></td><td class="num">5:16</td><td class="num">2<br><span class="note">script 0, scenes 2</span></td><td class="num">3</td></tr>
+    <tr><td><b>Maths</b> Q3<br><span class="note">JEE Advanced 2026 Paper 1, easy</span></td><td class="num">₹1.81</td><td class="num">4:07<br><span class="note">AI 0:53 + video 3:14</span></td><td class="num">5:19</td><td class="num">3<br><span class="note">script 1, scenes 2</span></td><td class="num">2</td></tr>
+    <tr><td><b>Maths</b> Q4<br><span class="note">JEE Advanced 2026 Paper 1, easy</span></td><td class="num">₹2.35</td><td class="num">4:44<br><span class="note">AI 1:34 + video 3:10</span></td><td class="num">4:56</td><td class="num">2<br><span class="note">script 1, scenes 1</span></td><td class="num">4</td></tr>
+    <tr><td><b>Maths</b> Q9<br><span class="note">JEE Advanced 2026 Paper 1, hard</span></td><td class="num">₹18.34</td><td class="num">3:14<br><span class="note">AI 1:13 + video 2:00</span></td><td class="num">5:36</td><td class="num">0<br><span class="note">script 0, scenes 0</span></td><td class="num">2</td></tr>
+    <tr><td><b>Maths</b> Q11<br><span class="note">JEE Advanced 2026 Paper 1, medium</span></td><td class="num">₹1.88</td><td class="num">5:06<br><span class="note">AI 1:10 + video 3:56</span></td><td class="num">5:08</td><td class="num">7<br><span class="note">script 2, scenes 5</span></td><td class="num">2</td></tr>
+    <tr><td><b>Maths</b> Q3<br><span class="note">JEE Main 2nd Apr 2026 Shift 1, medium</span></td><td class="num">₹3.64</td><td class="num">7:21<br><span class="note">AI 4:19 + video 3:01</span></td><td class="num">4:55</td><td class="num">6<br><span class="note">script 1, scenes 5</span></td><td class="num">8</td></tr>
+    <tr><td><b>Maths</b> Q10<br><span class="note">JEE Main 2nd Apr 2026 Shift 1, medium</span></td><td class="num">₹0 †</td><td class="num">1:44<br><span class="note">video only</span></td><td class="num">5:02</td><td class="num">n/a</td><td class="num">n/a</td></tr>
+    <tr><td><b>Physics</b> Q2<br><span class="note">JEE Advanced 2026 Paper 1, medium</span></td><td class="num">₹2.01</td><td class="num">12:19 *<br><span class="note">AI 0:56 + video 11:23</span></td><td class="num">5:04</td><td class="num">3<br><span class="note">script 1, scenes 2</span></td><td class="num">2</td></tr>
+    <tr><td><b>Physics</b> Q9<br><span class="note">JEE Advanced 2026 Paper 1, easy</span></td><td class="num">₹2.80</td><td class="num">4:45<br><span class="note">AI 1:28 + video 3:17</span></td><td class="num">4:45</td><td class="num">3<br><span class="note">script 1, scenes 2</span></td><td class="num">4</td></tr>
+    <tr><td><b>Physics</b> Q10<br><span class="note">JEE Advanced 2026 Paper 1, easy</span></td><td class="num">₹1.88</td><td class="num">4:05<br><span class="note">AI 1:00 + video 3:05</span></td><td class="num">5:07</td><td class="num">4<br><span class="note">script 3, scenes 1</span></td><td class="num">2</td></tr>
+    <tr><td><b>Physics</b> Q11<br><span class="note">JEE Advanced 2026 Paper 1, medium</span></td><td class="num">₹2.29</td><td class="num">4:22<br><span class="note">AI 1:13 + video 3:08</span></td><td class="num">5:08</td><td class="num">4<br><span class="note">script 1, scenes 3</span></td><td class="num">2</td></tr>
+    <tr><td><b>Physics</b> Q12<br><span class="note">JEE Advanced 2026 Paper 1, hard</span></td><td class="num">₹21.15</td><td class="num">4:44<br><span class="note">AI 1:28 + video 3:16</span></td><td class="num">5:17</td><td class="num">1<br><span class="note">script 1, scenes 0</span></td><td class="num">3</td></tr>
+    <tr><td><b>Physics</b> Q32<br><span class="note">JEE Main 2nd Apr 2026 Shift 1, easy</span></td><td class="num">₹0 †</td><td class="num">3:53<br><span class="note">video only</span></td><td class="num">5:58</td><td class="num">n/a</td><td class="num">n/a</td></tr>
+    <tr><td><b>Physics</b> Q36<br><span class="note">JEE Main 2nd Apr 2026 Shift 1, medium</span></td><td class="num">₹2.08</td><td class="num">4:52<br><span class="note">AI 2:38 + video 2:14</span></td><td class="num">5:08</td><td class="num">1<br><span class="note">script 0, scenes 1</span></td><td class="num">2</td></tr>
+    <tr><td><b>Physics</b> Q39<br><span class="note">JEE Main 2nd Apr 2026 Shift 1, medium</span></td><td class="num">₹2.49</td><td class="num">5:11<br><span class="note">AI 3:09 + video 2:01</span></td><td class="num">4:52</td><td class="num">5<br><span class="note">script 1, scenes 4</span></td><td class="num">4</td></tr>
+    </table></div>
+    <p class="note">* Includes a gap of about 8 minutes between the voice and the first finished scene; a normal render takes 2 to 4 minutes.<br>
+      † Script and scenes were written in Claude Code, not through the paid API, so there is no LLM cost or repair count.</p>
+  </details>
+
+  <h3 style="margin-top:26px">How to read the numbers</h3>
+  <ul class="note">
+    <li><b>LLM cost</b> counts every paid call for the question, including failed and repeated ones, at ₹95 per US dollar.
+      For the 15 questions of the batch run it also includes tagging and solving the question.</li>
+    <li><b>Processing time</b> is AI time plus voice and rendering on the laptop. AI time is an estimate: tokens written,
+      divided by the model's measured speed. Rendering is taken from file times. Waiting between steps is not counted.</li>
+    <li><b>Problems found</b> are from the run that became the video. Script problems are things like length or a number that
+      does not match the solution; scene problems are things like text that is too long for its place.</li>
+    <li><b>Repair and retry calls</b> are all model calls beyond the minimum, over all runs of that question. Some come from
+      problems in our own setup, such as a token limit that was too low.</li>
+  </ul>
+</section>
+
+<section id="manual" class="card" style="margin-bottom:38px">
+  <h2>Manual work, rated</h2>
+  <p>How much a person had to step in for each video. <b>1 means fully automated, 10 means fully manual</b>, so a lower number is better.</p>
+  <div class="scroll"><table>
+    <tr><th>Video</th><th class="num">Rating</th><th>Comments</th></tr>
+    <tr><td><b>Chemistry Q3</b><br><span class="note">Order of dipole moments</span></td><td class="num"><b>4 / 10</b></td><td><ul><li>Went back to the model's own shorter first draft, which removed the filler.</li><li>Corrected two sentences and one step number.</li><li>Redrew the NH<sub>3</sub> and NF<sub>3</sub> scenes as proper figures.</li></ul></td></tr>
+    <tr><td><b>Maths Q14</b><br><span class="note">Maximum with vectors a and b</span></td><td class="num"><b>4 / 10</b></td><td><ul><li>Removed eight side remarks and one extra line. Nothing was rewritten.</li><li>Changed two scenes: one is now a moving figure, the other a graph.</li><li>Fixed two formula lines.</li></ul></td></tr>
+    <tr><td><b>Physics Q3</b><br><span class="note">Cylinder rolling over an edge</span></td><td class="num"><b>2 / 10</b></td><td><ul><li>Removed one side remark and the graph scene that went with it.</li><li>Nothing else was changed by hand.</li><li>The rest of the script and all other scenes are as the pipeline made them.</li></ul></td></tr>
+  </table></div>
+  <p class="note">The ratings are our own judgement. The voice, timing, drawing and final video were automatic for all three.
+    Improvements made to the pipeline itself, such as the letter a, are not counted here, because every new video gets them.</p>
+</section>
+
+<section id="limits" class="card" style="margin-bottom:38px">
+  <h2>Challenges and limitations</h2>
+  <h3 style="margin-top:14px">What went wrong, and what we did</h3>
+  <div class="scroll"><table>
+    <tr><th>Challenge</th><th>What happened</th><th>What we did</th></tr>
+    <tr><td><b>Free and very cheap models</b></td><td>DeepSeek V4 Flash wrote scripts of 107 to 268 words when about 400 were needed. All 6 test questions failed.</td><td>Moved to paid calls through OpenRouter: Claude Haiku 5.5 for easy and medium questions, Sonnet 5.5 for hard ones.</td></tr>
+    <tr><td><b>Cost of live calls</b></td><td>Every live call is full price, and a hard question costs about ₹18 to ₹24.</td><td>Built a batch pipeline for the Claude API, which is half price. We had no Claude API key to run it with, so the 15 batch questions went through OpenRouter at the normal price.</td></tr>
+    <tr><td><b>Calls cut off at the token limit</b></td><td>Early scripts ran into the limit and came back unfinished. This wasted ₹9.44.</td><td>Fixed the settings; later scripts came back complete.</td></tr>
+    <tr><td><b>Microsoft voices (Neerja, Prabhat)</b></td><td>Free, but the narration did not sound right for a lesson.</td><td>Tried other voice engines.</td></tr>
+    <tr><td><b>Google voices (Gemini, Chirp)</b></td><td>Natural, but Gemini's free tier allows only about 10 requests a day per key, and neither gives word timings.</td><td>Moved to Kokoro, which is free, offline and gives word timings.</td></tr>
+    <tr><td><b>Kokoro is slow on a laptop</b></td><td>It runs on the processor (CPU), not the graphics card. The voice takes a little over a minute for a 5-minute video, about a third of the total render time.</td><td>Finished audio is saved and reused, so a second render is faster. Running it on a graphics card is not tried yet.</td></tr>
+    <tr><td><b>Wrong sound for the letter a</b></td><td>Kokoro read the letter a, as in vector a, like the word in "a ball".</td><td>The pipeline now marks single letters, so they are read as letters.</td></tr>
+    <tr><td><b>Videos too long</b></td><td>A fixed 5-minute target made the model add filler to short answers.</td><td>The target now depends on difficulty: about 2:20, 3:20 or 4:40.</td></tr>
+  </table></div>
+  <h3 style="margin-top:22px">What is still limited</h3>
+  <ul>
+    <li>The 3 newest videos still needed some editing by hand. Cutting filler and choosing better pictures is not fully automatic yet.</li>
+    <li>The new length targets have only been used on existing scripts, not yet on a script the model writes from the start.</li>
+    <li>Pictures come from a fixed set of templates. A question that needs an unusual diagram gets a simpler one, or a new template has to be written.</li>
+    <li>The checks catch wrong numbers, missing steps and bad lengths. They cannot judge whether an explanation is clear or a picture is the best one, so a person should still watch each video.</li>
+    <li>A few older videos have labels that slightly overlap.</li>
+    <li>The Generate video button has been tested only with saved answers, not with live model calls.</li>
+    <li>Rendering runs on one laptop, one video at a time, at about 2 to 4 minutes each. Many videos at once would need a server.</li>
+  </ul>
+</section>
+
+</main>
+</body>
+</html>
