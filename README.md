@@ -2,9 +2,7 @@
 
 **Animora turns a JEE question and its answer into a narrated, animated explainer video.**
 
-[Watch the videos](https://animora-agent.vercel.app) ·
-[How we built it](https://htmlpreview.github.io/?https://github.com/saniyacodes06/Animora-Agent/blob/main/docs/story.html) ·
-[Performance and limitations](https://htmlpreview.github.io/?https://github.com/saniyacodes06/Animora-Agent/blob/main/docs/performance.html)
+[Watch the videos](https://animora-agent.vercel.app)
 
 ![The video library](docs/library.png)
 
