@@ -550,13 +550,28 @@
 
   <h3 style="margin-top:26px">The other 24 videos</h3>
   <div class="stats" style="margin:12px 0 16px">
-    <div class="stat"><b>₹131.14</b><span>LLM cost in total; ₹6.24 on average for the 21 made through the API</span></div>
-    <div class="stat"><b>5:06</b><span>typical (median) processing time, for the same 21</span></div>
+    <div class="stat"><b>₹2.65</b><span>average LLM cost, easy or medium question (17 videos)</span></div>
+    <div class="stat"><b>₹21.50</b><span>average LLM cost, hard question (4 videos, stronger model)</span></div>
+    <div class="stat"><b>5:06</b><span>typical (median) processing time, for the 21 made through the API</span></div>
     <div class="stat"><b>5:13</b><span>average video length (4:45 to 5:58)</span></div>
-    <div class="stat"><b>87</b><span>problems found by the checks in the final runs, all fixed by the automatic repair</span></div>
-    <div class="stat"><b>87</b><span>repair and retry calls to the model</span></div>
-    <div class="stat"><b>1 of 21</b><span>passed every check on the first try in the final run</span></div>
+    <div class="stat"><b>21 of 21</b><span>passed every automatic check before being rendered</span></div>
+    <div class="stat"><b>0</b><span>wrong final answers among the problems the checks found</span></div>
   </div>
+  <p>The checks are strict on purpose and run before anything is drawn, so a mistake costs one more model call, not a bad
+    video. In the final runs, 1 of the 21 videos passed on the first try. The other 20 were sent back for repair, with
+    87 problems in total, and all were fixed. Most were about length and layout:</p>
+  <div class="scroll"><table>
+    <tr><th>What the checks found</th><th class="num">Times</th></tr>
+    <tr><td>Picture stays still too long</td><td class="num">24</td></tr>
+    <tr><td>Text too long for its place</td><td class="num">21</td></tr>
+    <tr><td>Script shorter or longer than the target</td><td class="num">17</td></tr>
+    <tr><td>Screen text repeats the voice word for word</td><td class="num">14</td></tr>
+    <tr><td>A drawing is missing its start or end point</td><td class="num">7</td></tr>
+    <tr><td>Order or repeat mistakes</td><td class="num">3</td></tr>
+    <tr><td>A number that could not be traced to the question</td><td class="num">1</td></tr>
+  </table></div>
+  <p class="note">Across all runs, these 21 videos needed 87 repair and retry calls. Their full LLM cost, retries included,
+    is ₹131.14. The script length target was a fixed 5 minutes then; it now depends on difficulty.</p>
   <details>
     <summary>Show all 24 videos</summary>
     <div class="scroll"><table>
